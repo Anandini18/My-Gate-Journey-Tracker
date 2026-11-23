@@ -1,0 +1,271 @@
+﻿Index,Lecture ID,Course Name,Chapter,Module / Folder,Lecture Title,Duration,Minutes,Status
+1,241,Discrete Maths (DM) for GATE 2027,Logic,Logic,lecture 1 Basic operators and properties,1 hrs 27 mins 48 secs,87.8,Pending
+2,242,Discrete Maths (DM) for GATE 2027,Logic,Logic,lecture 2 Practice Questions,57 mins 11 secs,57.2,Pending
+3,243,Discrete Maths (DM) for GATE 2027,Logic,Logic,lecture 3 derived operators and properties,1 hrs 6 mins 25 secs,66.4,Pending
+4,244,Discrete Maths (DM) for GATE 2027,Logic,Logic,"lecture 4 satisfiable, tautology,contradiction, implication",1 hrs 46 mins 54 secs,106.9,Pending
+5,245,Discrete Maths (DM) for GATE 2027,Logic,Logic,lecture 5 Double implication and translations,1 hrs 2 mins 44 secs,62.7,Pending
+6,246,Discrete Maths (DM) for GATE 2027,Logic,Logic,lecture 6 Arguements,1 hrs 47 mins 11 secs,107.2,Pending
+7,247,Discrete Maths (DM) for GATE 2027,Logic,Logic,lecture 7 predicate logic part 1,1 hrs 43 mins 51 secs,103.8,Pending
+8,248,Discrete Maths (DM) for GATE 2027,Logic,Logic,lecture 8 Properties of quantifiers and introduction to translations,2 hrs 12 mins 54 secs,132.9,Pending
+9,249,Discrete Maths (DM) for GATE 2027,Logic,Logic,lecture 9 Translations,2 hrs 30 mins 53 secs,150.9,Pending
+10,260,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 10 Permutation with unlimited and no repetition,1 hrs 47 mins 55 secs,107.9,Pending
+11,261,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 11 permutation with Limited Repetition and 6 constraints,1 hrs 58 mins 18 secs,118.3,Pending
+12,262,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 12 Combination with No and Unlimited repetition,2 hrs 4 mins 20 secs,124.3,Pending
+13,263,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 13 Combination with limited repetition (Generating Function),1 hrs 47 mins 6 secs,107.1,Pending
+14,264,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 14 Distribution problems and Principle of inclusion exclusion,1 hrs 45 mins 59 secs,106,Pending
+15,265,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 15 Derangements and pigeon hole principle,2 hrs 21 mins 59 secs,142,Pending
+16,266,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 16 Binomial summations,2 hrs 17 mins 7 secs,137.1,Pending
+17,267,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 17 Generating Functions Part 1,1 hrs 48 mins 24 secs,108.4,Pending
+18,268,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 18 Generating functions part 2,1 hrs 59 mins 13 secs,119.2,Pending
+19,269,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 19 Generating Functions Part 3,1 hrs 28 mins 40 secs,88.7,Pending
+20,270,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 20 Recurrence relations part 1,1 hrs 54 mins 26 secs,114.4,Pending
+21,271,Discrete Maths (DM) for GATE 2027,Combinatorics,Combinatorics,lecture 21 Recurrance relations part 2,2 hrs 3 mins 34 secs,123.6,Pending
+22,285,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory",lecture 22 Set theory (Introduction to Sets),1 hrs 50 mins 57 secs,111,Pending
+23,286,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory",lecture 23 Introduction to relations(Finding Domain and range),2 hrs 13 secs,120.2,Pending
+24,287,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory",lecture 24 Introduction to Relations Part 2,1 hrs 54 mins 58 secs,115,Pending
+25,288,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory",lecture 25 Introduction to relations part 3 (Reflexive relations),1 hrs 56 mins 35 secs,116.6,Pending
+26,289,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory","lecture 26 Irreflexive , Symmetric Relations",2 hrs 8 mins 5 secs,128.1,Pending
+27,290,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory","lecture 27 Anti Symmetric , Asymmetric and Transitive relations",1 hrs 49 mins 4 secs,109.1,Pending
+28,291,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory",lecture 28 Counting Relations,1 hrs 38 mins 6 secs,98.1,Pending
+29,292,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory",lecture 29 Closure of relations and Equivalnce relations,2 hrs 7 mins 21 secs,127.3,Pending
+30,293,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory",lecture 30 Equivalence relations and closure properties of relations,1 hrs 9 mins 47 secs,69.8,Pending
+31,294,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory",lecture 31 Introduction to Functions Part 1,2 hrs 6 mins 30 secs,126.5,Pending
+32,295,Discrete Maths (DM) for GATE 2027,Set Theory,"set theory, Group theory and lattice theory",lecture 32 Composition of Functions and counting functions,2 hrs 2 mins 1 secs,122,Pending
+33,296,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory",lecture 33 Introduction to Group Theory (Identification of Group),2 hrs 2 mins 25 secs,122.4,Pending
+34,297,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory",lecture 34 Abelian Group and standard examples of group,2 hrs 12 mins 40 secs,132.7,Pending
+35,298,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory",lecture 35 properties of group,1 hrs 50 mins 26 secs,110.4,Pending
+36,299,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory",lecture 36 properties of element of group,2 hrs 7 mins 54 secs,127.9,Pending
+37,300,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory",lecture 37 Cyclic group,2 hrs 26 mins 21 secs,146.3,Pending
+38,301,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory","lecture 38 Subgroup and lagrange's theorem, Introduction to poset",2 hrs 43 secs,120.7,Pending
+39,302,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory","lecture 39 toset,woset,toposort,exremal elements of poset",2 hrs 8 mins 29 secs,128.5,Pending
+40,303,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory",lecture 40 Introduction to Lattice and standard examples,2 hrs 22 mins 28 secs,142.5,Pending
+41,304,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory",lecture 41 Types of lattice and its properties,1 hrs 25 mins ,85,Pending
+42,325,Discrete Maths (DM) for GATE 2027,Group & Lattice Theory,"set theory, Group theory and lattice theory",lecture 42 Sub lattice and boolean algebra,1 hrs 48 mins 28 secs,108.5,Pending
+43,328,Discrete Maths (DM) for GATE 2027,Graph Theory,Graph theory,lecture 43 Introduction to Graph and special graphs,1 hrs 45 mins 57 secs,106,Pending
+44,329,Discrete Maths (DM) for GATE 2027,Graph Theory,Graph theory,lecture 44 chromatic number and diamerter of special graphs,1 hrs 45 mins 35 secs,105.6,Pending
+45,330,Discrete Maths (DM) for GATE 2027,Graph Theory,Graph theory,lecture 45 Graph operations and isomorphism,1 hrs 59 mins 54 secs,119.9,Pending
+46,331,Discrete Maths (DM) for GATE 2027,Graph Theory,Graph theory,"lecture 46 components, cut vertex(Articulation point),cut edge and cut set",1 hrs 53 mins 56 secs,113.9,Pending
+47,332,Discrete Maths (DM) for GATE 2027,Graph Theory,Graph theory,"lecture 47 Vertex and edge connectivity , walk,path,cycle, Euler graphs",2 hrs 34 mins 17 secs,154.3,Pending
+48,333,Discrete Maths (DM) for GATE 2027,Graph Theory,Graph theory,lecture 48 Hamiltonean and planar graphs,2 hrs 24 mins 35 secs,144.6,Pending
+49,334,Discrete Maths (DM) for GATE 2027,Graph Theory,Graph theory,lecture 49,2 hrs 23 mins 35 secs,143.6,Pending
+50,336,Discrete Maths (DM) for GATE 2027,Syllabus,syllabus,syllabus,16 mins 37 secs,16.6,Pending
+51,1576,"C, DS & ALGO for GATE 2028 (Pack of 3)",Syllabus,General,syllabus,29 mins 40 secs,29.7,Pending
+52,1988,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Intro to DSA part 1,53 mins 21 secs,53.4,Pending
+53,1991,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Intro to DSA part 2,53 mins 47 secs,53.8,Pending
+54,1997,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Asymptotic Notations part 1,1 hrs 15 mins 24 secs,75.4,Pending
+55,2000,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Asymptotic Notations part 2,1 hrs 39 mins 51 secs,99.8,Pending
+56,2003,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Asymptotic Notations part 3,1 hrs 45 mins 3 secs,105,Pending
+57,2006,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Properties of Asymptotic notations,1 hrs 34 mins 54 secs,94.9,Pending
+58,2009,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Practice Questions on Asymptotic Notation part 1,1 hrs 47 mins 54 secs,107.9,Pending
+59,2012,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Practice Questions on Asymptotic Notation part 2,1 hrs 32 mins 39 secs,92.7,Pending
+60,2018,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Practice Questions on Asymptotic Notation part 3,40 mins 1 secs,40,Pending
+61,2021,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Finding Time Complexity of iterative Algorithms part 1,1 hrs 19 mins 3 secs,79,Pending
+62,2024,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Finding Time Complexity of iterative Algorithms part 2,1 hrs 17 mins 47 secs,77.8,Pending
+63,2027,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Finding Time Complexity of iterative Algorithms part 3,1 hrs 12 mins 23 secs,72.4,Pending
+64,2030,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Finding Time and space Complexity of Recursive Algorithms part 1,1 hrs 33 mins 20 secs,93.3,Pending
+65,2033,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Finding Time and space Complexity of Recursive Algorithms part 2,1 hrs 33 mins 34 secs,93.6,Pending
+66,2036,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Finding Time and space Complexity of Recursive Algorithms part 3,1 hrs 3 mins 7 secs,63.1,Pending
+67,2039,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,"Tower of Hanoi, Solving RR using Substitution method",1 hrs 29 mins 55 secs,89.9,Pending
+68,2042,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Solving RR using Substitution method part 2,1 hrs 26 mins 43 secs,86.7,Pending
+69,2045,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,"Solving RR using Substitution method part 3, Tree method introduction",1 hrs 31 mins 17 secs,91.3,Pending
+70,2048,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Tree method part 2,1 hrs 27 mins 2 secs,87,Pending
+71,2054,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Master theorem part 1,1 hrs 39 mins 31 secs,99.5,Pending
+72,2057,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Master theorem part 2,1 hrs 4 mins 24 secs,64.4,Pending
+73,2060,"C, DS & ALGO for GATE 2028 (Pack of 3)",Intro to DS & Algo,Intro to DS and ALGO,Advanced Master theorem,47 mins 47 secs,47.8,Pending
+74,2066,"C, DS & ALGO for GATE 2028 (Pack of 3)",Searching Algorithms,searching Algorithms,Linear Search part 1,1 hrs 2 mins 28 secs,62.5,Pending
+75,2069,"C, DS & ALGO for GATE 2028 (Pack of 3)",Searching Algorithms,searching Algorithms,Linear Search part 2,50 mins 27 secs,50.5,Pending
+76,2072,"C, DS & ALGO for GATE 2028 (Pack of 3)",Searching Algorithms,searching Algorithms,Binary search part 1,1 hrs 6 mins 18 secs,66.3,Pending
+77,2075,"C, DS & ALGO for GATE 2028 (Pack of 3)",Searching Algorithms,searching Algorithms,Binary search part 2,52 mins 51 secs,52.9,Pending
+78,2078,"C, DS & ALGO for GATE 2028 (Pack of 3)",Searching Algorithms,searching Algorithms,Binary search part 3,54 mins 35 secs,54.6,Pending
+79,2081,"C, DS & ALGO for GATE 2028 (Pack of 3)",Searching Algorithms,searching Algorithms,Binary search part 4,50 mins 36 secs,50.6,Pending
+80,2084,"C, DS & ALGO for GATE 2028 (Pack of 3)",Searching Algorithms,searching Algorithms,Binary search part 5,1 hrs 17 mins 24 secs,77.4,Pending
+81,2087,"C, DS & ALGO for GATE 2028 (Pack of 3)",Searching Algorithms,searching Algorithms,Binary search part 6,1 hrs 33 mins 30 secs,93.5,Pending
+82,2093,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Selection Sort,1 hrs 31 mins 25 secs,91.4,Pending
+83,2097,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Bubble Sort,1 hrs 18 mins 50 secs,78.8,Pending
+84,2100,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Insertion Sort,1 hrs 38 mins 1 secs,98,Pending
+85,2103,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Counting Sort,56 mins 29 secs,56.5,Pending
+86,2106,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Radix Sort,1 hrs 18 mins 25 secs,78.4,Pending
+87,2109,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Heap Sort Part 1,1 hrs 34 mins 49 secs,94.8,Pending
+88,2112,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Heap Sort Part 2,1 hrs 39 mins 3 secs,99,Pending
+89,2115,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Heap Sort Part 3,1 hrs 18 mins 8 secs,78.1,Pending
+90,2118,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Heap Sort Part 4,1 hrs 25 mins 5 secs,85.1,Pending
+91,2121,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Heap Sort Part 5,1 hrs 35 mins 26 secs,95.4,Pending
+92,2124,"C, DS & ALGO for GATE 2028 (Pack of 3)",Sorting Algorithms,Sorting Algorithms,Heap Sort Part 6,57 mins 24 secs,57.4,Pending
+93,2130,"C, DS & ALGO for GATE 2028 (Pack of 3)",Arrays,Array,Array part 1,1 hrs 34 mins 33 secs,94.5,Pending
+94,2133,"C, DS & ALGO for GATE 2028 (Pack of 3)",Arrays,Array,Array part 2,1 hrs 31 mins 47 secs,91.8,Pending
+95,2139,"C, DS & ALGO for GATE 2028 (Pack of 3)",Linked Lists,Linked List,linked list part 1,1 hrs 45 mins 45 secs,105.8,Pending
+96,2142,"C, DS & ALGO for GATE 2028 (Pack of 3)",Linked Lists,Linked List,linked list part 2,1 hrs 48 mins 27 secs,108.5,Pending
+97,2145,"C, DS & ALGO for GATE 2028 (Pack of 3)",Linked Lists,Linked List,linked list part 3,1 hrs 15 mins 46 secs,75.8,Pending
+98,2148,"C, DS & ALGO for GATE 2028 (Pack of 3)",Linked Lists,Linked List,linked list part 4,1 hrs 16 mins 57 secs,77,Pending
+99,2151,"C, DS & ALGO for GATE 2028 (Pack of 3)",Linked Lists,Linked List,linked list part 5,1 hrs 24 mins 24 secs,84.4,Pending
+100,2154,"C, DS & ALGO for GATE 2028 (Pack of 3)",Linked Lists,Linked List,linked list part 6,1 hrs 43 mins ,103,Pending
+101,2160,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Tree part 1,1 hrs 34 mins 15 secs,94.3,Pending
+102,2163,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Tree part 2,1 hrs 36 mins 56 secs,96.9,Pending
+103,2166,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Binary Search Tree part 1 (Small mistake at 46:00 refer slides),1 hrs 31 mins 27 secs,91.5,Pending
+104,2169,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Binary Search Tree part 2,1 hrs 7 mins 3 secs,67,Pending
+105,2172,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Binary search tree part 3,1 hrs 35 mins 3 secs,95,Pending
+106,2175,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Tree Traversal Part 1,1 hrs 18 mins ,78,Pending
+107,2178,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Tree Traversal Part 2,1 hrs 17 mins 25 secs,77.4,Pending
+108,2181,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Tree Traversal Part 3,1 hrs 27 mins 51 secs,87.8,Pending
+109,2184,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Tree Traversal Part 4,59 mins 38 secs,59.6,Pending
+110,2190,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Tree Traversal GATE PYQs,1 hrs 11 mins ,71,Pending
+111,2193,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Counting Trees,1 hrs 16 mins 20 secs,76.3,Pending
+112,2196,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Important PYQs of Trees,42 mins 3 secs,42,Pending
+113,2199,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,AVL TREE PART 1,1 hrs 16 mins 40 secs,76.7,Pending
+114,2202,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,AVL TREE PART 2,1 hrs 29 mins 15 secs,89.3,Pending
+115,2205,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,AVL TREE PART 3,1 hrs 47 mins 31 secs,107.5,Pending
+116,2208,"C, DS & ALGO for GATE 2028 (Pack of 3)",Trees & BST,tree,Expression Trees | Various Representation of Trees,25 mins 24 secs,25.4,Pending
+117,2214,"C, DS & ALGO for GATE 2028 (Pack of 3)",Graph Algorithms,graph,Graph Representations,1 hrs 24 mins 49 secs,84.8,Pending
+118,2217,"C, DS & ALGO for GATE 2028 (Pack of 3)",Graph Algorithms,graph,BFS(Breadth First Search),1 hrs 23 mins 46 secs,83.8,Pending
+119,2220,"C, DS & ALGO for GATE 2028 (Pack of 3)",Graph Algorithms,graph,BFT(Breadth First Traversal),36 mins 36 secs,36.6,Pending
+120,2223,"C, DS & ALGO for GATE 2028 (Pack of 3)",Graph Algorithms,graph,DFS(Depth First Search) and DFT(Depth First Traversal),1 hrs 37 mins 43 secs,97.7,Pending
+121,2226,"C, DS & ALGO for GATE 2028 (Pack of 3)",Graph Algorithms,graph,BFS and DFS applications | Parameter passing techniques,2 hrs 8 mins 53 secs,128.9,Pending
+122,2232,"C, DS & ALGO for GATE 2028 (Pack of 3)",Stacks & Queues,stack and Queue,Introduction to Stack,2 hrs 53 secs,120.9,Pending
+123,2235,"C, DS & ALGO for GATE 2028 (Pack of 3)",Stacks & Queues,stack and Queue,Application of Stack part 1,1 hrs 50 mins 37 secs,110.6,Pending
+124,2238,"C, DS & ALGO for GATE 2028 (Pack of 3)",Stacks & Queues,stack and Queue,Application of Stack part 2,47 mins 21 secs,47.4,Pending
+125,2241,"C, DS & ALGO for GATE 2028 (Pack of 3)",Stacks & Queues,stack and Queue,Introduction to Queue,1 hrs 8 mins 13 secs,68.2,Pending
+126,2244,"C, DS & ALGO for GATE 2028 (Pack of 3)",Stacks & Queues,stack and Queue,Introduction to Circular Queue,1 hrs 45 mins 39 secs,105.7,Pending
+127,2247,"C, DS & ALGO for GATE 2028 (Pack of 3)",Stacks & Queues,stack and Queue,Implementing Queue using stack and vice-versa,2 hrs 26 mins 32 secs,146.5,Pending
+128,2250,"C, DS & ALGO for GATE 2028 (Pack of 3)",Stacks & Queues,stack and Queue,Deque and Priority Queue,53 mins 56 secs,53.9,Pending
+129,2256,"C, DS & ALGO for GATE 2028 (Pack of 3)",Divide & Conquer,Divide And Conquer,Introduction to DAC | Min-Max Problem,2 hrs 36 mins 38 secs,156.6,Pending
+130,2259,"C, DS & ALGO for GATE 2028 (Pack of 3)",Divide & Conquer,Divide And Conquer,"Min-max, Power of element, Binary Search",2 hrs 21 mins 56 secs,141.9,Pending
+131,2262,"C, DS & ALGO for GATE 2028 (Pack of 3)",Divide & Conquer,Divide And Conquer,Merge Sort Part 1,3 hrs 1 mins 1 secs,181,Pending
+132,2265,"C, DS & ALGO for GATE 2028 (Pack of 3)",Divide & Conquer,Divide And Conquer,Merge Sort Part 2,2 hrs 18 mins 36 secs,138.6,Pending
+133,2268,"C, DS & ALGO for GATE 2028 (Pack of 3)",Divide & Conquer,Divide And Conquer,Counting number of Inversions in an array,45 mins 50 secs,45.8,Pending
+134,2271,"C, DS & ALGO for GATE 2028 (Pack of 3)",Divide & Conquer,Divide And Conquer,Quick Sort part 1,2 hrs 46 mins 46 secs,166.8,Pending
+135,2274,"C, DS & ALGO for GATE 2028 (Pack of 3)",Divide & Conquer,Divide And Conquer,Quick Sort part 2,2 hrs 26 mins 59 secs,147,Pending
+136,2277,"C, DS & ALGO for GATE 2028 (Pack of 3)",Divide & Conquer,Divide And Conquer,Selection Procedure and Strassen's Matrix Multiplication,1 hrs 42 mins 53 secs,102.9,Pending
+137,2283,"C, DS & ALGO for GATE 2028 (Pack of 3)",Greedy Algorithms,Greedy,"Intro to Greedy , Knapsack problem, Job sequencing with Deadlines",2 hrs 51 mins 59 secs,172,Pending
+138,2286,"C, DS & ALGO for GATE 2028 (Pack of 3)",Greedy Algorithms,Greedy,"Huffman Coding, Optimal Merge Pattern",1 hrs 38 mins 29 secs,98.5,Pending
+139,2289,"C, DS & ALGO for GATE 2028 (Pack of 3)",Greedy Algorithms,Greedy,MST Part 1,3 hrs 41 mins 15 secs,221.3,Pending
+140,2292,"C, DS & ALGO for GATE 2028 (Pack of 3)",Greedy Algorithms,Greedy,MST Part 2,1 hrs 45 mins 5 secs,105.1,Pending
+141,2295,"C, DS & ALGO for GATE 2028 (Pack of 3)",Greedy Algorithms,Greedy,MST Part 3,2 hrs 44 mins 50 secs,164.8,Pending
+142,2298,"C, DS & ALGO for GATE 2028 (Pack of 3)",Greedy Algorithms,Greedy,Dijkastra's Algorithm,1 hrs 27 mins 22 secs,87.4,Pending
+143,2301,"C, DS & ALGO for GATE 2028 (Pack of 3)",Greedy Algorithms,Greedy,"Bellman Ford Algorithm , SSSP in DAG",1 hrs 49 mins 9 secs,109.2,Pending
+144,2307,"C, DS & ALGO for GATE 2028 (Pack of 3)",Dynamic Programming,Dynamic Programming,"Introduction to DP, MCM",3 hrs 39 mins 42 secs,219.7,Pending
+145,2310,"C, DS & ALGO for GATE 2028 (Pack of 3)",Dynamic Programming,Dynamic Programming,LCS part 1,1 hrs 15 mins 30 secs,75.5,Pending
+146,2313,"C, DS & ALGO for GATE 2028 (Pack of 3)",Dynamic Programming,Dynamic Programming,LCS part 2,1 hrs 26 mins 25 secs,86.4,Pending
+147,2316,"C, DS & ALGO for GATE 2028 (Pack of 3)",Dynamic Programming,Dynamic Programming,"MSG, 0/1 Knapsack problem",2 hrs 40 mins 53 secs,160.9,Pending
+148,2319,"C, DS & ALGO for GATE 2028 (Pack of 3)",Dynamic Programming,Dynamic Programming,"Subset sum, TSP, Floyd Warshal's",2 hrs 29 mins 45 secs,149.8,Pending
+149,2325,"C, DS & ALGO for GATE 2028 (Pack of 3)",Hashing,Hashing,Hashing Part 1,3 hrs 23 mins 54 secs,203.9,Pending
+150,2334,"C, DS & ALGO for GATE 2028 (Pack of 3)",Hashing,Hashing,Hashing Part 2,1 hrs 42 mins 1 secs,102,Pending
+151,2689,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Intro to C language part 1,1 hrs 2 mins 9 secs,62.1,Pending
+152,2690,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Intro to C language part 2,49 mins 13 secs,49.2,Pending
+153,2691,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,"Variable and constant, Data types",1 hrs 2 mins 6 secs,62.1,Pending
+154,2692,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,"Data types, Arithmetic operators",1 hrs 12 mins 33 secs,72.5,Pending
+155,2693,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Operators in C part 1,1 hrs 5 mins 35 secs,65.6,Pending
+156,2694,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Operators in C part 2,1 hrs 9 mins 56 secs,69.9,Pending
+157,2695,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Operators in C part 3,1 hrs 8 mins 27 secs,68.5,Pending
+158,2696,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,"I/O in C , 1st C program",43 mins 56 secs,43.9,Pending
+159,2697,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Control Structures part 1,1 hrs 14 mins 12 secs,74.2,Pending
+160,2698,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Control Structures part 2,49 mins 26 secs,49.4,Pending
+161,2699,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Concept of Short circuiting,35 mins 24 secs,35.4,Pending
+162,2700,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Else If Ladder,32 mins 26 secs,32.4,Pending
+163,2701,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Switch Control Structure,1 hrs 16 mins 29 secs,76.5,Pending
+164,2702,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Loops part 1,1 hrs 12 mins 22 secs,72.4,Pending
+165,2703,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Loops part 2,1 hrs 20 mins 1 secs,80,Pending
+166,2704,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Loops part 3,1 hrs 52 secs,60.9,Pending
+167,2705,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Loops part 4,1 hrs 5 mins 57 secs,66,Pending
+168,2706,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Loops part 5,57 mins 57 secs,58,Pending
+169,2707,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Loops part 6,1 hrs 7 mins 16 secs,67.3,Pending
+170,2708,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,1D Array,1 hrs 10 mins 47 secs,70.8,Pending
+171,2709,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,2D Array,54 mins 59 secs,55,Pending
+172,2710,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,"2D Array, String",1 hrs 25 mins 52 secs,85.9,Pending
+173,2711,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Intro to Functions,1 hrs 19 mins 13 secs,79.2,Pending
+174,2712,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Recursion part 1,1 hrs 42 mins 26 secs,102.4,Pending
+175,2713,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Recursion part 2,2 hrs 5 mins 48 secs,125.8,Pending
+176,2714,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Storage Classes Part 1,1 hrs 47 mins 14 secs,107.2,Pending
+177,2715,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Storage Classes Part 2,1 hrs 25 mins 8 secs,85.1,Pending
+178,2716,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,"Preprocessor Directives, Structure",53 mins 13 secs,53.2,Pending
+179,2717,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,"Union, Enum, Bitwise operators",2 hrs 6 mins 44 secs,126.7,Pending
+180,2718,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Introduction to Pointers,1 hrs 36 mins 41 secs,96.7,Pending
+181,2719,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,"Introduction to Pointers, Pointer and function",2 hrs 7 mins 12 secs,127.2,Pending
+182,2720,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Pointer and 1D array,1 hrs 57 mins 58 secs,118,Pending
+183,2721,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,Pointer and 2D array,1 hrs 33 mins 1 secs,93,Pending
+184,2722,"C, DS & ALGO for GATE 2028 (Pack of 3)",C Programming,C language,"Pointer and 3D array, string, DMA",2 hrs 24 mins 54 secs,144.9,Pending
+185,1125,Theory of Computation (TOC) for GATE 2028,Context-Free Languages & Pushdown Automata,CFLs and PDA,Ambiguity in CFG,2 hrs 3 mins 8 secs,123.1,Pending
+186,1126,Theory of Computation (TOC) for GATE 2028,Context-Free Languages & Pushdown Automata,CFLs and PDA,Reduction of CFG,1 hrs 40 mins 54 secs,100.9,Pending
+187,1127,Theory of Computation (TOC) for GATE 2028,Context-Free Languages & Pushdown Automata,CFLs and PDA,Normal Forms (CNF and GNF),2 hrs 3 mins 22 secs,123.4,Pending
+188,1128,Theory of Computation (TOC) for GATE 2028,Context-Free Languages & Pushdown Automata,CFLs and PDA,Introduction to PDA part 1,2 hrs 7 mins 52 secs,127.9,Pending
+189,1129,Theory of Computation (TOC) for GATE 2028,Context-Free Languages & Pushdown Automata,CFLs and PDA,Introduction to PDA part 2,1 hrs 51 mins 6 secs,111.1,Pending
+190,1130,Theory of Computation (TOC) for GATE 2028,Context-Free Languages & Pushdown Automata,CFLs and PDA,Introduction to PDA part 3,1 hrs 51 mins 53 secs,111.9,Pending
+191,1131,Theory of Computation (TOC) for GATE 2028,Context-Free Languages & Pushdown Automata,CFLs and PDA,"PDA PYQ , Identifying DCFL",2 hrs 13 mins 27 secs,133.4,Pending
+192,1132,Theory of Computation (TOC) for GATE 2028,Context-Free Languages & Pushdown Automata,CFLs and PDA,Closure properties of DCFL and some Additional Closure properties,2 hrs 40 mins 16 secs,160.3,Pending
+193,1134,Theory of Computation (TOC) for GATE 2028,Turing Machines & Decidability,Turing machine and decidability,Introduction to Turing machines part 1,2 hrs 5 mins 1 secs,125,Pending
+194,1135,Theory of Computation (TOC) for GATE 2028,Turing Machines & Decidability,Turing machine and decidability,"Introduction to Turing machines part 2, Church turing thesis",2 hrs 2 mins 33 secs,122.5,Pending
+195,1136,Theory of Computation (TOC) for GATE 2028,Turing Machines & Decidability,Turing machine and decidability,Variations of TM,2 hrs 2 mins 32 secs,122.5,Pending
+196,1137,Theory of Computation (TOC) for GATE 2028,Turing Machines & Decidability,Turing machine and decidability,Decidability part 1,1 hrs 11 mins 14 secs,71.2,Pending
+197,1138,Theory of Computation (TOC) for GATE 2028,Turing Machines & Decidability,Turing machine and decidability,Decidability part 2,2 hrs 19 secs,120.3,Pending
+198,1139,Theory of Computation (TOC) for GATE 2028,Turing Machines & Decidability,Turing machine and decidability,Decidability part 3,1 hrs 59 mins 50 secs,119.8,Pending
+199,1140,Theory of Computation (TOC) for GATE 2028,Turing Machines & Decidability,Turing machine and decidability,Decidability part 4,2 hrs 30 mins 38 secs,150.6,Pending
+200,1141,Theory of Computation (TOC) for GATE 2028,Turing Machines & Decidability,Turing machine and decidability,Decidability part 5,2 hrs 33 mins 10 secs,153.2,Pending
+201,1142,Theory of Computation (TOC) for GATE 2028,Turing Machines & Decidability,Turing machine and decidability,Decidability part 5(Rice Theorem),2 hrs 19 mins 4 secs,139.1,Pending
+202,1144,Theory of Computation (TOC) for GATE 2028,Syllabus,Syllabus of TOC,Syllabus of TOC,35 mins 13 secs,35.2,Pending
+203,1762,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 1- Basic Terms Used in TOC,1 hrs 42 mins 50 secs,102.8,Pending
+204,1763,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 2 Introduction to FA,2 hrs 1 mins 50 secs,121.8,Pending
+205,1764,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 3 Construction of FA part 1,1 hrs 56 mins 56 secs,116.9,Pending
+206,1765,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 4 Construction of FA part 2,2 hrs 32 mins 5 secs,152.1,Pending
+207,1766,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 5 Construction of FA part 3,2 hrs 9 mins 33 secs,129.6,Pending
+208,1767,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 6 Construction of FA part 4,2 hrs 3 mins 36 secs,123.6,Pending
+209,1768,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,"lecture 7 Construction of FA part 5 , NFA to DFA conversion",2 hrs 15 secs,120.3,Pending
+210,1769,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,"lecture 8 Minimization of states of DFA , NFA with null move",1 hrs 59 mins 25 secs,119.4,Pending
+211,1770,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,"lecture 9 NFA with null move, Intro to Grammars",1 hrs 59 mins 59 secs,120,Pending
+212,1771,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 10 Chomsky hierarchy,2 hrs 54 secs,120.9,Pending
+213,1772,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 11 Construction of regular grammars,2 hrs 4 mins 37 secs,124.6,Pending
+214,1773,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,"lecture 12 Construction of regular grammars, Context Free Grammars",1 hrs 50 mins 18 secs,110.3,Pending
+215,1774,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 13 Construction of Context Free Grammars,1 hrs 12 mins 19 secs,72.3,Pending
+216,1775,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 17 closure properties of languages,2 hrs 6 mins 43 secs,126.7,Pending
+217,1776,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 18 closure properties of RE and REC languages,1 hrs 49 mins 45 secs,109.8,Pending
+218,1777,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 19 Regular Expression part 1,2 hrs 25 mins 44 secs,145.7,Pending
+219,1778,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 20 Regular Expression part 2,2 hrs 3 mins 19 secs,123.3,Pending
+220,1779,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 21 FA to regular Expressions (Arden's Theorem),2 hrs 16 mins 46 secs,136.8,Pending
+221,1780,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,"lecture 22 FA to regular Expressions (State Elimination Method), R.E to FA",1 hrs 38 mins 58 secs,99,Pending
+222,1781,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 23 Pumping Lemma Part 1,1 hrs 25 mins 43 secs,85.7,Pending
+223,1782,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 24 lecture - Pumping Length,2 hrs 14 mins 36 secs,134.6,Pending
+224,1783,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 25 Counting FA and My hill nerode theorem,2 hrs 40 mins 39 secs,160.7,Pending
+225,1784,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 14- Construction of Context Free Grammars and context sensitive grammars,2 hrs 17 mins 32 secs,137.5,Pending
+226,1785,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 15- Some exceptional questions on regular languages,1 hrs 16 mins 22 secs,76.4,Pending
+227,1786,Theory of Computation (TOC) for GATE 2028,Finite Automata & Regular Languages,Finite Automata and regular languages1,lecture 16- Identifying the type of language,1 hrs 8 mins 49 secs,68.8,Pending
+228,2509,Aptitude for GATE 2028,Syllabus,General,syllabus,21 mins 10 secs,21.2,Pending
+229,2512,Aptitude for GATE 2028,Number System,General,Lecture 1 Factors (Number System),1 hrs 10 mins 2 secs,70,Pending
+230,2515,Aptitude for GATE 2028,Number System,General,Lecture 2 Factorial (Number System),1 hrs 14 mins 28 secs,74.5,Pending
+231,2518,Aptitude for GATE 2028,Number System,General,Lecture 3 Cyclicity (Number System),44 mins 34 secs,44.6,Pending
+232,2521,Aptitude for GATE 2028,Number System,General,Lecture 4 LCM and HCF (Number System),1 hrs 27 mins 42 secs,87.7,Pending
+233,2524,Aptitude for GATE 2028,Number System,General,Lecture 5 LCM and HCF (Number System),1 hrs 15 mins 49 secs,75.8,Pending
+234,2527,Aptitude for GATE 2028,Number System,General,Lecture 6 Reminder and Quotient (Number System),2 hrs 4 mins 14 secs,124.2,Pending
+235,2531,Aptitude for GATE 2028,"Logical Reasoning (Clocks, Calendar, Cubes)",General,Lecture 7 (Calendar),1 hrs 43 mins 25 secs,103.4,Pending
+236,2534,Aptitude for GATE 2028,Algebra & Sequences,General,Lecture 8(Algebra) Logarithm,1 hrs 25 mins 22 secs,85.4,Pending
+237,2537,Aptitude for GATE 2028,Algebra & Sequences,General,Lecture 9 (Algebra) AP/GP series,1 hrs 6 mins 11 secs,66.2,Pending
+238,2540,Aptitude for GATE 2028,Algebra & Sequences,General,lecture 10(Algebra) Quadratic Equations,1 hrs 29 mins 6 secs,89.1,Pending
+239,2543,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,lecture 11(Averages),1 hrs 22 mins 19 secs,82.3,Pending
+240,2551,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,lecture 12(Averages),30 mins 16 secs,30.3,Pending
+241,2554,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,Lecture 13(Percentages),1 hrs 40 mins 17 secs,100.3,Pending
+242,2557,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,Lecture 14 (Ratio and Proportion),1 hrs 12 mins 6 secs,72.1,Pending
+243,2560,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,Lecture 15(profit and loss),1 hrs 29 mins 38 secs,89.6,Pending
+244,2563,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,Lecture 16(profit and loss),37 mins 14 secs,37.2,Pending
+245,2566,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,Lecture 17(Allegation and Mixtures),1 hrs 13 mins 25 secs,73.4,Pending
+246,2569,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,Lecture 18(Allegation and Mixtures),39 mins 5 secs,39.1,Pending
+247,2572,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,Lecture 19(Simple Interest),32 mins 23 secs,32.4,Pending
+248,2575,Aptitude for GATE 2028,Arithmetic & Commercial Math,General,Lecture 20(Compound Interest),1 hrs 32 mins 28 secs,92.5,Pending
+249,2578,Aptitude for GATE 2028,Analytical Reasoning & DI,General,Lecture 21(Blood relations and Dice),1 hrs 14 mins 27 secs,74.5,Pending
+250,2581,Aptitude for GATE 2028,Analytical Reasoning & DI,General,Lecture 22(Seating Arrangement),1 hrs 30 mins 44 secs,90.7,Pending
+251,2585,Aptitude for GATE 2028,Analytical Reasoning & DI,General,Lecture 23(Direction and Distance),51 mins 23 secs,51.4,Pending
+252,2588,Aptitude for GATE 2028,Analytical Reasoning & DI,General,Lecture 24(Analytical Reasoning GATE PYQs),1 hrs 24 mins 23 secs,84.4,Pending
+253,2591,Aptitude for GATE 2028,Analytical Reasoning & DI,General,Lecture 25(Data Interpretation),1 hrs 15 mins 18 secs,75.3,Pending
+254,2594,Aptitude for GATE 2028,Geometry & Mensuration,General,Lecture 26(Geometry) part 1,1 hrs 6 mins 27 secs,66.5,Pending
+255,2597,Aptitude for GATE 2028,Geometry & Mensuration,General,Lecture 27(Geometry) part 2,1 hrs 22 mins 24 secs,82.4,Pending
+256,2600,Aptitude for GATE 2028,Geometry & Mensuration,General,Lecture 28(Geometry) part 3,51 mins 3 secs,51,Pending
+257,2603,Aptitude for GATE 2028,Geometry & Mensuration,General,Lecture 29(Geometry) part 4,1 hrs 21 mins 23 secs,81.4,Pending
+258,2606,Aptitude for GATE 2028,Geometry & Mensuration,General,Lecture 30(Geometry) part 5,1 hrs 5 mins 55 secs,65.9,Pending
+259,2609,Aptitude for GATE 2028,Set Theory & Venn Diagrams,General,Lecture 31(Set Theory),1 hrs 12 mins 3 secs,72,Pending
+260,2613,Aptitude for GATE 2028,"Time, Work & Distance",General,Lecture 32 (Time and Work) part 1,1 hrs 39 mins 3 secs,99,Pending
+261,2616,Aptitude for GATE 2028,"Time, Work & Distance",General,Lecture 33 (Time and Work) part 2,46 mins 29 secs,46.5,Pending
+262,2620,Aptitude for GATE 2028,"Time, Work & Distance",General,Lecture 34 (pipe and cistern),46 mins 44 secs,46.7,Pending
+263,2623,Aptitude for GATE 2028,"Time, Work & Distance",General,Lecture 35 (Avg Speed) part 1,1 hrs 27 mins 20 secs,87.3,Pending
+264,2626,Aptitude for GATE 2028,"Time, Work & Distance",General,Lecture 36 (Average Speed) Part 2,1 hrs 13 mins 40 secs,73.7,Pending
+265,2629,Aptitude for GATE 2028,"Time, Work & Distance",General,Lecture 37 (Linear Races),31 mins 59 secs,32,Pending
+266,2632,Aptitude for GATE 2028,"Time, Work & Distance",General,Lecture 38 (Circular Races),56 mins 51 secs,56.9,Pending
+267,2635,Aptitude for GATE 2028,"Logical Reasoning (Clocks, Calendar, Cubes)",General,Lecture 39 (Clocks),1 hrs 40 mins 39 secs,100.7,Pending
+268,2641,Aptitude for GATE 2028,"Logical Reasoning (Clocks, Calendar, Cubes)",General,Lecture 40 (Cubes),1 hrs 6 mins 3 secs,66,Pending
+269,2644,Aptitude for GATE 2028,"Logical Reasoning (Clocks, Calendar, Cubes)",General,Lecture 41 (Syllogism),47 mins 51 secs,47.9,Pending
+270,2647,Aptitude for GATE 2028,"Logical Reasoning (Clocks, Calendar, Cubes)",General,Lecture 42 (Series),1 hrs 27 mins 55 secs,87.9,Pending

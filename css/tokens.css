@@ -1,0 +1,159 @@
+/* Design Tokens - Calm Paper Notebook System */
+:root {
+  --bg: #FBF9F7;
+  --surface: #FFFFFF;
+  --surface-alt: #F6F2EE;
+  --border: #EAE4DE;
+  --border-focus: #5B4B8A;
+  --text: #3B3A45;
+  --text-muted: #7A7785;
+  --text-faint: #A9A5B3;
+
+  /* Pastel accents (fill + ink pair) */
+  --lavender-fill: #ECE6F8;
+  --lavender-ink: #5B4B8A;
+  --mint-fill: #DFF3EA;
+  --mint-ink: #2F7A5C;
+  --sky-fill: #E0EEF9;
+  --sky-ink: #2F6A9A;
+  --peach-fill: #FDE8DA;
+  --peach-ink: #A5582E;
+  --lemon-fill: #FAF3D0;
+  --lemon-ink: #7A6419;
+  --rose-fill: #FBE3E7;
+  --rose-ink: #9A3A4D;
+
+  /* Course mappings */
+  --course-5-fill: var(--lavender-fill);
+  --course-5-ink: var(--lavender-ink);
+  --course-45-fill: var(--sky-fill);
+  --course-45-ink: var(--sky-ink);
+  --course-35-fill: var(--lemon-fill);
+  --course-35-ink: var(--lemon-ink);
+  --course-74-fill: var(--peach-fill);
+  --course-74-ink: var(--peach-ink);
+
+  /* Status Colors */
+  --status-not-started-fill: var(--surface-alt);
+  --status-not-started-ink: var(--text-muted);
+  --status-in-progress-fill: var(--peach-fill);
+  --status-in-progress-ink: var(--peach-ink);
+  --status-lectures-done-fill: var(--sky-fill);
+  --status-lectures-done-ink: var(--sky-ink);
+  --status-revising-fill: var(--lavender-fill);
+  --status-revising-ink: var(--lavender-ink);
+  --status-mastered-fill: var(--mint-fill);
+  --status-mastered-ink: var(--mint-ink);
+
+  /* Distinct Date Color Tokens */
+  --date-ink: #6D28D9;
+  --date-bg: #F5F3FF;
+  --date-border: #DDD6FE;
+
+  /* Subject-Specific Theme Tokens (Progress, Dates, Badges) */
+  --subject-5-primary: #4F46E5;
+  --subject-5-bg: #EEF2FF;
+  --subject-5-border: #C7D2FE;
+
+  --subject-45-primary: #059669;
+  --subject-45-bg: #ECFDF5;
+  --subject-45-border: #A7F3D0;
+
+  --subject-35-primary: #D97706;
+  --subject-35-bg: #FFFBEB;
+  --subject-35-border: #FDE68A;
+
+  --subject-74-primary: #E11D48;
+  --subject-74-bg: #FFF1F2;
+  --subject-74-border: #FECDD3;
+
+  /* Calendar Activity Day Tokens */
+  --cal-active-bg: #DCFCE7;
+  --cal-active-ink: #166534;
+  --cal-active-border: #86EFAC;
+  --cal-missed-bg: #FEE2E2;
+  --cal-missed-ink: #991B1B;
+  --cal-missed-border: #FCA5A5;
+  --cal-exam-bg: #FEF3C7;
+  --cal-exam-ink: #92400E;
+  --cal-exam-border: #F59E0B;
+  --cal-today-ring: #6D28D9;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* 4px Grid Spacing Scale: 4, 8, 12, 16, 24, 32 */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Transition */
+  --transition-fast: 140ms ease;
+}
+
+[data-theme="dark"] {
+  --bg: #141316;
+  --surface: #1C1B20;
+  --surface-alt: #242329;
+  --border: #323038;
+  --border-focus: #CBBEE8;
+  --text: #EDECEF;
+  --text-muted: #9E9BA6;
+  --text-faint: #6C6975;
+
+  --lavender-fill: #2B2538;
+  --lavender-ink: #CBBEE8;
+  --mint-fill: #1E332B;
+  --mint-ink: #A3E0C8;
+  --sky-fill: #1F2F3D;
+  --sky-ink: #A5D2F5;
+  --peach-fill: #382920;
+  --peach-ink: #F5BF9B;
+  --lemon-fill: #35311E;
+  --lemon-ink: #EADB91;
+  --rose-fill: #382025;
+  --rose-ink: #F5A9B8;
+
+  --date-ink: #C4B5FD;
+  --date-bg: #2E1065;
+  --date-border: #5B21B6;
+
+  /* Subject-Specific Theme Tokens (Dark Mode) */
+  --subject-5-primary: #A5B4FC;
+  --subject-5-bg: #1E1B4B;
+  --subject-5-border: #3730A3;
+
+  --subject-45-primary: #6EE7B7;
+  --subject-45-bg: #064E3B;
+  --subject-45-border: #047857;
+
+  --subject-35-primary: #FCD34D;
+  --subject-35-bg: #451A03;
+  --subject-35-border: #78350F;
+
+  --subject-74-primary: #FDA4AF;
+  --subject-74-bg: #4C0519;
+  --subject-74-border: #881337;
+
+  --cal-active-bg: #14532D;
+  --cal-active-ink: #86EFAC;
+  --cal-active-border: #15803D;
+  --cal-missed-bg: #7F1D1D;
+  --cal-missed-ink: #FCA5A5;
+  --cal-missed-border: #991B1B;
+  --cal-exam-bg: #78350F;
+  --cal-exam-ink: #FDE68A;
+  --cal-exam-border: #D97706;
+  --cal-today-ring: #C4B5FD;
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
