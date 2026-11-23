@@ -1,5 +1,6 @@
 /**
- * app.js - Application Initialization & Event Delegation
+ * app.js - Clean, Compact Application Bootstrap & Event Delegation
+ * Zero emojis. Tabular numbers. Targeted DOM updates. Sentence case.
  */
 
 (function () {
@@ -23,6 +24,10 @@
     const paramYear = urlParams.get('year');
     if (paramYear) {
       store.calendarYear = Math.max(2026, Math.min(2028, parseInt(paramYear, 10) || 2026));
+    }
+    const paramTheme = urlParams.get('theme');
+    if (paramTheme && (paramTheme === 'dark' || paramTheme === 'light')) {
+      store.theme = paramTheme;
     }
   }
 
@@ -88,16 +93,103 @@
     }
   });
 
+  // Calendar Date Color Popover Instance
+  let activeColorPopover = null;
+
+  function closeColorPopover() {
+    if (activeColorPopover) {
+      activeColorPopover.remove();
+      activeColorPopover = null;
+    }
+  }
+
+  function openDateColorPopover(targetEl, dateStr) {
+    if (activeColorPopover && activeColorPopover._dateStr === dateStr) {
+      closeColorPopover();
+      return;
+    }
+    closeColorPopover();
+
+    const currentStatus = store.getDateStatus(dateStr);
+    const hasOverride = Boolean(store.state.activity_log && Object.prototype.hasOwnProperty.call(store.state.activity_log, dateStr));
+    const overrideVal = hasOverride ? store.state.activity_log[dateStr] : null;
+
+    let statusLabel = 'Default';
+    let badgeClass = 'status-default';
+    if (currentStatus === 'active') {
+      statusLabel = 'Active (Green)';
+      badgeClass = 'status-active';
+    } else if (currentStatus === 'missed') {
+      statusLabel = 'Missed (Red)';
+      badgeClass = 'status-missed';
+    } else if (currentStatus === 'exam') {
+      statusLabel = 'GATE 2028 Exam';
+      badgeClass = 'status-default';
+    }
+
+    const popover = document.createElement('div');
+    popover.className = 'cal-color-picker-popover';
+    popover.id = 'active-cal-color-popover';
+    popover._dateStr = dateStr;
+    popover.innerHTML = `
+      <div class="cal-pop-header">
+        <span class="cal-pop-title">${Render.formatShortDate ? Render.formatShortDate(dateStr) : dateStr}</span>
+        <button class="cal-pop-close" data-action="close-cal-popover" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="cal-pop-current">
+        <span>Current:</span>
+        <span class="cal-pop-status-badge ${badgeClass}">${statusLabel}</span>
+      </div>
+      <div class="cal-pop-options">
+        <button class="cal-pop-btn ${overrideVal === true || (currentStatus === 'active' && !hasOverride) ? 'selected' : ''}" data-action="set-date-color" data-date="${dateStr}" data-color="active">
+          <span class="cal-pop-dot dot-active"></span>
+          <span>Green (Active)</span>
+        </button>
+        <button class="cal-pop-btn ${overrideVal === false || (currentStatus === 'missed' && !hasOverride) ? 'selected' : ''}" data-action="set-date-color" data-date="${dateStr}" data-color="missed">
+          <span class="cal-pop-dot dot-missed"></span>
+          <span>Red (Missed)</span>
+        </button>
+        <button class="cal-pop-btn ${!hasOverride ? 'selected' : ''}" data-action="set-date-color" data-date="${dateStr}" data-color="default">
+          <span class="cal-pop-dot dot-reset"></span>
+          <span>Reset to default</span>
+        </button>
+      </div>
+    `;
+
+    document.body.appendChild(popover);
+    activeColorPopover = popover;
+
+    // Position relative to target element
+    const rect = targetEl.getBoundingClientRect();
+    const popWidth = 220;
+    let left = rect.left + window.scrollX - (popWidth / 2) + (rect.width / 2);
+    if (left < 10) left = 10;
+    if (left + popWidth > window.innerWidth - 10) {
+      left = window.innerWidth - popWidth - 10;
+    }
+    let top = rect.bottom + window.scrollY + 6;
+    if (top + 170 > window.innerHeight + window.scrollY) {
+      top = Math.max(10, rect.top + window.scrollY - 170);
+    }
+
+    popover.style.left = `${Math.round(left)}px`;
+    popover.style.top = `${Math.round(top)}px`;
+  }
+
   // ----------------------------------------------------
   // Event Delegation on Document
   // ----------------------------------------------------
   document.addEventListener('click', async (e) => {
+    // Close active date popover if clicking outside
+    if (activeColorPopover && !e.target.closest('#active-cal-color-popover') && !e.target.closest('[data-action="open-date-color-picker"]')) {
+      closeColorPopover();
+    }
     const actionEl = e.target.closest('[data-action]');
     if (!actionEl) return;
 
     const action = actionEl.getAttribute('data-action');
 
-    // 1. Select Course
+    // 1. Select Course / Home
     if (action === 'select-course') {
       const courseId = actionEl.getAttribute('data-course-id');
       if (courseId && courseId !== store.activeCourseId) {
@@ -107,45 +199,152 @@
       return;
     }
 
-    // 1b. Calendar Year Navigation
+    // 2. Calendar Month & Year Navigation
+    if (action === 'prev-calendar-month') {
+      closeColorPopover();
+      const curMonth = (typeof store.calendarMonth === 'number') ? store.calendarMonth : (new Date()).getMonth();
+      const curYear = store.calendarYear || 2026;
+      if (curMonth > 0) {
+        store.calendarMonth = curMonth - 1;
+      } else if (curYear > 2026) {
+        store.calendarMonth = 11;
+        store.setCalendarYear(curYear - 1);
+      }
+      if (paneHome && paneHome.classList.contains('active')) {
+        Render.renderHomeView(store, paneHome);
+      }
+      return;
+    }
+
+    if (action === 'next-calendar-month') {
+      closeColorPopover();
+      const curMonth = (typeof store.calendarMonth === 'number') ? store.calendarMonth : (new Date()).getMonth();
+      const curYear = store.calendarYear || 2026;
+      if (curMonth < 11) {
+        store.calendarMonth = curMonth + 1;
+      } else if (curYear < 2028) {
+        store.calendarMonth = 0;
+        store.setCalendarYear(curYear + 1);
+      }
+      if (paneHome && paneHome.classList.contains('active')) {
+        Render.renderHomeView(store, paneHome);
+      }
+      return;
+    }
+
     if (action === 'prev-calendar-year') {
+      closeColorPopover();
       const curYear = store.calendarYear || 2026;
       if (curYear > 2026) {
         store.setCalendarYear(curYear - 1);
-        if (paneHome) Render.renderHomeView(store, paneHome);
+        if (paneHome && paneHome.classList.contains('active')) {
+          Render.renderHomeView(store, paneHome);
+        }
       }
       return;
     }
 
     if (action === 'next-calendar-year') {
+      closeColorPopover();
       const curYear = store.calendarYear || 2026;
       if (curYear < 2028) {
         store.setCalendarYear(curYear + 1);
-        if (paneHome) Render.renderHomeView(store, paneHome);
+        if (paneHome && paneHome.classList.contains('active')) {
+          Render.renderHomeView(store, paneHome);
+        }
       }
       return;
     }
 
     if (action === 'select-calendar-year') {
+      closeColorPopover();
       const year = parseInt(actionEl.getAttribute('data-year'), 10);
       if (year && year !== store.calendarYear) {
         store.setCalendarYear(year);
-        if (paneHome) Render.renderHomeView(store, paneHome);
+        if (paneHome && paneHome.classList.contains('active')) {
+          Render.renderHomeView(store, paneHome);
+        }
       }
       return;
     }
 
-    // 2. Tab Navigation
-    if (action === 'switch-tab') {
-      const tab = actionEl.getAttribute('data-tab');
-      if (tab && tab !== store.activeTab) {
-        store.activeTab = tab;
-        renderActiveTab();
+    if (action === 'toggle-full-year-calendar') {
+      closeColorPopover();
+      store.calendarFullYearOpen = !store.calendarFullYearOpen;
+      const grid = document.querySelector('.full-year-months-grid');
+      if (grid) {
+        grid.classList.toggle('expanded', store.calendarFullYearOpen);
+      }
+      actionEl.innerHTML = `
+        <span>${store.calendarFullYearOpen ? 'Hide full year' : 'Show full year'}</span>
+        <span class="icon-toggle">${store.calendarFullYearOpen ? Render.ICONS.chevronDown : Render.ICONS.chevronRight}</span>
+      `;
+      return;
+    }
+
+    // 2b. Calendar Date Color Picker & Quick Set
+    if (action === 'open-date-color-picker') {
+      const dateStr = actionEl.getAttribute('data-date');
+      if (!dateStr) return;
+      openDateColorPopover(actionEl, dateStr);
+      return;
+    }
+
+    if (action === 'set-date-color') {
+      const dateStr = actionEl.getAttribute('data-date');
+      const color = actionEl.getAttribute('data-color');
+      if (!dateStr || !color) return;
+
+      store.setDateColor(dateStr, color);
+      closeColorPopover();
+
+      let msg = `${dateStr} set to Green`;
+      if (color === 'missed') msg = `${dateStr} set to Red`;
+      else if (color === 'default') msg = `${dateStr} reset to default`;
+      showToast(msg);
+
+      if (paneHome && paneHome.classList.contains('active')) {
+        Render.renderHomeView(store, paneHome);
       }
       return;
     }
 
-    // 3. Toggle Lecture Checkbox (Targeted Update)
+    if (action === 'close-cal-popover') {
+      closeColorPopover();
+      return;
+    }
+
+    // 2b. Revisions & PYQs Carousel Navigation (1 Visible at a time with Side Buttons)
+    if (action === 'prev-rev-tile') {
+      const cur = typeof store.activeRevIdx === 'number' ? store.activeRevIdx : 0;
+      store.activeRevIdx = (cur - 1 + 6) % 6;
+      if (paneHome && paneHome.classList.contains('active')) {
+        Render.renderHomeView(store, paneHome);
+      }
+      return;
+    }
+
+    if (action === 'next-rev-tile') {
+      const cur = typeof store.activeRevIdx === 'number' ? store.activeRevIdx : 0;
+      store.activeRevIdx = (cur + 1) % 6;
+      if (paneHome && paneHome.classList.contains('active')) {
+        Render.renderHomeView(store, paneHome);
+      }
+      return;
+    }
+
+    if (action === 'select-rev-tile') {
+      const idx = parseInt(actionEl.getAttribute('data-rev-idx'), 10);
+      if (!isNaN(idx) && idx >= 0 && idx < 6) {
+        store.activeRevIdx = idx;
+        if (paneHome && paneHome.classList.contains('active')) {
+          Render.renderHomeView(store, paneHome);
+        }
+      }
+      return;
+    }
+
+    // 3. Toggle Lecture Checkbox (Targeted DOM Update ONLY - Preserves Scroll & Focus)
     if (action === 'toggle-lecture') {
       const videoId = actionEl.getAttribute('data-video-id');
       if (!videoId) return;
@@ -157,41 +356,70 @@
         if (el.tagName === 'INPUT' && el.type === 'checkbox') {
           el.checked = isDone;
         }
-        const label = document.querySelector(`label[for="${el.id}"]`);
-        if (label) {
-          if (isDone) label.classList.add('done');
-          else label.classList.remove('done');
+        const rowItem = el.closest('.lecture-row-item');
+        if (rowItem) {
+          const titleLabel = rowItem.querySelector('.lecture-item-title');
+          if (titleLabel) {
+            if (isDone) titleLabel.classList.add('done');
+            else titleLabel.classList.remove('done');
+          }
+
+          // Update watched date pill
+          let datePill = rowItem.querySelector('.lecture-item-date');
+          const watchedDate = isDone && store.state.lecture_dates ? store.state.lecture_dates[videoId] : null;
+
+          if (watchedDate) {
+            if (!datePill) {
+              datePill = document.createElement('span');
+              datePill.className = 'lecture-item-date';
+              const durationEl = rowItem.querySelector('.lecture-item-duration');
+              rowItem.insertBefore(datePill, durationEl);
+            }
+            datePill.textContent = `Watched ${Render.formatShortDate(watchedDate)}`;
+          } else if (datePill) {
+            datePill.remove();
+          }
         }
       });
 
-      // Update Chapter Row in Table if in Chapters view
+      // Targeted update for Chapter Row in Table
       const videoObj = store.videoMap.get(videoId);
       if (videoObj) {
-        const chapterRow = document.querySelector(`tr[data-chapter-key="${videoObj.course_id}:::${videoObj.chapterOriginalName || videoObj.chapter}"]`);
+        const chapterKey = `${videoObj.course_id}:::${videoObj.chapterOriginalName || videoObj.chapter}`;
+        const chapterRow = document.querySelector(`tr[data-chapter-key="${chapterKey}"]`);
         if (chapterRow) {
           const st = store.chapterStats(videoObj.course_id, videoObj.chapterOriginalName || videoObj.chapter);
           if (st) {
             const progressText = chapterRow.querySelector('.lecture-progress-text');
-            if (progressText) progressText.textContent = `${st.completedVideos} of ${st.totalVideos} lectures`;
+            if (progressText) progressText.textContent = `${st.completedVideos} of ${st.totalVideos}`;
 
-            const progressFill = chapterRow.querySelector('.thin-progress-fill');
-            if (progressFill) {
-              const pct = st.totalVideos > 0 ? Math.round((st.completedVideos / st.totalVideos) * 100) : 0;
-              progressFill.style.width = `${pct}%`;
-            }
+            const pct = st.totalVideos > 0 ? Math.round((st.completedVideos / st.totalVideos) * 100) : 0;
+            const pctText = chapterRow.querySelector('.lectures-cell-top span:last-child');
+            if (pctText) pctText.textContent = `${pct}%`;
+
+            const progressFill = chapterRow.querySelector('.lectures-cell-fill');
+            if (progressFill) progressFill.style.width = `${pct}%`;
+
+            const hoursText = chapterRow.querySelector('.lectures-cell-hours');
+            if (hoursText) hoursText.textContent = `${st.completedHours} of ${st.totalHours} hrs`;
 
             const statusPill = chapterRow.querySelector('.status-pill');
             if (statusPill) {
               statusPill.className = `status-pill status-${st.status}`;
               statusPill.textContent = st.statusLabel;
             }
+
+            // Mastered row highlighting
+            if (st.status === 'mastered') {
+              chapterRow.classList.add('mastered');
+            } else {
+              chapterRow.classList.remove('mastered');
+            }
           }
         }
       }
 
-      if (store.activeCourseId !== 'home' && paneChapters && paneChapters.classList.contains('active')) {
-        Render.renderChaptersView(store, paneChapters);
-      }
+      // Targeted updates for sidebar & top metrics
       Render.updateTargetedState(store);
       return;
     }
@@ -208,7 +436,7 @@
       return;
     }
 
-    // 5. Toggle Revision / PYQ Chip (Targeted Update)
+    // 5. Toggle Revision / PYQ Chip
     if (action === 'toggle-revision') {
       const courseId = actionEl.getAttribute('data-course-id');
       const chapterName = actionEl.getAttribute('data-chapter-name');
@@ -220,11 +448,8 @@
 
       store.setRevision(courseId, chapterName, revKey, newVal);
 
-      // Re-render chapters view
+      // Re-render chapters view ONCE
       Render.renderChaptersView(store, paneChapters);
-      if (store.activeCourseId !== 'home' && paneChapters && paneChapters.classList.contains('active')) {
-        Render.renderChaptersView(store, paneChapters);
-      }
       Render.updateTargetedState(store);
       return;
     }
@@ -237,7 +462,7 @@
       const currentDate = chData.completed_date || getLocalDateString();
 
       openDatePickerModal({
-        title: `Completion Date: ${chapterName}`,
+        title: `Completion date: ${chapterName}`,
         currentDate: currentDate,
         courseId: courseId,
         onSelect: (selectedDate) => {
@@ -269,7 +494,7 @@
       const label = revLabels[revKey] || revKey.toUpperCase();
 
       openDatePickerModal({
-        title: `${label} Date: ${chapterName}`,
+        title: `${label} date: ${chapterName}`,
         currentDate: currentDate,
         courseId: courseId,
         onSelect: (selectedDate) => {
@@ -303,7 +528,7 @@
       return;
     }
 
-    // 8b. Download Subject Lecture List (.xlsx)
+    // 8. Download Subject Lecture List (.xlsx)
     if (action === 'download-course-lectures') {
       const courseId = actionEl.getAttribute('data-course-id') || store.activeCourseId;
       const course = store.courses.find(c => c.id === courseId);
@@ -332,7 +557,7 @@
       return;
     }
 
-    // 8c. Download Full Syllabus (.txt)
+    // 9. Download Full Syllabus (.txt)
     if (action === 'download-full-syllabus-txt') {
       try {
         showToast('Generating compact full syllabus...');
@@ -354,7 +579,7 @@
       return;
     }
 
-    // 9. Export Overall Excel
+    // 10. Export Overall Excel
     if (action === 'export-overall-excel' || action === 'export-excel') {
       try {
         showToast('Generating overall Excel workbook...');
@@ -377,7 +602,7 @@
       return;
     }
 
-    // 10. Backup JSON
+    // 11. Backup JSON
     if (action === 'open-backup-modal') {
       const stateObj = store.exportState();
       const blob = new Blob([JSON.stringify(stateObj, null, 2)], { type: 'application/json' });
@@ -393,13 +618,13 @@
       return;
     }
 
-    // 11. Import Modal
+    // 12. Import Modal
     if (action === 'open-import-modal') {
       openImportModal();
       return;
     }
 
-    // 12. Toggle Theme
+    // 13. Toggle Theme
     if (action === 'toggle-theme') {
       const newTheme = store.theme === 'light' ? 'dark' : 'light';
       store.theme = newTheme;
@@ -418,25 +643,12 @@
     }
   });
 
-  // Search input handler
-  document.addEventListener('input', (e) => {
-    if (e.target && e.target.id === 'lecture-search-input') {
-      store.searchQuery = e.target.value;
-      Render.renderLecturesView(store, paneLectures);
-      // Re-focus search input and restore cursor
-      const newSearch = document.getElementById('lecture-search-input');
-      if (newSearch) {
-        newSearch.focus();
-        newSearch.setSelectionRange(store.searchQuery.length, store.searchQuery.length);
-      }
-    }
-  });
-
   // Global Keyboard Shortcuts
   document.addEventListener('keydown', (e) => {
-    // Escape closes any open modal
+    // Escape closes any open modal or popover
     if (e.key === 'Escape') {
       closeModal();
+      closeColorPopover();
     }
   });
 
@@ -513,13 +725,11 @@
       }
     }
 
-    const themeStyle = courseId ? `--sub-pri: var(--subject-${courseId}-primary); --sub-bg: var(--subject-${courseId}-bg); --sub-border: var(--subject-${courseId}-border);` : '';
-
     modalContainer.innerHTML = `
       <div class="modal-backdrop" data-action="close-modal">
-        <div class="date-picker-card" onclick="event.stopPropagation()" style="${themeStyle}">
-          <div style="font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">
-            ${title || 'Select Date'}
+        <div class="date-picker-card" data-subject="${courseId || '5'}" onclick="event.stopPropagation()">
+          <div class="date-picker-header">
+            ${title || 'Select date'}
           </div>
 
           <div class="date-picker-top">
@@ -539,8 +749,8 @@
           <div class="date-picker-grid" id="dp-days-grid"></div>
 
           <div class="date-picker-footer">
-            <button class="btn btn-sm btn-mint" id="dp-btn-today">Today</button>
-            <button class="btn btn-sm" id="dp-btn-clear">Clear Date</button>
+            <button class="btn btn-sm btn-sub-primary" id="dp-btn-today">Today</button>
+            <button class="btn btn-sm" id="dp-btn-clear">Clear date</button>
             <button class="btn btn-sm" data-action="close-modal">Cancel</button>
           </div>
         </div>
@@ -596,28 +806,28 @@
   function openImportModal() {
     modalContainer.innerHTML = `
       <div class="modal-backdrop" data-action="close-modal">
-        <div class="modal-dialog" onclick="event.stopPropagation()">
+        <div class="modal-card" onclick="event.stopPropagation()">
           <div class="modal-header">
-            <span class="modal-title">Import Progress</span>
+            <span class="modal-title">Import progress</span>
             <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
               ${Render.ICONS.close}
             </button>
           </div>
-          <div class="modal-body">
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: var(--space-12);">
             <p class="text-sm text-muted">
-              Import a previously exported JSON backup or Excel workbook (.xlsx). Existing progress will be updated.
+              Import a previously exported JSON backup or Excel workbook (.xlsx). Existing progress will be updated safely.
             </p>
             <div>
               <label for="import-file-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">
-                Choose File (.json or .xlsx):
+                Choose file (.json or .xlsx):
               </label>
-              <input type="file" id="import-file-input" accept=".json,.xlsx" class="input-text">
+              <input type="file" id="import-file-input" accept=".json,.xlsx" class="input-text" style="width: 100%;">
             </div>
-            <div id="import-diff-preview" style="display: none;" class="diff-preview-box"></div>
+            <div id="import-diff-preview" style="display: none; padding: var(--space-12); background-color: var(--surface-soft); border-radius: var(--radius-control); border: 1px solid var(--border); font-size: 13px;"></div>
           </div>
-          <div class="modal-footer">
+          <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: var(--space-8); border-top: 1px solid var(--border); padding-top: var(--space-12);">
             <button class="btn" data-action="close-modal">Cancel</button>
-            <button class="btn btn-primary" id="btn-apply-import" disabled>Apply Import</button>
+            <button class="btn btn-primary" id="btn-apply-import" disabled>Apply import</button>
           </div>
         </div>
       </div>
@@ -638,9 +848,9 @@
           const parsed = JSON.parse(text);
           const preview = store.previewImport(parsed);
           pendingState = parsed;
-          diffBox.style.display = 'flex';
+          diffBox.style.display = 'block';
           diffBox.innerHTML = `
-            <strong>File: ${file.name}</strong>
+            <strong>File: ${file.name}</strong><br>
             <span>${preview.summary}</span>
           `;
           applyBtn.disabled = false;
@@ -649,9 +859,9 @@
           const parsed = await ExcelHelper.parseWorkbook(buffer, store.courses);
           const preview = store.previewImport(parsed);
           pendingState = parsed;
-          diffBox.style.display = 'flex';
+          diffBox.style.display = 'block';
           diffBox.innerHTML = `
-            <strong>File: ${file.name}</strong>
+            <strong>File: ${file.name}</strong><br>
             <span>${preview.summary}</span>
           `;
           applyBtn.disabled = false;
@@ -660,8 +870,8 @@
         }
       } catch (err) {
         console.error('Failed to parse file:', err);
-        diffBox.style.display = 'flex';
-        diffBox.innerHTML = `<span style="color: var(--rose-ink);">Error parsing file: ${err.message}</span>`;
+        diffBox.style.display = 'block';
+        diffBox.innerHTML = `<span style="color: var(--rose-ink, #C2523A);">Error parsing file: ${err.message}</span>`;
         applyBtn.disabled = true;
       }
     });

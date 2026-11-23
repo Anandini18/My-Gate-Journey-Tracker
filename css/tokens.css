@@ -1,159 +1,352 @@
-/* Design Tokens - Calm Paper Notebook System */
+/**
+ * tokens.css - Consolidated Single Design Token System
+ * Light and Dark modes. Clean semantic tokens.
+ */
+
 :root {
-  --bg: #FBF9F7;
+  /* ========================================================================
+     1. Neutrals (Light Theme)
+     ======================================================================== */
+  --bg: #FAF8F5;
   --surface: #FFFFFF;
-  --surface-alt: #F6F2EE;
-  --border: #EAE4DE;
-  --border-focus: #5B4B8A;
-  --text: #3B3A45;
-  --text-muted: #7A7785;
-  --text-faint: #A9A5B3;
+  --surface-soft: #F5F2EE;
+  --border: #ECE7E1;
+  --border-strong: #DDD6CE;
+  --text: #2E2B3A;
+  --text-muted: #6F6B7B;
+  --focus-ring: #2563EB;
 
-  /* Pastel accents (fill + ink pair) */
-  --lavender-fill: #ECE6F8;
-  --lavender-ink: #5B4B8A;
-  --mint-fill: #DFF3EA;
-  --mint-ink: #2F7A5C;
-  --sky-fill: #E0EEF9;
-  --sky-ink: #2F6A9A;
-  --peach-fill: #FDE8DA;
-  --peach-ink: #A5582E;
-  --lemon-fill: #FAF3D0;
-  --lemon-ink: #7A6419;
-  --rose-fill: #FBE3E7;
-  --rose-ink: #9A3A4D;
+  /* ========================================================================
+     1b. Home & Global Brand Tokens (Deep Indigo - Distinct from all 11 subjects)
+     ======================================================================== */
+  --home-pri: #3730A3;
+  --home-on: #FFFFFF;
+  --home-ink: #312E81;
+  --home-tint: #EEF2FF;
+  --home-line: #C7D2FE;
+  --focus-ring: #3730A3;
 
-  /* Course mappings */
-  --course-5-fill: var(--lavender-fill);
-  --course-5-ink: var(--lavender-ink);
-  --course-45-fill: var(--sky-fill);
-  --course-45-ink: var(--sky-ink);
-  --course-35-fill: var(--lemon-fill);
-  --course-35-ink: var(--lemon-ink);
-  --course-74-fill: var(--peach-fill);
-  --course-74-ink: var(--peach-ink);
+  /* ========================================================================
+     2. Fallback Subject Tokens (Slate-blue)
+     ======================================================================== */
+  --sub-pri: #4B6584;
+  --sub-on: #FFFFFF;
+  --sub-ink: #384C63;
+  --sub-tint: #EEF2F6;
+  --sub-line: #D1DCE5;
 
-  /* Status Colors */
-  --status-not-started-fill: var(--surface-alt);
+  /* ========================================================================
+     3. Status Tokens (Light Theme)
+     ======================================================================== */
+  --status-not-started-bg: var(--surface-soft);
   --status-not-started-ink: var(--text-muted);
-  --status-in-progress-fill: var(--peach-fill);
-  --status-in-progress-ink: var(--peach-ink);
-  --status-lectures-done-fill: var(--sky-fill);
-  --status-lectures-done-ink: var(--sky-ink);
-  --status-revising-fill: var(--lavender-fill);
-  --status-revising-ink: var(--lavender-ink);
-  --status-mastered-fill: var(--mint-fill);
-  --status-mastered-ink: var(--mint-ink);
+  --status-not-started-line: var(--border);
 
-  /* Distinct Date Color Tokens */
-  --date-ink: #6D28D9;
-  --date-bg: #F5F3FF;
-  --date-border: #DDD6FE;
+  --status-in-progress-bg: #FCF4E2;
+  --status-in-progress-ink: #7F5509;
+  --status-in-progress-line: #F0DDAE;
 
-  /* Subject-Specific Theme Tokens (Progress, Dates, Badges) */
-  --subject-5-primary: #4F46E5;
-  --subject-5-bg: #EEF2FF;
-  --subject-5-border: #C7D2FE;
+  --status-lectures-done-bg: #E4F0FA;
+  --status-lectures-done-ink: #2F6A9A;
+  --status-lectures-done-line: #BAE0F7;
 
-  --subject-45-primary: #059669;
-  --subject-45-bg: #ECFDF5;
-  --subject-45-border: #A7F3D0;
+  --status-revising-bg: #F1EEFC;
+  --status-revising-ink: #4A3CA8;
+  --status-revising-line: #D9D2F5;
 
-  --subject-35-primary: #D97706;
-  --subject-35-bg: #FFFBEB;
-  --subject-35-border: #FDE68A;
+  --status-mastered-bg: #E3F4EC;
+  --status-mastered-ink: #23694D;
+  --status-mastered-line: #BCE7D3;
 
-  --subject-74-primary: #E11D48;
-  --subject-74-bg: #FFF1F2;
-  --subject-74-border: #FECDD3;
+  /* ========================================================================
+     4. Calendar Day States (Light Theme)
+     ======================================================================== */
+  --cal-active-ink: #16A34A;
+  --cal-missed-ink: #DC2626;
+  --cal-exam-ink: #D97706;
 
-  /* Calendar Activity Day Tokens */
-  --cal-active-bg: #DCFCE7;
-  --cal-active-ink: #166534;
-  --cal-active-border: #86EFAC;
-  --cal-missed-bg: #FEE2E2;
-  --cal-missed-ink: #991B1B;
-  --cal-missed-border: #FCA5A5;
-  --cal-exam-bg: #FEF3C7;
-  --cal-exam-ink: #92400E;
-  --cal-exam-border: #F59E0B;
-  --cal-today-ring: #6D28D9;
+  --cal-today-ring: var(--focus-ring);
 
-  /* Radii & Shadows */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+  /* ========================================================================
+     5. Shape, Depth, Spacing & Typography Scales
+     ======================================================================== */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
 
-  /* 4px Grid Spacing Scale: 4, 8, 12, 16, 24, 32 */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* 8pt Spacing Scale: 4, 8, 12, 16, 18, 20, 24, 32 */
   --space-4: 4px;
   --space-8: 8px;
   --space-12: 12px;
   --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
   --space-24: 24px;
   --space-32: 32px;
 
-  /* Typography */
+  /* Strict Font Scale: 12, 14, 16, 20, 28 ONLY */
+  --font-12: 12px;
+  --font-14: 14px;
+  --font-16: 16px;
+  --font-20: 20px;
+  --font-28: 28px;
+
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Transition */
-  --transition-fast: 140ms ease;
+  --transition-fast: 150ms ease;
+  --transition-medium: 200ms ease-out;
 }
 
+/* ==========================================================================
+   Scoped Subject Themes (Light Theme)
+   ========================================================================== */
+
+/* Discrete Maths (5) - Lavender Purple */
+[data-subject="5"] {
+  --sub-pri: #5B4BC4;
+  --sub-on: #FFFFFF;
+  --sub-ink: #4A3CA8;
+  --sub-tint: #F1EEFC;
+  --sub-line: #D9D2F5;
+}
+
+/* C, DS & Algo (45) - Deep Cool Emerald Green */
+[data-subject="45"] {
+  --sub-pri: #059669;
+  --sub-on: #FFFFFF;
+  --sub-ink: #047857;
+  --sub-tint: #ECFDF5;
+  --sub-line: #A7F3D0;
+}
+
+/* Theory of Computation (35) - Deep Slate Steel */
+[data-subject="35"] {
+  --sub-pri: #475569;
+  --sub-on: #FFFFFF;
+  --sub-ink: #334155;
+  --sub-tint: #F1F5F9;
+  --sub-line: #CBD5E1;
+}
+
+/* Aptitude (74) - Vibrant Tangerine Orange */
+[data-subject="74"] {
+  --sub-pri: #EA580C;
+  --sub-on: #FFFFFF;
+  --sub-ink: #C2410C;
+  --sub-tint: #FFF7ED;
+  --sub-line: #FED7AA;
+}
+
+/* Digital Logic (36) - Electric Sky Blue / Azure */
+[data-subject="36"] {
+  --sub-pri: #0284C7;
+  --sub-on: #FFFFFF;
+  --sub-ink: #0369A1;
+  --sub-tint: #F0F9FF;
+  --sub-line: #BAE6FD;
+}
+
+/* Computer Networks (37) - Deep Sapphire Royal Blue */
+[data-subject="37"] {
+  --sub-pri: #1D4ED8;
+  --sub-on: #FFFFFF;
+  --sub-ink: #1E40AF;
+  --sub-tint: #EFF6FF;
+  --sub-line: #BFDBFE;
+}
+
+/* Operating Systems (38) - Warm Lime / Chartreuse Olive */
+[data-subject="38"] {
+  --sub-pri: #65A30D;
+  --sub-on: #FFFFFF;
+  --sub-ink: #4D7C0F;
+  --sub-tint: #F7FEE7;
+  --sub-line: #D9F99D;
+}
+
+/* Databases / DBMS (67) - Deep Ocean Teal */
+[data-subject="67"] {
+  --sub-pri: #0D9488;
+  --sub-on: #FFFFFF;
+  --sub-ink: #0F766E;
+  --sub-tint: #F0FDFA;
+  --sub-line: #99F6E4;
+}
+
+/* Compiler Design (86) - Ruby Crimson Red */
+[data-subject="86"] {
+  --sub-pri: #DC2626;
+  --sub-on: #FFFFFF;
+  --sub-ink: #B91C1C;
+  --sub-tint: #FEF2F2;
+  --sub-line: #FECACA;
+}
+
+/* Computer Architecture / CAO (118) - Hardware Gold / Yellow */
+[data-subject="118"] {
+  --sub-pri: #CA8A04;
+  --sub-on: #FFFFFF;
+  --sub-ink: #A16207;
+  --sub-tint: #FEFCE8;
+  --sub-line: #FEF08A;
+}
+
+/* Engineering Mathematics (141) - Hot Magenta / Fuchsia Pink */
+[data-subject="141"] {
+  --sub-pri: #C026D3;
+  --sub-on: #FFFFFF;
+  --sub-ink: #A21CAF;
+  --sub-tint: #FDF4FF;
+  --sub-line: #F5D0FE;
+}
+
+/* ==========================================================================
+   Dark Theme Definitions
+   ========================================================================== */
 [data-theme="dark"] {
+  /* 1. Neutrals (Dark Theme) */
   --bg: #141316;
   --surface: #1C1B20;
-  --surface-alt: #242329;
+  --surface-soft: #242329;
   --border: #323038;
-  --border-focus: #CBBEE8;
+  --border-strong: #3E3B45;
   --text: #EDECEF;
-  --text-muted: #9E9BA6;
-  --text-faint: #6C6975;
+  --text-muted: #A09DAB;
+  --focus-ring: #818CF8;
 
-  --lavender-fill: #2B2538;
-  --lavender-ink: #CBBEE8;
-  --mint-fill: #1E332B;
-  --mint-ink: #A3E0C8;
-  --sky-fill: #1F2F3D;
-  --sky-ink: #A5D2F5;
-  --peach-fill: #382920;
-  --peach-ink: #F5BF9B;
-  --lemon-fill: #35311E;
-  --lemon-ink: #EADB91;
-  --rose-fill: #382025;
-  --rose-ink: #F5A9B8;
+  /* 1b. Home & Global Brand Tokens (Dark Theme - Deep Indigo) */
+  --home-pri: #818CF8;
+  --home-on: #0F172A;
+  --home-ink: #C7D2FE;
+  --home-tint: #1E1B4B;
+  --home-line: #3730A3;
 
-  --date-ink: #C4B5FD;
-  --date-bg: #2E1065;
-  --date-border: #5B21B6;
+  /* 2. Fallback Subject Tokens (Dark Theme) */
+  --sub-pri: #829AB1;
+  --sub-on: #1C1B20;
+  --sub-ink: #BAC7D5;
+  --sub-tint: #1F2933;
+  --sub-line: #3E4C59;
 
-  /* Subject-Specific Theme Tokens (Dark Mode) */
-  --subject-5-primary: #A5B4FC;
-  --subject-5-bg: #1E1B4B;
-  --subject-5-border: #3730A3;
+  /* 3. Status Tokens (Dark Theme) */
+  --status-not-started-bg: var(--surface-soft);
+  --status-not-started-ink: var(--text-muted);
+  --status-not-started-line: var(--border);
 
-  --subject-45-primary: #6EE7B7;
-  --subject-45-bg: #064E3B;
-  --subject-45-border: #047857;
+  --status-in-progress-bg: #33290F;
+  --status-in-progress-ink: #F1D08A;
+  --status-in-progress-line: #6B531A;
 
-  --subject-35-primary: #FCD34D;
-  --subject-35-bg: #451A03;
-  --subject-35-border: #78350F;
+  --status-lectures-done-bg: #1F2F3D;
+  --status-lectures-done-ink: #A5D2F5;
+  --status-lectures-done-line: #2A435A;
 
-  --subject-74-primary: #FDA4AF;
-  --subject-74-bg: #4C0519;
-  --subject-74-border: #881337;
+  --status-revising-bg: #2A2540;
+  --status-revising-ink: #CBBEF7;
+  --status-revising-line: #443B78;
 
-  --cal-active-bg: #14532D;
-  --cal-active-ink: #86EFAC;
-  --cal-active-border: #15803D;
-  --cal-missed-bg: #7F1D1D;
-  --cal-missed-ink: #FCA5A5;
-  --cal-missed-border: #991B1B;
-  --cal-exam-bg: #78350F;
-  --cal-exam-ink: #FDE68A;
-  --cal-exam-border: #D97706;
-  --cal-today-ring: #C4B5FD;
+  --status-mastered-bg: #1E332B;
+  --status-mastered-ink: #A3E0C8;
+  --status-mastered-line: #2B5242;
 
-  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+  /* 4. Calendar Day States (Dark Theme) */
+  --cal-active-ink: #4ADE80;
+  --cal-missed-ink: #F87171;
+  --cal-exam-ink: #FBBF24;
+
+  --cal-today-ring: var(--focus-ring);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.20);
+}
+
+/* Scoped Subject Themes (Dark Theme) */
+[data-theme="dark"] [data-subject="5"] {
+  --sub-pri: #A99CF2;
+  --sub-on: #1C1B20;
+  --sub-ink: #CBBEF7;
+  --sub-tint: #2A2540;
+  --sub-line: #443B78;
+}
+
+[data-theme="dark"] [data-subject="45"] {
+  --sub-pri: #34D399;
+  --sub-on: #1C1B20;
+  --sub-ink: #6EE7B7;
+  --sub-tint: #064E3B;
+  --sub-line: #065F46;
+}
+
+[data-theme="dark"] [data-subject="35"] {
+  --sub-pri: #94A3B8;
+  --sub-on: #1C1B20;
+  --sub-ink: #CBD5E1;
+  --sub-tint: #1E293B;
+  --sub-line: #334155;
+}
+
+[data-theme="dark"] [data-subject="74"] {
+  --sub-pri: #FB923C;
+  --sub-on: #1C1B20;
+  --sub-ink: #FDBA74;
+  --sub-tint: #431407;
+  --sub-line: #7C2D12;
+}
+
+[data-theme="dark"] [data-subject="36"] {
+  --sub-pri: #38BDF8;
+  --sub-on: #1C1B20;
+  --sub-ink: #7DD3FC;
+  --sub-tint: #082F49;
+  --sub-line: #0369A1;
+}
+
+[data-theme="dark"] [data-subject="37"] {
+  --sub-pri: #60A5FA;
+  --sub-on: #1C1B20;
+  --sub-ink: #93C5FD;
+  --sub-tint: #172554;
+  --sub-line: #1E3A8A;
+}
+
+[data-theme="dark"] [data-subject="38"] {
+  --sub-pri: #A3E635;
+  --sub-on: #1C1B20;
+  --sub-ink: #BEF264;
+  --sub-tint: #1A2E05;
+  --sub-line: #365314;
+}
+
+[data-theme="dark"] [data-subject="67"] {
+  --sub-pri: #2DD4BF;
+  --sub-on: #1C1B20;
+  --sub-ink: #5EEAD4;
+  --sub-tint: #042F2E;
+  --sub-line: #115E59;
+}
+
+[data-theme="dark"] [data-subject="86"] {
+  --sub-pri: #F87171;
+  --sub-on: #1C1B20;
+  --sub-ink: #FCA5A5;
+  --sub-tint: #450A0A;
+  --sub-line: #7F1D1D;
+}
+
+[data-theme="dark"] [data-subject="118"] {
+  --sub-pri: #FACC15;
+  --sub-on: #1C1B20;
+  --sub-ink: #FDE047;
+  --sub-tint: #422006;
+  --sub-line: #713F12;
+}
+
+[data-theme="dark"] [data-subject="141"] {
+  --sub-pri: #E879F9;
+  --sub-on: #1C1B20;
+  --sub-ink: #F0ABFC;
+  --sub-tint: #3B0764;
+  --sub-line: #701A75;
 }

@@ -32,6 +32,9 @@
     return getLocalDateString(dt);
   }
 
+  // Single source of truth for the exam date
+  const EXAM_DATE = '2028-02-02';
+
   // Extract numerical lecture index from title
   function extractLectureNumber(title) {
     if (!title) return 9999;
@@ -45,6 +48,13 @@
   function getCleanSubjectName(name) {
     if (!name || typeof name !== 'string') return '';
     let clean = name;
+    if (clean.toLowerCase().includes('discrete math')) return 'Discrete Maths';
+    if (clean.toLowerCase().includes('operating system')) return 'Operating Systems';
+    if (clean.toLowerCase().includes('database management system')) return 'Database Management Systems';
+    if (clean.toLowerCase().includes('database') || clean.toLowerCase().includes('dbms')) return 'Databases (DBMS)';
+    if (clean.toLowerCase().includes('architecture') || clean.toLowerCase().includes('cao')) return 'Computer Architecture (CAO)';
+    if (/^\s*em\b/i.test(clean) || clean.toLowerCase().includes('engineering math')) return 'Engineering Mathematics';
+
     // 1. Remove parenthesized content: e.g. (DM), (TOC), (Pack of 3), (EM)
     clean = clean.replace(/\s*\([^)]*\)/g, '');
     // 2. Remove trailing GATE year tags: e.g. "for GATE 2027", "- GATE 2028", ": GATE 2029", "GATE 2028"
@@ -52,6 +62,43 @@
     // 3. Trim trailing punctuation and extra whitespace
     clean = clean.replace(/[:\-–—\s]+$/, '').trim();
     return clean || name;
+  }
+
+  // Subject abbreviations map for compact trajectory, tags, and chips
+  const SUBJECT_ABBR = {
+    '5': 'DM',
+    '45': 'C-DSA',
+    '35': 'TOC',
+    '74': 'Apt',
+    '36': 'DL',
+    '37': 'CN',
+    '38': 'OS',
+    '67': 'DBMS',
+    '86': 'CD',
+    '118': 'CAO',
+    '141': 'EM'
+  };
+
+  function getSubjectAbbreviation(courseId, name) {
+    const id = String(courseId);
+    if (SUBJECT_ABBR[id]) return SUBJECT_ABBR[id];
+    if (!name || typeof name !== 'string') return id;
+    const match = name.match(/\(([^)]+)\)/);
+    if (match && match[1].length <= 5 && !match[1].toLowerCase().includes('pack')) {
+      return match[1].trim();
+    }
+    const clean = getCleanSubjectName(name);
+    if (clean.toLowerCase().includes('discrete')) return 'DM';
+    if (clean.toLowerCase().includes('digital')) return 'DL';
+    if (clean.toLowerCase().includes('network')) return 'CN';
+    if (clean.toLowerCase().includes('operating')) return 'OS';
+    if (clean.toLowerCase().includes('database') || clean.toLowerCase().includes('dbms')) return 'DBMS';
+    if (clean.toLowerCase().includes('compiler')) return 'CD';
+    if (clean.toLowerCase().includes('architecture') || clean.toLowerCase().includes('cao')) return 'CAO';
+    if (clean.toLowerCase().includes('engineering math') || clean.toLowerCase().includes('em')) return 'EM';
+    if (clean.toLowerCase().includes('aptitude')) return 'Apt';
+    if (clean.toLowerCase().includes('computation')) return 'TOC';
+    return clean;
   }
 
   class Store {
@@ -72,10 +119,13 @@
       this.debounceTimer = null;
       this.activeCourseId = 'home';  // Default: Home Overview
       this.calendarYear = 2026;      // Default: 2026 calendar view (2026 | 2027 | 2028)
+      this.calendarMonth = (new Date()).getMonth(); // Default: Current Month (0-11)
+      this.calendarFullYearOpen = false; // Collapsible full year grid
       this.activeTab = 'chapters';   // 'chapters'
       this.lectureFilter = 'all';    // 'all' | 'pending' | 'done'
       this.searchQuery = '';
       this.expandedChapters = new Set();
+      this.activeRevIdx = 0;         // Currently visible revision card in carousel (0-5)
       this.theme = 'light';
     }
 
@@ -85,8 +135,9 @@
       
       this.courses = courseData.courses.map(rawCourse => {
         const course = JSON.parse(JSON.stringify(rawCourse));
-        course.cleanName = getCleanSubjectName(rawCourse.name);
+        course.cleanName = rawCourse.cleanName || getCleanSubjectName(rawCourse.name);
         course.displayName = course.cleanName;
+        course.abbr = getSubjectAbbreviation(rawCourse.id, rawCourse.name);
         
         // Mark chapters and sort videos
         course.chapters = (course.chapters || []).map(ch => {
@@ -128,8 +179,8 @@
 
         // Register videos
         course.videos.forEach(v => {
-          const isSyllabus = v.title.toLowerCase().includes('syllabus') || 
-            (course.chapters.some(c => c.isSyllabus && c.video_ids.includes(v.id)));
+          const isSyllabus = (course.chapters.some(c => c.isSyllabus && c.video_ids.includes(v.id))) ||
+            /^syllabus(\s+(discussion|of\s+\w+))?$/i.test(v.title.trim());
           v.isSyllabus = isSyllabus;
           this.videoMap.set(v.id, v);
 
@@ -155,8 +206,14 @@
         }
       }
 
-      if (!loaded && typeof window !== 'undefined' && window.SAVED_PROGRESS) {
-        loaded = JSON.parse(JSON.stringify(window.SAVED_PROGRESS));
+      if (typeof window !== 'undefined' && window.SAVED_PROGRESS) {
+        if (!loaded) {
+          loaded = JSON.parse(JSON.stringify(window.SAVED_PROGRESS));
+        } else if (Object.keys(loaded.completed_ids || {}).length === 0 && Object.keys(window.SAVED_PROGRESS.completed_ids || {}).length > 0) {
+          loaded = JSON.parse(JSON.stringify(window.SAVED_PROGRESS));
+        } else if (window.SAVED_PROGRESS.last_updated && loaded.last_updated && window.SAVED_PROGRESS.last_updated > loaded.last_updated) {
+          loaded = JSON.parse(JSON.stringify(window.SAVED_PROGRESS));
+        }
       }
 
       if (loaded) {
@@ -702,14 +759,14 @@
       }
       if (this.state.lecture_dates) {
         for (const d of Object.values(this.state.lecture_dates)) {
-          if (d && typeof d === 'string') map[d] = true;
+          if (d && typeof d === 'string' && (!this.state.activity_log || this.state.activity_log[d] !== false)) map[d] = true;
         }
       }
       if (this.state.chapter_progress) {
         for (const ch of Object.values(this.state.chapter_progress)) {
           if (!ch) continue;
           ['completed_date', 'r1_date', 'r2_date', 'r3_date', 'r4_date', 'pyq1_date', 'pyq2_date'].forEach(k => {
-            if (ch[k] && typeof ch[k] === 'string') map[ch[k]] = true;
+            if (ch[k] && typeof ch[k] === 'string' && (!this.state.activity_log || this.state.activity_log[ch[k]] !== false)) map[ch[k]] = true;
           });
         }
       }
@@ -718,7 +775,7 @@
 
     getDaysRemainingToExam() {
       const today = getLocalDateString();
-      const examDate = new Date('2028-02-02T00:00:00');
+      const examDate = new Date(EXAM_DATE + 'T00:00:00');
       const todayDate = new Date(today + 'T00:00:00');
       return Math.max(0, Math.round((examDate - todayDate) / (1000 * 60 * 60 * 24)));
     }
@@ -757,10 +814,36 @@
       };
     }
 
+    setDateColor(dateStr, color) {
+      if (!this.state.activity_log) this.state.activity_log = {};
+      if (color === 'active') {
+        this.state.activity_log[dateStr] = true;
+      } else if (color === 'missed') {
+        this.state.activity_log[dateStr] = false;
+      } else if (color === 'default' || color === 'reset') {
+        delete this.state.activity_log[dateStr];
+      }
+      this.save();
+      this.notify({ type: 'DATE_COLOR_CHANGED', dateStr, color });
+    }
+
+    toggleDateColor(dateStr) {
+      const current = this.getDateStatus(dateStr);
+      const next = (current === 'active') ? 'missed' : 'active';
+      this.setDateColor(dateStr, next);
+      return next;
+    }
+
     getDateStatus(dateStr) {
-      if (dateStr === '2028-02-02') return 'exam';
+      if (dateStr === EXAM_DATE) return 'exam';
       const now = new Date();
       const today = getLocalDateString(now);
+
+      // Explicit red/missed day override from activity_log
+      if (this.state.activity_log && this.state.activity_log[dateStr] === false) {
+        return 'missed';
+      }
+
       const activityMap = this.getActivityMap();
 
       if (activityMap[dateStr]) return 'active';
@@ -773,11 +856,87 @@
         return 'pending'; // Cutoff is 6 AM of following morning
       }
 
-      const start = this.state.prep_start_date || '2026-11-01';
+      const start = this.state.prep_start_date || '2026-09-01';
       if (dateStr >= start) {
-        return 'missed'; // Red: past 6 AM cutoff with no activity
+        return 'missed'; // Soft rose: past 6 AM cutoff with no activity
       }
       return 'past';
+    }
+
+    // Read-only helper: month stats & current study streak
+    getMonthStats(year, month) {
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      let activeDays = 0;
+      let blankDays = 0;
+      const today = getLocalDateString();
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const status = this.getDateStatus(dateStr);
+        if (status === 'active') {
+          activeDays++;
+        } else if (status === 'missed') {
+          blankDays++;
+        }
+      }
+
+      // Calculate streak ending on today or yesterday
+      let streak = 0;
+      let checkDate = today;
+      if (this.getDateStatus(today) !== 'active') {
+        checkDate = addDays(today, -1);
+      }
+      while (checkDate && this.getDateStatus(checkDate) === 'active') {
+        streak++;
+        checkDate = addDays(checkDate, -1);
+      }
+
+      return {
+        activeDays,
+        blankDays,
+        currentStreak: streak
+      };
+    }
+
+    // Read-only helper: overall study consistency and streaks across all days
+    getOverallConsistencyStats() {
+      const map = this.getActivityMap();
+      const activeDates = Object.keys(map).sort();
+      const totalActive = activeDates.length;
+      let maxStreak = 0;
+      let tempStreak = 0;
+      let prevDate = null;
+      for (const d of activeDates) {
+        if (prevDate) {
+          const expected = addDays(prevDate, 1);
+          if (d === expected) {
+            tempStreak++;
+          } else {
+            tempStreak = 1;
+          }
+        } else {
+          tempStreak = 1;
+        }
+        if (tempStreak > maxStreak) maxStreak = tempStreak;
+        prevDate = d;
+      }
+
+      const today = getLocalDateString();
+      let currentStreak = 0;
+      let checkDate = today;
+      if (!map[today]) {
+        checkDate = addDays(today, -1);
+      }
+      while (checkDate && map[checkDate]) {
+        currentStreak++;
+        checkDate = addDays(checkDate, -1);
+      }
+
+      return {
+        totalActive,
+        longestStreak: maxStreak,
+        currentStreak
+      };
     }
 
     setCalendarYear(year) {
@@ -847,12 +1006,16 @@
     }
   }
 
+  Store.EXAM_DATE = EXAM_DATE;
+
   return {
     Store,
     getLocalDateString,
     addDays,
     extractLectureNumber,
     getCleanSubjectName,
-    STORAGE_KEY
+    getSubjectAbbreviation,
+    STORAGE_KEY,
+    EXAM_DATE
   };
 }));

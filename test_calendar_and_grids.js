@@ -27,13 +27,13 @@ console.log('PASS: Days remaining to exam verified (436 days).');
 // 2. Test Chapters Remaining
 const chaptersRem = store.getChaptersRemaining();
 console.log('Chapters remaining initially:', chaptersRem);
-assert.strictEqual(chaptersRem, 29, 'Total core chapters remaining should be 29');
-console.log('PASS: Total core chapters count verified (29 chapters).');
+assert.strictEqual(chaptersRem, 65, 'Total core chapters remaining should be 65 across all 11 subjects');
+console.log('PASS: Total core chapters count verified (65 chapters).');
 
 // 3. Test Revision Grid Stats
 const revStats = store.getRevisionGridStats();
 console.log('Revision Grid Stats:', revStats);
-assert.strictEqual(revStats.totalChapters, 29);
+assert.strictEqual(revStats.totalChapters, 65);
 assert.strictEqual(revStats.r1.count, 0);
 assert.strictEqual(revStats.r1.percent, 0);
 assert.strictEqual(revStats.pyq1.count, 0);
@@ -81,7 +81,7 @@ store.setRevision('5', 'Logic', 'r1', true);
 store.setRevision('5', 'Logic', 'pyq1', true);
 const updatedRevStats = store.getRevisionGridStats();
 assert.strictEqual(updatedRevStats.r1.count, 1);
-assert.strictEqual(Math.round(updatedRevStats.r1.percent), 3); // 1/29 is 3.4%
+assert.strictEqual(Math.round(updatedRevStats.r1.percent), 2); // 1/65 is 1.5% -> 2%
 assert.strictEqual(updatedRevStats.pyq1.count, 1);
 console.log('PASS: Revision grid stats increment dynamically on check.');
 

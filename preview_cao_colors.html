@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CAO Color Options</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; padding: 24px; }
+    .option { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+    .option h3 { margin: 0 0 12px 0; font-size: 15px; color: #cbd5e1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .chip { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; min-width: 0; }
+    .chip-left { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .light-wrap { background: #f8fafc; padding: 12px; border-radius: 8px; color: #0f172a; margin-bottom: 8px; }
+    .light-wrap .chip { background: #f1f5f9; border: 1px solid #e2e8f0; color: #0f172a; }
+    .dark-wrap { background: #141316; padding: 12px; border-radius: 8px; color: #edecef; }
+    .dark-wrap .chip { background: #242329; border: 1px solid #323038; color: #edecef; }
+    .highlight { border: 2px solid !important; }
+  </style>
+</head>
+<body>
+  <h2>Evaluating CAO Colors (Must not clash with ANY of the other 10 subjects)</h2>
+
+  <!-- Option 1: Hardware Shimmering Gold / Pure Yellow (#CA8A04 / #FACC15) -->
+  <div class="option">
+    <h3>Option 1: Hardware Gold / Yellow (#CA8A04 Light / #FACC15 Dark) - CPU Gold Pins</h3>
+    <div class="light-wrap">
+      <div class="grid">
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#5B4BC4;"></span>DM</span><span style="color:#5B4BC4;">100%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#059669;"></span>C-DSA</span><span style="color:#059669;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#475569;"></span>TOC</span><span style="color:#475569;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#EA580C;"></span>Apt</span><span style="color:#EA580C;">71%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#0284C7;"></span>DL</span><span style="color:#0284C7;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#1D4ED8;"></span>CN</span><span style="color:#1D4ED8;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#65A30D;"></span>OS</span><span style="color:#65A30D;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#0D9488;"></span>DBMS</span><span style="color:#0D9488;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#DC2626;"></span>CD</span><span style="color:#DC2626;">0%</span></div>
+        <div class="chip highlight" style="border-color:#CA8A04 !important; background:#FEFCE8;"><span class="chip-left"><span class="dot" style="background:#CA8A04;"></span>CAO</span><span style="color:#CA8A04;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#C026D3;"></span>EM</span><span style="color:#C026D3;">0%</span></div>
+      </div>
+    </div>
+    <div class="dark-wrap">
+      <div class="grid">
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#A5B4FC;"></span>DM</span><span style="color:#A5B4FC;">100%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#34D399;"></span>C-DSA</span><span style="color:#34D399;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#94A3B8;"></span>TOC</span><span style="color:#94A3B8;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#FB923C;"></span>Apt</span><span style="color:#FB923C;">71%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#38BDF8;"></span>DL</span><span style="color:#38BDF8;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#60A5FA;"></span>CN</span><span style="color:#60A5FA;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#A3E635;"></span>OS</span><span style="color:#A3E635;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#2DD4BF;"></span>DBMS</span><span style="color:#2DD4BF;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#F87171;"></span>CD</span><span style="color:#F87171;">0%</span></div>
+        <div class="chip highlight" style="border-color:#FACC15 !important; background:#422006;"><span class="chip-left"><span class="dot" style="background:#FACC15;"></span>CAO</span><span style="color:#FACC15;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#E879F9;"></span>EM</span><span style="color:#E879F9;">0%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option 2: Electric Indigo / Midnight Purple (#4F46E5 / #818CF8) -->
+  <div class="option">
+    <h3>Option 2: Deep Indigo (#4F46E5 Light / #818CF8 Dark)</h3>
+    <div class="light-wrap">
+      <div class="grid">
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#5B4BC4;"></span>DM</span><span style="color:#5B4BC4;">100%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#059669;"></span>C-DSA</span><span style="color:#059669;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#475569;"></span>TOC</span><span style="color:#475569;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#EA580C;"></span>Apt</span><span style="color:#EA580C;">71%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#0284C7;"></span>DL</span><span style="color:#0284C7;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#1D4ED8;"></span>CN</span><span style="color:#1D4ED8;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#65A30D;"></span>OS</span><span style="color:#65A30D;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#0D9488;"></span>DBMS</span><span style="color:#0D9488;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#DC2626;"></span>CD</span><span style="color:#DC2626;">0%</span></div>
+        <div class="chip highlight" style="border-color:#4F46E5 !important; background:#EEF2FF;"><span class="chip-left"><span class="dot" style="background:#4F46E5;"></span>CAO</span><span style="color:#4F46E5;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#C026D3;"></span>EM</span><span style="color:#C026D3;">0%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option 3: Deep Warm Bronze / Raw Amber (#92400E Light / #FBBF24 Dark) -->
+  <div class="option">
+    <h3>Option 3: Deep Warm Bronze / Amber (#92400E Light / #FBBF24 Dark)</h3>
+    <div class="light-wrap">
+      <div class="grid">
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#5B4BC4;"></span>DM</span><span style="color:#5B4BC4;">100%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#059669;"></span>C-DSA</span><span style="color:#059669;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#475569;"></span>TOC</span><span style="color:#475569;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#EA580C;"></span>Apt</span><span style="color:#EA580C;">71%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#0284C7;"></span>DL</span><span style="color:#0284C7;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#1D4ED8;"></span>CN</span><span style="color:#1D4ED8;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#65A30D;"></span>OS</span><span style="color:#65A30D;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#0D9488;"></span>DBMS</span><span style="color:#0D9488;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#DC2626;"></span>CD</span><span style="color:#DC2626;">0%</span></div>
+        <div class="chip highlight" style="border-color:#92400E !important; background:#FEF3C7;"><span class="chip-left"><span class="dot" style="background:#92400E;"></span>CAO</span><span style="color:#92400E;">0%</span></div>
+        <div class="chip"><span class="chip-left"><span class="dot" style="background:#C026D3;"></span>EM</span><span style="color:#C026D3;">0%</span></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

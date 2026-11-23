@@ -15,13 +15,20 @@ async function verifyAll() {
   const store = new Store();
   store.initData(rawCourses);
 
-  // 1. Lecture counts verification (270 total: 50 / 134 / 43 / 43)
+  // 1. Lecture counts verification (652 total across all 11 GATE CSE subjects)
   console.log('1. Checking Lecture & Course Counts...');
   const expectedCounts = {
     '5': { name: 'Discrete Maths', total: 50, core: 49 },
     '45': { name: 'C, DS & ALGO', total: 134, core: 133 },
     '35': { name: 'Theory of Computation', total: 43, core: 42 },
-    '74': { name: 'Aptitude', total: 43, core: 42 }
+    '74': { name: 'Aptitude', total: 43, core: 42 },
+    '36': { name: 'Digital Logic', total: 46, core: 45 },
+    '37': { name: 'Computer Networks', total: 67, core: 66 },
+    '38': { name: 'Operating Systems', total: 81, core: 80 },
+    '67': { name: 'Databases (DBMS)', total: 50, core: 49 },
+    '86': { name: 'Compiler Design', total: 45, core: 44 },
+    '118': { name: 'Computer Architecture (CAO)', total: 60, core: 59 },
+    '141': { name: 'Engineering Mathematics', total: 33, core: 32 }
   };
 
   let totalAllVideos = 0;
@@ -44,11 +51,11 @@ async function verifyAll() {
     totalCoreVideos += actualCore;
   });
 
-  console.log(`  Total Videos Across Courses: ${totalAllVideos} (Expected: 270)`);
-  assert.strictEqual(totalAllVideos, 270, 'Grand total of videos must equal 270');
-  console.log('  Total Core Study Lectures: ' + totalCoreVideos + ' (Excluding 4 optional syllabus videos)');
-  assert.strictEqual(totalCoreVideos, 266, 'Grand total of core lectures must equal 266');
-  console.log('  PASS: Counts match 100% (270 total; 50 / 134 / 43 / 43 per course).\n');
+  console.log(`  Total Videos Across Courses: ${totalAllVideos} (Expected: 652)`);
+  assert.strictEqual(totalAllVideos, 652, 'Grand total of videos must equal 652');
+  console.log('  Total Core Study Lectures: ' + totalCoreVideos + ' (Excluding 11 optional syllabus videos)');
+  assert.strictEqual(totalCoreVideos, 641, 'Grand total of core lectures must equal 641');
+  console.log('  PASS: Counts match 100% (652 total across 11 subjects).\n');
 
   // 2. TOC Sorting Check (Lectures 14-16 order)
   console.log('2. Checking TOC Natural Lecture Ordering...');

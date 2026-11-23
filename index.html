@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GATE CSE Tracker - Amit Khurana Courses</title>
+  <title>GATE CSE Tracker</title>
   
+  <!-- Modern SVG Favicon + PNG Fallbacks -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  
+  <!-- Inter Google Font (400, 500, 600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
   <!-- Design Tokens, Base Styles & Components -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -36,11 +46,11 @@
       </header>
 
       <!-- Views Content Panes -->
-      <section class="tab-pane" id="pane-home" role="region" aria-label="Preparation overview">
+      <section class="tab-pane active" id="pane-home" role="region" aria-label="Preparation overview">
         <!-- Injected by renderHomeView -->
       </section>
 
-      <section class="tab-pane active" id="pane-chapters" role="region" aria-label="Course chapters and lectures">
+      <section class="tab-pane" id="pane-chapters" role="region" aria-label="Course chapters and lectures">
         <!-- Injected by renderChaptersView -->
       </section>
     </main>

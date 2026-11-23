@@ -1,0 +1,241 @@
+[
+  {
+    "id": "36",
+    "name": "Digital Logic for GATE 2028 by Amit Khurana Sir | 🔊 Hinglish",
+    "cleanName": "Digital Logic",
+    "modulesCount": 10,
+    "foldersCount": 6,
+    "totalVideos": 46,
+    "folders": [
+      {
+        "id": "1152",
+        "title": "Number System",
+        "videoCount": 13
+      },
+      {
+        "id": "1166",
+        "title": "Boolean Algebra",
+        "videoCount": 8
+      },
+      {
+        "id": "1187",
+        "title": "syllabus",
+        "videoCount": 1
+      },
+      {
+        "id": "1189",
+        "title": "Sequential circuits",
+        "videoCount": 12
+      },
+      {
+        "id": "1813",
+        "title": "Combinatorial Circuits",
+        "videoCount": 12
+      },
+      {
+        "id": "3065",
+        "title": "All Lecture Slides",
+        "videoCount": 0
+      }
+    ]
+  },
+  {
+    "id": "37",
+    "name": "Computer Networks (CN) for GATE 2028 by Amit Khurana Sir | 🔊 Hinglish",
+    "cleanName": "Computer Networks",
+    "modulesCount": 10,
+    "foldersCount": 6,
+    "totalVideos": 67,
+    "folders": [
+      {
+        "id": "1207",
+        "title": "syllabus",
+        "videoCount": 1
+      },
+      {
+        "id": "1276",
+        "title": "Introduction",
+        "videoCount": 3
+      },
+      {
+        "id": "3303",
+        "title": "Physical Layer and DLL",
+        "videoCount": 19
+      },
+      {
+        "id": "3323",
+        "title": "Network Layer",
+        "videoCount": 27
+      },
+      {
+        "id": "3351",
+        "title": "Transport Layer",
+        "videoCount": 14
+      },
+      {
+        "id": "3366",
+        "title": "Application Layer",
+        "videoCount": 3
+      }
+    ]
+  },
+  {
+    "id": "38",
+    "name": "Operating System (OS) for GATE 2028 by Amit Khurana Sir | 🔊 Hinglish",
+    "cleanName": "Operating Systems",
+    "modulesCount": 5,
+    "foldersCount": 5,
+    "totalVideos": 81,
+    "folders": [
+      {
+        "id": "1298",
+        "title": "SYLLABUS",
+        "videoCount": 1
+      },
+      {
+        "id": "1281",
+        "title": "Introduction",
+        "videoCount": 4
+      },
+      {
+        "id": "1899",
+        "title": "Process Management",
+        "videoCount": 47
+      },
+      {
+        "id": "1296",
+        "title": "Memory management",
+        "videoCount": 25
+      },
+      {
+        "id": "1297",
+        "title": "file management",
+        "videoCount": 4
+      }
+    ]
+  },
+  {
+    "id": "67",
+    "name": "Databases (DBMS) for GATE 2028 by Amit Khurana Sir | 🔊 Hinglish",
+    "cleanName": "Databases (DBMS)",
+    "modulesCount": 6,
+    "foldersCount": 6,
+    "totalVideos": 50,
+    "folders": [
+      {
+        "id": "2338",
+        "title": "SYLLABUS",
+        "videoCount": 1
+      },
+      {
+        "id": "2344",
+        "title": "ER and Relational Model",
+        "videoCount": 7
+      },
+      {
+        "id": "2368",
+        "title": "Relational Algebra",
+        "videoCount": 19
+      },
+      {
+        "id": "2428",
+        "title": "Normalization",
+        "videoCount": 10
+      },
+      {
+        "id": "2461",
+        "title": "Transactions",
+        "videoCount": 10
+      },
+      {
+        "id": "2497",
+        "title": "Secondary Memory and Indexing",
+        "videoCount": 3
+      }
+    ]
+  },
+  {
+    "id": "86",
+    "name": "Compiler Design (CD) for GATE 2028 by Amit Khurana Sir | 🔊 Hinglish",
+    "cleanName": "Compiler Design",
+    "modulesCount": 20,
+    "foldersCount": 0,
+    "totalVideos": 0,
+    "folders": []
+  },
+  {
+    "id": "118",
+    "name": "Computer Architecture (CAO) for GATE 2028",
+    "cleanName": "Computer Architecture (CAO)",
+    "modulesCount": 10,
+    "foldersCount": 9,
+    "totalVideos": 59,
+    "folders": [
+      {
+        "id": "3193",
+        "title": "Introduction to CAO",
+        "videoCount": 5
+      },
+      {
+        "id": "3205",
+        "title": "Intruction and Adressing Modes",
+        "videoCount": 9
+      },
+      {
+        "id": "3229",
+        "title": "Assembly Language Programs",
+        "videoCount": 3
+      },
+      {
+        "id": "3240",
+        "title": "IEEE Notation",
+        "videoCount": 3
+      },
+      {
+        "id": "3248",
+        "title": "Introduction to CPU",
+        "videoCount": 7
+      },
+      {
+        "id": "3266",
+        "title": "IO Organization",
+        "videoCount": 10
+      },
+      {
+        "id": "3297",
+        "title": "Memory Hierarchy",
+        "videoCount": 2
+      },
+      {
+        "id": "3370",
+        "title": "cache memory",
+        "videoCount": 13
+      },
+      {
+        "id": "3520",
+        "title": "Pipeline",
+        "videoCount": 7
+      }
+    ]
+  },
+  {
+    "id": "141",
+    "name": "EM for GATE 2028 by Amit Khurana Sir",
+    "cleanName": "Engineering Mathematics (EM)",
+    "modulesCount": 3,
+    "foldersCount": 2,
+    "totalVideos": 29,
+    "folders": [
+      {
+        "id": "3545",
+        "title": "Limits",
+        "videoCount": 10
+      },
+      {
+        "id": "3578",
+        "title": "Linear Algebra",
+        "videoCount": 19
+      }
+    ]
+  }
+]
