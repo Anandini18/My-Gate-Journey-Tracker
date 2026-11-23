@@ -497,7 +497,7 @@
           statusLabel = 'Mastered';
         } else if (hasAnyRev) {
           status = 'revising';
-          statusLabel = 'Revising';
+          statusLabel = 'Revision';
         } else {
           status = 'lectures-done';
           statusLabel = 'Lectures done';

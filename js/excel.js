@@ -252,7 +252,7 @@
         if (chDoneCount > 0 && chDoneCount < chVids.length) status = 'In progress';
         else if (chVids.length > 0 && chDoneCount === chVids.length) {
           if (chData.r1 && chData.r2 && chData.r3 && chData.r4 && chData.pyq1 && chData.pyq2) status = 'Mastered';
-          else if (chData.r1 || chData.r2 || chData.r3 || chData.r4 || chData.pyq1 || chData.pyq2) status = 'Revising';
+          else if (chData.r1 || chData.r2 || chData.r3 || chData.r4 || chData.pyq1 || chData.pyq2) status = 'Revision';
           else status = 'Lectures done';
         }
 
@@ -379,7 +379,7 @@
         if (chDoneCount > 0 && chDoneCount < chVids.length) status = 'In progress';
         else if (chVids.length > 0 && chDoneCount === chVids.length) {
           if (chData.r1 && chData.r2 && chData.r3 && chData.r4 && chData.pyq1 && chData.pyq2) status = 'Mastered';
-          else if (chData.r1 || chData.r2 || chData.r3 || chData.r4 || chData.pyq1 || chData.pyq2) status = 'Revising';
+          else if (chData.r1 || chData.r2 || chData.r3 || chData.r4 || chData.pyq1 || chData.pyq2) status = 'Revision';
           else status = 'Lectures done';
         }
 

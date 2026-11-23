@@ -199,19 +199,23 @@
   function renderHeader(store, container) {
     if (store.activeCourseId === 'home') {
       container.innerHTML = `
-        <div class="page-title-row">
-          <div>
-            <h1>Preparation overview</h1>
-            <p class="text-muted text-sm" style="margin-top: 4px;">
-              Progress across your ${store.courses.length} GATE CSE subjects
+        <div class="page-title-row home-hero-header">
+          <div class="home-hero-text">
+            <div class="home-eyebrow-tag">
+              <span class="eyebrow-dot"></span>
+              <span>GATE CSE · Target 02 Feb 2028</span>
+            </div>
+            <h1 class="home-hero-title">Preparation overview</h1>
+            <p class="home-hero-sub text-muted text-sm">
+              Syllabus trajectory, revision cadence, and daily consistency across all ${store.courses.length} subjects
             </p>
           </div>
           <div class="header-actions">
-            <button class="btn" data-action="download-full-syllabus-txt" title="Download complete syllabus in compact text format">
+            <button class="btn btn-secondary-hero" data-action="download-full-syllabus-txt" title="Download complete syllabus in compact text format">
               ${ICONS.download}
               <span>Download syllabus (.txt)</span>
             </button>
-            <button class="btn btn-primary" data-action="export-overall-excel" title="Download overall progress of all subjects in different Excel sheets">
+            <button class="btn btn-primary btn-primary-hero" data-action="export-overall-excel" title="Download overall progress of all subjects in different Excel sheets">
               ${ICONS.fileText}
               <span>Export Excel (.xlsx)</span>
             </button>

@@ -113,13 +113,13 @@
   --sub-line: #D9D2F5;
 }
 
-/* C, DS & Algo (45) - Deep Cool Emerald Green */
+/* C, DS & Algo (45) - Warm Saddle Mahogany / Dark Chestnut */
 [data-subject="45"] {
-  --sub-pri: #059669;
+  --sub-pri: #7C2D12;
   --sub-on: #FFFFFF;
-  --sub-ink: #047857;
-  --sub-tint: #ECFDF5;
-  --sub-line: #A7F3D0;
+  --sub-ink: #581C0C;
+  --sub-tint: #FDF4ED;
+  --sub-line: #EAD0BC;
 }
 
 /* Theory of Computation (35) - Deep Slate Steel */
@@ -272,11 +272,11 @@
 }
 
 [data-theme="dark"] [data-subject="45"] {
-  --sub-pri: #34D399;
+  --sub-pri: #D4A373;
   --sub-on: #1C1B20;
-  --sub-ink: #6EE7B7;
-  --sub-tint: #064E3B;
-  --sub-line: #065F46;
+  --sub-ink: #F7E6D4;
+  --sub-tint: #361E13;
+  --sub-line: #7C2D12;
 }
 
 [data-theme="dark"] [data-subject="35"] {
