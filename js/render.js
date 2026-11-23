@@ -1,7 +1,7 @@
 /**
  * render.js - Clean, Compact & Restyled View Rendering
- * Strictly adheres to design tokens, 8pt spacing grid, and 12/14/16/20/28 font scale.
- * ZERO EMOJIS. Tabular numbers. Sentence case everywhere.
+ * Strictly follows consolidated design tokens, 8pt spacing, and 12/14/16/20/28/36 font scale.
+ * ZERO emojis. Sentence case. High contrast.
  */
 
 (function (root, factory) {
@@ -12,11 +12,9 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
 
-  // Clean Lucide-style 1.5px - 1.75px stroke SVGs (ZERO EMOJIS)
+  // Global SVG Outline Icons (Lucide-style 1.75px stroke, ZERO emoji)
   const ICONS = {
     home: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
-    check: '<svg class="icon-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>',
-    checkSm: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>',
     chevronLeft: '<svg class="icon-svg" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>',
     chevronRight: '<svg class="icon-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>',
     chevronDown: '<svg class="icon-svg" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>',
@@ -26,7 +24,15 @@
     sun: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>',
     moon: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
     fileText: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>',
-    close: '<svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
+    close: '<svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+    checkSm: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+    book: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
+    playCircle: '<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" fill-opacity="0.25"></polygon></svg>',
+    flame: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"></path></svg>',
+    quote: '<svg class="icon-svg hero-quote-icon" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h4c0 3-2 5-5 5"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h4c0 3-2 5-5 5"></path></svg>',
+    checkCircle: '<svg class="icon-svg goal-perk-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="16 9 10 15 7 12"></polyline></svg>',
+    pencil: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>',
+    building: '<svg class="icon-svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="12"></line><line x1="15" y1="22" x2="15" y2="12"></line><line x1="9" y1="12" x2="15" y2="12"></line><line x1="8" y1="6" x2="10" y2="6"></line><line x1="14" y1="6" x2="16" y2="6"></line><line x1="8" y1="9" x2="10" y2="9"></line><line x1="14" y1="9" x2="16" y2="9"></line></svg>'
   };
 
   // Pure outlined Lucide-style 1.75px stroke subject icons (ZERO fill, themed by subject)
@@ -113,20 +119,123 @@
     return `${year}-${month}-${day}`;
   }
 
+  // -------------------------------------------------------------------------
+  // Motivational Lines & Time Greetings (Deterministic by Day + Contextual Overrides)
+  // -------------------------------------------------------------------------
+  const MOTIVATIONAL_LINES = [
+    "One lecture today is worth more than ten plans for tomorrow.",
+    "Small ticks, every day. That is how ranks are built.",
+    "You do not need a perfect day. You need a day that counts.",
+    "Revise what you learned; the second pass is where marks come from.",
+    "Consistency beats intensity. Show up, even for an hour.",
+    "Your future rank is being decided by today's study session.",
+    "Finish the chapter you started. Momentum is a habit.",
+    "Quiet effort now, loud results later.",
+    "Every revision makes the exam a little less scary.",
+    "Boring days of practice build the confident day of the exam.",
+    "A blank day is only a pause. Start again today.",
+    "Study like the seat at IIT Bombay is already yours to lose.",
+    "Do the next tick. Then the next.",
+    "GATE rewards the student who keeps going, not the one who starts loudest."
+  ];
+
+  function getMotivationalLine(store, todayStr) {
+    const consistency = store.getOverallConsistencyStats ? store.getOverallConsistencyStats() : { currentStreak: 0 };
+    const hour = new Date().getHours();
+    const todayStatus = store.getDateStatus ? store.getDateStatus(todayStr) : 'today';
+
+    // Context override 1: A chapter was completed today
+    if (store.state && store.state.chapter_progress) {
+      const anyDoneToday = Object.values(store.state.chapter_progress).some(cp => cp && cp.completed_date === todayStr);
+      if (anyDoneToday) {
+        return "Chapter done today. Nice. Time for its first revision soon.";
+      }
+    }
+
+    // Context override 2: Current streak is 3 or more
+    if (consistency && consistency.currentStreak >= 3) {
+      return `${consistency.currentStreak}-day streak. Do not break the chain.`;
+    }
+
+    // Context override 3: Today has no activity yet and the hour is 18:00 or later
+    if ((todayStatus === 'today' || todayStatus === 'pending') && hour >= 18) {
+      return "Your day is still open until 6 AM. One lecture keeps the streak alive.";
+    }
+
+    // Deterministic per calendar day rotation (no flicker across re-renders)
+    let daysSinceEpoch = 0;
+    try {
+      daysSinceEpoch = Math.floor(new Date(todayStr + 'T00:00:00').getTime() / 86400000);
+    } catch (e) {
+      daysSinceEpoch = Math.floor(Date.now() / 86400000);
+    }
+    const idx = Math.abs(daysSinceEpoch) % MOTIVATIONAL_LINES.length;
+    return MOTIVATIONAL_LINES[idx];
+  }
+
+  function getGreeting() {
+    const hour = new Date().getHours();
+    if (hour >= 5 && hour < 12) return 'Good morning';
+    if (hour >= 12 && hour < 17) return 'Good afternoon';
+    if (hour >= 17 && hour < 21) return 'Good evening';
+    return 'Late night grind';
+  }
+
+  // -------------------------------------------------------------------------
+  // Stored Goal (gate_goal_v1 strictly in localStorage)
+  // -------------------------------------------------------------------------
+  const DEFAULT_GOAL = {
+    air: 100,
+    campus: 'IIT Bombay',
+    course: 'M.Tech in CSE',
+    perks: [
+      'M.Tech or PhD at a top IIT',
+      'Proof to myself that consistency works'
+    ]
+  };
+
+  function getStoredGoal() {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const raw = window.localStorage.getItem('gate_goal_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            const perksList = (Array.isArray(parsed.perks) && parsed.perks.length > 0)
+              ? parsed.perks
+                  .map(p => String(p).trim())
+                  .filter(p => Boolean(p) && p !== 'PSU interviews with strong GATE score' && p !== 'Research and teaching career paths' && p !== 'Stipend during M.Tech')
+                  .slice(0, 5)
+              : DEFAULT_GOAL.perks;
+            return {
+              air: (typeof parsed.air === 'number' && parsed.air > 0) ? parsed.air : (parseInt(parsed.air, 10) || DEFAULT_GOAL.air),
+              campus: (typeof parsed.campus === 'string' && parsed.campus.trim()) ? parsed.campus.trim() : DEFAULT_GOAL.campus,
+              course: (typeof parsed.course === 'string' && parsed.course.trim()) ? parsed.course.trim() : DEFAULT_GOAL.course,
+              perks: perksList.length > 0 ? perksList : DEFAULT_GOAL.perks
+            };
+          }
+        }
+      }
+    } catch (e) {
+      // Fallback safely on error
+    }
+    return DEFAULT_GOAL;
+  }
+
   /**
    * Render Sidebar (240px, --surface)
    */
   function renderSidebar(store, container) {
     const overall = store.overallStats();
 
-    let coursesHtml = store.courses.map(c => {
+    const coursesHtml = store.courses.map(c => {
       const cStats = store.courseStats(c.id);
-      const isActive = c.id === store.activeCourseId;
+      const isActive = (store.activeCourseId === c.id);
       const cleanName = c.cleanName || c.displayName || c.name.split('(')[0].trim();
       const subjectIcon = SUBJECT_ICONS[c.id] || SUBJECT_ICONS['default'];
 
       return `
-        <button class="nav-item ${isActive ? 'active' : ''}" data-subject="${c.id}" data-action="select-course" data-course-id="${c.id}" aria-label="${cleanName}">
+        <button class="nav-item ${isActive ? 'active' : ''}" data-action="select-course" data-course-id="${c.id}" data-subject="${c.id}" aria-label="${cleanName}">
           <span class="nav-item-left">
             <span class="course-subject-icon">${subjectIcon}</span>
             <span class="course-title-text">${cleanName}</span>
@@ -142,7 +251,7 @@
     container.innerHTML = `
       <div class="sidebar-brand">
         <span class="brand-title">GATE CSE Tracker</span>
-        <span class="brand-subtitle">Amit Khurana Courses</span>
+        <span class="brand-subtitle">Amit Khurana Full Syllabus</span>
       </div>
 
       <div class="sidebar-overall">
@@ -193,32 +302,78 @@
 
   /**
    * Render Page Header
-   * Home: Section 5.1
+   * Home: Section 3 (Hero Card with IIT Bombay Decoration & Countdown Ring)
    * Subject: Section 6.1
    */
   function renderHeader(store, container) {
     if (store.activeCourseId === 'home') {
+      const overall = store.overallStats();
+      const daysLeft = store.getDaysRemainingToExam();
+      const chaptersLeft = store.getChaptersRemaining();
+      const todayStr = getTodayDateStr();
+      const goal = getStoredGoal();
+      const greeting = getGreeting();
+      const motivationalLine = getMotivationalLine(store, todayStr);
+
+      // Journey Day N calculation
+      const prepStartStr = (store.state && store.state.prep_start_date) || '2026-11-01';
+      const startDate = new Date(prepStartStr + 'T00:00:00');
+      const todayDate = new Date(todayStr + 'T00:00:00');
+      const examDate = new Date('2028-02-02T00:00:00');
+
+      const dayN = Math.max(1, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
+      const totalJourneyDays = Math.max(1, Math.round((examDate - startDate) / (1000 * 60 * 60 * 24)));
+      const elapsedDays = Math.max(0, Math.min(totalJourneyDays, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24))));
+      const elapsedPct = Math.min(100, Math.max(0, Math.round((elapsedDays / totalJourneyDays) * 100)));
+
+      // 120px Circular Ring: r=48, circumference = 2 * PI * 48 = 301.59
+      const circ120 = 301.59;
+      const offset120 = (circ120 * (1 - elapsedPct / 100)).toFixed(2);
+
+      const underOneYear = daysLeft < 365;
+      const eyebrowText = `GATE CSE 2028 · Day ${dayN} of your journey${underOneYear ? ' · Under a year to go.' : ''}`;
+      const targetAccent = goal.campus ? goal.campus : 'your best rank';
+
       container.innerHTML = `
-        <div class="page-title-row home-hero-header">
+        <div class="home-hero-header anim-fade-up">
           <div class="home-hero-text">
             <div class="home-eyebrow-tag">
               <span class="eyebrow-dot"></span>
-              <span>GATE CSE · Target 02 Feb 2028</span>
+              <span>${eyebrowText}</span>
             </div>
-            <h1 class="home-hero-title">Preparation overview</h1>
-            <p class="home-hero-sub text-muted text-sm">
-              Syllabus trajectory, revision cadence, and daily consistency across all ${store.courses.length} subjects
+            <div class="hero-greeting">${greeting}</div>
+            <h1 class="home-hero-title">Your road to <span class="hero-accent">${targetAccent}</span></h1>
+            <div class="hero-quote-row">
+              ${ICONS.quote}
+              <span class="hero-quote-text">${motivationalLine}</span>
+            </div>
+            <p class="hero-progress-line">
+              You have watched ${overall.completedLectures} of ${overall.totalLectures} lectures. ${chaptersLeft} chapters to go.
             </p>
+            <div class="hero-actions-row">
+              <button class="btn btn-secondary-hero" data-action="download-full-syllabus-txt" title="Download complete syllabus in compact text format">
+                ${ICONS.download}
+                <span>Download syllabus (.txt)</span>
+              </button>
+              <button class="btn btn-primary-hero" data-action="export-overall-excel" title="Download overall progress of all subjects in different Excel sheets">
+                ${ICONS.fileText}
+                <span>Export Excel (.xlsx)</span>
+              </button>
+            </div>
           </div>
-          <div class="header-actions">
-            <button class="btn btn-secondary-hero" data-action="download-full-syllabus-txt" title="Download complete syllabus in compact text format">
-              ${ICONS.download}
-              <span>Download syllabus (.txt)</span>
-            </button>
-            <button class="btn btn-primary btn-primary-hero" data-action="export-overall-excel" title="Download overall progress of all subjects in different Excel sheets">
-              ${ICONS.fileText}
-              <span>Export Excel (.xlsx)</span>
-            </button>
+
+          <div class="hero-countdown-wrap">
+            <div class="circular-wrap-120" title="${elapsedDays} days done, ${daysLeft} to go (${elapsedPct}% elapsed)">
+              <svg class="circular-svg-120" viewBox="0 0 120 120">
+                <circle class="circle-track" cx="60" cy="60" r="48"></circle>
+                <circle class="circle-meter" cx="60" cy="60" r="48" style="stroke-dasharray: ${circ120}; stroke-dashoffset: ${offset120};"></circle>
+              </svg>
+              <div class="countdown-center">
+                <span class="countdown-num">${daysLeft}</span>
+                <span class="countdown-sub">days to GATE</span>
+              </div>
+            </div>
+            <span class="countdown-date-caption">02 Feb 2028</span>
           </div>
         </div>
       `;
@@ -261,12 +416,7 @@
   }
 
   /**
-   * Render Home View: Section 5
-   * 5.2 Single stats strip (1 card, 4 cells)
-   * 5.3 Consistency calendar (Collapsible, month-first view)
-   * 5.4 Overall syllabus trajectory (8px multi-segment bar)
-   * 5.5 Revision and PYQ progress (6 small tiles in 1 row)
-   * 5.6 Your subjects (2x2 grid)
+   * Render Home View: Sections 4, 5, 6, 7, 8, 9
    */
   function renderHomeView(store, container) {
     const overall = store.overallStats();
@@ -275,9 +425,10 @@
     const consistency = store.getOverallConsistencyStats();
     const curYear = store.calendarYear || 2026;
     const curMonth = (typeof store.calendarMonth === 'number') ? store.calendarMonth : (new Date()).getMonth();
+    const goal = getStoredGoal();
 
     // -----------------------------------------------------------------
-    // 5.3 Consistency Calendar Data Preparation
+    // Consistency Calendar Data Preparation
     // -----------------------------------------------------------------
     const dayHeaders = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
     const monthStats = store.getMonthStats(curYear, curMonth);
@@ -385,7 +536,7 @@
     }
 
     // -----------------------------------------------------------------
-    // 5.4 Overall Syllabus Trajectory Segments & Legend
+    // Overall Syllabus Trajectory Segments & Legend
     // -----------------------------------------------------------------
     let trajectorySegmentsHtml = '';
     let trajectoryLegendHtml = '';
@@ -417,7 +568,7 @@
     });
 
     // -----------------------------------------------------------------
-    // 5.5 Revision and PYQ Progress (Carousel: 1 Visible at a time with Side Buttons)
+    // Revision and PYQ Progress Carousel
     // -----------------------------------------------------------------
     const revStats = store.getRevisionGridStats();
     const revConfigs = [
@@ -429,19 +580,24 @@
       { key: 'pyq2', label: 'PYQ 2', title: 'Previous Year Questions 2' }
     ];
 
-    const activeRevIdx = (typeof store.activeRevIdx === 'number') 
-      ? Math.max(0, Math.min(revConfigs.length - 1, store.activeRevIdx)) 
+    const activeRevIdx = (typeof store.activeRevIdx === 'number')
+      ? Math.max(0, Math.min(revConfigs.length - 1, store.activeRevIdx))
       : 0;
 
     const activeCfg = revConfigs[activeRevIdx];
     const activeSt = revStats[activeCfg.key] || { count: 0, percent: 0 };
-    const circ88 = 226.19; // 2 * PI * 36
-    const offset88 = (circ88 * (1 - activeSt.percent / 100)).toFixed(2);
+    // 96px Ring: r=40, circumference = 2 * PI * 40 = 251.33
+    const circ96 = 251.33;
+    const offset96 = (circ96 * (1 - activeSt.percent / 100)).toFixed(2);
 
     const revTabsHtml = revConfigs.map((cfg, idx) => `
       <button class="rev-tab-chip ${idx === activeRevIdx ? 'active' : ''}" data-action="select-rev-tile" data-rev-idx="${idx}">
         ${cfg.label}
       </button>
+    `).join('');
+
+    const revPagerDotsHtml = revConfigs.map((cfg, idx) => `
+      <span class="rev-pager-dot ${idx === activeRevIdx ? 'active' : ''}"></span>
     `).join('');
 
     const revCarouselHtml = `
@@ -451,8 +607,13 @@
             <span class="section-heading">Revisions & PYQs</span>
             <span class="text-sm text-muted" style="margin-left: 8px;">Across all ${revStats.totalChapters} syllabus chapters</span>
           </div>
-          <div class="rev-tabs-bar" role="tablist" aria-label="Select revision pass">
-            ${revTabsHtml}
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
+            <div class="rev-tabs-bar" role="tablist" aria-label="Select revision pass">
+              ${revTabsHtml}
+            </div>
+            <div class="rev-pager-dots">
+              ${revPagerDotsHtml}
+            </div>
           </div>
         </div>
 
@@ -462,12 +623,12 @@
           </button>
 
           <div class="rev-active-content">
-            <div class="circular-wrap-88">
-              <svg class="circular-svg-88" viewBox="0 0 88 88">
-                <circle class="circle-track" cx="44" cy="44" r="36"></circle>
-                <circle class="circle-meter" cx="44" cy="44" r="36" style="stroke-dasharray: ${circ88}; stroke-dashoffset: ${offset88};"></circle>
+            <div class="circular-wrap-96">
+              <svg class="circular-svg-96" viewBox="0 0 96 96">
+                <circle class="circle-track-96" cx="48" cy="48" r="40"></circle>
+                <circle class="circle-meter-96" cx="48" cy="48" r="40" style="stroke-dasharray: ${circ96}; stroke-dashoffset: ${offset96};"></circle>
               </svg>
-              <div class="circular-val-88">${activeSt.percent}%</div>
+              <div class="circular-val-96">${activeSt.percent}%</div>
             </div>
 
             <div class="rev-active-info">
@@ -476,10 +637,10 @@
                 <span class="rev-tile-badge">${activeSt.count} of ${revStats.totalChapters} chapters</span>
               </div>
               <div class="rev-active-sub">
-                <strong>${activeSt.count}</strong> chapters completed · <strong>${revStats.totalChapters - activeSt.count}</strong> chapters remaining
+                <strong>${activeSt.count}</strong> chapters completed · <strong>${revStats.totalChapters - activeSt.count}</strong> to go
               </div>
               <div class="rev-active-stepper-label">
-                Pass ${activeRevIdx + 1} of 6 · Click side buttons to cycle
+                Pass ${activeRevIdx + 1} of 6 · Click side buttons or tabs to cycle
               </div>
             </div>
           </div>
@@ -492,7 +653,7 @@
     `;
 
     // -----------------------------------------------------------------
-    // 5.6 Your Subjects (2x2 Grid)
+    // Your Subjects (2x2 Grid)
     // -----------------------------------------------------------------
     const subjectCardsHtml = store.courses.map(c => {
       const cStats = store.courseStats(c.id);
@@ -553,34 +714,100 @@
       `;
     }).join('');
 
+    // Perks list HTML
+    const perksHtml = (goal.perks || []).map(p => `
+      <div class="goal-perk-item">
+        ${ICONS.checkCircle}
+        <span>${p}</span>
+      </div>
+    `).join('');
+
     // Assembly of Home Dashboard
     container.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: var(--space-24);">
 
-        <!-- 5.2 Single Stats Strip (1 Card, 4 Cells) -->
-        <div class="stats-strip">
+        <!-- Section 4: Stats Strip (1 Card, 4 Cells with Leading Icon Tiles & Mini Bar) -->
+        <div class="stats-strip anim-fade-up anim-stagger-1">
           <div class="stats-cell cell-countdown">
-            <span class="stats-cell-num">${daysLeft} days left</span>
-            <span class="stats-cell-lbl">Target: 02 Feb 2028</span>
+            <div class="stats-cell-icon">
+              ${ICONS.calendar}
+            </div>
+            <div class="stats-cell-text">
+              <span class="stats-cell-num">${daysLeft} days left</span>
+              <span class="stats-cell-lbl">Target: 02 Feb 2028</span>
+            </div>
           </div>
           <div class="stats-cell">
-            <span class="stats-cell-num">${chaptersLeft} left of ${overall.totalChapters}</span>
-            <span class="stats-cell-lbl">${overall.completedChapters} done (${overall.totalChapters > 0 ? Math.round((overall.completedChapters / overall.totalChapters) * 100) : 0}%)</span>
+            <div class="stats-cell-icon">
+              ${ICONS.book}
+            </div>
+            <div class="stats-cell-text">
+              <span class="stats-cell-num">${chaptersLeft} left of ${overall.totalChapters}</span>
+              <span class="stats-cell-lbl">${overall.completedChapters} done (${overall.totalChapters > 0 ? Math.round((overall.completedChapters / overall.totalChapters) * 100) : 0}%)</span>
+            </div>
           </div>
           <div class="stats-cell">
-            <span class="stats-cell-num">${overall.totalLectures - overall.completedLectures} left of ${overall.totalLectures}</span>
-            <span class="stats-cell-lbl">${overall.completedLectures} done (${overall.percent}%) · ${overall.completedHours}h of ${overall.totalHours}h</span>
+            <div class="stats-cell-icon">
+              ${ICONS.playCircle}
+            </div>
+            <div class="stats-cell-text">
+              <span class="stats-cell-num">${overall.totalLectures - overall.completedLectures} left of ${overall.totalLectures}</span>
+              <span class="stats-cell-lbl">${overall.completedLectures} done (${overall.percent}%) · ${overall.completedHours}h of ${overall.totalHours}h</span>
+              <div class="stats-mini-bar">
+                <div class="stats-mini-bar-fill" style="width: ${overall.percent}%;"></div>
+              </div>
+            </div>
           </div>
           <div class="stats-cell">
-            <span class="stats-cell-num">${consistency.totalActive} active days</span>
-            <span class="stats-cell-lbl">Longest streak ${consistency.longestStreak} days · Current ${consistency.currentStreak}</span>
+            <div class="stats-cell-icon">
+              ${ICONS.flame}
+            </div>
+            <div class="stats-cell-text">
+              <span class="stats-cell-num">${consistency.totalActive} active days</span>
+              <span class="stats-cell-lbl">Longest streak ${consistency.longestStreak} days · Current ${consistency.currentStreak}</span>
+            </div>
           </div>
         </div>
 
-        <!-- Parallel Widgets: 5.3 Calendar + 5.5 Revisions & PYQs -->
-        <div class="home-parallel-grid">
+        <!-- Section 5: "My Goal" Card (Additive Block, 3 Columns on Desktop) -->
+        <div class="goal-card anim-fade-up anim-stagger-2">
+          <button class="goal-card-edit-btn" data-action="open-goal-editor" title="Edit your goal" aria-label="Edit goal">
+            ${ICONS.pencil}
+          </button>
 
-          <!-- 5.3 Consistency Calendar Card -->
+          <!-- Col 1: Target Rank -->
+          <div class="goal-col-rank">
+            <span class="goal-label">Target rank</span>
+            <span class="goal-rank-pill">AIR ${goal.air}</span>
+            <span class="goal-caption">All India Rank goal</span>
+          </div>
+
+          <!-- Col 2: Dream Campus -->
+          <div class="goal-col-campus">
+            <img src="assets/hero-iitb.jpg" class="goal-campus-thumb" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="goal-campus-fallback" style="display:none;" aria-hidden="true">
+              ${ICONS.building}
+            </div>
+            <div class="goal-campus-info">
+              <span class="goal-label">Dream campus</span>
+              <span class="goal-campus-name">${goal.campus}</span>
+              <span class="goal-caption">${goal.course}</span>
+            </div>
+          </div>
+
+          <!-- Col 3: Why it is worth it -->
+          <div class="goal-col-perks">
+            <span class="goal-label">Why it is worth it</span>
+            <div class="goal-perks-list">
+              ${perksHtml}
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 6: Parallel Grid (Calendar + Revisions Carousel) -->
+        <div class="home-parallel-grid anim-fade-up anim-stagger-3">
+
+          <!-- Consistency Calendar Card -->
           <div class="calendar-card">
             <div class="calendar-header">
               <div class="year-switcher">
@@ -615,6 +842,10 @@
               </table>
             </div>
 
+            <div class="calendar-legend-row">
+              <span class="cal-legend-item"><span class="cal-legend-dot dot-exam"></span>Exam</span>
+            </div>
+
             <div class="full-year-toggle-wrap">
               <button class="btn-toggle-year" data-action="toggle-full-year-calendar">
                 <span>${store.calendarFullYearOpen ? 'Hide full year' : 'Show full year'}</span>
@@ -627,17 +858,17 @@
             </div>
           </div>
 
-          <!-- 5.5 Revision & PYQ Progress Card -->
+          <!-- Revision & PYQ Progress Card -->
           ${revCarouselHtml}
 
         </div>
 
-        <!-- 5.4 Overall Syllabus Trajectory Card -->
-        <div class="trajectory-card">
+        <!-- Section 8: Overall Syllabus Trajectory Card -->
+        <div class="trajectory-card anim-fade-up anim-stagger-4">
           <div class="trajectory-header">
             <div class="trajectory-title-wrap">
-              <span class="trajectory-title">Overall syllabus trajectory</span>
-              <span class="trajectory-sub">${overall.completedLectures} of ${overall.totalLectures} lectures watched</span>
+              <span class="section-heading">Overall syllabus trajectory</span>
+              <span class="text-sm text-muted">${overall.completedLectures} of ${overall.totalLectures} lectures watched</span>
             </div>
             <span class="percent-pill">${overall.percent}% done</span>
           </div>
@@ -646,17 +877,24 @@
             ${trajectorySegmentsHtml || `<div class="bar-segment" style="width: 0%;"></div>`}
           </div>
 
+          <div class="trajectory-ticks-row" aria-hidden="true">
+            <span class="trajectory-tick" style="left: 25%;">25%</span>
+            <span class="trajectory-tick" style="left: 50%;">50%</span>
+            <span class="trajectory-tick" style="left: 75%;">75%</span>
+          </div>
+
           <div class="trajectory-legend">
             ${trajectoryLegendHtml}
           </div>
 
-          <div class="trajectory-footer-line">
-            ${overall.completedLectures} lectures completed (${overall.completedHours} hrs) · ${overall.totalLectures - overall.completedLectures} lectures remaining (${(overall.totalHours - overall.completedHours).toFixed(1)} hrs left)
+          <div class="trajectory-footer-dual">
+            <span>Completed <strong>${overall.completedHours} hrs</strong> · ${overall.completedLectures} lectures</span>
+            <span>Remaining <strong>${(overall.totalHours - overall.completedHours).toFixed(1)} hrs</strong> · ${overall.totalLectures - overall.completedLectures} lectures</span>
           </div>
         </div>
 
-        <!-- 5.6 Your Subjects (2x2 Grid) -->
-        <div style="display: flex; flex-direction: column; gap: var(--space-12);">
+        <!-- Section 9: Your Subjects (2x2 Grid) -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-12);" class="anim-fade-up anim-stagger-5">
           <div class="section-header-row">
             <span class="section-heading">Your subjects</span>
             <span class="text-sm text-muted">${store.courses.length} GATE CSE subjects</span>
@@ -671,9 +909,7 @@
   }
 
   /**
-   * Render Subject Page: Section 6
-   * 6.2 Subject progress strip (1 card, 3 cells)
-   * 6.3 Chapters table (~64px rows, 16px padding, chips R1..R4, P1..P2 with date captions, accordion with watched date pills)
+   * Render Subject Page: Section 10
    */
   function renderChaptersView(store, container) {
     const course = store.courses.find(c => c.id === store.activeCourseId);
@@ -849,7 +1085,7 @@
     container.innerHTML = `
       <div class="subject-page-container" data-subject="${course.id}">
 
-        <!-- 6.2 Progress Strip (1 Card, 3 Cells with Dividers) -->
+        <!-- Progress Strip (1 Card, 3 Cells with Dividers) -->
         <div class="subject-progress-strip">
           <!-- 1. Lectures Progress (Circular Progress on Left, Text on Right) -->
           <div class="progress-strip-cell cell-lectures-kpi">
@@ -902,7 +1138,7 @@
           </div>
         </div>
 
-        <!-- 6.3 Chapters Table Card -->
+        <!-- Chapters Table Card -->
         <div class="chapters-table-card">
           <div class="table-responsive-box">
             <table class="chapters-matrix-table" aria-label="Chapter progress matrix">
@@ -923,6 +1159,50 @@
           </div>
         </div>
 
+      </div>
+    `;
+  }
+
+  /**
+   * Render Goal Editor Modal Dialog
+   */
+  function renderGoalModal(goal, container) {
+    if (!container) return;
+    const currentGoal = goal || getStoredGoal();
+    const perksText = (currentGoal.perks || []).join('\n');
+
+    container.innerHTML = `
+      <div class="modal-backdrop" data-action="close-modal">
+        <div class="modal-card" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <span class="modal-title">Edit your goal</span>
+            <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
+              ${ICONS.close}
+            </button>
+          </div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: var(--space-16);">
+            <div>
+              <label for="goal-air-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Target AIR (1 to 9999)</label>
+              <input type="number" id="goal-air-input" min="1" max="9999" value="${currentGoal.air}" class="input-text">
+            </div>
+            <div>
+              <label for="goal-campus-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Dream campus</label>
+              <input type="text" id="goal-campus-input" maxlength="60" value="${currentGoal.campus}" class="input-text" placeholder="e.g. IIT Bombay">
+            </div>
+            <div>
+              <label for="goal-course-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Target programme</label>
+              <input type="text" id="goal-course-input" maxlength="60" value="${currentGoal.course}" class="input-text" placeholder="e.g. M.Tech in CSE">
+            </div>
+            <div>
+              <label for="goal-perks-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Why it is worth it (up to 5 perks, one per line)</label>
+              <textarea id="goal-perks-input" rows="5" class="input-text" placeholder="Enter one perk per line (max 5 lines)...">${perksText}</textarea>
+            </div>
+          </div>
+          <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: var(--space-8); border-top: 1px solid var(--border); padding-top: var(--space-12);">
+            <button class="btn" data-action="close-modal">Cancel</button>
+            <button class="btn btn-primary" data-action="save-goal">Save goal</button>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -979,10 +1259,13 @@
   return {
     ICONS,
     formatShortDate,
+    getStoredGoal,
+    DEFAULT_GOAL,
     renderSidebar,
     renderHeader,
     renderHomeView,
     renderChaptersView,
+    renderGoalModal,
     updateTargetedState
   };
 }));

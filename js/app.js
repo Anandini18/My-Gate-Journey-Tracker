@@ -636,8 +636,54 @@
       return;
     }
 
+    // 13b. Goal Editor Actions (Stored in localStorage['gate_goal_v1'] only)
+    if (action === 'open-goal-editor') {
+      closeColorPopover();
+      const currentGoal = Render.getStoredGoal ? Render.getStoredGoal() : Render.DEFAULT_GOAL;
+      Render.renderGoalModal(currentGoal, modalContainer);
+      return;
+    }
+
+    if (action === 'save-goal') {
+      const airInput = document.getElementById('goal-air-input');
+      const campusInput = document.getElementById('goal-campus-input');
+      const courseInput = document.getElementById('goal-course-input');
+      const perksInput = document.getElementById('goal-perks-input');
+
+      const airVal = airInput ? parseInt(airInput.value, 10) : 100;
+      const air = Math.max(1, Math.min(9999, isNaN(airVal) ? 100 : airVal));
+      const campus = campusInput ? (campusInput.value.trim() || 'IIT Bombay') : 'IIT Bombay';
+      const course = courseInput ? (courseInput.value.trim() || 'M.Tech in CSE') : 'M.Tech in CSE';
+
+      let perks = [];
+      if (perksInput) {
+        perks = perksInput.value
+          .split('\n')
+          .map(l => l.trim().slice(0, 60))
+          .filter(Boolean)
+          .slice(0, 5);
+      }
+      if (perks.length === 0) {
+        perks = (Render.DEFAULT_GOAL && Render.DEFAULT_GOAL.perks) ? [...Render.DEFAULT_GOAL.perks] : ['Proof to myself that consistency works'];
+      }
+
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem('gate_goal_v1', JSON.stringify({ air, campus, course, perks }));
+        }
+      } catch (err) {
+        console.warn('Could not save goal to localStorage', err);
+      }
+
+      closeModal();
+      showToast('Goal updated successfully.');
+      Render.renderHeader(store, headerContainer);
+      renderActiveTab();
+      return;
+    }
+
     // 14. Close Modal
-    if (action === 'close-modal') {
+    if (action === 'close-modal' || action === 'close-goal-modal') {
       closeModal();
       return;
     }
