@@ -13,9 +13,27 @@
 
   const STORAGE_KEY = 'gate_cse_amit_khurana_progress_v3';
 
+  // Deterministic Clock & Date Simulation Helper (?now=YYYY-MM-DDTHH:mm override)
+  function getNowDate() {
+    if (typeof window !== 'undefined') {
+      if (window.location && window.location.search) {
+        const match = window.location.search.match(/[?&]now=([^&]+)/);
+        if (match && match[1]) {
+          const d = new Date(decodeURIComponent(match[1]));
+          if (!isNaN(d.getTime())) return d;
+        }
+      }
+      if (window.__DEBUG_NOW__) {
+        const d = new Date(window.__DEBUG_NOW__);
+        if (!isNaN(d.getTime())) return d;
+      }
+    }
+    return new Date();
+  }
+
   // Helper for Local Date String (YYYY-MM-DD) avoiding UTC midnight shift
   function getLocalDateString(dateInput) {
-    const d = dateInput ? new Date(dateInput) : new Date();
+    const d = dateInput ? new Date(dateInput) : getNowDate();
     if (isNaN(d.getTime())) return '';
     const year = d.getFullYear();
     const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -110,6 +128,11 @@
         lecture_dates: {},
         activity_log: {},
         prep_start_date: '2026-11-01',
+        userName: 'Nandini',
+        weeklyTarget: null,
+        celebrated_wins: [],
+        mocks: [],
+        targetMockScore: 70,
         last_updated: new Date().toISOString()
       };
       this.listeners = new Set();
@@ -121,6 +144,7 @@
       this.calendarYear = 2026;      // Default: 2026 calendar view (2026 | 2027 | 2028)
       this.calendarMonth = (new Date()).getMonth(); // Default: Current Month (0-11)
       this.calendarFullYearOpen = false; // Collapsible full year grid
+      this.mockLogOpen = false;      // Collapsible mock tests drawer
       this.activeTab = 'chapters';   // 'chapters'
       this.lectureFilter = 'all';    // 'all' | 'pending' | 'done'
       this.searchQuery = '';
@@ -173,7 +197,8 @@
             name: displayName,
             originalName: originalName,
             isSyllabus: isSyllabus,
-            videos: chapterVideos
+            videos: chapterVideos,
+            lectures: chapterVideos
           };
         });
 
@@ -264,6 +289,39 @@
       const activity_log = (data.activity_log && typeof data.activity_log === 'object') ? { ...data.activity_log } : {};
       const prep_start_date = data.prep_start_date || '2026-11-01';
 
+      let userName = (typeof data.userName === 'string') ? data.userName.trim() : '';
+      if (!userName && typeof window !== 'undefined' && window.localStorage) {
+        try {
+          userName = window.localStorage.getItem('gate_user_name_v1') || 'Nandini';
+        } catch (e) {}
+      }
+      if (!userName) userName = 'Nandini';
+
+      const weeklyTarget = (typeof data.weeklyTarget === 'number' && data.weeklyTarget > 0)
+        ? Math.round(data.weeklyTarget)
+        : (data.weeklyTarget && parseInt(data.weeklyTarget, 10) > 0 ? parseInt(data.weeklyTarget, 10) : null);
+
+      const celebrated_wins = Array.isArray(data.celebrated_wins) ? [...data.celebrated_wins] : [];
+
+      const wins = (data.wins && typeof data.wins === 'object') ? { ...data.wins } : {};
+      const selectedTitle = (typeof data.selectedTitle === 'string' && data.selectedTitle.trim()) ? data.selectedTitle.trim() : 'Novice Aspirant';
+      const winsSoundEnabled = typeof data.winsSoundEnabled === 'boolean' ? data.winsSoundEnabled : false;
+      const lecture_timestamps = (data.lecture_timestamps && typeof data.lecture_timestamps === 'object') ? { ...data.lecture_timestamps } : {};
+
+      const mocks = Array.isArray(data.mocks)
+        ? data.mocks.map((m, idx) => ({
+            id: m.id || `mock_${idx}_${Date.now()}`,
+            date: (typeof m.date === 'string' && m.date.trim()) ? m.date.trim() : getLocalDateString(),
+            name: (typeof m.name === 'string') ? m.name.trim() : '',
+            score: (typeof m.score === 'number' && !isNaN(m.score)) ? m.score : (parseFloat(m.score) || 0),
+            total: (typeof m.total === 'number' && m.total > 0) ? m.total : (parseFloat(m.total) || 100)
+          }))
+        : [];
+
+      const targetMockScore = (typeof data.targetMockScore === 'number' && data.targetMockScore > 0)
+        ? Math.round(data.targetMockScore)
+        : (data.targetMockScore && parseInt(data.targetMockScore, 10) > 0 ? parseInt(data.targetMockScore, 10) : 70);
+
       this.state = {
         completed_ids,
         completed_keys: {}, // Deprecated duplicate, kept empty for canonical new writes
@@ -271,6 +329,15 @@
         lecture_dates,
         activity_log,
         prep_start_date,
+        userName,
+        weeklyTarget,
+        celebrated_wins,
+        wins,
+        selectedTitle,
+        winsSoundEnabled,
+        lecture_timestamps,
+        mocks,
+        targetMockScore,
         last_updated: data.last_updated || new Date().toISOString()
       };
 
@@ -314,16 +381,23 @@
       return !!(this.state.completed_ids && this.state.completed_ids[videoId]);
     }
 
+    isLectureCompleted(videoId) {
+      return this.isDone(videoId);
+    }
+
     toggleLecture(videoId) {
       const current = this.isDone(videoId);
       const todayStr = getLocalDateString();
       if (current) {
         delete this.state.completed_ids[videoId];
         if (this.state.lecture_dates) delete this.state.lecture_dates[videoId];
+        if (this.state.lecture_timestamps) delete this.state.lecture_timestamps[videoId];
       } else {
         this.state.completed_ids[videoId] = true;
         if (!this.state.lecture_dates) this.state.lecture_dates = {};
         this.state.lecture_dates[videoId] = todayStr;
+        if (!this.state.lecture_timestamps) this.state.lecture_timestamps = {};
+        this.state.lecture_timestamps[videoId] = new Date().toISOString();
         if (!this.state.activity_log) this.state.activity_log = {};
         this.state.activity_log[todayStr] = true;
       }
@@ -458,6 +532,24 @@
       this.notify({ type: 'REVISION_DATE_CHANGED', courseId, chapterName, revisionKey, date: dateStr });
     }
 
+    setLectureDate(videoId, dateStr) {
+      if (!this.state.lecture_dates) this.state.lecture_dates = {};
+      if (dateStr && dateStr.trim()) {
+        const clean = dateStr.trim();
+        this.state.lecture_dates[videoId] = clean;
+        this.state.completed_ids[videoId] = true;
+        if (!this.state.lecture_timestamps) this.state.lecture_timestamps = {};
+        this.state.lecture_timestamps[videoId] = new Date().toISOString();
+        if (!this.state.activity_log) this.state.activity_log = {};
+        this.state.activity_log[clean] = true;
+      } else {
+        delete this.state.lecture_dates[videoId];
+        if (this.state.lecture_timestamps) delete this.state.lecture_timestamps[videoId];
+      }
+      this.save();
+      this.notify({ type: 'LECTURE_DATE_CHANGED', videoId, date: dateStr });
+    }
+
     // --- Statistics & Computations ---
 
     chapterStats(courseId, chapterName) {
@@ -579,6 +671,7 @@
         totalChapters,
         completedChapters,
         totalRevisionsDone,
+        revisionPasses: totalRevisionsDone,
         latestDate,
         percent
       };
@@ -939,6 +1032,183 @@
       };
     }
 
+    setUserName(name) {
+      const clean = (typeof name === 'string') ? name.trim() : '';
+      this.state.userName = clean;
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem('gate_user_name_v1', clean);
+        }
+      } catch (e) {}
+      this.save();
+      this.notify({ type: 'USER_NAME_CHANGED', userName: clean });
+    }
+
+    getUserName() {
+      return this.state.userName || 'Nandini';
+    }
+
+    setWeeklyTarget(target) {
+      const val = (typeof target === 'number' && target > 0)
+        ? Math.round(target)
+        : (target && parseInt(target, 10) > 0 ? parseInt(target, 10) : null);
+      this.state.weeklyTarget = val;
+      this.save();
+      this.notify({ type: 'WEEKLY_TARGET_CHANGED', weeklyTarget: val });
+    }
+
+    getWeeklyTarget() {
+      return this.state.weeklyTarget || null;
+    }
+
+    addCelebratedWin(winId) {
+      if (!winId) return;
+      if (!this.state.celebrated_wins) this.state.celebrated_wins = [];
+      if (!this.state.celebrated_wins.includes(winId)) {
+        this.state.celebrated_wins.push(winId);
+        this.save();
+      }
+    }
+
+    isWinCelebrated(winId) {
+      return Array.isArray(this.state.celebrated_wins) && this.state.celebrated_wins.includes(winId);
+    }
+
+    getWeekProgress(nowDate) {
+      return getWeekProgress(this, nowDate);
+    }
+
+    getNextMilestone(nowDate) {
+      return getNextMilestone(this, nowDate);
+    }
+
+    getRecentWins(nowDate) {
+      return getRecentWins(this, nowDate);
+    }
+
+    addMock({ date, name, score, total }) {
+      if (!this.state.mocks) this.state.mocks = [];
+      const cleanDate = (date && typeof date === 'string') ? date.trim() : getLocalDateString();
+      const cleanName = (name && typeof name === 'string') ? name.trim() : '';
+      const cleanScore = (typeof score === 'number' && !isNaN(score)) ? score : (parseFloat(score) || 0);
+      const cleanTotal = (typeof total === 'number' && total > 0) ? total : (parseFloat(total) || 100);
+      const id = `mock_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
+      this.state.mocks.push({ id, date: cleanDate, name: cleanName, score: cleanScore, total: cleanTotal });
+      this.state.mocks.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      this.save();
+      this.notify({ type: 'MOCK_ADDED', mock: { id, date: cleanDate, name: cleanName, score: cleanScore, total: cleanTotal } });
+    }
+
+    deleteMock(mockId) {
+      if (!this.state.mocks || !mockId) return;
+      this.state.mocks = this.state.mocks.filter(m => m.id !== mockId);
+      this.save();
+      this.notify({ type: 'MOCK_DELETED', mockId });
+    }
+
+    setTargetMockScore(val) {
+      const clean = (typeof val === 'number' && val > 0 && val <= 100)
+        ? Math.round(val)
+        : (parseInt(val, 10) || 70);
+      this.state.targetMockScore = clean;
+      this.save();
+      this.notify({ type: 'TARGET_MOCK_SCORE_CHANGED', targetMockScore: clean });
+    }
+
+    getMocks() {
+      return [...(this.state.mocks || [])];
+    }
+
+    getTargetMockScore() {
+      return this.state.targetMockScore || 70;
+    }
+
+    getReadiness() {
+      return getReadiness(this);
+    }
+
+    getWeakestArea() {
+      return getWeakestArea(this);
+    }
+
+    getMockTrend() {
+      return getMockTrend(this);
+    }
+
+    getReasonOfDay(reasons, nowDate) {
+      return getReasonOfDay(reasons, nowDate);
+    }
+
+    getNowDate() {
+      return getNowDate();
+    }
+
+    getNow() {
+      return getNowDate();
+    }
+
+    getWins() {
+      return this.state.wins || {};
+    }
+
+    unlockWin(id, dateStr) {
+      if (!this.state.wins) this.state.wins = {};
+      if (!this.state.wins[id]) {
+        this.state.wins[id] = {
+          unlockedAt: dateStr || new Date().toISOString(),
+          seen: false
+        };
+        this.save();
+        this.notify({ type: 'WIN_UNLOCKED', id });
+        return true;
+      }
+      return false;
+    }
+
+    markWinSeen(id) {
+      if (this.state.wins && this.state.wins[id] && !this.state.wins[id].seen) {
+        this.state.wins[id].seen = true;
+        this.save();
+        this.notify({ type: 'WIN_SEEN', id });
+      }
+    }
+
+    markAllWinsSeen() {
+      if (!this.state.wins) return;
+      let changed = false;
+      Object.keys(this.state.wins).forEach(id => {
+        if (!this.state.wins[id].seen) {
+          this.state.wins[id].seen = true;
+          changed = true;
+        }
+      });
+      if (changed) {
+        this.save();
+        this.notify({ type: 'ALL_WINS_SEEN' });
+      }
+    }
+
+    getSelectedTitle() {
+      return this.state.selectedTitle || 'Novice Aspirant';
+    }
+
+    setSelectedTitle(title) {
+      if (!title || typeof title !== 'string') return;
+      this.state.selectedTitle = title.trim();
+      this.save();
+      this.notify({ type: 'TITLE_CHANGED', title: this.state.selectedTitle });
+    }
+
+    isWinsSoundEnabled() {
+      return !!this.state.winsSoundEnabled;
+    }
+
+    setWinsSoundEnabled(flag) {
+      this.state.winsSoundEnabled = !!flag;
+      this.save();
+      this.notify({ type: 'WINS_SOUND_TOGGLED', enabled: this.state.winsSoundEnabled });
+    }
+
     setCalendarYear(year) {
       this.calendarYear = Math.max(2026, Math.min(2028, parseInt(year, 10) || 2026));
       this.notify({ type: 'CALENDAR_YEAR_CHANGED', year: this.calendarYear });
@@ -953,6 +1223,15 @@
         lecture_dates: { ...(this.state.lecture_dates || {}) },
         activity_log: { ...(this.state.activity_log || {}) },
         prep_start_date: this.state.prep_start_date || '2026-11-01',
+        userName: this.state.userName || '',
+        weeklyTarget: this.state.weeklyTarget || null,
+        celebrated_wins: [...(this.state.celebrated_wins || [])],
+        wins: JSON.parse(JSON.stringify(this.state.wins || {})),
+        selectedTitle: this.state.selectedTitle || 'Novice Aspirant',
+        winsSoundEnabled: !!this.state.winsSoundEnabled,
+        lecture_timestamps: { ...(this.state.lecture_timestamps || {}) },
+        mocks: JSON.parse(JSON.stringify(this.state.mocks || [])),
+        targetMockScore: this.state.targetMockScore || 70,
         last_updated: new Date().toISOString()
       };
     }
@@ -1006,11 +1285,639 @@
     }
   }
 
+  // --- Pure Helper Functions for Weekly Target, Milestones & Wins ---
+
+  const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function formatShortDate(dateStr) {
+    if (!dateStr) return '';
+    const parts = dateStr.split('-');
+    if (parts.length < 3) return dateStr;
+    const monthIdx = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    return `${day} ${SHORT_MONTHS[monthIdx] || ''}`.trim();
+  }
+
+  function getEffectiveStudyDateObj(dateInput) {
+    let d = dateInput ? new Date(dateInput) : getNowDate();
+    if (isNaN(d.getTime())) d = getNowDate();
+    if (d.getHours() < 6) {
+      d.setDate(d.getDate() - 1);
+    }
+    return d;
+  }
+
+  function getWeekProgress(store, nowDateInput) {
+    const effective = getEffectiveStudyDateObj(nowDateInput);
+    const dayOfWeek = (effective.getDay() + 6) % 7; // 0=Mon ... 6=Sun
+    const daysElapsed = dayOfWeek + 1; // 1 to 7
+    const daysRemaining = 7 - dayOfWeek; // 7 (on Mon) down to 1 (on Sun)
+
+    // Monday of this study week
+    const mon = new Date(effective);
+    mon.setDate(effective.getDate() - dayOfWeek);
+    const monStr = getLocalDateString(mon);
+
+    // Sunday of this study week
+    const sun = new Date(effective);
+    sun.setDate(effective.getDate() + (6 - dayOfWeek));
+    const sunStr = getLocalDateString(sun);
+
+    // Count lectures completed between Monday and Sunday
+    const lectureDates = (store.state && store.state.lecture_dates) || {};
+    let completedThisWeek = 0;
+    for (const vid in lectureDates) {
+      const dStr = lectureDates[vid];
+      if (dStr && dStr >= monStr && dStr <= sunStr) {
+        completedThisWeek++;
+      }
+    }
+
+    // Default target = ceil(remainingLectures / weeksLeft)
+    const overall = store.overallStats();
+    const remainingLectures = Math.max(0, overall.totalLectures - overall.completedLectures);
+    const daysLeftToExam = store.getDaysRemainingToExam ? store.getDaysRemainingToExam() : 436;
+    const weeksLeft = Math.max(1, Math.ceil(daysLeftToExam / 7));
+    const defaultTarget = Math.max(1, Math.ceil(remainingLectures / weeksLeft));
+
+    // Custom user target override
+    const userTarget = (store.state && typeof store.state.weeklyTarget === 'number' && store.state.weeklyTarget > 0)
+      ? store.state.weeklyTarget
+      : (store.state && store.state.weeklyTarget && parseInt(store.state.weeklyTarget, 10) > 0
+          ? parseInt(store.state.weeklyTarget, 10)
+          : null);
+
+    const target = userTarget !== null ? userTarget : defaultTarget;
+    const isCustomTarget = userTarget !== null;
+
+    const remainingThisWeek = Math.max(0, target - completedThisWeek);
+    const percent = target > 0 ? Math.min(100, Math.round((completedThisWeek / target) * 100)) : 100;
+    const isTargetReached = completedThisWeek >= target;
+    const surplus = Math.max(0, completedThisWeek - target);
+
+    const pacePerDay = daysRemaining > 0 ? +(remainingThisWeek / daysRemaining).toFixed(1) : 0;
+
+    let status = 'on_track';
+    let statusLabel = 'On track';
+    if (isTargetReached) {
+      status = 'target_reached';
+      statusLabel = surplus > 0 ? `Target reached (+${surplus})` : 'Target reached';
+    } else {
+      const expectedSoFar = (target / 7) * daysElapsed;
+      if (completedThisWeek > Math.ceil(expectedSoFar)) {
+        status = 'ahead';
+        statusLabel = 'Ahead';
+      } else if (completedThisWeek >= Math.floor(expectedSoFar)) {
+        status = 'on_track';
+        statusLabel = 'On track';
+      } else {
+        status = 'behind';
+        statusLabel = 'Behind';
+      }
+    }
+
+    const mathTooltip = isCustomTarget
+      ? `User target: ${target} lectures/week (${daysRemaining} days left in cycle: ${monStr} to ${sunStr}). Completed: ${completedThisWeek}. Default pace would be ${defaultTarget}/wk.`
+      : `Default pace target: ceil(${remainingLectures} remaining lectures / ${weeksLeft} weeks left to 02 Feb 2028) = ${defaultTarget} lectures/week. Week runs ${monStr} to ${sunStr} (6 AM day rollover).`;
+
+    return {
+      monStr,
+      sunStr,
+      dayOfWeek,
+      daysElapsed,
+      daysRemaining,
+      completedThisWeek,
+      target,
+      defaultTarget,
+      isCustomTarget,
+      remainingThisWeek,
+      percent,
+      isTargetReached,
+      surplus,
+      pacePerDay,
+      status,
+      statusLabel,
+      mathTooltip
+    };
+  }
+
+  function getNextMilestone(store, nowDateInput) {
+    const effective = getEffectiveStudyDateObj(nowDateInput);
+    const overall = store.overallStats();
+    const consistency = store.getOverallConsistencyStats();
+    const candidates = [];
+
+    // 1. Next 10% syllabus milestone
+    if (overall.percent < 100) {
+      const nextPct = Math.min(100, (Math.floor(overall.percent / 10) + 1) * 10);
+      const targetLec = Math.ceil((nextPct / 100) * overall.totalLectures);
+      const remLec = Math.max(0, targetLec - overall.completedLectures);
+      if (remLec > 0) {
+        candidates.push({
+          id: `syllabus_${nextPct}`,
+          type: 'syllabus',
+          title: `Next milestone: ${nextPct}% syllabus`,
+          label: `${nextPct}% Syllabus`,
+          current: overall.completedLectures,
+          target: targetLec,
+          remaining: remLec,
+          unit: 'lectures',
+          ratio: overall.completedLectures / targetLec,
+          icon: 'target'
+        });
+      }
+    }
+
+    // 2. Next subject to reach 100%
+    let bestSub = null;
+    let highestRatio = -1;
+    for (const c of store.courses) {
+      const cStats = store.courseStats(c.id);
+      if (cStats.percent < 100 && cStats.completedLectures > 0) {
+        const ratio = cStats.completedLectures / cStats.totalLectures;
+        if (ratio > highestRatio) {
+          highestRatio = ratio;
+          bestSub = { c, cStats, ratio };
+        }
+      }
+    }
+    if (bestSub) {
+      const rem = bestSub.cStats.totalLectures - bestSub.cStats.completedLectures;
+      candidates.push({
+        id: `subject_${bestSub.c.id}`,
+        type: 'subject',
+        title: `Complete ${bestSub.c.name}`,
+        label: `${bestSub.c.name} 100%`,
+        current: bestSub.cStats.completedLectures,
+        target: bestSub.cStats.totalLectures,
+        remaining: rem,
+        unit: 'lectures',
+        ratio: bestSub.ratio,
+        icon: 'book'
+      });
+    }
+
+    // 3. Next streak tier (7, 14, 30, 60, 100 days)
+    const currentStreak = consistency.currentStreak || 0;
+    const streakTiers = [7, 14, 30, 60, 100];
+    const nextStreakTier = streakTiers.find(t => t > currentStreak);
+    if (nextStreakTier) {
+      const remDays = nextStreakTier - currentStreak;
+      candidates.push({
+        id: `streak_${nextStreakTier}`,
+        type: 'streak',
+        title: `${nextStreakTier}-day study streak`,
+        label: `${nextStreakTier}d streak tier`,
+        current: currentStreak,
+        target: nextStreakTier,
+        remaining: remDays,
+        unit: 'days',
+        ratio: currentStreak / nextStreakTier,
+        icon: 'flame'
+      });
+    }
+
+    // 4. Next revision pass tier (25%, 50%, 100%)
+    const revStats = store.getRevisionGridStats();
+    const passOrder = ['r1', 'r2', 'r3', 'r4', 'pyq1', 'pyq2'];
+    const passLabels = { r1: 'Rev 1', r2: 'Rev 2', r3: 'Rev 3', r4: 'Rev 4', pyq1: 'PYQ 1', pyq2: 'PYQ 2' };
+    for (const pKey of passOrder) {
+      const pSt = revStats[pKey];
+      if (pSt && pSt.percent < 100) {
+        const pTiers = [25, 50, 100];
+        const nextRevTier = pTiers.find(t => t > pSt.percent) || 100;
+        const targetCh = Math.ceil((nextRevTier / 100) * revStats.totalChapters);
+        const remCh = Math.max(0, targetCh - pSt.count);
+        if (remCh > 0) {
+          candidates.push({
+            id: `rev_${pKey}_${nextRevTier}`,
+            type: 'revision',
+            title: `${passLabels[pKey]} at ${nextRevTier}%`,
+            label: `${passLabels[pKey]} ${nextRevTier}%`,
+            current: pSt.count,
+            target: targetCh,
+            remaining: remCh,
+            unit: 'chapters',
+            ratio: pSt.count / targetCh,
+            icon: 'rotate'
+          });
+          break; // check only earliest incomplete pass
+        }
+      }
+    }
+
+    if (candidates.length === 0) return null;
+
+    // Pick closest to completion
+    candidates.sort((a, b) => b.ratio - a.ratio);
+    const chosen = candidates[0];
+
+    let etaDate = null;
+    let etaText = '';
+    const totalActive = consistency.totalActive || 0;
+    const completedLectures = overall.completedLectures || 0;
+
+    if (chosen.unit === 'days') {
+      const d = new Date(effective);
+      d.setDate(d.getDate() + chosen.remaining);
+      etaDate = d;
+      etaText = `Projected: ${formatShortDate(getLocalDateString(d))} (maintaining daily study)`;
+    } else if (totalActive >= 3 && completedLectures > 0) {
+      const avgPerActiveDay = completedLectures / totalActive;
+      const daysNeeded = Math.max(1, Math.ceil(chosen.remaining / avgPerActiveDay));
+      const d = new Date(effective);
+      d.setDate(d.getDate() + daysNeeded);
+      etaDate = d;
+      etaText = `Projected: ${formatShortDate(getLocalDateString(d))} (based on ${avgPerActiveDay.toFixed(1)} lec/active day)`;
+    } else {
+      etaText = 'Projected date: More study history needed';
+    }
+
+    return {
+      ...chosen,
+      percent: Math.min(100, Math.round(chosen.ratio * 100)),
+      etaDate,
+      etaText
+    };
+  }
+
+  function getRecentWins(store, nowDateInput) {
+    const effective = getEffectiveStudyDateObj(nowDateInput);
+    const cutoffDate = new Date(effective);
+    cutoffDate.setDate(cutoffDate.getDate() - 14);
+    const cutoffStr = getLocalDateString(cutoffDate);
+
+    const wins = [];
+
+    // 1. Subject 100% completed in last 14 days
+    for (const c of store.courses) {
+      const cStats = store.courseStats(c.id);
+      if (cStats.percent === 100 && cStats.latestDate && cStats.latestDate >= cutoffStr) {
+        wins.push({
+          id: `win_sub_100_${c.id}`,
+          title: `${c.name} complete`,
+          date: cStats.latestDate,
+          icon: 'checkCircle'
+        });
+      }
+    }
+
+    // 2. Best streak tier (if >= 6)
+    const consistency = store.getOverallConsistencyStats();
+    if (consistency.longestStreak >= 6) {
+      wins.push({
+        id: `win_best_streak_${consistency.longestStreak}`,
+        title: `Best streak: ${consistency.longestStreak} days`,
+        date: getLocalDateString(effective),
+        icon: 'flame'
+      });
+    }
+
+    // 3. Active days milestones
+    if (consistency.totalActive >= 60) {
+      wins.push({
+        id: 'win_active_60d',
+        title: `${consistency.totalActive} active study days`,
+        date: getLocalDateString(effective),
+        icon: 'trophy'
+      });
+    } else if (consistency.totalActive >= 30) {
+      wins.push({
+        id: 'win_active_30d',
+        title: `${consistency.totalActive} active days`,
+        date: getLocalDateString(effective),
+        icon: 'trophy'
+      });
+    }
+
+    // 4. First 10 lectures milestone
+    const overall = store.overallStats();
+    if (overall.completedLectures >= 10 && wins.length < 3) {
+      wins.push({
+        id: 'win_first_10_lec',
+        title: 'First 10 lectures complete',
+        date: getLocalDateString(effective),
+        icon: 'star'
+      });
+    }
+
+    return wins.slice(0, 3);
+  }
+
+  // --- Pure Helper Functions for Goal Compass & Readiness ---
+
+  const READINESS_WEIGHTS = {
+    lectures: 30,
+    revision: 30,
+    pyqs: 20,
+    mocks: 20
+  };
+
+  function getReadiness(store) {
+    const overall = store.overallStats();
+    const revStats = store.getRevisionGridStats();
+    const mocks = (store.state && Array.isArray(store.state.mocks)) ? store.state.mocks : [];
+    const targetMockScore = (store.state && store.state.targetMockScore) || 70;
+
+    // 1. Lectures %
+    const lecturesPct = overall.totalLectures > 0
+      ? Math.round((overall.completedLectures / overall.totalLectures) * 100)
+      : 0;
+
+    // 2. Revision % across Rev 1-4
+    const revAvg = Math.round((revStats.r1.percent + revStats.r2.percent + revStats.r3.percent + revStats.r4.percent) / 4);
+
+    // 3. PYQs % across PYQ 1-2
+    const pyqAvg = Math.round((revStats.pyq1.percent + revStats.pyq2.percent) / 2);
+
+    // 4. Mocks %
+    const hasMocks = mocks.length > 0;
+    let latestMock = null;
+    let mockScorePct = 0;
+    let mockComponentPct = 0;
+
+    if (hasMocks) {
+      latestMock = mocks[mocks.length - 1];
+      mockScorePct = latestMock.total > 0 ? Math.round((latestMock.score / latestMock.total) * 100) : 0;
+      mockComponentPct = targetMockScore > 0
+        ? Math.min(100, Math.round((mockScorePct / targetMockScore) * 100))
+        : mockScorePct;
+    }
+
+    let readinessScore = 0;
+    let formulaTooltip = '';
+
+    if (hasMocks) {
+      readinessScore = Math.round(
+        (lecturesPct * (READINESS_WEIGHTS.lectures / 100)) +
+        (revAvg * (READINESS_WEIGHTS.revision / 100)) +
+        (pyqAvg * (READINESS_WEIGHTS.pyqs / 100)) +
+        (mockComponentPct * (READINESS_WEIGHTS.mocks / 100))
+      );
+      formulaTooltip = `Readiness formula: 30% Lectures (${lecturesPct}%) + 30% Revisions (${revAvg}%) + 20% PYQs (${pyqAvg}%) + 20% Mocks (${mockComponentPct}% of ${targetMockScore}% target). Estimate only; does not predict GATE rank.`;
+    } else {
+      // Re-normalised weights without mocks:
+      // Lectures: 30/80 = 37.5%, Revision: 30/80 = 37.5%, PYQs: 20/80 = 25%
+      readinessScore = Math.round(
+        (lecturesPct * (30 / 80)) +
+        (revAvg * (30 / 80)) +
+        (pyqAvg * (20 / 80))
+      );
+      formulaTooltip = `Readiness formula (no mocks logged): 37.5% Lectures (${lecturesPct}%) + 37.5% Revisions (${revAvg}%) + 25% PYQs (${pyqAvg}%). Estimate only; does not predict GATE rank.`;
+    }
+
+    readinessScore = Math.max(0, Math.min(100, readinessScore));
+
+    return {
+      score: readinessScore,
+      hasMocks,
+      targetMockScore,
+      formulaTooltip,
+      components: {
+        lectures: {
+          label: 'Lectures',
+          percent: lecturesPct,
+          valueStr: `${overall.completedLectures}/${overall.totalLectures}`,
+          weight: hasMocks ? 30 : 37.5
+        },
+        revision: {
+          label: 'Revision',
+          percent: revAvg,
+          valueStr: `${revAvg}% (Rev 1–4)`,
+          weight: hasMocks ? 30 : 37.5
+        },
+        pyqs: {
+          label: 'PYQs',
+          percent: pyqAvg,
+          valueStr: `${pyqAvg}% (PYQ 1–2)`,
+          weight: hasMocks ? 20 : 25
+        },
+        mocks: hasMocks ? {
+          label: 'Mocks',
+          percent: mockComponentPct,
+          scorePct: mockScorePct,
+          valueStr: `${mockScorePct}% (target ${targetMockScore}%)`,
+          weight: 20,
+          latestMock
+        } : null
+      }
+    };
+  }
+
+  function getWeakestArea(store) {
+    const readiness = getReadiness(store);
+    const c = readiness.components;
+
+    const candidates = [
+      { key: 'lectures', label: 'Lectures', percent: c.lectures.percent },
+      { key: 'revision', label: 'Revisions', percent: c.revision.percent },
+      { key: 'pyqs', label: 'PYQs', percent: c.pyqs.percent }
+    ];
+    if (c.mocks) {
+      candidates.push({ key: 'mocks', label: 'Mocks', percent: c.mocks.percent });
+    }
+
+    const pcts = candidates.map(x => x.percent);
+    const minPct = Math.min(...pcts);
+    const maxPct = Math.max(...pcts);
+
+    if (minPct > 0 && maxPct - minPct <= 5) {
+      return {
+        isBalanced: true,
+        text: 'Balanced. Keep all four moving.',
+        jumpTarget: null
+      };
+    }
+
+    candidates.sort((a, b) => a.percent - b.percent);
+    const weakest = candidates[0];
+
+    let focusText = '';
+    let jumpTarget = null;
+
+    if (weakest.key === 'pyqs') {
+      let targetCourse = store.courses[0];
+      let targetChapterName = 'Logic';
+      for (const course of store.courses) {
+        for (const ch of course.chapters) {
+          if (ch.isSyllabus) continue;
+          const pKey = `${course.id}:::${ch.name}`;
+          const pData = (store.state.chapter_progress && store.state.chapter_progress[pKey]) || {};
+          if (!pData.pyq1) {
+            targetCourse = course;
+            targetChapterName = ch.name;
+            break;
+          }
+        }
+        if (targetCourse) break;
+      }
+      focusText = `Weakest area: PYQs at ${weakest.percent}%. Start PYQ 1 with ${targetCourse ? targetCourse.name : 'Discrete Maths'}.`;
+      jumpTarget = {
+        courseId: targetCourse ? targetCourse.id : '5',
+        chapterName: targetChapterName
+      };
+    } else if (weakest.key === 'revision') {
+      let targetCourse = store.courses[0];
+      let targetChapterName = 'Logic';
+      for (const course of store.courses) {
+        for (const ch of course.chapters) {
+          if (ch.isSyllabus) continue;
+          const pKey = `${course.id}:::${ch.name}`;
+          const pData = (store.state.chapter_progress && store.state.chapter_progress[pKey]) || {};
+          if (!pData.r1) {
+            targetCourse = course;
+            targetChapterName = ch.name;
+            break;
+          }
+        }
+        if (targetCourse) break;
+      }
+      focusText = `Weakest area: Revisions at ${weakest.percent}%. Start Rev 1 with ${targetCourse ? targetCourse.name : 'Discrete Maths'}.`;
+      jumpTarget = {
+        courseId: targetCourse ? targetCourse.id : '5',
+        chapterName: targetChapterName
+      };
+    } else if (weakest.key === 'lectures') {
+      let targetCourse = store.courses[0];
+      for (const course of store.courses) {
+        const st = store.courseStats(course.id);
+        if (st.percent < 100) {
+          targetCourse = course;
+          break;
+        }
+      }
+      focusText = `Weakest area: Lectures at ${weakest.percent}%. Resume next pending lecture in ${targetCourse ? targetCourse.name : 'course'}.`;
+      jumpTarget = {
+        courseId: targetCourse ? targetCourse.id : '5'
+      };
+    } else if (weakest.key === 'mocks') {
+      focusText = `Weakest area: Mocks at ${weakest.percent}% of target. Log your next full mock test to raise readiness.`;
+      jumpTarget = { action: 'open-mock-modal' };
+    }
+
+    return {
+      isBalanced: false,
+      key: weakest.key,
+      percent: weakest.percent,
+      text: focusText,
+      jumpTarget
+    };
+  }
+
+  function getMockTrend(store) {
+    const mocks = (store.state && Array.isArray(store.state.mocks)) ? [...store.state.mocks] : [];
+    mocks.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const targetScore = (store.state && store.state.targetMockScore) || 70;
+
+    if (mocks.length === 0) {
+      return {
+        hasMocks: false,
+        count: 0,
+        targetScore,
+        latestScorePct: 0,
+        diffFromPrevious: null,
+        sparklineSvg: '',
+        mocksList: []
+      };
+    }
+
+    const last8 = mocks.slice(-8);
+    const latest = last8[last8.length - 1];
+    const latestPct = latest.total > 0 ? Math.round((latest.score / latest.total) * 100) : 0;
+
+    let diffFromPrevious = null;
+    if (last8.length >= 2) {
+      const prev = last8[last8.length - 2];
+      const prevPct = prev.total > 0 ? Math.round((prev.score / prev.total) * 100) : 0;
+      diffFromPrevious = latestPct - prevPct;
+    }
+
+    const w = 120;
+    const h = 32;
+    const pad = 4;
+    const innerW = w - pad * 2;
+    const innerH = h - pad * 2;
+
+    const points = last8.map((m, idx) => {
+      const pct = m.total > 0 ? (m.score / m.total) * 100 : 0;
+      const x = last8.length === 1 ? pad + innerW / 2 : pad + (idx / (last8.length - 1)) * innerW;
+      const y = (h - pad) - (Math.min(100, Math.max(0, pct)) / 100) * innerH;
+      return { x: +x.toFixed(1), y: +y.toFixed(1), pct: Math.round(pct), date: m.date, name: m.name };
+    });
+
+    const polylinePoints = points.map(p => `${p.x},${p.y}`).join(' ');
+    const targetY = +((h - pad) - (Math.min(100, Math.max(0, targetScore)) / 100) * innerH).toFixed(1);
+
+    const sparklineSvg = `
+      <svg class="mock-sparkline-svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">
+        <line x1="${pad}" y1="${targetY}" x2="${w - pad}" y2="${targetY}" stroke="var(--text-muted)" stroke-dasharray="2,2" stroke-width="1" opacity="0.5"></line>
+        ${points.length > 1 ? `<polyline points="${polylinePoints}" fill="none" stroke="var(--home-pri)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>` : ''}
+        ${points.map((p, i) => `
+          <circle cx="${p.x}" cy="${p.y}" r="${i === points.length - 1 ? 3 : 2}" fill="${i === points.length - 1 ? 'var(--home-pri)' : 'var(--surface)'}" stroke="var(--home-pri)" stroke-width="1.5">
+            <title>${escapeHtml(p.name ? `${p.name}: ` : '')}${p.pct}% on ${p.date}</title>
+          </circle>
+        `).join('')}
+      </svg>
+    `;
+
+    return {
+      hasMocks: true,
+      count: mocks.length,
+      targetScore,
+      latestScorePct: latestPct,
+      diffFromPrevious,
+      sparklineSvg,
+      mocksList: mocks
+    };
+  }
+
+  function getReasonOfDay(reasons, nowDateInput) {
+    let allReasons = (typeof window !== 'undefined' && Array.isArray(window.GATE_REASONS) && window.GATE_REASONS.length)
+      ? window.GATE_REASONS
+      : (Array.isArray(reasons) && reasons.length ? reasons : ['Proof to myself that consistency works']);
+
+    const effective = getEffectiveStudyDateObj(nowDateInput);
+    const today = getLocalDateString(effective);
+    const examDate = new Date(EXAM_DATE + 'T00:00:00');
+    const todayDate = new Date(today + 'T00:00:00');
+    const daysRemaining = Math.max(0, Math.round((examDate - todayDate) / (1000 * 60 * 60 * 24)));
+
+    // Index from 0 (436 days left) to 435 (1 day left)
+    let dayIndex = 436 - daysRemaining;
+    if (dayIndex < 0) dayIndex = 0;
+    dayIndex = dayIndex % allReasons.length;
+
+    return {
+      reason: allReasons[dayIndex],
+      index: dayIndex,
+      total: allReasons.length
+    };
+  }
+
   Store.EXAM_DATE = EXAM_DATE;
 
   return {
     Store,
     getLocalDateString,
+    getNowDate,
+    getWeekProgress,
+    getNextMilestone,
+    getRecentWins,
+    getReadiness,
+    getWeakestArea,
+    getMockTrend,
+    getReasonOfDay,
+    READINESS_WEIGHTS,
+    formatShortDate,
     addDays,
     extractLectureNumber,
     getCleanSubjectName,

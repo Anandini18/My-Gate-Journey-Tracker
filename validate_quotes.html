@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GATE CSE Quotes Validator (436 Quotes)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; background: #fafafa; color: #18181b; }
+    .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
+    .status-pass { color: #16a34a; font-weight: bold; }
+    .status-fail { color: #dc2626; font-weight: bold; }
+    pre { background: #f4f4f5; padding: 12px; border-radius: 8px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>GATE CSE 436 Quotes Validation</h1>
+    <div id="results">Running checks...</div>
+  </div>
+  <script src="js/quotes.js"></script>
+  <script>
+    const quotes = window.GATE_QUOTES || [];
+    const resultsDiv = document.getElementById('results');
+    let html = '<ul>';
+    let passed = true;
+
+    if (quotes.length === 436) {
+      html += '<li class="status-pass">PASS: Exactly 436 quotes present.</li>';
+    } else {
+      passed = false;
+      html += `<li class="status-fail">FAIL: Found ${quotes.length} quotes (expected 436).</li>`;
+    }
+
+    const seen = new Set();
+    let duplicates = 0;
+    let over140 = 0;
+    let emptyCount = 0;
+    let maxLen = 0;
+
+    quotes.forEach((q, i) => {
+      if (!q.text || !q.text.trim()) emptyCount++;
+      const t = q.text.trim();
+      if (t.length > 140) over140++;
+      if (t.length > maxLen) maxLen = t.length;
+      const lower = t.toLowerCase();
+      if (seen.has(lower)) duplicates++;
+      seen.add(lower);
+    });
+
+    if (emptyCount === 0) html += '<li class="status-pass">PASS: No empty quotes.</li>';
+    else { passed = false; html += `<li class="status-fail">FAIL: ${emptyCount} empty quotes.</li>`; }
+
+    if (over140 === 0) html += `<li class="status-pass">PASS: All quotes &le; 140 chars (longest: ${maxLen} chars).</li>`;
+    else { passed = false; html += `<li class="status-fail">FAIL: ${over140} quotes exceed 140 chars.</li>`; }
+
+    if (duplicates === 0) html += '<li class="status-pass">PASS: 0 duplicates found across all 436 quotes.</li>';
+    else { passed = false; html += `<li class="status-fail">FAIL: ${duplicates} duplicate quotes found.</li>`; }
+
+    html += '</ul>';
+    html += `<h3>Sample Quotes:</h3>`;
+    html += `<strong>Day 0 (Today, 436 days to go):</strong><pre>${JSON.stringify(quotes[0], null, 2)}</pre>`;
+    html += `<strong>Day 435 (Exam Day):</strong><pre>${JSON.stringify(quotes[435], null, 2)}</pre>`;
+    resultsDiv.innerHTML = html;
+  </script>
+</body>
+</html>

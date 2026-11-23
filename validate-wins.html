@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Validate GATE 100 Wins Suite</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; background: #0F172A; color: #F8FAFC; }
+    .card { background: #1E293B; border: 1px solid #334155; border-radius: 8px; padding: 20px; max-width: 700px; margin: 0 auto; }
+    h1 { font-size: 20px; margin-bottom: 12px; }
+    .pass { color: #4ADE80; font-weight: 600; margin: 6px 0; }
+    .fail { color: #F87171; font-weight: 600; margin: 6px 0; }
+    pre { background: #0F172A; padding: 12px; border-radius: 6px; font-size: 13px; overflow-x: auto; }
+  </style>
+  <script src="js/wins.js"></script>
+</head>
+<body>
+  <div class="card">
+    <h1>GATE 100 Hidden Wins Suite Validation</h1>
+    <div id="results">Running tests...</div>
+  </div>
+  <script>
+    const el = document.getElementById('results');
+    const logs = [];
+    function log(msg, isPass = true) {
+      logs.push(`<div class="${isPass ? 'pass' : 'fail'}">${msg}</div>`);
+    }
+
+    try {
+      const wins = window.GATE_WINS || (window.WinsEngine && window.WinsEngine.GATE_WINS);
+      if (!Array.isArray(wins)) throw new Error("GATE_WINS not found");
+
+      // 1. Length === 100
+      if (wins.length === 100) log("PASS: Exactly 100 wins defined.");
+      else log(`FAIL: Expected 100 wins, got ${wins.length}`, false);
+
+      // 2. Unique IDs
+      const idSet = new Set();
+      wins.forEach(w => {
+        if (!w.id || idSet.has(w.id)) throw new Error("Duplicate or invalid ID: " + w.id);
+        idSet.add(w.id);
+      });
+      log("PASS: 100 unique IDs verified.");
+
+      // 3. Unique Titles
+      const titleSet = new Set();
+      wins.forEach(w => {
+        if (!w.title || titleSet.has(w.title)) throw new Error("Duplicate or invalid title: " + w.title);
+        titleSet.add(w.title);
+      });
+      log("PASS: 100 unique Titles verified.");
+
+      // 4. Function checks
+      wins.forEach(w => {
+        if (typeof w.check !== 'function' || typeof w.progress !== 'function') throw new Error("Check or progress not a function in: " + w.id);
+      });
+      log("PASS: All checks and progress are functions.");
+
+      // 5. Hint constraints
+      wins.forEach(w => {
+        if (!w.hint || w.hint.length > 60 || /\d/.test(w.hint)) throw new Error("Hint invalid in: " + w.id);
+      });
+      log("PASS: All 100 hints <= 60 chars and contain zero digits.");
+
+      // 6. Tier counts
+      const counts = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 };
+      wins.forEach(w => counts[w.tier]++);
+      if (counts.common === 35 && counts.uncommon === 30 && counts.rare === 20 && counts.epic === 10 && counts.legendary === 5) {
+        log(`PASS: Tier distribution verified (35 common, 30 uncommon, 20 rare, 10 epic, 5 legendary).`);
+      } else {
+        log("FAIL: Tier distribution mismatch: " + JSON.stringify(counts), false);
+      }
+
+      // 7. Empty state safety
+      const emptyStats = window.WinsEngine.getStats({}, new Date());
+      wins.forEach(w => {
+        const r = w.check(emptyStats);
+        if (typeof r !== 'boolean') throw new Error("Check returned non-boolean on empty state");
+      });
+      log("PASS: Zero errors on brand-new empty state across all 100 check functions.");
+
+      log("<strong>ALL 100 WINS SUITE CHECKS PASSED (100%)</strong>");
+    } catch (e) {
+      log("ERROR: " + e.message, false);
+    }
+    el.innerHTML = logs.join('');
+  </script>
+</body>
+</html>

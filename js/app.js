@@ -29,6 +29,17 @@
     if (paramTheme && (paramTheme === 'dark' || paramTheme === 'light')) {
       store.theme = paramTheme;
     }
+    const paramCollapsed = urlParams.get('collapsed');
+    if (paramCollapsed === '1') {
+      document.body.classList.add('sidebar-collapsed');
+    }
+    const paramExpandAll = urlParams.get('expand_all');
+    if (paramExpandAll === '1' && paramCourse) {
+      const c = store.courses.find(x => x.id === paramCourse);
+      if (c && c.chapters) {
+        c.chapters.forEach(ch => store.expandedChapters.add(`${c.id}:::${ch.originalName || ch.name}`));
+      }
+    }
   }
 
   // DOM Container references
@@ -41,6 +52,15 @@
 
   // Apply initial theme
   document.documentElement.setAttribute('data-theme', store.theme);
+
+  // Restore sidebar collapsed preference
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      if (window.localStorage.getItem('gate_sidebar_collapsed_v1') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+      }
+    }
+  } catch (e) {}
 
   // Initial Full Render
   function renderAll() {
@@ -66,18 +86,128 @@
     }
   }
 
-  // Show Toast
-  function showToast(message, duration = 2500) {
+  // Show Toast with Subject & Tier Theming Support
+  function showToast(message, duration = 2500, opts = {}) {
     if (!toastContainer) return;
     const toast = document.createElement('div');
     toast.className = 'toast';
-    toast.textContent = message;
+
+    // Support subject theming (User rule: notifications and alerts must be as per subject theme)
+    const subjectId = (opts && opts.subjectId) || (store && store.activeCourseId !== 'home' ? store.activeCourseId : null);
+    if (subjectId) {
+      toast.setAttribute('data-subject', subjectId);
+    }
+
+    // Support tier theming for win celebration toasts
+    if (opts && opts.tier) {
+      toast.classList.add(`toast-tier-${opts.tier}`);
+    }
+    if (opts && opts.type) {
+      toast.classList.add(`toast-${opts.type}`);
+    }
+
+    if (opts && opts.html) {
+      toast.innerHTML = opts.html;
+    } else {
+      toast.textContent = message;
+    }
+
     toastContainer.appendChild(toast);
 
     setTimeout(() => {
       toast.classList.add('fade-out');
       setTimeout(() => toast.remove(), 160);
     }, duration);
+  }
+
+  // Play achievement sound chime via Web Audio API
+  function playWinChime() {
+    if (!store || !store.isWinsSoundEnabled || !store.isWinsSoundEnabled()) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.08);
+        osc.stop(ctx.currentTime + idx * 0.08 + 0.35);
+      });
+    } catch (e) {
+      // AudioContext may require user gesture on first load, fail silently
+    }
+  }
+
+  // Check and celebrate secret wins (100 Wins System)
+  function checkAndCelebrateWins(isInitialLoad = false) {
+    if (typeof window === 'undefined' || !window.GATE_WINS_ENGINE || !window.GATE_WINS) return;
+    const now = store.getNow ? store.getNow() : new Date();
+    const evaluation = window.GATE_WINS_ENGINE.evaluateWins(store, now);
+    const newlyUnlocked = evaluation ? evaluation.newlyUnlocked : [];
+
+    if (!newlyUnlocked || newlyUnlocked.length === 0) return;
+
+    const nowIso = new Date().toISOString();
+
+    // If initial load backfill and more than 1 win unlocked: record silently with a single summary toast
+    if (isInitialLoad && newlyUnlocked.length > 1) {
+      newlyUnlocked.forEach(w => {
+        store.unlockWin(w.id, nowIso);
+      });
+      showToast(`🏆 ${newlyUnlocked.length} secret wins unlocked from your progress so far!`, 4000);
+      return;
+    }
+
+    // Normal unlock celebration flow
+    newlyUnlocked.forEach(w => {
+      store.unlockWin(w.id, nowIso);
+    });
+
+    playWinChime();
+
+    if (newlyUnlocked.length <= 2) {
+      newlyUnlocked.forEach((w, idx) => {
+        setTimeout(() => {
+          const bonus = window.GATE_WINS_ENGINE.getCelebrationLine(w.id);
+          showToast(`🎉 Win Unlocked: ${w.title} (+${w.xp} XP)`, 3800, {
+            tier: w.tier,
+            html: `<div class="toast-win-content"><strong>🎉 ${escapeHtml(w.title)}</strong><span class="toast-win-sub">+${w.xp} XP · ${escapeHtml(w.tier.toUpperCase())}</span>${bonus ? `<div class="toast-win-bonus">“${escapeHtml(bonus)}”</div>` : ''}</div>`
+          });
+          if (w.tier === 'legendary') {
+            if (modalContainer) {
+              Render.renderLegendaryWinModal(w, store, modalContainer);
+            }
+          }
+        }, idx * 600);
+      });
+    } else {
+      const firstTwo = newlyUnlocked.slice(0, 2);
+      const restCount = newlyUnlocked.length - 2;
+      firstTwo.forEach((w, idx) => {
+        setTimeout(() => {
+          showToast(`🎉 Win Unlocked: ${w.title} (+${w.xp} XP)`, 3200, { tier: w.tier });
+        }, idx * 500);
+      });
+      setTimeout(() => {
+        showToast(`✨ +${restCount} more secret wins unlocked! Check the Wins gallery.`, 4000);
+      }, 1100);
+    }
+
+    // Refresh views if open
+    if (paneHome && paneHome.classList.contains('active')) {
+      Render.renderHomeView(store, paneHome);
+    }
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar) {
+      Render.renderSidebar(store, sidebar);
+    }
   }
 
   // Store subscription for reactive updates
@@ -358,26 +488,30 @@
         }
         const rowItem = el.closest('.lecture-row-item');
         if (rowItem) {
-          const titleLabel = rowItem.querySelector('.lecture-item-title');
+          if (isDone) rowItem.classList.add('completed');
+          else rowItem.classList.remove('completed');
+
+          const titleLabel = rowItem.querySelector('.lecture-num-title, .lecture-item-title');
           if (titleLabel) {
             if (isDone) titleLabel.classList.add('done');
             else titleLabel.classList.remove('done');
           }
 
-          // Update watched date pill
-          let datePill = rowItem.querySelector('.lecture-item-date');
+          // Update watched date button in theme UI
+          const dateBtn = rowItem.querySelector('.lecture-date-btn');
           const watchedDate = isDone && store.state.lecture_dates ? store.state.lecture_dates[videoId] : null;
 
-          if (watchedDate) {
-            if (!datePill) {
-              datePill = document.createElement('span');
-              datePill.className = 'lecture-item-date';
-              const durationEl = rowItem.querySelector('.lecture-item-duration');
-              rowItem.insertBefore(datePill, durationEl);
+          if (dateBtn) {
+            const dateSpan = dateBtn.querySelector('span');
+            if (watchedDate) {
+              dateBtn.classList.add('has-date');
+              dateBtn.title = `Watched on ${watchedDate}`;
+              if (dateSpan) dateSpan.textContent = Render.formatShortDate(watchedDate);
+            } else {
+              dateBtn.classList.remove('has-date');
+              dateBtn.title = 'Set watch date';
+              if (dateSpan) dateSpan.textContent = '—';
             }
-            datePill.textContent = `Watched ${Render.formatShortDate(watchedDate)}`;
-          } else if (datePill) {
-            datePill.remove();
           }
         }
       });
@@ -421,6 +555,7 @@
 
       // Targeted updates for sidebar & top metrics
       Render.updateTargetedState(store);
+      checkAndCelebrateWins(false);
       return;
     }
 
@@ -436,11 +571,17 @@
       return;
     }
 
-    // 5. Toggle Revision / PYQ Chip
+    // 5. Toggle Revision / PYQ Chip (R1..R4, P1..P2)
     if (action === 'toggle-revision') {
-      const courseId = actionEl.getAttribute('data-course-id');
-      const chapterName = actionEl.getAttribute('data-chapter-name');
-      const revKey = actionEl.getAttribute('data-rev-key');
+      const chKey = actionEl.getAttribute('data-chapter-key');
+      let courseId = actionEl.getAttribute('data-course-id');
+      let chapterName = actionEl.getAttribute('data-chapter-name');
+      if (chKey && (!courseId || !chapterName)) {
+        const parts = chKey.split(':::');
+        courseId = parts[0];
+        chapterName = parts[1];
+      }
+      const revKey = actionEl.getAttribute('data-rev') || actionEl.getAttribute('data-rev-key');
       if (!courseId || !chapterName || !revKey) return;
 
       const chData = store.getChapterData(courseId, chapterName);
@@ -448,60 +589,89 @@
 
       store.setRevision(courseId, chapterName, revKey, newVal);
 
-      // Re-render chapters view ONCE
+      // Re-render chapters view and sync header stats
       Render.renderChaptersView(store, paneChapters);
       Render.updateTargetedState(store);
+      checkAndCelebrateWins(false);
+
+      const revLabels = { r1: 'R1', r2: 'R2', r3: 'R3', r4: 'R4', pyq1: 'P1', pyq2: 'P2' };
+      const label = revLabels[revKey] || revKey.toUpperCase();
+      showToast(newVal ? `${label} marked complete for "${chapterName}"` : `${label} unmarked for "${chapterName}"`);
       return;
     }
 
-    // 6. Pick Chapter Completed Date
-    if (action === 'pick-chapter-date') {
-      const courseId = actionEl.getAttribute('data-course-id');
-      const chapterName = actionEl.getAttribute('data-chapter-name');
+    // 6. Date Picker for Chapters, Revisions (R1-R4), and PYQs (P1-P2)
+    if (action === 'open-date-picker' || action === 'pick-chapter-date' || action === 'pick-revision-date') {
+      const chKey = actionEl.getAttribute('data-chapter-key');
+      let courseId = actionEl.getAttribute('data-course-id');
+      let chapterName = actionEl.getAttribute('data-chapter-name');
+      if (chKey && (!courseId || !chapterName)) {
+        const parts = chKey.split(':::');
+        courseId = parts[0];
+        chapterName = parts[1];
+      }
+      const stage = actionEl.getAttribute('data-stage') || actionEl.getAttribute('data-rev-key') || 'completed_date';
+      if (!courseId || !chapterName) return;
+
       const chData = store.getChapterData(courseId, chapterName);
-      const currentDate = chData.completed_date || getLocalDateString();
+      const stageKey = stage.endsWith('_date') ? stage : `${stage}_date`;
+      const currentDate = chData[stageKey] || chData[stage] || getLocalDateString();
+
+      const stageLabels = {
+        completed_date: 'Completion',
+        r1: 'Revision 1 (R1)',
+        r1_date: 'Revision 1 (R1)',
+        r2: 'Revision 2 (R2)',
+        r2_date: 'Revision 2 (R2)',
+        r3: 'Revision 3 (R3)',
+        r3_date: 'Revision 3 (R3)',
+        r4: 'Revision 4 (R4)',
+        r4_date: 'Revision 4 (R4)',
+        pyq1: 'PYQ 1 (P1)',
+        pyq1_date: 'PYQ 1 (P1)',
+        pyq2: 'PYQ 2 (P2)',
+        pyq2_date: 'PYQ 2 (P2)'
+      };
+      const stageTitle = stageLabels[stage] || stageLabels[stageKey] || 'Completion';
 
       openDatePickerModal({
-        title: `Completion date: ${chapterName}`,
+        title: `${stageTitle} date: ${chapterName}`,
         currentDate: currentDate,
         courseId: courseId,
         onSelect: (selectedDate) => {
-          store.setChapterDate(courseId, chapterName, selectedDate);
+          if (stage === 'completed_date' || stageKey === 'completed_date') {
+            store.setChapterDate(courseId, chapterName, selectedDate);
+          } else {
+            const revKey = stage.replace('_date', '');
+            store.setRevisionDate(courseId, chapterName, revKey, selectedDate);
+          }
           Render.renderChaptersView(store, paneChapters);
           Render.updateTargetedState(store);
-          showToast(selectedDate ? `Date set to ${selectedDate}` : 'Date cleared');
+          checkAndCelebrateWins(false);
+          showToast(selectedDate ? `${stageTitle} date set to ${selectedDate}` : `${stageTitle} date cleared`);
         }
       });
       return;
     }
 
-    // 6b. Pick Revision Date (R1-R4, PYQ1-2)
-    if (action === 'pick-revision-date') {
-      const courseId = actionEl.getAttribute('data-course-id');
-      const chapterName = actionEl.getAttribute('data-chapter-name');
-      const revKey = actionEl.getAttribute('data-rev-key');
-      const chData = store.getChapterData(courseId, chapterName);
-      const currentDate = chData[`${revKey}_date`] || getLocalDateString();
-
-      const revLabels = {
-        r1: 'Revision 1',
-        r2: 'Revision 2',
-        r3: 'Revision 3',
-        r4: 'Revision 4',
-        pyq1: 'PYQ 1',
-        pyq2: 'PYQ 2'
-      };
-      const label = revLabels[revKey] || revKey.toUpperCase();
+    // 6b. Date Picker for Individual Lectures
+    if (action === 'open-lecture-date-picker') {
+      const videoId = actionEl.getAttribute('data-video-id');
+      if (!videoId) return;
+      const video = store.videoMap.get(videoId);
+      const currentDate = (store.state.lecture_dates && store.state.lecture_dates[videoId]) || getLocalDateString();
+      const courseId = video ? video.course_id : store.activeCourseId;
 
       openDatePickerModal({
-        title: `${label} date: ${chapterName}`,
+        title: `Watched date: ${video ? video.title : 'Lecture'}`,
         currentDate: currentDate,
         courseId: courseId,
         onSelect: (selectedDate) => {
-          store.setRevisionDate(courseId, chapterName, revKey, selectedDate);
+          store.setLectureDate(videoId, selectedDate);
           Render.renderChaptersView(store, paneChapters);
           Render.updateTargetedState(store);
-          showToast(selectedDate ? `${label} date set to ${selectedDate}` : `${label} date cleared`);
+          checkAndCelebrateWins(false);
+          showToast(selectedDate ? `Watched date set to ${selectedDate}` : 'Watched date cleared');
         }
       });
       return;
@@ -523,6 +693,7 @@
         store.setChapterLectures(courseId, chapterName, willMarkDone);
         Render.renderChaptersView(store, paneChapters);
         Render.updateTargetedState(store);
+        checkAndCelebrateWins(false);
         showToast(willMarkDone ? `Marked "${chapterName}" complete` : `Unmarked "${chapterName}"`);
       }
       return;
@@ -646,6 +817,7 @@
 
     if (action === 'save-goal') {
       const airInput = document.getElementById('goal-air-input');
+      const targetMockInput = document.getElementById('goal-target-mock-input');
       const campusInput = document.getElementById('goal-campus-input');
       const courseInput = document.getElementById('goal-course-input');
       const perksInput = document.getElementById('goal-perks-input');
@@ -655,13 +827,20 @@
       const campus = campusInput ? (campusInput.value.trim() || 'IIT Bombay') : 'IIT Bombay';
       const course = courseInput ? (courseInput.value.trim() || 'M.Tech in CSE') : 'M.Tech in CSE';
 
+      if (targetMockInput) {
+        const tVal = parseInt(targetMockInput.value, 10);
+        if (tVal && tVal >= 10 && tVal <= 100) {
+          store.setTargetMockScore(tVal);
+        }
+      }
+
       let perks = [];
       if (perksInput) {
         perks = perksInput.value
           .split('\n')
-          .map(l => l.trim().slice(0, 60))
+          .map(l => l.trim().slice(0, 80))
           .filter(Boolean)
-          .slice(0, 5);
+          .slice(0, 6);
       }
       if (perks.length === 0) {
         perks = (Render.DEFAULT_GOAL && Render.DEFAULT_GOAL.perks) ? [...Render.DEFAULT_GOAL.perks] : ['Proof to myself that consistency works'];
@@ -678,11 +857,255 @@
       closeModal();
       showToast('Goal updated successfully.');
       Render.renderHeader(store, headerContainer);
-      renderActiveTab();
+      Render.renderHomeView(store, mainContainer);
       return;
     }
 
-    // 14. Close Modal
+    // 13b. Goal Compass: Next Why Reason
+    if (action === 'next-why-reason') {
+      const goal = Render.getStoredGoal ? Render.getStoredGoal() : Render.DEFAULT_GOAL;
+      const reasons = (Array.isArray(goal.perks) && goal.perks.length > 0) ? goal.perks : Render.DEFAULT_GOAL.perks;
+      if (typeof store.currentWhyReasonIndex !== 'number') {
+        const rod = store.getReasonOfDay(reasons);
+        store.currentWhyReasonIndex = rod.index;
+      }
+      store.currentWhyReasonIndex = (store.currentWhyReasonIndex + 1) % reasons.length;
+      const textEl = document.getElementById('goal-why-text');
+      if (textEl) {
+        textEl.style.opacity = '0';
+        textEl.style.transform = 'translateY(2px)';
+        textEl.style.transition = 'opacity 150ms ease, transform 150ms ease';
+        setTimeout(() => {
+          textEl.textContent = `“${reasons[store.currentWhyReasonIndex]}”`;
+          textEl.style.opacity = '1';
+          textEl.style.transform = 'translateY(0)';
+        }, 150);
+      }
+      return;
+    }
+
+    // 13c. Goal Compass: Mock Tests Collapsible & Logging
+    if (action === 'toggle-mock-log') {
+      store.mockLogOpen = !store.mockLogOpen;
+      Render.renderHomeView(store, mainContainer);
+      return;
+    }
+
+    if (action === 'open-mock-modal') {
+      closeColorPopover();
+      Render.renderMockModal(store, modalContainer);
+      return;
+    }
+
+    if (action === 'save-mock') {
+      const dateInput = document.getElementById('mock-date-input');
+      const nameInput = document.getElementById('mock-name-input');
+      const scoreInput = document.getElementById('mock-score-input');
+      const totalInput = document.getElementById('mock-total-input');
+
+      const date = dateInput ? dateInput.value.trim() : getLocalDateString();
+      const name = nameInput ? nameInput.value.trim() : '';
+      const score = scoreInput ? parseFloat(scoreInput.value) : NaN;
+      const total = totalInput ? parseFloat(totalInput.value) : 100;
+
+      if (isNaN(score) || score < 0) {
+        showToast('Please enter a valid mock test score.');
+        return;
+      }
+      if (isNaN(total) || total <= 0) {
+        showToast('Total marks must be greater than zero.');
+        return;
+      }
+
+      store.addMock({ date, name, score, total });
+      closeModal();
+      const pct = Math.round((score / total) * 100);
+      showToast(`Mock logged: ${score}/${total} (${pct}%)`);
+      Render.renderHomeView(store, mainContainer);
+      checkAndCelebrateWins(false);
+      return;
+    }
+
+    if (action === 'delete-mock') {
+      const mockId = actionEl.getAttribute('data-mock-id');
+      if (!mockId) return;
+      if (confirm('Delete this mock test record?')) {
+        store.deleteMock(mockId);
+        showToast('Mock test record deleted.');
+        Render.renderHomeView(store, mainContainer);
+        checkAndCelebrateWins(false);
+      }
+      return;
+    }
+
+    // 13d. Wins & Achievements Handlers (100 Secret Achievements)
+    if (action === 'open-wins-gallery') {
+      currentWinsTab = 'all';
+      currentWinsCat = 'all';
+      Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat);
+      return;
+    }
+
+    if (action === 'filter-wins-tab') {
+      const tab = actionEl.getAttribute('data-tab');
+      if (tab) {
+        currentWinsTab = tab;
+        Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat);
+      }
+      return;
+    }
+
+    if (action === 'filter-wins-category') {
+      const cat = actionEl.getAttribute('data-cat');
+      if (cat) {
+        currentWinsCat = cat;
+        Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat);
+      }
+      return;
+    }
+
+    if (action === 'toggle-wins-sound') {
+      const isCurrentlyOn = store.isWinsSoundEnabled();
+      store.setWinsSoundEnabled(!isCurrentlyOn);
+      if (!isCurrentlyOn) {
+        playWinChime();
+        showToast('Achievement chime sound enabled.');
+      } else {
+        showToast('Achievement chime muted.');
+      }
+      const galleryTitle = document.getElementById('wins-gallery-title');
+      if (galleryTitle) {
+        Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat);
+      }
+      return;
+    }
+
+    if (action === 'open-legendary-win') {
+      const winId = actionEl.getAttribute('data-win-id');
+      const win = (window.GATE_WINS || []).find(w => w.id === winId);
+      if (win) {
+        Render.renderLegendaryWinModal(win, store, modalContainer);
+      }
+      return;
+    }
+
+    if (action === 'copy-brag-text') {
+      const bragText = actionEl.getAttribute('data-brag');
+      if (bragText) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(bragText).then(() => {
+            showToast('Brag text copied to clipboard!');
+          }).catch(() => {
+            showToast('Failed to copy brag text.');
+          });
+        } else {
+          showToast('Clipboard not supported.');
+        }
+      }
+      return;
+    }
+
+    if (action === 'open-title-selector') {
+      Render.renderTitleSelectorModal(store, modalContainer);
+      return;
+    }
+
+    if (action === 'select-title') {
+      const title = actionEl.getAttribute('data-title');
+      if (title) {
+        store.setSelectedTitle(title);
+        showToast(`Aspirant title updated to "${title}".`);
+        const heroGreeting = document.getElementById('hero-greeting-container');
+        if (heroGreeting) {
+          Render.updateGreetingOnly(store, heroGreeting);
+        }
+        Render.renderTitleSelectorModal(store, modalContainer);
+      }
+      return;
+    }
+
+    // 14. Copy Daily Quote
+    if (action === 'copy-quote') {
+      const quoteText = actionEl.getAttribute('data-quote-text') || '';
+      if (quoteText) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(quoteText).then(() => {
+            showToast('Quote copied to clipboard.');
+          }).catch(() => {
+            showToast('Failed to copy quote.');
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = quoteText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Quote copied to clipboard.');
+        }
+      }
+      return;
+    }
+
+    // 15. User Name Editor (gate_user_name_v1)
+    if (action === 'edit-user-name') {
+      closeColorPopover();
+      Render.renderUserNameModal(store, modalContainer);
+      return;
+    }
+
+    if (action === 'save-user-name') {
+      const input = document.getElementById('user-name-input');
+      const name = input ? input.value.trim() : '';
+      store.setUserName(name);
+      closeModal();
+      showToast(name ? `Welcome, ${name}!` : 'Name cleared.');
+      Render.renderHeader(store, headerContainer);
+      return;
+    }
+
+    // 16. Weekly Target Editor Modal
+    if (action === 'edit-weekly-target') {
+      closeColorPopover();
+      Render.renderWeeklyTargetModal(store, modalContainer);
+      return;
+    }
+
+    if (action === 'save-weekly-target') {
+      const input = document.getElementById('weekly-target-input');
+      const val = input ? parseInt(input.value, 10) : null;
+      if (val && val > 0 && val <= 500) {
+        store.setWeeklyTarget(val);
+        closeModal();
+        showToast(`Weekly target updated to ${val} lectures/week.`);
+        Render.renderHomeView(store, mainContainer);
+      } else {
+        showToast('Please enter a valid target (1–500 lectures).');
+      }
+      return;
+    }
+
+    if (action === 'reset-weekly-target') {
+      store.setWeeklyTarget(null);
+      closeModal();
+      showToast('Weekly target reset to automatic pace calculation.');
+      Render.renderHomeView(store, mainContainer);
+      return;
+    }
+
+    // 17. Toggle Sidebar Collapsed State (68px Icon Rail)
+    if (action === 'toggle-sidebar-collapse') {
+      document.body.classList.toggle('sidebar-collapsed');
+      const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem('gate_sidebar_collapsed_v1', isCollapsed ? '1' : '0');
+        }
+      } catch (e) {}
+      return;
+    }
+
+    // 18. Close Modal
     if (action === 'close-modal' || action === 'close-goal-modal') {
       closeModal();
       return;
@@ -695,6 +1118,34 @@
     if (e.key === 'Escape') {
       closeModal();
       closeColorPopover();
+      return;
+    }
+
+    // '/' focuses the sidebar course search when not typing in an input/textarea
+    if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+      const searchInput = document.getElementById('sidebar-course-search');
+      if (searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    }
+  });
+
+  // Course Search Real-time Filter
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'sidebar-course-search') {
+      const q = e.target.value.toLowerCase().trim();
+      const courseButtons = document.querySelectorAll('#sidebar-course-list .nav-item[data-subject]');
+      courseButtons.forEach(btn => {
+        const titleText = btn.querySelector('.course-title-text')?.textContent?.toLowerCase() || '';
+        const abbr = btn.getAttribute('data-subject')?.toLowerCase() || '';
+        if (!q || titleText.includes(q) || abbr.includes(q)) {
+          btn.style.display = 'flex';
+        } else {
+          btn.style.display = 'none';
+        }
+      });
     }
   });
 
@@ -930,7 +1381,59 @@
     });
   }
 
+  // Check for newly achieved wins and celebrate with a one-time toast
+  function checkNewWinsAndCelebrate(s) {
+    if (!s || typeof s.getRecentWins !== 'function') return;
+    const wins = s.getRecentWins();
+    if (!wins || wins.length === 0) return;
+    for (const w of wins) {
+      if (!s.isWinCelebrated(w.id)) {
+        s.addCelebratedWin(w.id);
+        setTimeout(() => {
+          showToast(`🏆 Milestone reached: ${w.title}`);
+        }, 800);
+        break; // Toast one win at a time
+      }
+    }
+  }
+
   // Initial Run
   renderAll();
+  checkAndCelebrateWins(true);
+
+  // Handle URL query parameters for modal and sample test previews
+  if (typeof window !== 'undefined' && window.location && window.location.search) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sample_mocks') === '1') {
+      if (store.getMocks().length === 0) {
+        store.addMock({ date: '2026-11-10', name: 'Mock Test 1', score: 48, total: 100 });
+        store.addMock({ date: '2026-11-14', name: 'Mock Test 2', score: 54, total: 100 });
+        store.addMock({ date: '2026-11-18', name: 'Mock Test 3', score: 52, total: 100 });
+        store.addMock({ date: '2026-11-22', name: 'FLT 4', score: 61, total: 100 });
+      }
+      store.mockLogOpen = true;
+      renderAll();
+    }
+    if (params.get('modal') === 'goal') {
+      Render.renderGoalModal(store, modalContainer);
+    } else if (params.get('modal') === 'mock') {
+      Render.renderMockModal(store, modalContainer);
+    } else if (params.get('modal') === 'wins') {
+      Render.renderWinsGalleryModal(store, modalContainer, 'all', 'all');
+    } else if (params.get('modal') === 'legendary') {
+      const legWin = (window.GATE_WINS || []).find(w => w.tier === 'legendary');
+      if (legWin) Render.renderLegendaryWinModal(legWin, store, modalContainer);
+    } else if (params.get('modal') === 'titles') {
+      Render.renderTitleSelectorModal(store, modalContainer);
+    }
+  }
+
+  // 60-second periodic greeting update ticker (keeps greeting and atmospheric tint fresh without full re-render)
+  setInterval(() => {
+    const greetingEl = document.getElementById('hero-greeting-container');
+    if (greetingEl && Render && typeof Render.updateGreetingOnly === 'function') {
+      Render.updateGreetingOnly(store, greetingEl);
+    }
+  }, 60000);
 
 })();

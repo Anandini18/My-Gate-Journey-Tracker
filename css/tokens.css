@@ -17,14 +17,14 @@
   --focus-ring: #2563EB;
 
   /* ========================================================================
-     1b. Home & Global Brand Tokens (Deep Indigo - Distinct from all 11 subjects)
+     1b. Home & Global Brand Tokens (Warm Graphite Slate - Subtle & Calm)
      ======================================================================== */
-  --home-pri: #3730A3;
+  --home-pri: #334155;
   --home-on: #FFFFFF;
-  --home-ink: #312E81;
-  --home-tint: #EEF2FF;
-  --home-line: #C7D2FE;
-  --focus-ring: #3730A3;
+  --home-ink: #0F172A;
+  --home-tint: #F1F5F9;
+  --home-line: #CBD5E1;
+  --focus-ring: #0284C7;
 
   /* ========================================================================
      2. Fallback Subject Tokens (Slate-blue)
@@ -218,14 +218,14 @@
   --border-strong: #3E3B45;
   --text: #EDECEF;
   --text-muted: #A09DAB;
-  --focus-ring: #818CF8;
+  --focus-ring: #38BDF8;
 
-  /* 1b. Home & Global Brand Tokens (Dark Theme - Deep Indigo) */
-  --home-pri: #818CF8;
+  /* 1b. Home & Global Brand Tokens (Dark Theme - Soft Slate) */
+  --home-pri: #94A3B8;
   --home-on: #0F172A;
-  --home-ink: #C7D2FE;
-  --home-tint: #1E1B4B;
-  --home-line: #3730A3;
+  --home-ink: #F8FAFC;
+  --home-tint: #1E293B;
+  --home-line: #334155;
 
   /* 2. Fallback Subject Tokens (Dark Theme) */
   --sub-pri: #829AB1;

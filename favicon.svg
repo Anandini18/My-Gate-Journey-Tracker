@@ -1,22 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <style>
-    .hex-frame {
-      stroke: #4F46E5;
-    }
-    .check-mark {
-      stroke: #0D9488;
+    .clock-outline {
+      stroke: #E11D48;
+      stroke-width: 2.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     @media (prefers-color-scheme: dark) {
-      .hex-frame {
-        stroke: #818CF8;
-      }
-      .check-mark {
-        stroke: #2DD4BF;
+      .clock-outline {
+        stroke: #FB7185;
       }
     }
   </style>
-  <!-- Geometric Tech Hexagon (Clean Outline, Zero Fill) -->
-  <path class="hex-frame" d="M16 2.5L28 9.5V22.5L16 29.5L4 22.5V9.5L16 2.5Z" stroke-width="2.75" stroke-linejoin="round"/>
-  <!-- Victory Checkmark (Crisp Outline, Zero Fill) -->
-  <path class="check-mark" d="M10 16.5L14 20.5L22 11.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Clean Clock Outline per Image 1 -->
+  <circle class="clock-outline" cx="16" cy="16" r="13" />
+  <path class="clock-outline" d="M16 8.5V16H23" />
 </svg>

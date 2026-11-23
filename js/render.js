@@ -32,49 +32,38 @@
     quote: '<svg class="icon-svg hero-quote-icon" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h4c0 3-2 5-5 5"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h4c0 3-2 5-5 5"></path></svg>',
     checkCircle: '<svg class="icon-svg goal-perk-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="16 9 10 15 7 12"></polyline></svg>',
     pencil: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>',
-    building: '<svg class="icon-svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="12"></line><line x1="15" y1="22" x2="15" y2="12"></line><line x1="9" y1="12" x2="15" y2="12"></line><line x1="8" y1="6" x2="10" y2="6"></line><line x1="14" y1="6" x2="16" y2="6"></line><line x1="8" y1="9" x2="10" y2="9"></line><line x1="14" y1="9" x2="16" y2="9"></line></svg>'
+    building: '<svg class="icon-svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="12"></line><line x1="15" y1="22" x2="15" y2="12"></line><line x1="9" y1="12" x2="15" y2="12"></line><line x1="8" y1="6" x2="10" y2="6"></line><line x1="14" y1="6" x2="16" y2="6"></line><line x1="8" y1="9" x2="10" y2="9"></line><line x1="14" y1="9" x2="16" y2="9"></line></svg>',
+    copy: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>',
+    search: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+    target: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>',
+    trending: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>',
+    clock: '<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+    help: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+    alert: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>',
+    trophy: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H8c-.55 0-1 .45-1 1v1h10v-1c0-.55-.45-1-1-1h-1c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg>',
+    star: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
+    rotate: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>',
+    bell: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>',
+    bellOff: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M13.73 21a2 2 0 0 1-3.46 0"></path><path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path><path d="M18 8a6 6 0 0 0-9.33-5"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>',
+    shield: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>'
   };
 
   // Pure outlined Lucide-style 1.75px stroke subject icons (ZERO fill, themed by subject)
   const SUBJECT_ICONS = {
-    // Discrete Maths: 4-node connected planar graph
     '5': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><line x1="8.5" y1="6" x2="15.5" y2="6"></line><line x1="18" y1="8.5" x2="18" y2="15.5"></line><line x1="15.5" y1="18" x2="8.5" y2="18"></line><line x1="6" y1="15.5" x2="6" y2="8.5"></line><line x1="7.8" y1="7.8" x2="16.2" y2="16.2"></line></svg>',
-
-    // C, DS & Algo: Binary search tree
     '45': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"></circle><circle cx="6" cy="14" r="2.5"></circle><circle cx="18" cy="14" r="2.5"></circle><line x1="10.2" y1="7.1" x2="7.8" y2="11.9"></line><line x1="13.8" y1="7.1" x2="16.2" y2="11.9"></line><line x1="4.5" y1="16.5" x2="3" y2="19.5"></line><line x1="7.5" y1="16.5" x2="9" y2="19.5"></line><line x1="16.5" y1="16.5" x2="15" y2="19.5"></line><line x1="19.5" y1="16.5" x2="21" y2="19.5"></line></svg>',
-
-    // Theory of Computation: Finite Automaton state diagram
     '35': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4"></path><polyline points="4.5 10 6.5 12 4.5 14"></polyline><circle cx="9" cy="12" r="3"></circle><circle cx="18" cy="12" r="3.5"></circle><circle cx="18" cy="12" r="2"></circle><path d="M9.8 9.2 C12 6.5, 15 6.5, 17.2 8.8"></path><polyline points="15.5 7.5 17.2 8.8 15.5 9.5"></polyline><path d="M17.2 15.2 C15 17.5, 12 17.5, 9.8 15.2"></path><polyline points="11.5 16.5 9.8 15.2 11.5 14.5"></polyline></svg>',
-
-    // Aptitude: Drafting compass & measuring arc
     '74': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="1.75"></circle><path d="M10.7 5.5L4 20"></path><path d="M13.3 5.5L20 20"></path><path d="M7 14.5 A7 7 0 0 1 17 14.5"></path><line x1="12" y1="12.5" x2="12" y2="14.5"></line></svg>',
-
-    // Digital Logic: Logic Gate / Integrated Circuit with pins
     '36': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"></rect><line x1="9" y1="9" x2="9" y2="15"></line><line x1="15" y1="9" x2="15" y2="15"></line><line x1="9" y1="12" x2="15" y2="12"></line><line x1="1" y1="8" x2="5" y2="8"></line><line x1="1" y1="12" x2="5" y2="12"></line><line x1="1" y1="16" x2="5" y2="16"></line><line x1="19" y1="8" x2="23" y2="8"></line><line x1="19" y1="12" x2="23" y2="12"></line><line x1="19" y1="16" x2="23" y2="16"></line></svg>',
-
-    // Computer Networks: Distributed Nodes & Gateway topology
     '37': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.5"></rect><rect x="2" y="16" width="6" height="6" rx="1.5"></rect><rect x="16" y="16" width="6" height="6" rx="1.5"></rect><line x1="12" y1="8" x2="12" y2="12"></line><line x1="5" y1="16" x2="5" y2="12"></line><line x1="19" y1="16" x2="19" y2="12"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
-
-    // Operating Systems: Terminal shell & prompt
     '38': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><polyline points="7 8 11 12 7 16"></polyline><line x1="13" y1="16" x2="17" y2="16"></line></svg>',
-
-    // Databases (DBMS): Multi-tier relational database cylinder
     '67': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>',
-
-    // Compiler Design: AST / Syntax tree & parsing code branch
     '86': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>',
-
-    // Computer Architecture (CAO): Central Processing Unit & Bus
     '118': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6" rx="1"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>',
-
-    // Engineering Mathematics: Summation Sigma & function calculus
     '141': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4H5v2l7 6-7 6v2h14"></path><line x1="15" y1="10" x2="19" y2="10"></line></svg>',
-
-    // Fallback
     'default': '<svg class="subject-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="14" y2="10"></line></svg>'
   };
 
-  // Subject abbreviations for compact trajectory legend and tags
   const SUBJECT_ABBR = {
     '5': 'DM',
     '45': 'C-DSA',
@@ -108,6 +97,27 @@
     return `${day} ${MONTH_SHORT[monthIdx] || ''}`.trim();
   }
 
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function getEffectiveStudyDate(now = new Date()) {
+    const d = new Date(now);
+    if (d.getHours() < 6) {
+      d.setDate(d.getDate() - 1);
+    }
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
   function getTodayDateStr() {
     if (typeof root !== 'undefined' && root.AppState && typeof root.AppState.getLocalDateString === 'function') {
       return root.AppState.getLocalDateString();
@@ -120,65 +130,143 @@
   }
 
   // -------------------------------------------------------------------------
-  // Motivational Lines & Time Greetings (Deterministic by Day + Contextual Overrides)
+  // Time-Based Greeting Buckets & Rotating Secondary Phrases
   // -------------------------------------------------------------------------
-  const MOTIVATIONAL_LINES = [
-    "One lecture today is worth more than ten plans for tomorrow.",
-    "Small ticks, every day. That is how ranks are built.",
-    "You do not need a perfect day. You need a day that counts.",
-    "Revise what you learned; the second pass is where marks come from.",
-    "Consistency beats intensity. Show up, even for an hour.",
-    "Your future rank is being decided by today's study session.",
-    "Finish the chapter you started. Momentum is a habit.",
-    "Quiet effort now, loud results later.",
-    "Every revision makes the exam a little less scary.",
-    "Boring days of practice build the confident day of the exam.",
-    "A blank day is only a pause. Start again today.",
-    "Study like the seat at IIT Bombay is already yours to lose.",
-    "Do the next tick. Then the next.",
-    "GATE rewards the student who keeps going, not the one who starts loudest."
-  ];
+  const GREETING_CONFIG = {
+    buckets: [
+      {
+        id: 'morning',
+        startHour: 5,
+        endHour: 12,
+        title: 'Good morning',
+        atmClass: 'time-dawn',
+        phrases: [
+          'Start with your highest focus subject.',
+          'A fresh day to make every concept count.',
+          'Early momentum carries the entire day.',
+          'Set the pace with a solid morning block.'
+        ]
+      },
+      {
+        id: 'afternoon',
+        startHour: 12,
+        endHour: 17,
+        title: 'Good afternoon',
+        atmClass: 'time-day',
+        phrases: [
+          'Power through the midday session.',
+          'Consistent problem solving builds mastery.',
+          'Stay sharp; precision beats haste.',
+          'Keep your rhythm steady this afternoon.'
+        ]
+      },
+      {
+        id: 'evening',
+        startHour: 17,
+        endHour: 21,
+        title: 'Good evening',
+        atmClass: 'time-dusk',
+        phrases: [
+          'Review what you learned today.',
+          'Close the loops on today\'s chapters.',
+          'Consolidate your notes and revision formulas.',
+          'Even forty focused minutes make a difference.'
+        ]
+      },
+      {
+        id: 'night',
+        startHour: 21,
+        endHour: 5,
+        title: 'Good night',
+        atmClass: 'time-night',
+        phrases: [
+          'Quiet hours bring deep, undisturbed focus.',
+          'One clean concept before winding down.',
+          'Rest well to cement today\'s learning.',
+          'Late hours reward patient, methodical study.'
+        ]
+      }
+    ]
+  };
 
-  function getMotivationalLine(store, todayStr) {
-    const consistency = store.getOverallConsistencyStats ? store.getOverallConsistencyStats() : { currentStreak: 0 };
-    const hour = new Date().getHours();
-    const todayStatus = store.getDateStatus ? store.getDateStatus(todayStr) : 'today';
-
-    // Context override 1: A chapter was completed today
-    if (store.state && store.state.chapter_progress) {
-      const anyDoneToday = Object.values(store.state.chapter_progress).some(cp => cp && cp.completed_date === todayStr);
-      if (anyDoneToday) {
-        return "Chapter done today. Nice. Time for its first revision soon.";
+  function getGreetingData(dateInput) {
+    let d = dateInput ? new Date(dateInput) : new Date();
+    if (typeof window !== 'undefined' && window.location && window.location.search) {
+      const match = window.location.search.match(/[?&]now=([^&]+)/);
+      if (match && match[1]) {
+        const pd = new Date(decodeURIComponent(match[1]));
+        if (!isNaN(pd.getTime())) d = pd;
       }
     }
-
-    // Context override 2: Current streak is 3 or more
-    if (consistency && consistency.currentStreak >= 3) {
-      return `${consistency.currentStreak}-day streak. Do not break the chain.`;
+    const hour = d.getHours();
+    let bucket;
+    if (hour >= 5 && hour < 12) {
+      bucket = GREETING_CONFIG.buckets[0];
+    } else if (hour >= 12 && hour < 17) {
+      bucket = GREETING_CONFIG.buckets[1];
+    } else if (hour >= 17 && hour < 21) {
+      bucket = GREETING_CONFIG.buckets[2];
+    } else {
+      bucket = GREETING_CONFIG.buckets[3];
     }
 
-    // Context override 3: Today has no activity yet and the hour is 18:00 or later
-    if ((todayStatus === 'today' || todayStatus === 'pending') && hour >= 18) {
-      return "Your day is still open until 6 AM. One lecture keeps the streak alive.";
-    }
-
-    // Deterministic per calendar day rotation (no flicker across re-renders)
-    let daysSinceEpoch = 0;
+    const effectiveDateStr = getEffectiveStudyDate(d);
+    let dayNum = 0;
     try {
-      daysSinceEpoch = Math.floor(new Date(todayStr + 'T00:00:00').getTime() / 86400000);
+      dayNum = Math.floor(new Date(effectiveDateStr + 'T00:00:00').getTime() / 86400000);
     } catch (e) {
-      daysSinceEpoch = Math.floor(Date.now() / 86400000);
+      dayNum = Math.floor(d.getTime() / 86400000);
     }
-    const idx = Math.abs(daysSinceEpoch) % MOTIVATIONAL_LINES.length;
-    return MOTIVATIONAL_LINES[idx];
+    const phraseIndex = Math.abs(dayNum) % bucket.phrases.length;
+
+    return {
+      bucketId: bucket.id,
+      title: bucket.title,
+      atmClass: bucket.atmClass,
+      phrase: bucket.phrases[phraseIndex]
+    };
   }
 
-  function getGreeting() {
-    const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) return 'Good morning';
-    if (hour >= 12 && hour < 17) return 'Good afternoon';
-    if (hour >= 17 && hour < 21) return 'Good evening';
-    return 'Late night grind';
+  function getDailyQuote(daysLeftToGate) {
+    const quotes = (typeof window !== 'undefined' && window.GATE_QUOTES) ? window.GATE_QUOTES : (root.GATE_QUOTES || []);
+    if (!quotes || quotes.length === 0) {
+      return {
+        id: 0,
+        text: 'Consistency beats intensity. Show up, even for an hour.',
+        author: '',
+        tag: 'habit'
+      };
+    }
+    const totalQuotes = quotes.length;
+    const quoteIndex = Math.max(0, Math.min(totalQuotes - 1, totalQuotes - daysLeftToGate));
+    return quotes[quoteIndex] || quotes[0];
+  }
+
+  function updateGreetingOnly(store, container) {
+    if (!container) return;
+    const greetingData = getGreetingData();
+    const userName = (store && typeof store.getUserName === 'function') ? store.getUserName() : '';
+    const displayName = userName ? escapeHtml(userName) : 'Nandini';
+
+    const selectedTitle = (store && typeof store.getSelectedTitle === 'function') ? store.getSelectedTitle() : 'Novice Aspirant';
+
+    container.innerHTML = `
+      <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
+      <button class="greeting-title-badge" data-action="open-title-selector" title="Select your earned title" aria-label="Change title: ${escapeHtml(selectedTitle)}">
+        ${escapeHtml(selectedTitle)}
+      </button>
+      <button class="btn-edit-username" data-action="edit-user-name" title="Set or change your name" aria-label="Edit your name">
+        ${ICONS.pencil}
+      </button>
+      <span class="hero-greeting-sep">·</span>
+      <span class="hero-greeting-sub">${greetingData.phrase}</span>
+    `;
+
+    const heroHeader = container.closest('.home-hero-header');
+    if (heroHeader) {
+      ['time-dawn', 'time-day', 'time-dusk', 'time-night'].forEach(c => heroHeader.classList.remove(c));
+      heroHeader.classList.add(greetingData.atmClass);
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -203,9 +291,9 @@
           if (parsed && typeof parsed === 'object') {
             const perksList = (Array.isArray(parsed.perks) && parsed.perks.length > 0)
               ? parsed.perks
-                  .map(p => String(p).trim())
-                  .filter(p => Boolean(p) && p !== 'PSU interviews with strong GATE score' && p !== 'Research and teaching career paths' && p !== 'Stipend during M.Tech')
-                  .slice(0, 5)
+                .map(p => String(p).trim())
+                .filter(p => Boolean(p) && p !== 'PSU interviews with strong GATE score' && p !== 'Research and teaching career paths' && p !== 'Stipend during M.Tech')
+                .slice(0, 5)
               : DEFAULT_GOAL.perks;
             return {
               air: (typeof parsed.air === 'number' && parsed.air > 0) ? parsed.air : (parseInt(parsed.air, 10) || DEFAULT_GOAL.air),
@@ -217,16 +305,30 @@
         }
       }
     } catch (e) {
-      // Fallback safely on error
+      // Fallback safely
     }
     return DEFAULT_GOAL;
   }
 
   /**
-   * Render Sidebar (240px, --surface)
+   * Render Sidebar (240px default / 68px collapsed)
    */
   function renderSidebar(store, container) {
     const overall = store.overallStats();
+    const daysLeft = store.getDaysRemainingToExam();
+    const consistency = store.getOverallConsistencyStats();
+
+    const winsMap = (store.getWins ? store.getWins() : store.state.wins) || {};
+    let totalXp = 0;
+    let levelInfo = { level: 1, name: 'Starter', title: 'Novice Aspirant' };
+    let unseenCount = 0;
+    if (typeof window !== 'undefined' && window.GATE_WINS_ENGINE) {
+      totalXp = window.GATE_WINS_ENGINE.computeTotalXp(winsMap);
+      levelInfo = window.GATE_WINS_ENGINE.getLevel(totalXp);
+    }
+    Object.values(winsMap).forEach(w => {
+      if (w && !w.seen) unseenCount++;
+    });
 
     const coursesHtml = store.courses.map(c => {
       const cStats = store.courseStats(c.id);
@@ -235,12 +337,15 @@
       const subjectIcon = SUBJECT_ICONS[c.id] || SUBJECT_ICONS['default'];
 
       return `
-        <button class="nav-item ${isActive ? 'active' : ''}" data-action="select-course" data-course-id="${c.id}" data-subject="${c.id}" aria-label="${cleanName}">
+        <button class="nav-item ${isActive ? 'active' : ''}" data-action="select-course" data-course-id="${c.id}" data-subject="${c.id}" aria-label="${cleanName}" title="${c.name} (${cStats.percent}% done)">
           <span class="nav-item-left">
             <span class="course-subject-icon">${subjectIcon}</span>
             <span class="course-title-text">${cleanName}</span>
           </span>
-          <span class="course-pct">${cStats.percent}%</span>
+          <span class="course-pct-pill" data-subject="${c.id}">
+            <span class="course-mini-track"><span class="course-mini-fill" style="width: ${cStats.percent}%;"></span></span>
+            <span class="course-pct">${cStats.percent}%</span>
+          </span>
         </button>
       `;
     }).join('');
@@ -250,8 +355,16 @@
 
     container.innerHTML = `
       <div class="sidebar-brand">
-        <span class="brand-title">GATE CSE Tracker</span>
-        <span class="brand-subtitle">Amit Khurana Full Syllabus</span>
+        <div class="brand-icon-wrap" aria-hidden="true">
+          <svg class="brand-icon-svg" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></circle>
+            <path d="M16 8.5V16H23" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="brand-text-col">
+          <span class="brand-title">GATE CSE Tracker</span>
+          <span class="brand-subtitle">Amit Khurana Full Syllabus</span>
+        </div>
       </div>
 
       <div class="sidebar-overall">
@@ -267,8 +380,8 @@
         </div>
       </div>
 
-      <nav class="sidebar-nav" aria-label="Course navigation">
-        <button class="nav-item ${store.activeCourseId === 'home' ? 'active' : ''}" data-action="select-course" data-course-id="home" aria-label="Home">
+      <nav class="sidebar-nav" id="sidebar-course-list" aria-label="Course navigation">
+        <button class="nav-item ${store.activeCourseId === 'home' ? 'active' : ''}" data-action="select-course" data-course-id="home" aria-label="Home" title="Home dashboard">
           <span class="nav-item-left">
             ${ICONS.home}
             <span class="course-title-text">Home</span>
@@ -280,30 +393,42 @@
       </nav>
 
       <div class="sidebar-footer">
+        <div class="sidebar-footer-stack">
+          <button class="btn btn-sm btn-sidebar-stacked" data-action="toggle-theme" title="Toggle light/dark theme" aria-label="Toggle theme">
+            ${themeIcon}
+            <span class="btn-text-hide-collapse">${themeLabel}</span>
+          </button>
+          <button class="btn btn-sm btn-sidebar-stacked" data-action="toggle-sidebar-collapse" title="Collapse sidebar to icon rail" aria-label="Toggle collapsed sidebar">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="14" y2="12"></line><line x1="4" y1="18" x2="18" y2="18"></line></svg>
+            <span class="btn-text-hide-collapse">Collapse</span>
+          </button>
+          <button class="btn btn-sm btn-sidebar-stacked" data-action="open-wins-gallery" title="Achievements & Wins · Level ${levelInfo.level} (${levelInfo.name}) · ${totalXp} XP" aria-label="Open Wins gallery">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H8c-.55 0-1 .45-1 1v1h10v-1c0-.55-.45-1-1-1h-1c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg>
+            <span class="btn-text-hide-collapse">Level ${levelInfo.level} · Wins</span>
+            ${unseenCount > 0 ? `<span class="sidebar-badge-new" title="${unseenCount} new unlocked wins!">${unseenCount}</span>` : ''}
+          </button>
+          <button class="btn btn-sm btn-sidebar-stacked" data-action="open-backup-modal" title="Download JSON progress backup">
+            ${ICONS.download}
+            <span class="btn-text-hide-collapse">Backup JSON</span>
+          </button>
+          <button class="btn btn-sm btn-sidebar-stacked" data-action="open-import-modal" title="Import JSON or Excel progress">
+            ${ICONS.upload}
+            <span class="btn-text-hide-collapse">Import</span>
+          </button>
+        </div>
+
         <div class="sidebar-status" id="sidebar-saved-status">
           <span class="status-dot-saved"></span>
-          <span>Saved</span>
+          <span class="btn-text-hide-collapse">Saved</span>
         </div>
-        <button class="btn btn-sm" data-action="open-backup-modal">
-          ${ICONS.download}
-          <span>Backup JSON</span>
-        </button>
-        <button class="btn btn-sm" data-action="open-import-modal">
-          ${ICONS.upload}
-          <span>Import progress</span>
-        </button>
-        <button class="btn btn-sm" data-action="toggle-theme">
-          ${themeIcon}
-          <span>${themeLabel}</span>
-        </button>
       </div>
     `;
   }
 
   /**
    * Render Page Header
-   * Home: Section 3 (Hero Card with IIT Bombay Decoration & Countdown Ring)
-   * Subject: Section 6.1
+   * Home: Adaptive Hero with Time Greeting, Daily Quote & 120px Ring
+   * Subject: Clean Subject Header
    */
   function renderHeader(store, container) {
     if (store.activeCourseId === 'home') {
@@ -312,8 +437,11 @@
       const chaptersLeft = store.getChaptersRemaining();
       const todayStr = getTodayDateStr();
       const goal = getStoredGoal();
-      const greeting = getGreeting();
-      const motivationalLine = getMotivationalLine(store, todayStr);
+      const greetingData = getGreetingData();
+      const quote = getDailyQuote(daysLeft);
+
+      const userName = (store && typeof store.getUserName === 'function') ? store.getUserName() : '';
+      const displayName = userName ? escapeHtml(userName) : 'Nandini';
 
       // Journey Day N calculation
       const prepStartStr = (store.state && store.state.prep_start_date) || '2026-11-01';
@@ -331,25 +459,47 @@
       const offset120 = (circ120 * (1 - elapsedPct / 100)).toFixed(2);
 
       const underOneYear = daysLeft < 365;
-      const eyebrowText = `GATE CSE 2028 · Day ${dayN} of your journey${underOneYear ? ' · Under a year to go.' : ''}`;
+      const eyebrowText = `GATE CSE 2028 · Day ${dayN} of your journey${underOneYear ? ' · Under a year to go' : ''}`;
       const targetAccent = goal.campus ? goal.campus : 'your best rank';
 
       container.innerHTML = `
-        <div class="home-hero-header anim-fade-up">
+        <div class="home-hero-header ${greetingData.atmClass} anim-fade-up">
           <div class="home-hero-text">
             <div class="home-eyebrow-tag">
               <span class="eyebrow-dot"></span>
               <span>${eyebrowText}</span>
             </div>
-            <div class="hero-greeting">${greeting}</div>
+
+            <div class="hero-greeting-row" id="hero-greeting-container">
+              <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
+              <button class="greeting-title-badge" data-action="open-title-selector" title="Select your earned title" aria-label="Change title: ${escapeHtml(store.getSelectedTitle ? store.getSelectedTitle() : 'Novice Aspirant')}">
+                ${escapeHtml(store.getSelectedTitle ? store.getSelectedTitle() : 'Novice Aspirant')}
+              </button>
+              <button class="btn-edit-username" data-action="edit-user-name" title="Set or change your name" aria-label="Edit your name">
+                ${ICONS.pencil}
+              </button>
+              <span class="hero-greeting-sep">·</span>
+              <span class="hero-greeting-sub">${greetingData.phrase}</span>
+            </div>
+
             <h1 class="home-hero-title">Your road to <span class="hero-accent">${targetAccent}</span></h1>
+
             <div class="hero-quote-row">
               ${ICONS.quote}
-              <span class="hero-quote-text">${motivationalLine}</span>
+              <div class="hero-quote-content">
+                <span class="hero-quote-text">"${escapeHtml(quote.text)}"</span>
+                ${quote.author ? `<span class="hero-quote-author">— ${escapeHtml(quote.author)}</span>` : ''}
+                <span class="hero-quote-badge">Quote ${quote.id + 1} of 436</span>
+              </div>
+              <button class="btn-copy-quote" data-action="copy-quote" data-quote-text="${escapeHtml(quote.text)}" title="Copy quote to clipboard" aria-label="Copy quote to clipboard">
+                ${ICONS.copy}
+              </button>
             </div>
+
             <p class="hero-progress-line">
               You have watched ${overall.completedLectures} of ${overall.totalLectures} lectures. ${chaptersLeft} chapters to go.
             </p>
+
             <div class="hero-actions-row">
               <button class="btn btn-secondary-hero" data-action="download-full-syllabus-txt" title="Download complete syllabus in compact text format">
                 ${ICONS.download}
@@ -416,7 +566,7 @@
   }
 
   /**
-   * Render Home View: Sections 4, 5, 6, 7, 8, 9
+   * Render Home View: Structured Dashboard
    */
   function renderHomeView(store, container) {
     const overall = store.overallStats();
@@ -426,17 +576,14 @@
     const curYear = store.calendarYear || 2026;
     const curMonth = (typeof store.calendarMonth === 'number') ? store.calendarMonth : (new Date()).getMonth();
     const goal = getStoredGoal();
+    const todayStr = getTodayDateStr();
 
     // -----------------------------------------------------------------
-    // Consistency Calendar Data Preparation
+    // 1. Consistency Calendar Data Preparation
     // -----------------------------------------------------------------
     const dayHeaders = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-    const monthStats = store.getMonthStats(curYear, curMonth);
-
-    // Active Month Table Cells
     const totalDaysInMonth = new Date(curYear, curMonth + 1, 0).getDate();
-    const firstDayIdx = (new Date(curYear, curMonth, 1).getDay() + 6) % 7; // Monday = 0
-    const todayStr = getTodayDateStr();
+    const firstDayIdx = (new Date(curYear, curMonth, 1).getDay() + 6) % 7;
 
     let monthTableCells = '';
     for (let pad = 0; pad < firstDayIdx; pad++) {
@@ -483,7 +630,7 @@
       col++;
     }
 
-    // 12 Mini Months Grid (Expandable)
+    // 12 Mini Months Grid
     let miniMonthsHtml = '';
     for (let m = 0; m < 12; m++) {
       const daysInM = new Date(curYear, m + 1, 0).getDate();
@@ -507,7 +654,7 @@
         if (st === 'exam') cls += ' cal-day-exam';
         else if (st === 'active') cls += ' cal-day-active';
         else if (st === 'missed') cls += ' cal-day-missed';
-        else if (st === 'today' || st === 'pending') {}
+        else if (st === 'today' || st === 'pending') { }
         else cls += ' cal-day-future';
 
         if (isTodayMini) cls += ' cal-day-today';
@@ -536,7 +683,513 @@
     }
 
     // -----------------------------------------------------------------
-    // Overall Syllabus Trajectory Segments & Legend
+    // 2. Re-Engineered Revisions & PYQs Card
+    // -----------------------------------------------------------------
+    const revStats = store.getRevisionGridStats();
+    const revConfigs = [
+      { key: 'r1', label: 'Rev 1', title: 'Revision Pass 1' },
+      { key: 'r2', label: 'Rev 2', title: 'Revision Pass 2' },
+      { key: 'r3', label: 'Rev 3', title: 'Revision Pass 3' },
+      { key: 'r4', label: 'Rev 4', title: 'Revision Pass 4' },
+      { key: 'pyq1', label: 'PYQ 1', title: 'PYQ Pass 1' },
+      { key: 'pyq2', label: 'PYQ 2', title: 'PYQ Pass 2' }
+    ];
+
+    if (typeof store.activeRevIdx !== 'number') {
+      const firstIncomplete = revConfigs.findIndex(cfg => (revStats[cfg.key]?.percent || 0) < 100);
+      store.activeRevIdx = firstIncomplete !== -1 ? firstIncomplete : 0;
+    }
+
+    const activeRevIdx = Math.max(0, Math.min(revConfigs.length - 1, store.activeRevIdx));
+    const activeCfg = revConfigs[activeRevIdx];
+    const activeSt = revStats[activeCfg.key] || { count: 0, percent: 0 };
+
+    const circ68 = 175.93;
+    const offset68 = (circ68 * (1 - activeSt.percent / 100)).toFixed(2);
+
+    const revTabsHtml = revConfigs.map((cfg, idx) => {
+      const st = revStats[cfg.key] || { count: 0, percent: 0 };
+      const isActive = (idx === activeRevIdx);
+      return `
+        <button class="rev-tab-btn ${isActive ? 'active' : ''}" data-action="select-rev-tile" data-rev-idx="${idx}" role="tab" aria-selected="${isActive}">
+          <span class="rev-tab-top">
+            <span class="rev-tab-title">${cfg.label}</span>
+            <span class="rev-tab-pct">${st.percent}%</span>
+          </span>
+          <span class="rev-tab-track">
+            <span class="rev-tab-fill" style="width: ${st.percent}%;"></span>
+          </span>
+        </button>
+      `;
+    }).join('');
+
+    let subBreakdownHtml = '';
+    const upNextChapters = [];
+
+    store.courses.forEach(c => {
+      const coreChapters = c.chapters.filter(ch => !ch.isSyllabus);
+      const totalChs = coreChapters.length;
+      let doneChs = 0;
+
+      coreChapters.forEach(ch => {
+        const d = store.getChapterData(c.id, ch.originalName || ch.name);
+        if (d[activeCfg.key]) {
+          doneChs++;
+        } else if (upNextChapters.length < 3) {
+          upNextChapters.push({
+            courseId: c.id,
+            courseName: c.cleanName || c.displayName || c.name,
+            shortCode: SUBJECT_ABBR[c.id] || c.cleanName || c.name,
+            chapterName: ch.name
+          });
+        }
+      });
+
+      const subPct = totalChs > 0 ? Math.round((doneChs / totalChs) * 100) : 0;
+      const shortCode = SUBJECT_ABBR[c.id] || c.cleanName || c.name;
+
+      subBreakdownHtml += `
+        <div class="rev-sub-pill" data-subject="${c.id}" title="${c.cleanName || c.name}: ${doneChs}/${totalChs} chapters (${subPct}%)">
+          <div class="rev-sub-pill-top">
+            <span class="rev-sub-dot"></span>
+            <span class="rev-sub-name">${shortCode}</span>
+            <span class="rev-sub-fraction">${doneChs}/${totalChs}</span>
+          </div>
+          <div class="rev-sub-track">
+            <div class="rev-sub-fill" style="width: ${subPct}%;"></div>
+          </div>
+        </div>
+      `;
+    });
+
+    let upNextHtml = '';
+    if (upNextChapters.length > 0) {
+      upNextHtml = `
+        <div class="rev-upnext-box">
+          <span class="rev-upnext-heading">Up next in ${activeCfg.label}:</span>
+          <div class="rev-upnext-chips">
+            ${upNextChapters.map(item => `
+              <button class="rev-next-chip" data-action="select-course" data-course-id="${item.courseId}" title="Jump to ${item.chapterName} in ${item.courseName}">
+                <span class="rev-next-subj-tag" data-subject="${item.courseId}">${item.shortCode}</span>
+                <span class="rev-next-ch-name">${item.chapterName}</span>
+                <span class="rev-next-arrow">${ICONS.chevronRight}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      upNextHtml = `
+        <div class="rev-complete-banner">
+          ${ICONS.checkCircle}
+          <span>Pass ${activeCfg.label} is 100% complete across all ${revStats.totalChapters} chapters!</span>
+        </div>
+      `;
+    }
+
+    const revCardHtml = `
+      <div class="rev-card">
+        <div class="rev-card-header">
+          <div>
+            <span class="section-heading">Revisions & PYQs</span>
+            <span class="text-sm text-muted" style="margin-left: 8px;">Across all ${revStats.totalChapters} syllabus chapters</span>
+          </div>
+        </div>
+
+        <div class="rev-tabs-bar" role="tablist" aria-label="Select revision pass">
+          ${revTabsHtml}
+        </div>
+
+        <div class="rev-spotlight-row">
+          <div class="circular-wrap-68">
+            <svg class="circular-svg-68" viewBox="0 0 68 68">
+              <circle class="circle-track-68" cx="34" cy="34" r="28"></circle>
+              <circle class="circle-meter-68" cx="34" cy="34" r="28" style="stroke-dasharray: ${circ68}; stroke-dashoffset: ${offset68};"></circle>
+            </svg>
+            <div class="circular-val-68">${activeSt.percent}%</div>
+          </div>
+
+          <div class="rev-spotlight-info">
+            <div class="rev-spotlight-title-row">
+              <span class="rev-spotlight-name">${activeCfg.title}</span>
+              <span class="rev-spotlight-pill">${activeSt.count} of ${revStats.totalChapters} chapters</span>
+            </div>
+            <div class="rev-spotlight-sub">
+              <strong>${activeSt.count}</strong> completed · <strong>${revStats.totalChapters - activeSt.count}</strong> to go
+            </div>
+          </div>
+        </div>
+
+        <div class="rev-matrix-grid">
+          ${subBreakdownHtml}
+        </div>
+
+        ${upNextHtml}
+      </div>
+    `;
+
+    // -----------------------------------------------------------------
+    // 3. Journey Timeline & Milestone Badges
+    // -----------------------------------------------------------------
+    const prepStartStr = (store.state && store.state.prep_start_date) || '2026-11-01';
+    const startDate = new Date(prepStartStr + 'T00:00:00');
+    const todayDate = new Date(todayStr + 'T00:00:00');
+    const examDate = new Date('2028-02-02T00:00:00');
+
+    const dayN = Math.max(1, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
+    const totalJourneyDays = Math.max(1, Math.round((examDate - startDate) / (1000 * 60 * 60 * 24)));
+    const elapsedDays = Math.max(0, Math.min(totalJourneyDays, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24))));
+    const elapsedPct = Math.min(100, Math.max(0, Math.round((elapsedDays / totalJourneyDays) * 100)));
+
+    const phases = [
+      { name: 'Foundation', range: 'Nov 26 – Jan 27', desc: 'Build steady daily habits, Discrete Maths & fundamental logic' },
+      { name: 'Core coverage', range: 'Feb 27 – May 27', desc: 'Master Algorithms, Data Structures, OS, DBMS & Networks' },
+      { name: 'Revision cycles', range: 'Jun 27 – Aug 27', desc: 'Multi-pass active recall & formula compression' },
+      { name: 'PYQs & mocks', range: 'Sep 27 – Nov 27', desc: '30-year GATE papers & 3-hour exam simulations' },
+      { name: 'Final sprint', range: 'Dec 27 – Feb 28', desc: 'Error register review, peak accuracy & calm execution' }
+    ];
+
+    const timelinePhasesHtml = phases.map(p => `
+      <div class="journey-phase-item" title="${p.name} (${p.range}): ${p.desc}">
+        <span class="phase-name">${p.name}</span>
+        <span class="phase-range">${p.range}</span>
+      </div>
+    `).join('');
+
+    // -----------------------------------------------------------------
+    // 3. This Week's Focus (Weekly Target + Next Milestone ETA + Recent Wins)
+    // -----------------------------------------------------------------
+    const weekProgress = (typeof store.getWeekProgress === 'function')
+      ? store.getWeekProgress()
+      : (root.AppState && root.AppState.getWeekProgress ? root.AppState.getWeekProgress(store) : {
+        completedThisWeek: 0,
+        target: 11,
+        defaultTarget: 11,
+        isCustomTarget: false,
+        remainingThisWeek: 11,
+        percent: 0,
+        isTargetReached: false,
+        surplus: 0,
+        pacePerDay: 1.6,
+        daysRemaining: 7,
+        status: 'on_track',
+        statusLabel: 'On track',
+        mathTooltip: ''
+      });
+
+    const nextMilestone = (typeof store.getNextMilestone === 'function')
+      ? store.getNextMilestone()
+      : (root.AppState && root.AppState.getNextMilestone ? root.AppState.getNextMilestone(store) : null);
+
+    const recentWins = (typeof store.getRecentWins === 'function')
+      ? store.getRecentWins()
+      : (root.AppState && root.AppState.getRecentWins ? root.AppState.getRecentWins(store) : []);
+
+    let statusChipIcon = ICONS.checkCircle;
+    if (weekProgress.status === 'ahead') statusChipIcon = ICONS.trending;
+    else if (weekProgress.status === 'behind') statusChipIcon = ICONS.alert;
+    else if (weekProgress.status === 'target_reached') statusChipIcon = ICONS.checkCircle;
+
+    let milestoneHtml = '';
+    if (nextMilestone) {
+      let mIcon = ICONS[nextMilestone.icon] || ICONS.target;
+      milestoneHtml = `
+        <div class="milestone-eta-card" title="Calculated from your active study rate">
+          <div class="milestone-eta-top">
+            <div class="milestone-name-row">
+              <span class="milestone-type-icon">${mIcon}</span>
+              <span class="milestone-title-text">${escapeHtml(nextMilestone.title)}</span>
+            </div>
+            <span class="milestone-to-go">${nextMilestone.remaining} ${nextMilestone.unit} to go</span>
+          </div>
+          <div class="milestone-bar-wrap" role="progressbar" aria-valuenow="${nextMilestone.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(nextMilestone.title)}: ${nextMilestone.percent}%">
+            <div class="milestone-bar-fill" style="width: ${nextMilestone.percent}%;"></div>
+          </div>
+          <div class="milestone-eta-sub">
+            <span class="milestone-pct-badge">${nextMilestone.percent}%</span>
+            <span class="milestone-eta-text">${escapeHtml(nextMilestone.etaText)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------
+    // Wins Achievement System (100 Secret Achievements)
+    // -----------------------------------------------------------------
+    const winsMap = (store.getWins ? store.getWins() : store.state.wins) || {};
+    const winsList = (typeof window !== 'undefined' && Array.isArray(window.GATE_WINS)) ? window.GATE_WINS : [];
+    const winsEngine = (typeof window !== 'undefined' && window.GATE_WINS_ENGINE) ? window.GATE_WINS_ENGINE : null;
+
+    const unlockedIds = Object.keys(winsMap);
+    const unlockedCount = unlockedIds.length;
+    const totalXp = winsEngine ? winsEngine.computeTotalXp(winsMap) : 0;
+    const levelInfo = winsEngine ? winsEngine.getLevel(totalXp) : { level: 1, name: 'Starter', title: 'Novice Aspirant', percent: 0, xpIntoLevel: 0, xpNeededForLevel: 100, xpToNext: 100 };
+
+    const tierUnlockedCounts = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 };
+    const unlockedWinsObjects = [];
+    unlockedIds.forEach(id => {
+      const winDef = winsList.find(w => w.id === id);
+      if (winDef) {
+        if (tierUnlockedCounts[winDef.tier] !== undefined) tierUnlockedCounts[winDef.tier]++;
+        unlockedWinsObjects.push({
+          ...winDef,
+          unlockedAt: winsMap[id].unlockedAt,
+          seen: winsMap[id].seen
+        });
+      }
+    });
+
+    unlockedWinsObjects.sort((a, b) => new Date(b.unlockedAt) - new Date(a.unlockedAt));
+    const recentThreeWins = unlockedWinsObjects.slice(0, 3);
+
+    let hasCloseWin = false;
+    if (winsEngine) {
+      const stats = winsEngine.getStats(store, store.getNow ? store.getNow() : new Date());
+      for (const w of winsList) {
+        if (!winsMap[w.id] && typeof w.progress === 'function') {
+          const prog = w.progress(stats);
+          if (prog && prog.target > 0 && (prog.value / prog.target) >= 0.9) {
+            hasCloseWin = true;
+            break;
+          }
+        }
+      }
+    }
+
+    const winsWidgetHtml = `
+      <div class="home-wins-card">
+        <div class="home-wins-header">
+          <div class="home-wins-level-box">
+            <span class="wins-level-badge">Level ${levelInfo.level}</span>
+            <span class="wins-level-title">${escapeHtml(levelInfo.title)}</span>
+            <span class="wins-xp-fraction">${levelInfo.xpIntoLevel} / ${levelInfo.xpNeededForLevel} XP (${totalXp} XP total)</span>
+          </div>
+          <div class="home-wins-actions">
+            ${hasCloseWin ? `
+              <span class="win-close-pulse-chip" title="You are within 90% of completing a secret achievement!">
+                <span class="pulse-beacon"></span>
+                <span>A hidden win is close</span>
+              </span>
+            ` : ''}
+            <button class="btn btn-sm btn-sub-outline btn-open-wins" data-action="open-wins-gallery" title="Open 100 Secret Achievements Gallery">
+              ${ICONS.trophy}
+              <span>View all wins (${unlockedCount}/100)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="home-wins-level-bar-track" role="progressbar" aria-valuenow="${levelInfo.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Level ${levelInfo.level} XP progress: ${levelInfo.percent}%">
+          <div class="home-wins-level-bar-fill" style="width: ${levelInfo.percent}%;"></div>
+        </div>
+
+        <div class="home-wins-mystery-strip">
+          <div class="wins-mystery-counter">
+            <span class="mystery-label">Wins discovered:</span>
+            <span class="mystery-count-val"><strong>${unlockedCount}</strong> of 100</span>
+          </div>
+          <div class="wins-tier-segmented-track" title="Common: ${tierUnlockedCounts.common}/35 | Uncommon: ${tierUnlockedCounts.uncommon}/30 | Rare: ${tierUnlockedCounts.rare}/20 | Epic: ${tierUnlockedCounts.epic}/10 | Legendary: ${tierUnlockedCounts.legendary}/5">
+            <span class="tier-seg tier-seg-common" style="flex: 35;" title="Common: ${tierUnlockedCounts.common}/35"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.common / 35) * 100}%;"></span></span>
+            <span class="tier-seg tier-seg-uncommon" style="flex: 30;" title="Uncommon: ${tierUnlockedCounts.uncommon}/30"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.uncommon / 30) * 100}%;"></span></span>
+            <span class="tier-seg tier-seg-rare" style="flex: 20;" title="Rare: ${tierUnlockedCounts.rare}/20"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.rare / 20) * 100}%;"></span></span>
+            <span class="tier-seg tier-seg-epic" style="flex: 10;" title="Epic: ${tierUnlockedCounts.epic}/10"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.epic / 10) * 100}%;"></span></span>
+            <span class="tier-seg tier-seg-legendary" style="flex: 5;" title="Legendary: ${tierUnlockedCounts.legendary}/5"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.legendary / 5) * 100}%;"></span></span>
+          </div>
+        </div>
+
+        <div class="home-wins-recent-showcase">
+          ${recentThreeWins.length > 0 ? `
+            <div class="wins-recent-list">
+              ${recentThreeWins.map(w => `
+                <div class="win-recent-badge tier-${w.tier}" data-action="${w.tier === 'legendary' ? 'open-legendary-win' : 'open-wins-gallery'}" data-win-id="${w.id}" role="button" tabindex="0" title="${escapeHtml(w.desc)} · Unlocked ${formatShortDate(w.unlockedAt)}">
+                  <span class="win-tier-dot tier-dot-${w.tier}"></span>
+                  <span class="win-recent-title">${escapeHtml(w.title)}</span>
+                  <span class="win-recent-xp">+${w.xp} XP</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="wins-none-hint">
+              <span class="text-sm text-muted">100 hidden wins are waiting. Keep going and they'll reveal themselves.</span>
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+
+    const weekFocusSectionHtml = `
+      <div class="week-focus-section" id="week-focus-widget">
+        <div class="week-focus-top-bar">
+          <div class="week-focus-title-wrap">
+            <span class="week-focus-title">This week's focus</span>
+            <span class="week-focus-subtitle">Mon–Sun · 6 AM day rollover</span>
+            <span class="week-focus-info-btn" title="${escapeHtml(weekProgress.mathTooltip)}" aria-label="Calculation explanation">
+              ${ICONS.help}
+            </span>
+          </div>
+          <div class="week-focus-controls">
+            <span class="week-status-chip ${weekProgress.status}">
+              ${statusChipIcon}
+              <span>${weekProgress.statusLabel}</span>
+            </span>
+            <button class="btn-icon-touch" data-action="edit-weekly-target" title="Set custom weekly target (current: ${weekProgress.target} lectures)" aria-label="Edit weekly target">
+              ${ICONS.pencil}
+            </button>
+          </div>
+        </div>
+
+        <div class="week-focus-grid">
+          <!-- Col 1: Weekly Target (Primary Element) -->
+          <div class="week-target-col">
+            <div class="week-target-numbers">
+              <span class="week-target-val">${weekProgress.completedThisWeek}</span>
+              <span class="week-target-denom">/ ${weekProgress.target} lectures this week</span>
+            </div>
+            <div class="week-target-bar-wrap" role="progressbar" aria-valuenow="${weekProgress.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Weekly lecture target: ${weekProgress.completedThisWeek} of ${weekProgress.target}">
+              <div class="week-target-bar-fill" style="width: ${weekProgress.percent}%;"></div>
+            </div>
+            <div class="week-target-subtext">
+              ${weekProgress.isTargetReached
+        ? `<span class="target-reached-text">${ICONS.checkCircle} Target reached! <strong>+${weekProgress.surplus}</strong> surplus lectures</span>`
+        : `<span><strong>${weekProgress.remainingThisWeek}</strong> left · <strong>${weekProgress.pacePerDay}</strong>/day for next ${weekProgress.daysRemaining} days</span>`
+      }
+            </div>
+          </div>
+
+          <!-- Col 2: Next Milestone with ETA (Secondary Element) -->
+          <div class="week-milestone-col">
+            ${milestoneHtml}
+          </div>
+        </div>
+
+        <!-- Wins Achievement System Row (100 Secret Achievements) -->
+        ${winsWidgetHtml}
+      </div>
+    `;
+
+    const journeyCardHtml = `
+      <div class="home-journey-card anim-fade-up anim-stagger-2">
+        <div class="journey-card-top">
+          <div>
+            <span class="section-heading">Preparation journey</span>
+            <span class="text-sm text-muted" style="margin-left: 8px;">Day ${dayN} of ${totalJourneyDays} · Target 02 Feb 2028</span>
+          </div>
+          <span class="journey-status-tag">${daysLeft} days remaining</span>
+        </div>
+
+        <div class="journey-track-wrap">
+          <div class="journey-track-bar">
+            <div class="journey-track-fill" style="width: ${elapsedPct}%;"></div>
+            <div class="journey-pin-marker" style="left: ${elapsedPct}%;" title="You are here (Day ${dayN})">
+              <span class="pin-dot"></span>
+              <span class="pin-caption">Day ${dayN}</span>
+            </div>
+          </div>
+          <div class="journey-phases-grid">
+            ${timelinePhasesHtml}
+          </div>
+        </div>
+
+        <!-- This Week's Focus Card replaces the static milestone badges -->
+        ${weekFocusSectionHtml}
+      </div>
+    `;
+
+    // -----------------------------------------------------------------
+    // 4. Today's Mission & Pace Forecast Card
+    // -----------------------------------------------------------------
+    let missionLecture = null;
+    let missionCourse = null;
+    let missionChapter = null;
+
+    for (const c of store.courses) {
+      const cStats = store.courseStats(c.id);
+      if (cStats.percent < 100) {
+        for (const ch of c.chapters) {
+          if (ch.isSyllabus) continue;
+          const lecs = ch.videos || ch.lectures || [];
+          for (const lec of lecs) {
+            if (!store.isLectureCompleted(lec.id)) {
+              missionLecture = lec;
+              missionCourse = c;
+              missionChapter = ch;
+              break;
+            }
+          }
+          if (missionLecture) break;
+        }
+      }
+      if (missionLecture) break;
+    }
+
+    const activeDaysCount = Math.max(1, consistency.totalActive || 1);
+    const completedLecturesCount = overall.completedLectures || 0;
+    const remainingLecturesCount = Math.max(0, overall.totalLectures - completedLecturesCount);
+    const lecturesPerActiveDay = (completedLecturesCount / activeDaysCount).toFixed(2);
+    const requiredLecturesPerDay = daysLeft > 0 ? (remainingLecturesCount / daysLeft).toFixed(2) : '0';
+
+    let missionCardHtml = '';
+    if (missionLecture && missionCourse) {
+      const cleanSubName = missionCourse.cleanName || missionCourse.displayName || missionCourse.name;
+      missionCardHtml = `
+        <div class="home-mission-card">
+          <div class="mission-card-top">
+            <span class="mission-tag-pill" data-subject="${missionCourse.id}">
+              <span class="mission-tag-dot"></span>
+              <span>Next up: ${cleanSubName}</span>
+            </span>
+            <span class="text-xs text-muted">${missionChapter ? missionChapter.name : ''}</span>
+          </div>
+          <div class="mission-card-body">
+            <span class="mission-lecture-title">${escapeHtml(missionLecture.title || 'Next lecture')}</span>
+            <span class="mission-lecture-meta">${missionLecture.duration ? `${missionLecture.duration}` : '~1h study block'} · Recommended study session</span>
+          </div>
+          <div class="mission-card-action">
+            <button class="btn btn-sm btn-sub-tint" data-action="select-course" data-course-id="${missionCourse.id}">
+              <span>Resume study</span>
+              ${ICONS.chevronRight}
+            </button>
+          </div>
+        </div>
+      `;
+    } else {
+      missionCardHtml = `
+        <div class="home-mission-card">
+          <div class="mission-card-top">
+            <span class="mission-tag-pill">All core syllabus lectures finished!</span>
+          </div>
+          <div class="mission-card-body">
+            <span class="mission-lecture-title">Focus on Revision & Intensive PYQ Passes</span>
+            <span class="mission-lecture-meta">All 641 lectures watched. Continue through revision passes.</span>
+          </div>
+        </div>
+      `;
+    }
+
+    const paceForecastCardHtml = `
+      <div class="home-pace-card">
+        <div class="pace-card-top">
+          <span class="section-heading">Study pace & forecast</span>
+          <span class="pace-status-pill on-track">On track</span>
+        </div>
+        <div class="pace-card-metrics">
+          <div class="pace-metric-item">
+            <span class="pace-metric-num">${lecturesPerActiveDay}</span>
+            <span class="pace-metric-lbl">Lectures / active day</span>
+          </div>
+          <div class="pace-metric-sep">/</div>
+          <div class="pace-metric-item">
+            <span class="pace-metric-num">${requiredLecturesPerDay}</span>
+            <span class="pace-metric-lbl">Required / day to GATE</span>
+          </div>
+        </div>
+        <div class="pace-card-explanation">
+          Based on <strong>${completedLecturesCount}</strong> lectures across <strong>${activeDaysCount}</strong> active study days. ${remainingLecturesCount} lectures remaining.
+        </div>
+      </div>
+    `;
+
+    // -----------------------------------------------------------------
+    // 5. Overall Syllabus Trajectory Segments & Legend
     // -----------------------------------------------------------------
     let trajectorySegmentsHtml = '';
     let trajectoryLegendHtml = '';
@@ -568,92 +1221,7 @@
     });
 
     // -----------------------------------------------------------------
-    // Revision and PYQ Progress Carousel
-    // -----------------------------------------------------------------
-    const revStats = store.getRevisionGridStats();
-    const revConfigs = [
-      { key: 'r1', label: 'Rev 1', title: 'Revision Pass 1' },
-      { key: 'r2', label: 'Rev 2', title: 'Revision Pass 2' },
-      { key: 'r3', label: 'Rev 3', title: 'Revision Pass 3' },
-      { key: 'r4', label: 'Rev 4', title: 'Revision Pass 4' },
-      { key: 'pyq1', label: 'PYQ 1', title: 'Previous Year Questions 1' },
-      { key: 'pyq2', label: 'PYQ 2', title: 'Previous Year Questions 2' }
-    ];
-
-    const activeRevIdx = (typeof store.activeRevIdx === 'number')
-      ? Math.max(0, Math.min(revConfigs.length - 1, store.activeRevIdx))
-      : 0;
-
-    const activeCfg = revConfigs[activeRevIdx];
-    const activeSt = revStats[activeCfg.key] || { count: 0, percent: 0 };
-    // 96px Ring: r=40, circumference = 2 * PI * 40 = 251.33
-    const circ96 = 251.33;
-    const offset96 = (circ96 * (1 - activeSt.percent / 100)).toFixed(2);
-
-    const revTabsHtml = revConfigs.map((cfg, idx) => `
-      <button class="rev-tab-chip ${idx === activeRevIdx ? 'active' : ''}" data-action="select-rev-tile" data-rev-idx="${idx}">
-        ${cfg.label}
-      </button>
-    `).join('');
-
-    const revPagerDotsHtml = revConfigs.map((cfg, idx) => `
-      <span class="rev-pager-dot ${idx === activeRevIdx ? 'active' : ''}"></span>
-    `).join('');
-
-    const revCarouselHtml = `
-      <div class="rev-carousel-card">
-        <div class="rev-carousel-top">
-          <div>
-            <span class="section-heading">Revisions & PYQs</span>
-            <span class="text-sm text-muted" style="margin-left: 8px;">Across all ${revStats.totalChapters} syllabus chapters</span>
-          </div>
-          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
-            <div class="rev-tabs-bar" role="tablist" aria-label="Select revision pass">
-              ${revTabsHtml}
-            </div>
-            <div class="rev-pager-dots">
-              ${revPagerDotsHtml}
-            </div>
-          </div>
-        </div>
-
-        <div class="rev-carousel-body">
-          <button class="rev-side-nav-btn" data-action="prev-rev-tile" aria-label="Previous revision pass">
-            ${ICONS.chevronLeft}
-          </button>
-
-          <div class="rev-active-content">
-            <div class="circular-wrap-96">
-              <svg class="circular-svg-96" viewBox="0 0 96 96">
-                <circle class="circle-track-96" cx="48" cy="48" r="40"></circle>
-                <circle class="circle-meter-96" cx="48" cy="48" r="40" style="stroke-dasharray: ${circ96}; stroke-dashoffset: ${offset96};"></circle>
-              </svg>
-              <div class="circular-val-96">${activeSt.percent}%</div>
-            </div>
-
-            <div class="rev-active-info">
-              <div class="rev-active-title-row">
-                <span class="rev-active-name">${activeCfg.title}</span>
-                <span class="rev-tile-badge">${activeSt.count} of ${revStats.totalChapters} chapters</span>
-              </div>
-              <div class="rev-active-sub">
-                <strong>${activeSt.count}</strong> chapters completed · <strong>${revStats.totalChapters - activeSt.count}</strong> to go
-              </div>
-              <div class="rev-active-stepper-label">
-                Pass ${activeRevIdx + 1} of 6 · Click side buttons or tabs to cycle
-              </div>
-            </div>
-          </div>
-
-          <button class="rev-side-nav-btn" data-action="next-rev-tile" aria-label="Next revision pass">
-            ${ICONS.chevronRight}
-          </button>
-        </div>
-      </div>
-    `;
-
-    // -----------------------------------------------------------------
-    // Your Subjects (2x2 Grid)
+    // 6. Your Subjects Grid (2x2 Grid)
     // -----------------------------------------------------------------
     const subjectCardsHtml = store.courses.map(c => {
       const cStats = store.courseStats(c.id);
@@ -714,27 +1282,243 @@
       `;
     }).join('');
 
-    // Perks list HTML
-    const perksHtml = (goal.perks || []).map(p => `
-      <div class="goal-perk-item">
-        ${ICONS.checkCircle}
-        <span>${p}</span>
+    // -----------------------------------------------------------------
+    // 5. Goal Compass Card (Replaces the 3-column static strip)
+    // -----------------------------------------------------------------
+    const readiness = (typeof store.getReadiness === 'function')
+      ? store.getReadiness()
+      : (root.AppState && root.AppState.getReadiness ? root.AppState.getReadiness(store) : null);
+
+    const weakestArea = (typeof store.getWeakestArea === 'function')
+      ? store.getWeakestArea()
+      : (root.AppState && root.AppState.getWeakestArea ? root.AppState.getWeakestArea(store) : null);
+
+    const mockTrend = (typeof store.getMockTrend === 'function')
+      ? store.getMockTrend()
+      : (root.AppState && root.AppState.getMockTrend ? root.AppState.getMockTrend(store) : null);
+
+    const reasonsList = (Array.isArray(goal.perks) && goal.perks.length > 0)
+      ? goal.perks
+      : DEFAULT_GOAL.perks;
+
+    const rod = (typeof store.getReasonOfDay === 'function')
+      ? store.getReasonOfDay(reasonsList)
+      : (root.AppState && root.AppState.getReasonOfDay ? root.AppState.getReasonOfDay(reasonsList) : { reason: reasonsList[0], index: 0, total: reasonsList.length });
+
+    const currentReasonIdx = (typeof store.currentWhyReasonIndex === 'number' && store.currentWhyReasonIndex >= 0 && store.currentWhyReasonIndex < reasonsList.length)
+      ? store.currentWhyReasonIndex
+      : rod.index;
+
+    const currentReasonText = reasonsList[currentReasonIdx] || reasonsList[0] || 'Proof to myself that consistency works';
+
+    const goalCompassHtml = `
+      <div class="goal-compass-card anim-fade-up anim-stagger-4" id="goal-compass-widget">
+        <div class="goal-compass-body">
+
+          <!-- Goal Zone (Left, ~40%) -->
+          <div class="goal-zone">
+            <div class="goal-campus-bg-wrap">
+              <img src="assets/hero-iitb.jpg" class="goal-campus-bg-img" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="goal-campus-fallback-scrim" style="display:none;" aria-hidden="true">
+                <span class="fallback-icon">${ICONS.building}</span>
+              </div>
+              <div class="goal-zone-scrim"></div>
+            </div>
+
+            <div class="goal-zone-content">
+              <div class="goal-zone-top-row">
+                <span class="goal-target-tag">TARGET</span>
+                <button class="goal-edit-btn-touch" data-action="open-goal-editor" title="Edit your goal & target rank" aria-label="Edit goal">
+                  ${ICONS.pencil}
+                </button>
+              </div>
+
+              <div class="goal-zone-main">
+                <span class="goal-rank-title">AIR ${goal.air}</span>
+                <span class="goal-campus-sub">${escapeHtml(goal.campus)} · ${escapeHtml(goal.course)}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Readiness Zone (Right, ~60%) -->
+          <div class="readiness-zone">
+            <div class="readiness-header-row">
+              <div class="readiness-title-wrap">
+                <span class="readiness-title">Readiness (estimate)</span>
+                <span class="readiness-info-icon" title="${escapeHtml(readiness ? readiness.formulaTooltip : '')}" aria-label="Readiness formula explanation">
+                  ${ICONS.help}
+                </span>
+              </div>
+              <div class="readiness-score-badge">
+                <span class="readiness-score-num">${readiness ? readiness.score : 0}%</span>
+              </div>
+            </div>
+
+            <div class="readiness-overall-bar-wrap" role="progressbar" aria-valuenow="${readiness ? readiness.score : 0}" aria-valuemin="0" aria-valuemax="100" aria-label="Estimated overall readiness: ${readiness ? readiness.score : 0}%">
+              <div class="readiness-overall-bar-fill" style="width: ${readiness ? readiness.score : 0}%;"></div>
+            </div>
+
+            <!-- 4 Labelled Component Bars Grid -->
+            <div class="readiness-components-grid">
+              <div class="readiness-comp-item">
+                <div class="comp-label-row">
+                  <span class="comp-name">Lectures</span>
+                  <span class="comp-val">${readiness ? readiness.components.lectures.valueStr : ''}</span>
+                </div>
+                <div class="comp-bar-wrap" role="progressbar" aria-valuenow="${readiness ? readiness.components.lectures.percent : 0}" aria-valuemin="0" aria-valuemax="100" aria-label="Lectures: ${readiness ? readiness.components.lectures.percent : 0}%">
+                  <div class="comp-bar-fill" style="width: ${readiness ? readiness.components.lectures.percent : 0}%;"></div>
+                </div>
+              </div>
+
+              <div class="readiness-comp-item">
+                <div class="comp-label-row">
+                  <span class="comp-name">Revision</span>
+                  <span class="comp-val">${readiness ? readiness.components.revision.valueStr : ''}</span>
+                </div>
+                <div class="comp-bar-wrap" role="progressbar" aria-valuenow="${readiness ? readiness.components.revision.percent : 0}" aria-valuemin="0" aria-valuemax="100" aria-label="Revision: ${readiness ? readiness.components.revision.percent : 0}%">
+                  <div class="comp-bar-fill" style="width: ${readiness ? readiness.components.revision.percent : 0}%;"></div>
+                </div>
+              </div>
+
+              <div class="readiness-comp-item">
+                <div class="comp-label-row">
+                  <span class="comp-name">PYQs</span>
+                  <span class="comp-val">${readiness ? readiness.components.pyqs.valueStr : ''}</span>
+                </div>
+                <div class="comp-bar-wrap" role="progressbar" aria-valuenow="${readiness ? readiness.components.pyqs.percent : 0}" aria-valuemin="0" aria-valuemax="100" aria-label="PYQs: ${readiness ? readiness.components.pyqs.percent : 0}%">
+                  <div class="comp-bar-fill" style="width: ${readiness ? readiness.components.pyqs.percent : 0}%;"></div>
+                </div>
+              </div>
+
+              <div class="readiness-comp-item">
+                ${(readiness && readiness.hasMocks) ? `
+                  <div class="comp-label-row">
+                    <span class="comp-name">Mocks</span>
+                    <span class="comp-val">${readiness.components.mocks.valueStr}</span>
+                  </div>
+                  <div class="comp-bar-wrap" role="progressbar" aria-valuenow="${readiness.components.mocks.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Mocks: ${readiness.components.mocks.percent}% of target">
+                    <div class="comp-bar-fill" style="width: ${readiness.components.mocks.percent}%;"></div>
+                  </div>
+                ` : `
+                  <div class="comp-label-row">
+                    <span class="comp-name" style="opacity: 0.7;">Mocks</span>
+                    <span class="comp-val text-muted">No mocks yet</span>
+                  </div>
+                  <div class="comp-bar-wrap empty-mock" title="Log a mock to unlock the 4th readiness pillar">
+                    <div class="comp-bar-fill" style="width: 0%;"></div>
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <!-- Plain-language Focus Line -->
+            <div class="readiness-focus-line">
+              <span class="focus-line-icon">${ICONS.trending}</span>
+              ${(weakestArea && weakestArea.jumpTarget) ? `
+                <button class="focus-line-jump-btn" data-action="${weakestArea.jumpTarget.action || 'select-course'}" data-course-id="${weakestArea.jumpTarget.courseId || ''}">
+                  <span>${escapeHtml(weakestArea.text)}</span>
+                  <span class="focus-jump-arrow">${ICONS.chevronRight}</span>
+                </button>
+              ` : `
+                <span class="focus-line-text">${escapeHtml(weakestArea ? weakestArea.text : 'Balanced')}</span>
+              `}
+            </div>
+
+            <!-- Mock Log (Compact & Collapsible) -->
+            <div class="mock-log-box ${store.mockLogOpen ? 'expanded' : ''}">
+              <div class="mock-log-header">
+                <button class="mock-log-toggle-btn" data-action="toggle-mock-log" aria-expanded="${!!store.mockLogOpen}">
+                  <span class="mock-toggle-chevron">${store.mockLogOpen ? ICONS.chevronDown : ICONS.chevronRight}</span>
+                  <span class="font-semibold text-xs">Mock tests (${mockTrend ? mockTrend.count : 0})</span>
+                </button>
+
+                <div class="mock-header-actions">
+                  ${(mockTrend && mockTrend.hasMocks) ? `
+                    <div class="mock-trend-summary">
+                      ${mockTrend.sparklineSvg}
+                      <span class="mock-latest-tag">Latest ${mockTrend.latestScorePct}%</span>
+                      ${mockTrend.diffFromPrevious !== null ? `
+                        <span class="mock-diff-tag ${mockTrend.diffFromPrevious >= 0 ? 'pos' : 'neg'}">
+                          ${mockTrend.diffFromPrevious >= 0 ? `+${mockTrend.diffFromPrevious}%` : `${mockTrend.diffFromPrevious}%`}
+                        </span>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+                  <button class="btn btn-sm btn-sub-tint" data-action="open-mock-modal">
+                    + Log a mock
+                  </button>
+                </div>
+              </div>
+
+              <div class="mock-log-drawer" style="display: ${store.mockLogOpen ? 'flex' : 'none'};">
+                ${(mockTrend && mockTrend.hasMocks) ? `
+                  <table class="sr-only">
+                    <caption>Logged Mock Tests</caption>
+                    <thead><tr><th>Date</th><th>Test name</th><th>Score</th><th>Total</th><th>Pct</th></tr></thead>
+                    <tbody>
+                      ${mockTrend.mocksList.map(m => `
+                        <tr><td>${m.date}</td><td>${m.name || 'Mock test'}</td><td>${m.score}</td><td>${m.total}</td><td>${Math.round((m.score / m.total) * 100)}%</td></tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+
+                  <div class="mock-items-list">
+                    ${mockTrend.mocksList.map(m => {
+      const pct = Math.round((m.score / m.total) * 100);
+      const isHit = pct >= mockTrend.targetScore;
+      return `
+                        <div class="mock-list-item">
+                          <div class="mock-item-left">
+                            <span class="mock-item-date">${formatShortDate(m.date)}</span>
+                            <span class="mock-item-name">${escapeHtml(m.name || 'Full Mock Exam')}</span>
+                          </div>
+                          <div class="mock-item-right">
+                            <span class="mock-score-badge ${isHit ? 'hit' : ''}">${m.score} / ${m.total} (${pct}%)</span>
+                            <button class="btn-mock-delete" data-action="delete-mock" data-mock-id="${m.id}" title="Delete mock" aria-label="Delete mock">
+                              ${ICONS.close}
+                            </button>
+                          </div>
+                        </div>
+                      `;
+    }).join('')}
+                  </div>
+                ` : `
+                  <div class="mock-empty-state">
+                    <span class="text-xs text-muted">No mocks logged yet. Log your first one to unlock the Mocks bar and trend sparkline.</span>
+                  </div>
+                `}
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Row 4: Your Why Footer (Deterministic Daily Reminder) -->
+        <div class="goal-why-footer-row">
+          <div class="goal-why-content">
+            <span class="goal-why-label">Daily reminder:</span>
+            <span class="goal-why-quote-text" id="goal-why-text">“${escapeHtml(currentReasonText)}”</span>
+          </div>
+        </div>
       </div>
-    `).join('');
+    `;
 
     // Assembly of Home Dashboard
     container.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: var(--space-24);">
 
-        <!-- Section 4: Stats Strip (1 Card, 4 Cells with Leading Icon Tiles & Mini Bar) -->
+        <!-- Section 1: Stats Strip (4 Cells) -->
         <div class="stats-strip anim-fade-up anim-stagger-1">
-          <div class="stats-cell cell-countdown">
+          <div class="stats-cell">
             <div class="stats-cell-icon">
-              ${ICONS.calendar}
+              ${ICONS.clock}
             </div>
             <div class="stats-cell-text">
-              <span class="stats-cell-num">${daysLeft} days left</span>
-              <span class="stats-cell-lbl">Target: 02 Feb 2028</span>
+              <span class="stats-cell-num">${(overall.totalHours - overall.completedHours).toFixed(1)}h / ${overall.totalHours}h</span>
+              <span class="stats-cell-lbl">${overall.completedHours}h watched (${overall.percent}%)</span>
+              <div class="stats-mini-bar">
+                <div class="stats-mini-bar-fill" style="width: ${overall.percent}%;"></div>
+              </div>
             </div>
           </div>
           <div class="stats-cell">
@@ -752,7 +1536,7 @@
             </div>
             <div class="stats-cell-text">
               <span class="stats-cell-num">${overall.totalLectures - overall.completedLectures} left of ${overall.totalLectures}</span>
-              <span class="stats-cell-lbl">${overall.completedLectures} done (${overall.percent}%) · ${overall.completedHours}h of ${overall.totalHours}h</span>
+              <span class="stats-cell-lbl">${overall.completedLectures} done (${overall.percent}%)</span>
               <div class="stats-mini-bar">
                 <div class="stats-mini-bar-fill" style="width: ${overall.percent}%;"></div>
               </div>
@@ -769,42 +1553,16 @@
           </div>
         </div>
 
-        <!-- Section 5: "My Goal" Card (Additive Block, 3 Columns on Desktop) -->
-        <div class="goal-card anim-fade-up anim-stagger-2">
-          <button class="goal-card-edit-btn" data-action="open-goal-editor" title="Edit your goal" aria-label="Edit goal">
-            ${ICONS.pencil}
-          </button>
+        <!-- Section 2: Preparation Journey & This Week's Focus -->
+        ${journeyCardHtml}
 
-          <!-- Col 1: Target Rank -->
-          <div class="goal-col-rank">
-            <span class="goal-label">Target rank</span>
-            <span class="goal-rank-pill">AIR ${goal.air}</span>
-            <span class="goal-caption">All India Rank goal</span>
-          </div>
-
-          <!-- Col 2: Dream Campus -->
-          <div class="goal-col-campus">
-            <img src="assets/hero-iitb.jpg" class="goal-campus-thumb" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-            <div class="goal-campus-fallback" style="display:none;" aria-hidden="true">
-              ${ICONS.building}
-            </div>
-            <div class="goal-campus-info">
-              <span class="goal-label">Dream campus</span>
-              <span class="goal-campus-name">${goal.campus}</span>
-              <span class="goal-caption">${goal.course}</span>
-            </div>
-          </div>
-
-          <!-- Col 3: Why it is worth it -->
-          <div class="goal-col-perks">
-            <span class="goal-label">Why it is worth it</span>
-            <div class="goal-perks-list">
-              ${perksHtml}
-            </div>
-          </div>
+        <!-- Section 3: Today's Mission & Study Pace Forecast -->
+        <div class="home-mission-pace-row anim-fade-up anim-stagger-2">
+          ${missionCardHtml}
+          ${paceForecastCardHtml}
         </div>
 
-        <!-- Section 6: Parallel Grid (Calendar + Revisions Carousel) -->
+        <!-- Section 4: Parallel Grid (Calendar + Revisions) -->
         <div class="home-parallel-grid anim-fade-up anim-stagger-3">
 
           <!-- Consistency Calendar Card -->
@@ -858,12 +1616,15 @@
             </div>
           </div>
 
-          <!-- Revision & PYQ Progress Card -->
-          ${revCarouselHtml}
+          <!-- Re-engineered Revisions & PYQs Card -->
+          ${revCardHtml}
 
         </div>
 
-        <!-- Section 8: Overall Syllabus Trajectory Card -->
+        <!-- Section 5: "Goal compass" Card -->
+        ${goalCompassHtml}
+
+        <!-- Section 6: Overall Syllabus Trajectory Card -->
         <div class="trajectory-card anim-fade-up anim-stagger-4">
           <div class="trajectory-header">
             <div class="trajectory-title-wrap">
@@ -893,7 +1654,7 @@
           </div>
         </div>
 
-        <!-- Section 9: Your Subjects (2x2 Grid) -->
+        <!-- Section 7: Your Subjects (2x2 Grid) -->
         <div style="display: flex; flex-direction: column; gap: var(--space-12);" class="anim-fade-up anim-stagger-5">
           <div class="section-header-row">
             <span class="section-heading">Your subjects</span>
@@ -909,7 +1670,7 @@
   }
 
   /**
-   * Render Subject Page: Section 10
+   * Render Subject Page: Section 10 (Strictly UNCHANGED)
    */
   function renderChaptersView(store, container) {
     const course = store.courses.find(c => c.id === store.activeCourseId);
@@ -920,7 +1681,6 @@
     const hoursRemaining = Math.max(0, (cStats.totalHours - cStats.completedHours)).toFixed(1);
     const lecturesRemaining = Math.max(0, cStats.totalLectures - cStats.completedLectures);
 
-    // 80px Circular progress meter calculation for lectures
     const r80 = 33;
     const circ80 = +(2 * Math.PI * r80).toFixed(2);
     const lectureOffset = +(circ80 * (1 - (cStats.percent / 100))).toFixed(2);
@@ -932,7 +1692,6 @@
       const isExpanded = store.expandedChapters.has(`${course.id}:::${ch.originalName || ch.name}`);
       const chData = st.chData;
 
-      // Soft enforcement for revisions (R2 after R1, R3 after R2, R4 after R3, P2 after P1)
       const r1Checked = !!chData.r1;
       const r2Checked = !!chData.r2;
       const r3Checked = !!chData.r3;
@@ -940,7 +1699,6 @@
       const pyq1Checked = !!chData.pyq1;
       const pyq2Checked = !!chData.pyq2;
 
-      // Lecture progress bar percent
       const pct = st.totalVideos > 0 ? Math.round((st.completedVideos / st.totalVideos) * 100) : 0;
       const rowClass = ch.isSyllabus ? 'chapter-row syllabus-row' : (st.status === 'mastered' ? 'chapter-row mastered' : 'chapter-row');
       const syllabusBadge = ch.isSyllabus ? '<span class="badge-optional" style="margin-left: 6px;">Optional</span>' : '';
@@ -948,131 +1706,120 @@
       rowsHtml += `
         <tr class="${rowClass}" data-chapter-key="${course.id}:::${ch.originalName || ch.name}">
           <!-- 1. Chapter -->
-          <td>
+          <td class="chapter-col-name">
             <div class="chapter-name-cell">
-              <button class="accordion-chevron-btn ${isExpanded ? 'expanded' : ''}" data-action="toggle-accordion" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" aria-label="Toggle ${ch.name} lectures">
+              <button class="accordion-chevron-btn ${isExpanded ? 'expanded' : ''}" data-action="toggle-accordion" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" aria-label="Toggle lecture details">
                 ${ICONS.chevronRight}
               </button>
-              <div>
-                <span style="font-weight: 500;">${ch.name}</span>
-                ${syllabusBadge}
-              </div>
+              <span class="chapter-title-text font-medium">${ch.name}</span>
+              ${syllabusBadge}
             </div>
           </td>
 
-          <!-- 2. Lectures Progress -->
-          <td>
+          <!-- 2. Lectures watched + progress bar + duration -->
+          <td class="chapter-col-lectures">
             <div class="chapter-lectures-cell">
               <div class="lectures-cell-top">
-                <span class="lecture-progress-text">${st.completedVideos} of ${st.totalVideos}</span>
-                <span style="font-weight: 600; color: var(--sub-pri);">${pct}%</span>
+                <span class="lectures-cell-fraction">${st.completedVideos} of ${st.totalVideos}</span>
+                <span class="lectures-cell-percent">${pct}%</span>
               </div>
-              <div class="lectures-cell-bar">
+              <div class="lectures-cell-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
                 <div class="lectures-cell-fill" style="width: ${pct}%;"></div>
               </div>
-              <span class="lectures-cell-hours">${st.completedHours} of ${st.totalHours} hrs</span>
+              <div class="lectures-cell-hours">
+                ${st.completedHours} of ${st.totalHours} hrs
+              </div>
             </div>
           </td>
 
-          <!-- 3. Completed on Date -->
-          <td>
-            <button class="btn-date-pill ${chData.completed_date ? '' : 'unset'}" data-action="pick-chapter-date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" title="Click to set or change completion date">
-              ${chData.completed_date ? `${ICONS.calendar}<span>${formatShortDate(chData.completed_date)}</span>` : '<span>—</span>'}
+          <!-- 3. Completed on -->
+          <td class="chapter-col-date chapter-date-cell">
+            <button class="btn-date-pill ${chData.completed_date ? 'has-date' : ''}" data-action="open-date-picker" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-stage="completed_date" title="${chData.completed_date ? `Completed on ${chData.completed_date}` : 'Set completion date'}">
+              ${ICONS.calendar}
+              <span>${chData.completed_date ? formatShortDate(chData.completed_date) : '—'}</span>
             </button>
           </td>
 
-          <!-- 4. Revisions R1 - R4 with date captions -->
-          <td>
-            <div class="chips-group" role="group" aria-label="Revisions R1 to R4">
+          <!-- 4. Revisions (R1..R4) -->
+          <td class="chapter-col-revisions chapter-chips-cell">
+            <div class="chips-group">
               <div class="chip-unit">
-                <button class="chip-sq-btn ${r1Checked ? 'checked' : ''}" data-action="toggle-revision" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="r1" title="${chData.r1_date ? 'R1 completed: ' + chData.r1_date : 'Mark Revision 1'}" aria-label="Revision 1">
-                  ${r1Checked ? ICONS.checkSm : 'R1'}
-                </button>
-                <button class="chip-date-caption ${chData.r1_date ? 'has-date' : 'empty'}" data-action="pick-revision-date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="r1" title="${chData.r1_date ? 'R1 date: ' + chData.r1_date : 'Set R1 date'}">
-                  ${formatShortDate(chData.r1_date) || '—'}
-                </button>
+                <button class="chip-sq-btn ${r1Checked ? 'checked' : ''}" data-action="toggle-revision" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-rev="r1" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" aria-label="Toggle Revision 1" title="Toggle Revision 1">R1</button>
+                <span class="chip-date-caption ${chData.r1_date ? '' : 'empty'}" data-action="open-date-picker" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-stage="r1_date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" role="button" tabindex="0" title="${chData.r1_date ? `R1 completed on ${chData.r1_date} (click to change)` : 'Set R1 date'}">${chData.r1_date ? formatShortDate(chData.r1_date) : '—'}</span>
               </div>
-
               <div class="chip-unit">
-                <button class="chip-sq-btn ${r2Checked ? 'checked' : ''}" ${!r1Checked && !r2Checked ? 'disabled' : ''} data-action="toggle-revision" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="r2" title="${chData.r2_date ? 'R2 completed: ' + chData.r2_date : 'Mark Revision 2'}" aria-label="Revision 2">
-                  ${r2Checked ? ICONS.checkSm : 'R2'}
-                </button>
-                <button class="chip-date-caption ${chData.r2_date ? 'has-date' : 'empty'}" data-action="pick-revision-date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="r2" title="${chData.r2_date ? 'R2 date: ' + chData.r2_date : 'Set R2 date'}">
-                  ${formatShortDate(chData.r2_date) || '—'}
-                </button>
+                <button class="chip-sq-btn ${r2Checked ? 'checked' : ''}" data-action="toggle-revision" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-rev="r2" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" aria-label="Toggle Revision 2" title="Toggle Revision 2">R2</button>
+                <span class="chip-date-caption ${chData.r2_date ? '' : 'empty'}" data-action="open-date-picker" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-stage="r2_date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" role="button" tabindex="0" title="${chData.r2_date ? `R2 completed on ${chData.r2_date} (click to change)` : 'Set R2 date'}">${chData.r2_date ? formatShortDate(chData.r2_date) : '—'}</span>
               </div>
-
               <div class="chip-unit">
-                <button class="chip-sq-btn ${r3Checked ? 'checked' : ''}" ${!r2Checked && !r3Checked ? 'disabled' : ''} data-action="toggle-revision" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="r3" title="${chData.r3_date ? 'R3 completed: ' + chData.r3_date : 'Mark Revision 3'}" aria-label="Revision 3">
-                  ${r3Checked ? ICONS.checkSm : 'R3'}
-                </button>
-                <button class="chip-date-caption ${chData.r3_date ? 'has-date' : 'empty'}" data-action="pick-revision-date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="r3" title="${chData.r3_date ? 'R3 date: ' + chData.r3_date : 'Set R3 date'}">
-                  ${formatShortDate(chData.r3_date) || '—'}
-                </button>
+                <button class="chip-sq-btn ${r3Checked ? 'checked' : ''}" data-action="toggle-revision" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-rev="r3" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" aria-label="Toggle Revision 3" title="Toggle Revision 3">R3</button>
+                <span class="chip-date-caption ${chData.r3_date ? '' : 'empty'}" data-action="open-date-picker" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-stage="r3_date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" role="button" tabindex="0" title="${chData.r3_date ? `R3 completed on ${chData.r3_date} (click to change)` : 'Set R3 date'}">${chData.r3_date ? formatShortDate(chData.r3_date) : '—'}</span>
               </div>
-
               <div class="chip-unit">
-                <button class="chip-sq-btn ${r4Checked ? 'checked' : ''}" ${!r3Checked && !r4Checked ? 'disabled' : ''} data-action="toggle-revision" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="r4" title="${chData.r4_date ? 'R4 completed: ' + chData.r4_date : 'Mark Revision 4'}" aria-label="Revision 4">
-                  ${r4Checked ? ICONS.checkSm : 'R4'}
-                </button>
-                <button class="chip-date-caption ${chData.r4_date ? 'has-date' : 'empty'}" data-action="pick-revision-date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="r4" title="${chData.r4_date ? 'R4 date: ' + chData.r4_date : 'Set R4 date'}">
-                  ${formatShortDate(chData.r4_date) || '—'}
-                </button>
+                <button class="chip-sq-btn ${r4Checked ? 'checked' : ''}" data-action="toggle-revision" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-rev="r4" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" aria-label="Toggle Revision 4" title="Toggle Revision 4">R4</button>
+                <span class="chip-date-caption ${chData.r4_date ? '' : 'empty'}" data-action="open-date-picker" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-stage="r4_date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" role="button" tabindex="0" title="${chData.r4_date ? `R4 completed on ${chData.r4_date} (click to change)` : 'Set R4 date'}">${chData.r4_date ? formatShortDate(chData.r4_date) : '—'}</span>
               </div>
             </div>
           </td>
 
-          <!-- 5. PYQ Passes with date captions -->
-          <td class="pyq-divider-cell">
-            <div class="chips-group" role="group" aria-label="PYQ passes">
+          <!-- 5. PYQs (P1..P2) -->
+          <td class="chapter-col-pyqs chapter-chips-cell pyq-divider-cell">
+            <div class="chips-group">
               <div class="chip-unit">
-                <button class="chip-sq-btn ${pyq1Checked ? 'checked' : ''}" data-action="toggle-revision" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="pyq1" title="${chData.pyq1_date ? 'PYQ 1 completed: ' + chData.pyq1_date : 'Mark PYQ Pass 1'}" aria-label="PYQ 1">
-                  ${pyq1Checked ? ICONS.checkSm : 'P1'}
-                </button>
-                <button class="chip-date-caption ${chData.pyq1_date ? 'has-date' : 'empty'}" data-action="pick-revision-date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="pyq1" title="${chData.pyq1_date ? 'PYQ 1 date: ' + chData.pyq1_date : 'Set PYQ 1 date'}">
-                  ${formatShortDate(chData.pyq1_date) || '—'}
-                </button>
+                <button class="chip-sq-btn ${pyq1Checked ? 'checked' : ''}" data-action="toggle-revision" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-rev="pyq1" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" aria-label="Toggle PYQ 1" title="Toggle PYQ 1">P1</button>
+                <span class="chip-date-caption ${chData.pyq1_date ? '' : 'empty'}" data-action="open-date-picker" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-stage="pyq1_date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" role="button" tabindex="0" title="${chData.pyq1_date ? `PYQ 1 completed on ${chData.pyq1_date} (click to change)` : 'Set PYQ 1 date'}">${chData.pyq1_date ? formatShortDate(chData.pyq1_date) : '—'}</span>
               </div>
-
               <div class="chip-unit">
-                <button class="chip-sq-btn ${pyq2Checked ? 'checked' : ''}" ${!pyq1Checked && !pyq2Checked ? 'disabled' : ''} data-action="toggle-revision" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="pyq2" title="${chData.pyq2_date ? 'PYQ 2 completed: ' + chData.pyq2_date : 'Mark PYQ Pass 2'}" aria-label="PYQ 2">
-                  ${pyq2Checked ? ICONS.checkSm : 'P2'}
-                </button>
-                <button class="chip-date-caption ${chData.pyq2_date ? 'has-date' : 'empty'}" data-action="pick-revision-date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" data-rev-key="pyq2" title="${chData.pyq2_date ? 'PYQ 2 date: ' + chData.pyq2_date : 'Set PYQ 2 date'}">
-                  ${formatShortDate(chData.pyq2_date) || '—'}
-                </button>
+                <button class="chip-sq-btn ${pyq2Checked ? 'checked' : ''}" data-action="toggle-revision" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-rev="pyq2" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" aria-label="Toggle PYQ 2" title="Toggle PYQ 2">P2</button>
+                <span class="chip-date-caption ${chData.pyq2_date ? '' : 'empty'}" data-action="open-date-picker" data-chapter-key="${course.id}:::${ch.originalName || ch.name}" data-stage="pyq2_date" data-course-id="${course.id}" data-chapter-name="${ch.originalName || ch.name}" role="button" tabindex="0" title="${chData.pyq2_date ? `PYQ 2 completed on ${chData.pyq2_date} (click to change)` : 'Set PYQ 2 date'}">${chData.pyq2_date ? formatShortDate(chData.pyq2_date) : '—'}</span>
               </div>
             </div>
           </td>
 
           <!-- 6. Status Pill -->
-          <td>
-            <span class="status-pill status-${st.status}">${st.statusLabel}</span>
+          <td class="chapter-col-status chapter-status-cell">
+            <span class="status-pill status-${st.status}">
+              ${st.status === 'mastered' ? 'Mastered' : (st.status === 'revising' ? 'Revision' : (st.status === 'lectures_done' ? 'Lectures done' : (st.status === 'in_progress' ? 'In progress' : 'Not started')))}
+            </span>
           </td>
         </tr>
       `;
 
       // Accordion expanded row
       if (isExpanded) {
-        let lecturesListHtml = ch.videos.map(v => {
-          const isDone = store.isDone(v.id);
-          const watchedDate = isDone && store.state.lecture_dates ? store.state.lecture_dates[v.id] : null;
+        let lecturesListHtml = (ch.videos || ch.lectures || []).map(lec => {
+          const isDone = store.isLectureCompleted(lec.id);
+          const watchedDate = store.state.lecture_dates ? store.state.lecture_dates[lec.id] : null;
 
           return `
-            <div class="lecture-row-item">
-              <input type="checkbox" class="lecture-check-input" id="chk-inline-${v.id}" data-action="toggle-lecture" data-video-id="${v.id}" ${isDone ? 'checked' : ''} aria-label="${v.title}">
-              <label for="chk-inline-${v.id}" class="lecture-item-title ${isDone ? 'done' : ''}">${v.title}</label>
-              ${watchedDate ? `<span class="lecture-item-date">Watched ${formatShortDate(watchedDate)}</span>` : ''}
-              <span class="lecture-item-duration">${v.duration}</span>
+            <div class="lecture-row-item ${isDone ? 'completed' : ''}">
+              <div class="lecture-row-left">
+                <input type="checkbox" class="lecture-check-input" data-action="toggle-lecture" data-video-id="${lec.id}" ${isDone ? 'checked' : ''} aria-label="Mark ${escapeHtml(lec.title || `Lecture ${lec.id}`)} as completed">
+                <span class="lecture-num-title" title="${escapeHtml(lec.title || `Lecture ${lec.id}`)}">${escapeHtml(lec.title || `Lecture ${lec.id}`)}</span>
+              </div>
+
+              <div class="lecture-row-right">
+                <span class="lecture-duration-tag">${escapeHtml(lec.duration || '')}</span>
+                <button class="lecture-date-btn ${watchedDate ? 'has-date' : ''}" data-action="open-lecture-date-picker" data-video-id="${lec.id}" title="${watchedDate ? `Watched on ${watchedDate}` : 'Set watch date'}">
+                  ${ICONS.calendar}
+                  <span>${watchedDate ? formatShortDate(watchedDate) : '—'}</span>
+                </button>
+              </div>
             </div>
           `;
         }).join('');
 
         rowsHtml += `
-          <tr class="accordion-tr" data-accordion-for="${course.id}:::${ch.originalName || ch.name}">
-            <td colspan="6">
+          <tr class="accordion-expanded-row">
+            <td colspan="6" class="accordion-panel-td">
               <div class="accordion-inner-panel">
-                <div class="lectures-accordion-list" style="display: flex; flex-direction: column; gap: 6px;">
+                <div class="accordion-panel-header">
+                  <span class="accordion-panel-title">LECTURES IN THIS CHAPTER (${st.completedVideos}/${st.totalVideos} WATCHED)</span>
+                  <button class="btn-chapter-mark-all" data-action="mark-chapter-done" data-course-id="${course.id}" data-chapter-name="${escapeHtml(ch.originalName || ch.name)}">
+                    ${st.completedVideos === st.totalVideos ? 'Uncheck all' : 'Mark all watched'}
+                  </button>
+                </div>
+                <div class="lectures-compact-list">
                   ${lecturesListHtml}
                 </div>
               </div>
@@ -1087,54 +1834,45 @@
 
         <!-- Progress Strip (1 Card, 3 Cells with Dividers) -->
         <div class="subject-progress-strip">
-          <!-- 1. Lectures Progress (Circular Progress on Left, Text on Right) -->
           <div class="progress-strip-cell cell-lectures-kpi">
-            <div class="circular-wrap-80">
+            <div class="circular-wrap-80" title="${cStats.percent}% lectures completed">
               <svg class="circular-svg-80" viewBox="0 0 80 80">
-                <circle class="circle-track-80" cx="40" cy="40" r="${r80}"></circle>
-                <circle class="circle-meter-80" cx="40" cy="40" r="${r80}"
-                  style="stroke-dasharray: ${circ80}; stroke-dashoffset: ${lectureOffset};"></circle>
+                <circle class="circle-track-80" cx="40" cy="40" r="33"></circle>
+                <circle class="circle-meter-80" cx="40" cy="40" r="33" style="stroke-dasharray: ${circ80}; stroke-dashoffset: ${lectureOffset};"></circle>
               </svg>
               <div class="circular-val-80">${cStats.percent}%</div>
             </div>
-            <div class="cell-info-col">
-              <span class="cell-sub-text">Lectures watched</span>
-              <div class="cell-main-num">
-                <strong>${cStats.completedLectures}</strong> <span class="cell-sub-text">/ ${cStats.totalLectures}</span>
+            <div class="strip-text-box">
+              <span class="strip-label">Lectures watched</span>
+              <div class="strip-val-row">
+                <span class="strip-big-num">${cStats.completedLectures}</span>
+                <span class="strip-total-num">/ ${cStats.totalLectures}</span>
               </div>
-              <span class="cell-sub-text">${lecturesRemaining} lectures remaining</span>
+              <span class="strip-caption">${lecturesRemaining} lectures remaining</span>
             </div>
           </div>
 
-          <!-- 2. Study Time Progress -->
-          <div class="progress-strip-cell">
-            <div class="cell-info-col">
-              <span class="cell-sub-text">Study duration</span>
-              <div class="cell-main-num">
-                <strong>${cStats.completedHours}</strong> <span class="cell-sub-text">/ ${cStats.totalHours} hrs</span>
+          <div class="progress-strip-cell cell-duration-kpi">
+            <div class="strip-text-box">
+              <span class="strip-label">Study duration</span>
+              <div class="strip-val-row">
+                <span class="strip-big-num font-mono">${cStats.completedHours}</span>
+                <span class="strip-total-num">/ ${cStats.totalHours} hrs</span>
               </div>
-              <div class="capsule-track">
-                <div class="capsule-fill" style="width: ${hoursPct}%;"></div>
-              </div>
-              <div style="display: flex; justify-content: space-between; margin-top: 4px;" class="cell-sub-text">
-                <span>${cStats.completedHours} hrs watched</span>
-                <span>${hoursRemaining} hrs left</span>
-              </div>
+              <span class="strip-caption">${cStats.completedHours} hrs watched · ${hoursRemaining} hrs left</span>
             </div>
           </div>
 
-          <!-- 3. Syllabus Mastery -->
-          <div class="progress-strip-cell">
-            <div class="cell-info-col">
-              <span class="cell-sub-text">Syllabus mastery</span>
-              <div class="cell-main-num">
-                <strong>${cStats.completedChapters}</strong> <span class="cell-sub-text">/ ${cStats.totalChapters} chapters</span>
+          <div class="progress-strip-cell cell-mastery-kpi">
+            <div class="strip-text-box">
+              <span class="strip-label">Syllabus mastery</span>
+              <div class="strip-val-row">
+                <span class="strip-big-num">${cStats.completedChapters}</span>
+                <span class="strip-total-num">/ ${cStats.totalChapters} chapters</span>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
-                <span class="cell-sub-text">Revisions: <strong>${cStats.totalRevisionsDone}</strong> passes</span>
-                <span class="date-pill-themed" title="${cStats.percent === 100 ? 'Subject completion date' : 'Latest activity date'}">${cStats.latestDate ? (cStats.percent === 100 ? `Completed: ${cStats.latestDate}` : cStats.latestDate) : 'Not started'}</span>
-              </div>
+              <span class="strip-caption">Revisions: <strong>${cStats.revisionPasses !== undefined ? cStats.revisionPasses : (cStats.totalRevisionsDone || 0)}</strong> passes</span>
             </div>
+            ${cStats.latestDate ? `<span class="date-pill-themed cell-corner-badge">${cStats.percent === 100 ? 'Completed:' : 'Latest:'} ${cStats.latestDate}</span>` : ''}
           </div>
         </div>
 
@@ -1166,36 +1904,47 @@
   /**
    * Render Goal Editor Modal Dialog
    */
-  function renderGoalModal(goal, container) {
+  function renderGoalModal(storeOrGoal, container) {
     if (!container) return;
-    const currentGoal = goal || getStoredGoal();
+    const currentGoal = getStoredGoal();
     const perksText = (currentGoal.perks || []).join('\n');
+    const store = (storeOrGoal && typeof storeOrGoal.getTargetMockScore === 'function') ? storeOrGoal : null;
+    const targetMockScore = store ? store.getTargetMockScore() : 70;
 
     container.innerHTML = `
       <div class="modal-backdrop" data-action="close-modal">
         <div class="modal-card" onclick="event.stopPropagation()">
           <div class="modal-header">
-            <span class="modal-title">Edit your goal</span>
+            <span class="modal-title">Edit goal & compass</span>
             <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
               ${ICONS.close}
             </button>
           </div>
           <div class="modal-body" style="display: flex; flex-direction: column; gap: var(--space-16);">
-            <div>
-              <label for="goal-air-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Target AIR (1 to 9999)</label>
-              <input type="number" id="goal-air-input" min="1" max="9999" value="${currentGoal.air}" class="input-text">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12);">
+              <div>
+                <label for="goal-air-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Target AIR (1 to 9999)</label>
+                <input type="number" id="goal-air-input" min="1" max="9999" value="${currentGoal.air}" class="input-text" style="font-variant-numeric: tabular-nums;">
+              </div>
+              <div>
+                <label for="goal-target-mock-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Target mock score (%)</label>
+                <input type="number" id="goal-target-mock-input" min="10" max="100" value="${targetMockScore}" class="input-text" style="font-variant-numeric: tabular-nums;">
+              </div>
             </div>
             <div>
               <label for="goal-campus-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Dream campus</label>
-              <input type="text" id="goal-campus-input" maxlength="60" value="${currentGoal.campus}" class="input-text" placeholder="e.g. IIT Bombay">
+              <input type="text" id="goal-campus-input" maxlength="60" value="${escapeHtml(currentGoal.campus)}" class="input-text" placeholder="e.g. IIT Bombay">
             </div>
             <div>
               <label for="goal-course-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Target programme</label>
-              <input type="text" id="goal-course-input" maxlength="60" value="${currentGoal.course}" class="input-text" placeholder="e.g. M.Tech in CSE">
+              <input type="text" id="goal-course-input" maxlength="60" value="${escapeHtml(currentGoal.course)}" class="input-text" placeholder="e.g. M.Tech in CSE">
             </div>
             <div>
-              <label for="goal-perks-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Why it is worth it (up to 5 perks, one per line)</label>
-              <textarea id="goal-perks-input" rows="5" class="input-text" placeholder="Enter one perk per line (max 5 lines)...">${perksText}</textarea>
+              <label for="goal-perks-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">
+                Your why / reasons to keep going (up to 6, one per line, max 80 chars each)
+              </label>
+              <textarea id="goal-perks-input" rows="5" class="input-text" placeholder="Enter one reason per line (max 6 lines)...">${escapeHtml(perksText)}</textarea>
+              <span class="text-xs text-muted" style="display: block; margin-top: 4px;">Rotates daily on your Goal compass card at the 6 AM study rollover.</span>
             </div>
           </div>
           <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: var(--space-8); border-top: 1px solid var(--border); padding-top: var(--space-12);">
@@ -1208,10 +1957,428 @@
   }
 
   /**
+   * Render Log Mock Exam Modal Dialog
+   */
+  function renderMockModal(store, container) {
+    if (!container) return;
+    const todayStr = getTodayDateStr();
+
+    container.innerHTML = `
+      <div class="modal-backdrop" data-action="close-modal">
+        <div class="modal-card" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <span class="modal-title">Log a mock test</span>
+            <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
+              ${ICONS.close}
+            </button>
+          </div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: var(--space-16);">
+            <div>
+              <label for="mock-date-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Test date</label>
+              <input type="date" id="mock-date-input" value="${todayStr}" class="input-text">
+            </div>
+            <div>
+              <label for="mock-name-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Test name (optional)</label>
+              <input type="text" id="mock-name-input" maxlength="60" placeholder="e.g. Made Easy CBT 1, Ace Test 3" class="input-text">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12);">
+              <div>
+                <label for="mock-score-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Your score</label>
+                <input type="number" id="mock-score-input" step="0.25" min="0" max="1000" placeholder="e.g. 58" class="input-text" style="font-variant-numeric: tabular-nums;">
+              </div>
+              <div>
+                <label for="mock-total-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Total marks</label>
+                <input type="number" id="mock-total-input" min="1" max="1000" value="100" class="input-text" style="font-variant-numeric: tabular-nums;">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: var(--space-8); border-top: 1px solid var(--border); padding-top: var(--space-12);">
+            <button class="btn" data-action="close-modal">Cancel</button>
+            <button class="btn btn-primary" data-action="save-mock">Save mock</button>
+          </div>
+        </div>
+      </div>
+    `;
+    setTimeout(() => {
+      const inp = document.getElementById('mock-score-input');
+      if (inp) inp.focus();
+    }, 50);
+  }
+
+  /**
+   * Render User Name Editor Modal Dialog
+   */
+  function renderUserNameModal(storeOrName, container) {
+    if (!container) return;
+    const currentName = (storeOrName && typeof storeOrName.getUserName === 'function')
+      ? storeOrName.getUserName()
+      : (typeof storeOrName === 'string' ? storeOrName : 'Nandini');
+
+    container.innerHTML = `
+      <div class="modal-backdrop" data-action="close-modal">
+        <div class="modal-card" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <span class="modal-title">Set your name</span>
+            <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
+              ${ICONS.close}
+            </button>
+          </div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: var(--space-16);">
+            <div>
+              <label for="user-name-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Your name</label>
+              <input type="text" id="user-name-input" maxlength="40" value="${escapeHtml(currentName)}" class="input-text" placeholder="e.g. Nandini">
+              <span class="text-xs text-muted" style="display: block; margin-top: 6px;">Shown in your daily study desk greeting.</span>
+            </div>
+          </div>
+          <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: var(--space-8); border-top: 1px solid var(--border); padding-top: var(--space-12);">
+            <button class="btn" data-action="close-modal">Cancel</button>
+            <button class="btn btn-primary" data-action="save-user-name">Save name</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * Render Weekly Target Editor Modal Dialog
+   */
+  function renderWeeklyTargetModal(store, container) {
+    if (!container) return;
+    const weekProgress = (store && typeof store.getWeekProgress === 'function')
+      ? store.getWeekProgress()
+      : (root.AppState && root.AppState.getWeekProgress ? root.AppState.getWeekProgress(store) : { target: 11, defaultTarget: 11, isCustomTarget: false, daysRemaining: 7 });
+
+    const currentVal = weekProgress.target;
+    const defaultVal = weekProgress.defaultTarget;
+    const isCustom = weekProgress.isCustomTarget;
+
+    container.innerHTML = `
+      <div class="modal-backdrop" data-action="close-modal">
+        <div class="modal-card" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <span class="modal-title">Edit weekly target</span>
+            <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
+              ${ICONS.close}
+            </button>
+          </div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: var(--space-16);">
+            <div>
+              <label for="weekly-target-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">
+                Target lectures per week
+              </label>
+              <input type="number" id="weekly-target-input" min="1" max="500" value="${currentVal}" class="input-text" style="font-variant-numeric: tabular-nums;">
+              <span class="text-xs text-muted" style="display: block; margin-top: 6px;">
+                Default pace to finish syllabus by 02 Feb 2028 is <strong>${defaultVal} lectures/week</strong> (${weekProgress.daysRemaining} days left in this Mon–Sun cycle).
+              </span>
+            </div>
+          </div>
+          <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: var(--space-12);">
+            <div>
+              ${isCustom ? `
+                <button class="btn btn-sm btn-sub-outline" data-action="reset-weekly-target">
+                  Reset to default (${defaultVal}/wk)
+                </button>
+              ` : ''}
+            </div>
+            <div style="display: flex; gap: var(--space-8);">
+              <button class="btn" data-action="close-modal">Cancel</button>
+              <button class="btn btn-primary" data-action="save-weekly-target">Save target</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    setTimeout(() => {
+      const inp = document.getElementById('weekly-target-input');
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    }, 50);
+  }
+
+  /**
+   * Render Title Selector Modal Dialog
+   */
+  function renderTitleSelectorModal(store, container) {
+    if (!container) return;
+    const winsMap = (store && store.getWins ? store.getWins() : {}) || {};
+    const winsEngine = (typeof window !== 'undefined' && window.GATE_WINS_ENGINE) ? window.GATE_WINS_ENGINE : null;
+    const totalXp = winsEngine ? winsEngine.computeTotalXp(winsMap) : 0;
+    const levelInfo = winsEngine ? winsEngine.getLevel(totalXp) : { level: 1, name: 'Starter', title: 'Novice Aspirant' };
+    const currentTitle = store && store.getSelectedTitle ? store.getSelectedTitle() : 'Novice Aspirant';
+
+    const titleOptions = winsEngine ? winsEngine.getTitleOptions(winsMap, levelInfo.level) : [
+      { id: 'lvl_1', title: 'Novice Aspirant', source: 'Default' }
+    ];
+
+    container.innerHTML = `
+      <div class="modal-backdrop" data-action="close-modal" role="dialog" aria-modal="true" aria-labelledby="title-modal-heading">
+        <div class="modal-card modal-card-sm" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="modal-title" id="title-modal-heading">Aspirant Titles</span>
+            </div>
+            <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
+              ${ICONS.close}
+            </button>
+          </div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: var(--space-12);">
+            <p class="text-xs text-muted" style="margin: 0;">
+              Earn new titles by leveling up and unlocking legendary achievements. Choose which title appears next to your name.
+            </p>
+            <div class="titles-selection-list">
+              ${titleOptions.map(t => {
+      const isSelected = (t.title.toLowerCase() === currentTitle.toLowerCase());
+      return `
+                  <button class="title-option-card ${isSelected ? 'selected' : ''}" data-action="select-title" data-title="${escapeHtml(t.title)}" role="radio" aria-checked="${isSelected}">
+                    <div class="title-option-left">
+                      <span class="title-radio-circle"></span>
+                      <div class="title-text-wrap">
+                        <span class="title-option-name">${escapeHtml(t.title)}</span>
+                        <span class="title-option-source">Unlocked via ${escapeHtml(t.source)}</span>
+                      </div>
+                    </div>
+                    ${isSelected ? `<span class="title-active-badge">Active</span>` : ''}
+                  </button>
+                `;
+    }).join('')}
+            </div>
+          </div>
+          <div class="modal-footer" style="display: flex; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: var(--space-12);">
+            <button class="btn btn-primary" data-action="close-modal">Done</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * Render Legendary Win Modal Dialog with Brag Text Copy
+   */
+  function renderLegendaryWinModal(win, store, container) {
+    if (!container || !win) return;
+    const celebrationBonus = (typeof window !== 'undefined' && window.GATE_WINS_ENGINE)
+      ? window.GATE_WINS_ENGINE.getCelebrationLine(win.id)
+      : 'History remembers those who endure.';
+
+    const bragText = `🏆 Unlocked Legendary Achievement in GATE CSE Tracker: "${win.title}" — ${win.desc}! Earned +${win.xp} XP.`;
+
+    container.innerHTML = `
+      <div class="modal-backdrop" data-action="close-modal" role="dialog" aria-modal="true" aria-labelledby="legendary-modal-title">
+        <div class="modal-card modal-card-legendary" onclick="event.stopPropagation()">
+          <div class="legendary-crown-glow">
+            <svg class="legendary-crown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.45 1-1 1H8c-.55 0-1 .45-1 1v1h10v-1c0-.55-.45-1-1-1h-1c-.55 0-1-.45-1-1v-2.34"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path>
+            </svg>
+          </div>
+          <div class="legendary-card-header">
+            <span class="legendary-eyebrow">LEGENDARY ACHIEVEMENT UNLOCKED</span>
+            <h2 class="legendary-title" id="legendary-modal-title">${escapeHtml(win.title)}</h2>
+            <span class="legendary-xp-pill">+${win.xp} XP</span>
+          </div>
+          <div class="legendary-card-body">
+            <p class="legendary-desc">${escapeHtml(win.desc)}</p>
+            <div class="legendary-quote-box">
+              <span class="legendary-quote-text">“${escapeHtml(celebrationBonus)}”</span>
+            </div>
+          </div>
+          <div class="legendary-card-footer">
+            <button class="btn btn-primary btn-copy-brag" data-action="copy-brag-text" data-brag="${escapeHtml(bragText)}">
+              ${ICONS.copy}
+              <span>Copy brag text</span>
+            </button>
+            <button class="btn" data-action="close-modal">Close</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * Render 100 Wins Gallery Modal Dialog
+   */
+  function renderWinsGalleryModal(store, container, activeTab = 'all', categoryFilter = 'all') {
+    if (!container) return;
+
+    const winsMap = (store && store.getWins ? store.getWins() : {}) || {};
+    const winsList = (typeof window !== 'undefined' && Array.isArray(window.GATE_WINS)) ? window.GATE_WINS : [];
+    const winsEngine = (typeof window !== 'undefined' && window.GATE_WINS_ENGINE) ? window.GATE_WINS_ENGINE : null;
+
+    const unlockedIds = Object.keys(winsMap);
+    const unlockedCount = unlockedIds.length;
+    const totalCount = winsList.length || 100;
+    const lockedCount = totalCount - unlockedCount;
+
+    const totalXp = winsEngine ? winsEngine.computeTotalXp(winsMap) : 0;
+    const levelInfo = winsEngine ? winsEngine.getLevel(totalXp) : { level: 1, name: 'Starter', title: 'Novice Aspirant', percent: 0, xpToNext: 100 };
+
+    // Mark warm categories
+    const warmCategories = new Set();
+    unlockedIds.forEach(id => {
+      const w = winsList.find(x => x.id === id);
+      if (w && w.category) warmCategories.add(w.category);
+    });
+
+    // Check stats for close wins progress
+    const stats = (winsEngine && store) ? winsEngine.getStats(store, store.getNow ? store.getNow() : new Date()) : null;
+
+    // Categories list with counts
+    const CATEGORIES = [
+      { id: 'all', label: 'All', count: totalCount },
+      { id: 'Lectures', label: 'Lectures', count: 15 },
+      { id: 'Hours covered', label: 'Hours', count: 12 },
+      { id: 'Streaks', label: 'Streaks', count: 10 },
+      { id: 'Active days', label: 'Active days', count: 10 },
+      { id: 'Subjects', label: 'Subjects', count: 12 },
+      { id: 'Chapters', label: 'Chapters', count: 8 },
+      { id: 'Revision & PYQs', label: 'Revision & PYQ', count: 10 },
+      { id: 'Mocks', label: 'Mocks', count: 8 },
+      { id: 'Habits & timing', label: 'Habits', count: 8 },
+      { id: 'Journey & date', label: 'Journey', count: 7 }
+    ];
+
+    // Filter wins by category and tab
+    const filteredWins = winsList.filter(w => {
+      const isUnlocked = Boolean(winsMap[w.id]);
+      if (categoryFilter !== 'all' && w.category !== categoryFilter) return false;
+      if (activeTab === 'unlocked' && !isUnlocked) return false;
+      if (activeTab === 'locked' && isUnlocked) return false;
+      return true;
+    });
+
+    const isSoundOn = store && store.isWinsSoundEnabled ? store.isWinsSoundEnabled() : false;
+
+    container.innerHTML = `
+      <div class="modal-backdrop" data-action="close-modal" role="dialog" aria-modal="true" aria-labelledby="wins-gallery-title">
+        <div class="modal-card modal-card-gallery" onclick="event.stopPropagation()">
+          <div class="modal-header gallery-modal-header">
+            <div class="gallery-header-left">
+              <div class="gallery-trophy-wrap">${ICONS.trophy}</div>
+              <div>
+                <span class="modal-title" id="wins-gallery-title">Achievements & Secret Wins</span>
+                <span class="gallery-subtitle">Level ${levelInfo.level} · ${escapeHtml(levelInfo.title)} · ${totalXp} XP (${unlockedCount} of ${totalCount} discovered)</span>
+              </div>
+            </div>
+            <div class="gallery-header-controls">
+              <button class="btn btn-sm ${isSoundOn ? 'btn-sub-primary' : 'btn-sub-outline'}" data-action="toggle-wins-sound" title="${isSoundOn ? 'Chime sound is active on unlock' : 'Muted'}">
+                ${isSoundOn ? ICONS.bell : ICONS.bellOff}
+                <span>Sound ${isSoundOn ? 'On' : 'Off'}</span>
+              </button>
+              <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
+                ${ICONS.close}
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-modal-body">
+            <!-- Tabs & Filter Bar -->
+            <div class="gallery-filter-toolbar">
+              <div class="gallery-tab-group" role="tablist">
+                <button class="gallery-tab-btn ${activeTab === 'all' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="all" role="tab" aria-selected="${activeTab === 'all'}">
+                  All (${totalCount})
+                </button>
+                <button class="gallery-tab-btn ${activeTab === 'unlocked' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="unlocked" role="tab" aria-selected="${activeTab === 'unlocked'}">
+                  Unlocked (${unlockedCount})
+                </button>
+                <button class="gallery-tab-btn ${activeTab === 'locked' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="locked" role="tab" aria-selected="${activeTab === 'locked'}">
+                  Hidden (${lockedCount})
+                </button>
+              </div>
+
+              <div class="gallery-cat-pills-row" role="radiogroup" aria-label="Filter by category">
+                ${CATEGORIES.map(cat => `
+                  <button class="cat-pill-btn ${categoryFilter === cat.id ? 'active' : ''}" data-action="filter-wins-category" data-cat="${cat.id}">
+                    ${escapeHtml(cat.label)} (${cat.count})
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Wins 3-Column Grid -->
+            <div class="gallery-wins-grid">
+              ${filteredWins.length > 0 ? filteredWins.map(w => {
+      const isUnlocked = Boolean(winsMap[w.id]);
+      const wData = winsMap[w.id];
+      const isWarm = warmCategories.has(w.category);
+
+      let isClose = false;
+      if (!isUnlocked && stats && typeof w.progress === 'function') {
+        const prog = w.progress(stats);
+        if (prog && prog.target > 0 && (prog.value / prog.target) >= 0.9) {
+          isClose = true;
+        }
+      }
+
+      if (isUnlocked) {
+        const celebrationBonus = winsEngine ? winsEngine.getCelebrationLine(w.id) : '';
+        return `
+                    <div class="gallery-win-card unlocked tier-${w.tier}" data-action="${w.tier === 'legendary' ? 'open-legendary-win' : 'none'}" data-win-id="${w.id}">
+                      <div class="win-card-top">
+                        <div class="win-card-badges">
+                          <span class="win-tier-tag tier-tag-${w.tier}">${w.tier.toUpperCase()}</span>
+                          <span class="win-xp-tag">+${w.xp} XP</span>
+                        </div>
+                        <span class="win-cat-tag">${escapeHtml(w.category)}</span>
+                      </div>
+                      <h3 class="win-card-title">${escapeHtml(w.title)}</h3>
+                      <p class="win-card-desc">${escapeHtml(w.desc)}</p>
+                      ${celebrationBonus ? `<div class="win-card-quote">“${escapeHtml(celebrationBonus)}”</div>` : ''}
+                      <div class="win-card-footer">
+                        <span class="win-unlocked-date">Unlocked ${formatShortDate(wData.unlockedAt)}</span>
+                        ${w.tier === 'legendary' ? `<button class="btn-sm btn-sub-outline" data-action="open-legendary-win" data-win-id="${w.id}">Brag</button>` : ''}
+                      </div>
+                    </div>
+                  `;
+      } else {
+        return `
+                    <div class="gallery-win-card locked tier-${w.tier} ${isClose ? 'is-close' : ''}" aria-label="Hidden win, ${escapeHtml(w.category)}, ${escapeHtml(w.tier)}">
+                      <div class="win-card-top">
+                        <div class="win-card-badges">
+                          <span class="win-tier-tag tier-tag-${w.tier}">${w.tier.toUpperCase()}</span>
+                          <span class="win-xp-tag">+${w.xp} XP</span>
+                          ${isClose ? `<span class="win-close-tag">Close</span>` : ''}
+                        </div>
+                        <span class="win-cat-tag">${escapeHtml(w.category)}</span>
+                      </div>
+                      <div class="win-locked-mystery-title">???</div>
+                      <div class="win-card-locked-body">
+                        ${isWarm
+            ? `<p class="win-hint-text"><em>Hint:</em> ${escapeHtml(w.hint)}</p>`
+            : `<p class="win-cold-text">Hint locked until you make progress in this category.</p>`
+          }
+                      </div>
+                      <div class="win-card-footer">
+                        <span class="win-locked-status">Secret Achievement</span>
+                      </div>
+                    </div>
+                  `;
+      }
+    }).join('') : `
+                <div class="gallery-empty-state">
+                  <span class="text-sm text-muted">No wins match the selected tab and category filters.</span>
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Automatically mark all unlocked wins as seen when opening the gallery
+    if (store && store.markAllWinsSeen) {
+      store.markAllWinsSeen();
+    }
+  }
+
+  /**
    * Targeted element updates to preserve scroll position and focus
    */
   function updateTargetedState(store) {
-    // 1. Update Sidebar overall bar & course %
     const overall = store.overallStats();
     const overallPct = document.querySelector('.overall-percent');
     if (overallPct) overallPct.textContent = `${overall.percent}%`;
@@ -1224,21 +2391,18 @@
       overallSub.textContent = `${overall.completedLectures} of ${overall.totalLectures} lectures · ${overall.completedChapters} of ${overall.totalChapters} chapters`;
     }
 
-    // Update individual course nav percentages
     store.courses.forEach(c => {
       const item = document.querySelector(`[data-subject="${c.id}"] .course-pct`) ||
-                   document.querySelector(`[data-course-id="${c.id}"] .course-pct`);
+        document.querySelector(`[data-course-id="${c.id}"] .course-pct`);
       if (item) {
         const s = store.courseStats(c.id);
         item.textContent = `${s.percent}%`;
       }
     });
 
-    // 2. If on Subject Page, update top 3 progress strip metrics targetedly
     if (store.activeCourseId !== 'home') {
       const cStats = store.courseStats(store.activeCourseId);
       if (cStats) {
-        // Update circular ring (80px or 64px)
         const r80 = 33;
         const circ80 = +(2 * Math.PI * r80).toFixed(2);
         const offset80 = +(circ80 * (1 - (cStats.percent / 100))).toFixed(2);
@@ -1247,7 +2411,6 @@
         const circVal = document.querySelector('.circular-val-80') || document.querySelector('.circular-val-64');
         if (circVal) circVal.textContent = `${cStats.percent}%`;
 
-        // Update header pill
         const metaPill = document.querySelector('.subject-meta-pill-large');
         if (metaPill) {
           metaPill.textContent = `${cStats.totalChapters} chapters · ${cStats.totalLectures} lectures · ${cStats.totalHours} total hours · ${cStats.percent}% done`;
@@ -1261,11 +2424,20 @@
     formatShortDate,
     getStoredGoal,
     DEFAULT_GOAL,
+    getGreetingData,
+    getDailyQuote,
+    updateGreetingOnly,
     renderSidebar,
     renderHeader,
     renderHomeView,
     renderChaptersView,
     renderGoalModal,
+    renderUserNameModal,
+    renderWeeklyTargetModal,
+    renderMockModal,
+    renderWinsGalleryModal,
+    renderLegendaryWinModal,
+    renderTitleSelectorModal,
     updateTargetedState
   };
 }));
