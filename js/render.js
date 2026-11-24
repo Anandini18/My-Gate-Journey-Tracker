@@ -22,6 +22,8 @@
     download: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>',
     upload: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>',
     sun: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>',
+    sunrise: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 0l-2-2m2 2l2-2M4.93 10.93l1.41 1.41M19.07 10.93l-1.41 1.41M2 18h20M7 18a5 5 0 0 1 10 0"/></svg>',
+    sunset: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V4m0 6l-2-2m2 2l2-2M4.93 10.93l1.41 1.41M19.07 10.93l-1.41 1.41M2 18h20M7 18a5 5 0 0 1 10 0"/></svg>',
     moon: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
     fileText: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>',
     close: '<svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
@@ -322,7 +324,7 @@
     const gradTheme = gradientsLib.getDailyGradient(themeIdx);
     if (!gradTheme) return null;
 
-    const isDark = (store && store.theme === 'dark');
+    const isDark = (store && store.theme === 'dark') || (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
     return {
       theme: gradTheme,
       dayN,
@@ -341,14 +343,26 @@
     const greetingData = getGreetingData();
     const userName = (store && typeof store.getUserName === 'function') ? store.getUserName() : '';
     const displayName = userName ? escapeHtml(userName) : 'Nandini';
-
     const selectedTitle = (store && typeof store.getSelectedTitle === 'function') ? store.getSelectedTitle() : 'Novice Aspirant';
+
+    const todIconMap = {
+      morning: ICONS.sunrise || ICONS.sun,
+      afternoon: ICONS.sun,
+      evening: ICONS.sunset || ICONS.sun,
+      night: ICONS.moon
+    };
+    const todIcon = todIconMap[greetingData.bucketId] || ICONS.sun;
 
     container.innerHTML = `
       <div class="hero-greeting-line1">
+        <span class="greeting-tod-icon-wrap" aria-hidden="true">${todIcon}</span>
         <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
-        <button class="greeting-title-badge" data-action="open-title-selector" title="Select your earned title" aria-label="Change title: ${escapeHtml(selectedTitle)}">
-          ${escapeHtml(selectedTitle)}
+        <button class="greeting-title-badge" data-action="open-title-selector" title="Earned Rank: ${escapeHtml(selectedTitle)}" aria-label="Change title: ${escapeHtml(selectedTitle)}">
+          <span class="title-glyph" aria-hidden="true">★</span>
+          <span>${escapeHtml(selectedTitle)}</span>
+        </button>
+        <button class="btn-icon-ghost btn-edit-name" data-action="open-name-modal" title="Edit your name" aria-label="Edit name">
+          ${ICONS.pencil}
         </button>
       </div>
       <div class="hero-greeting-line2">
@@ -547,6 +561,14 @@
       const istDateTime = getISTDateTime();
 
       if (gradInfo) {
+        if (typeof document !== 'undefined' && document.documentElement) {
+          document.documentElement.style.setProperty('--home-pri', gradInfo.pri);
+          document.documentElement.style.setProperty('--home-on', gradInfo.on);
+          document.documentElement.style.setProperty('--home-ink', gradInfo.ink);
+          document.documentElement.style.setProperty('--home-tint', gradInfo.tint);
+          document.documentElement.style.setProperty('--home-line', gradInfo.line);
+          document.documentElement.style.setProperty('--home-grad', gradInfo.gradient);
+        }
         if (container) {
           container.style.setProperty('--home-pri', gradInfo.pri);
           container.style.setProperty('--home-on', gradInfo.on);
@@ -580,31 +602,60 @@
       const elapsedDays = Math.max(0, Math.min(totalJourneyDays, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24))));
       const elapsedPct = Math.min(100, Math.max(0, Math.round((elapsedDays / totalJourneyDays) * 100)));
 
-      // 176px Circular Ring: r=72, circumference = 2 * PI * 72 = 452.39
-      const circ176 = 452.39;
-      const offset176 = (circ176 * (1 - elapsedPct / 100)).toFixed(2);
+      // 152px Precision Ring: center (76,76), radius 60, circumference = 2 * PI * 60 = 376.99
+      const circ152 = 376.99;
+      const offset152 = (circ152 * (1 - elapsedPct / 100)).toFixed(2);
+
+      // Arc end dot coordinates on 152px circle (r=60, center 76,76, rotated -90deg)
+      const dotAngleRad = (-90 + (elapsedPct * 3.6)) * (Math.PI / 180);
+      const dotX = (76 + 60 * Math.cos(dotAngleRad)).toFixed(2);
+      const dotY = (76 + 60 * Math.sin(dotAngleRad)).toFixed(2);
+
+      // 12 Bezel tick lines around instrument gauge
+      let bezelTicksHtml = '';
+      for (let i = 0; i < 12; i++) {
+        bezelTicksHtml += `<line class="bezel-tick" x1="76" y1="5" x2="76" y2="10" transform="rotate(${i * 30} 76 76)"></line>`;
+      }
 
       const underOneYear = daysLeft < 365;
       const eyebrowText = `GATE CSE 2028 · Day ${dayN} of your journey${underOneYear ? ' · Under a year to go' : ''}`;
       const targetAccent = goal.campus ? escapeHtml(goal.campus) : 'IIT Bombay';
 
+      const todIconMap = {
+        morning: ICONS.sunrise || ICONS.sun,
+        afternoon: ICONS.sun,
+        evening: ICONS.sunset || ICONS.sun,
+        night: ICONS.moon
+      };
+      const todIcon = todIconMap[greetingData.bucketId] || ICONS.sun;
+      const selectedTitle = (store && typeof store.getSelectedTitle === 'function') ? store.getSelectedTitle() : 'Novice Aspirant';
+
       container.innerHTML = `
-        <section class="home-hero-header ${greetingData.atmClass} anim-fade-up" aria-label="GATE CSE Overview and Countdown">
+        <section class="home-hero-header ${greetingData.atmClass} anim-fade-up" style="${gradInfo ? `--home-pri: ${gradInfo.pri}; --home-on: ${gradInfo.on}; --home-ink: ${gradInfo.ink}; --home-tint: ${gradInfo.tint}; --home-line: ${gradInfo.line}; --home-grad: ${gradInfo.gradient}; background: ${gradInfo.gradient}; border-color: ${gradInfo.line};` : ''}" aria-label="GATE CSE Overview and Countdown">
+          <!-- Background Layer Stack (Strictly Preserved) -->
           <div class="home-hero-scrim" aria-hidden="true"></div>
           <div class="home-hero-photo" aria-hidden="true"></div>
           <div class="home-hero-glow" aria-hidden="true"></div>
 
+          <!-- Left Column: Editorial & Progress Content -->
           <div class="home-hero-text">
-            <div class="home-eyebrow-tag">
+            <!-- 1. Top Glass Pill with Live Dot -->
+            <div class="home-eyebrow-tag" role="status">
               <span class="eyebrow-dot" aria-hidden="true"></span>
               <span>${eyebrowText}</span>
             </div>
 
+            <!-- 2. Greeting Block (Two Clear Lines) -->
             <div class="hero-greeting-block" id="hero-greeting-container">
               <div class="hero-greeting-line1">
+                <span class="greeting-tod-icon-wrap" aria-hidden="true">${todIcon}</span>
                 <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
-                <button class="greeting-title-badge" data-action="open-title-selector" title="Select your earned title" aria-label="Change title: ${escapeHtml(store.getSelectedTitle ? store.getSelectedTitle() : 'Novice Aspirant')}">
-                  ${escapeHtml(store.getSelectedTitle ? store.getSelectedTitle() : 'Novice Aspirant')}
+                <button class="greeting-title-badge" data-action="open-title-selector" title="Earned Rank: ${escapeHtml(selectedTitle)}" aria-label="Change title: ${escapeHtml(selectedTitle)}">
+                  <span class="title-glyph" aria-hidden="true">★</span>
+                  <span>${escapeHtml(selectedTitle)}</span>
+                </button>
+                <button class="btn-icon-ghost btn-edit-name" data-action="open-name-modal" title="Edit your name" aria-label="Edit name">
+                  ${ICONS.pencil}
                 </button>
               </div>
               <div class="hero-greeting-line2">
@@ -612,47 +663,73 @@
               </div>
             </div>
 
-            <h1 class="home-hero-title">
-              <span class="hero-title-prefix">Your road to</span>
-              <span class="hero-accent">${targetAccent}</span>
-            </h1>
-
-            <div class="hero-quote-editorial">
-              <span class="hero-quote-decor" aria-hidden="true">${ICONS.quote}</span>
-              <div class="hero-quote-body">
-                <p class="hero-quote-text">"${escapeHtml(quote.text)}"</p>
-                ${quote.author ? `
-                  <div class="hero-quote-meta">
-                    <span class="hero-quote-author">— ${escapeHtml(quote.author)}</span>
+            <!-- 3. Heading & Road Motif -->
+            <div class="hero-heading-block">
+              <div class="hero-title-prefix">Your road to</div>
+              <h1 class="home-hero-title">
+                <span class="hero-accent">${targetAccent}</span>
+              </h1>
+              <!-- Road Motif -->
+              <div class="hero-road-motif" aria-hidden="true" title="Day ${dayN} of ${totalJourneyDays} (${elapsedPct}%)">
+                <div class="hero-road-track">
+                  <div class="hero-road-solid" style="width: ${elapsedPct}%;">
+                    <span class="hero-road-marker"></span>
                   </div>
-                ` : ''}
+                  <div class="hero-road-dashed"></div>
+                  <span class="hero-road-flag" title="GATE 2028 Target: 02 Feb 2028">
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 14V2m0 1h9l-2 3.5 2 3.5H3"/>
+                    </svg>
+                  </span>
+                </div>
               </div>
             </div>
 
+            <!-- 4. Progress Line & Inline 4px Bar -->
+            <div class="hero-progress-row">
+              <div class="hero-progress-line">
+                You have watched <strong class="hero-progress-num-pri">${overall.completedLectures}</strong> of <span class="hero-num-tabular">${overall.totalLectures}</span> lectures · <strong class="hero-progress-num-pri">${chaptersLeft}</strong> chapters to go
+              </div>
+              <div class="hero-inline-progress-wrap" aria-hidden="true">
+                <div class="hero-inline-progress-fill" style="width: ${((overall.completedLectures / Math.max(1, overall.totalLectures)) * 100).toFixed(1)}%;"></div>
+              </div>
+            </div>
+
+            <!-- 5. Primary and Secondary Action Buttons -->
             <div class="hero-actions-row">
               <button class="btn btn-primary-hero" data-action="export-overall-excel" title="Download overall progress of all subjects in different Excel sheets">
-                ${ICONS.fileText}
+                <span class="btn-icon-circle" aria-hidden="true">${ICONS.fileText}</span>
                 <span>Export Excel (.xlsx)</span>
               </button>
               <button class="btn btn-secondary-hero" data-action="download-full-syllabus-txt" title="Download complete syllabus in compact text format">
-                ${ICONS.download}
+                <span class="btn-icon-nudge" aria-hidden="true">${ICONS.download}</span>
                 <span>Download syllabus (.txt)</span>
               </button>
             </div>
           </div>
 
-          <div class="hero-countdown-panel" role="region" aria-label="Exam countdown and current IST time">
-            <div class="countdown-glow" aria-hidden="true"></div>
-            <div class="circular-wrap-176" title="${elapsedDays} days done, ${daysLeft} to go (${elapsedPct}% elapsed)" role="progressbar" aria-valuenow="${daysLeft}" aria-valuemin="0" aria-valuemax="${totalJourneyDays}" aria-label="${daysLeft} days left until GATE on 02 Feb 2028">
-              <svg class="circular-svg-176" viewBox="0 0 176 176" aria-hidden="true">
+          <!-- Right Column: Mission Clock Unified Glass Panel -->
+          <div class="hero-clock-panel" id="hero-clock-panel" role="region" aria-label="Mission Clock: Exam countdown and live IST timer">
+            <div class="mission-clock-header">
+              <span class="mission-clock-badge">MISSION CLOCK</span>
+            </div>
+
+            <!-- 152px Precision Ring Arc -->
+            <div class="circular-wrap-152" role="img" aria-label="${daysLeft} days left until GATE on 02 Feb 2028">
+              <div class="countdown-glow" aria-hidden="true"></div>
+              <svg class="circular-svg-152" viewBox="0 0 152 152" aria-hidden="true">
                 <defs>
-                  <linearGradient id="heroCountdownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <linearGradient id="missionClockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="var(--home-pri)" />
-                    <stop offset="100%" stop-color="var(--home-pri)" stop-opacity="0.75" />
+                    <stop offset="100%" stop-color="var(--home-pri)" stop-opacity="0.8" />
                   </linearGradient>
                 </defs>
-                <circle class="circle-track" cx="88" cy="88" r="72"></circle>
-                <circle class="circle-meter" cx="88" cy="88" r="72" style="stroke-dasharray: ${circ176}; stroke-dashoffset: ${offset176}; stroke: url(#heroCountdownGrad);"></circle>
+                <g class="bezel-ticks-group">
+                  ${bezelTicksHtml}
+                </g>
+                <circle class="circle-track" cx="76" cy="76" r="60"></circle>
+                <circle class="circle-meter" cx="76" cy="76" r="60" style="stroke-dasharray: ${circ152}; stroke-dashoffset: ${offset152}; stroke: url(#missionClockGrad);"></circle>
+                <circle class="circle-end-dot" cx="${dotX}" cy="${dotY}" r="4.5"></circle>
               </svg>
               <div class="countdown-center">
                 <span class="countdown-num">${daysLeft}</span>
@@ -660,34 +737,77 @@
               </div>
             </div>
 
-            <div class="hero-timer-block" id="hero-segmented-timer" role="timer" aria-label="Current Indian Standard Time">
-              <div class="hero-timer-grid">
-                <div class="timer-unit-col">
-                  <span class="timer-unit-num" id="hero-timer-hours">${istDateTime.hours}</span>
-                  <span class="timer-unit-label">hours</span>
-                </div>
-                <div class="timer-unit-col">
-                  <span class="timer-unit-num" id="hero-timer-minutes">${istDateTime.minutes}</span>
-                  <span class="timer-unit-label">minutes</span>
-                </div>
-                <div class="timer-unit-col">
-                  <span class="timer-unit-num" id="hero-timer-seconds">${istDateTime.seconds}</span>
-                  <span class="timer-unit-label">seconds</span>
-                </div>
+            <!-- Live Time Tiles (HH : MM : SS) -->
+            <div class="mission-time-tiles" role="timer" aria-live="off" aria-label="Current Indian Standard Time">
+              <div class="time-tile">
+                <span class="time-tile-digits" id="hero-timer-hours">${istDateTime.hours}</span>
+                <span class="time-tile-label">hours</span>
               </div>
-              <div class="timer-meta-row">
-                <span class="timer-date-text" id="hero-ist-date">${istDateTime.date}</span>
-                <span class="timer-ist-badge">IST</span>
+              <span class="time-tile-colon" aria-hidden="true">:</span>
+              <div class="time-tile">
+                <span class="time-tile-digits" id="hero-timer-minutes">${istDateTime.minutes}</span>
+                <span class="time-tile-label">minutes</span>
+              </div>
+              <span class="time-tile-colon" aria-hidden="true">:</span>
+              <div class="time-tile">
+                <span class="time-tile-digits" id="hero-timer-seconds">${istDateTime.seconds}</span>
+                <span class="time-tile-label">seconds</span>
               </div>
             </div>
 
-            <div class="countdown-date-chip" title="GATE CSE 2028 Exam Date">
-              ${ICONS.calendar}
-              <span class="countdown-date-caption">Exam: 02 Feb 2028</span>
+            <!-- Footer Row: Today -> Exam -->
+            <div class="mission-clock-footer">
+              <div class="clock-footer-cell cell-today" title="Today in Indian Standard Time">
+                <span class="cell-label-dim">Today</span>
+                <span class="cell-date-val" id="hero-ist-date">${istDateTime.date}</span>
+                <span class="cell-ist-badge">IST</span>
+              </div>
+              <span class="clock-footer-connector" aria-hidden="true">┄┄</span>
+              <div class="clock-footer-cell cell-exam" title="GATE CSE 2028 Exam Date">
+                <span class="cell-label-dim">Exam</span>
+                <span class="cell-date-val">02 Feb 2028</span>
+                <span class="cell-calendar-icon" aria-hidden="true">${ICONS.calendar}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2 Spanning Both Columns: Quote Ribbon -->
+          <div class="hero-quote-ribbon" id="hero-quote-container" role="region" aria-label="Quote of the day">
+            <div class="hero-quote-left">
+              <div class="hero-quote-badge" aria-hidden="true">
+                ${ICONS.quote}
+              </div>
+              <div class="hero-quote-accent-rule" aria-hidden="true"></div>
+            </div>
+
+            <div class="hero-quote-content">
+              <div class="hero-quote-text-wrap" id="hero-quote-wrap">
+                <blockquote class="hero-quote-body-text" id="hero-quote-text">
+                  <span class="quote-mark">“</span>${escapeHtml(quote.text)}<span class="quote-mark">”</span>
+                </blockquote>
+              </div>
             </div>
           </div>
         </section>
       `;
+
+      // Pointer spotlight on glass panels (off under reduced motion)
+      const clockPanel = container.querySelector('#hero-clock-panel');
+      const quoteRibbon = container.querySelector('#hero-quote-container');
+      [clockPanel, quoteRibbon].forEach(el => {
+        if (!el) return;
+        el.addEventListener('mousemove', (e) => {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          requestAnimationFrame(() => {
+            el.style.setProperty('--spotlight-x', `${x}px`);
+            el.style.setProperty('--spotlight-y', `${y}px`);
+          });
+        }, { passive: true });
+      });
+
       return;
     }
 

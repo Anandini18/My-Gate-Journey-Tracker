@@ -1052,6 +1052,18 @@
       return;
     }
 
+    // Toggle Quote Expansion (Mission Control Quote Ribbon)
+    if (action === 'toggle-quote-expand') {
+      const quoteText = document.getElementById('hero-quote-text');
+      if (quoteText) {
+        const isExpanded = quoteText.classList.toggle('is-expanded');
+        actionEl.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        const span = actionEl.querySelector('span') || actionEl;
+        span.textContent = isExpanded ? 'Show less' : 'Read more';
+      }
+      return;
+    }
+
     // 15. User Name Editor (gate_user_name_v1)
     if (action === 'edit-user-name') {
       closeColorPopover();
@@ -1441,8 +1453,10 @@
     }
   }, 60000);
 
-  // 1-second live clock update for the Hero Segmented Timer
-  setInterval(() => {
+  // 1-second live clock update for the Hero Mission Clock (Targeted node updates)
+  let clockIntervalId = null;
+
+  function tickLiveClock() {
     const hEl = document.getElementById('hero-timer-hours');
     const mEl = document.getElementById('hero-timer-minutes');
     const sEl = document.getElementById('hero-timer-seconds');
@@ -1456,6 +1470,30 @@
         if (dEl && dEl.textContent !== ist.date) dEl.textContent = ist.date;
       }
     }
-  }, 1000);
+  }
+
+  function startLiveClock() {
+    if (clockIntervalId) clearInterval(clockIntervalId);
+    tickLiveClock();
+    clockIntervalId = setInterval(tickLiveClock, 1000);
+  }
+
+  function stopLiveClock() {
+    if (clockIntervalId) {
+      clearInterval(clockIntervalId);
+      clockIntervalId = null;
+    }
+  }
+
+  startLiveClock();
+
+  // Pause live clock tick when tab is hidden and immediately resync on return
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopLiveClock();
+    } else {
+      startLiveClock();
+    }
+  });
 
 })();

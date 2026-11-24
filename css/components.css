@@ -715,6 +715,7 @@ textarea.input-text {
    Strictly scoped to Home Hero. Does not affect any subject page.
    ========================================================================== */
 .home-hero-header {
+  container-type: inline-size;
   position: relative;
   background: var(--home-grad, linear-gradient(135deg, var(--home-tint) 0%, var(--surface) 100%));
   border: 1px solid var(--home-line);
@@ -722,9 +723,9 @@ textarea.input-text {
   padding: 32px 36px;
   box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(240px, auto);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
   gap: 32px;
-  align-items: center;
+  align-items: stretch;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -789,615 +790,810 @@ textarea.input-text {
   right: -60px;
   width: 440px;
   height: 440px;
-  background: var(--home-accent-glow);
+  background: radial-gradient(circle at 85% 25%, var(--home-pri) 0%, transparent 65%);
+  opacity: 0.25;
   pointer-events: none;
   z-index: 1;
 }
 
-/* Left Column: Editorial Content */
-.home-hero-text {
+/* Left Column: Editorial & Progress Content */
+.home-hero-header .home-hero-text {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: space-between;
+  gap: var(--space-16);
   min-width: 0;
 }
 
-/* 1. Pill: Top Glass Badge */
-.home-eyebrow-tag {
+/* 1. Pill: Top Glass Badge with Pulsing Live Dot */
+.home-hero-header .home-eyebrow-tag {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   font-size: var(--font-12);
   font-weight: 600;
-  background-color: var(--home-glass-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--home-ink);
+  color: var(--text-sec);
+  background: var(--surface-glass);
   border: 1px solid var(--home-line);
-  width: fit-content;
-  line-height: 1.2;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--home-card-highlight);
+  user-select: none;
 }
 
-.eyebrow-dot {
+.home-hero-header .eyebrow-dot {
   width: 7px;
   height: 7px;
-  border-radius: 999px;
+  border-radius: 50%;
   background-color: var(--home-pri);
+  box-shadow: 0 0 8px var(--home-pri);
   flex-shrink: 0;
-  animation: pulseDot 2.4s ease-in-out infinite;
+  animation: pulse-live-dot 2.4s ease-in-out infinite;
 }
 
-.hero-theme-badge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 1px 7px;
-  border-radius: var(--radius-pill);
-  background-color: var(--home-tint);
-  color: var(--home-pri);
-  border: 1px solid var(--home-line);
-  letter-spacing: normal;
-  margin-left: 6px;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-@keyframes pulseDot {
+@keyframes pulse-live-dot {
   0%, 100% {
     opacity: 1;
     transform: scale(1);
+    box-shadow: 0 0 8px var(--home-pri);
   }
   50% {
-    opacity: 0.45;
+    opacity: 0.35;
     transform: scale(0.85);
+    box-shadow: 0 0 2px var(--home-pri);
   }
 }
 
-/* 2. Greeting Block (Two Lines) */
-.hero-greeting-block {
+/* 2. Greeting Block (Two Clear Lines) */
+.home-hero-header .hero-greeting-block {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
 
-.hero-greeting-line1 {
+.home-hero-header .hero-greeting-line1 {
   display: flex;
   align-items: center;
+  gap: var(--space-8);
   flex-wrap: wrap;
-  gap: 8px 10px;
   min-width: 0;
 }
 
-.hero-greeting-word {
-  font-size: var(--font-20);
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.25;
-}
-
-.greeting-title-badge {
+.home-hero-header .greeting-tod-icon-wrap {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--home-pri);
+  flex-shrink: 0;
+}
+
+.home-hero-header .greeting-tod-icon-wrap svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}
+
+.home-hero-header .hero-greeting-word {
+  font-size: var(--font-20);
+  font-weight: 600;
+  color: var(--text-pri);
+  letter-spacing: -0.01em;
+}
+
+.home-hero-header .greeting-title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
   border-radius: var(--radius-pill);
   font-size: var(--font-12);
   font-weight: 600;
-  background-color: var(--home-tint);
-  color: var(--home-pri);
+  color: var(--home-ink);
+  background: var(--home-tint);
   border: 1px solid var(--home-line);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast);
+  user-select: none;
 }
 
-.greeting-title-badge:hover {
-  filter: brightness(1.06);
+.home-hero-header .greeting-title-badge:hover {
+  transform: translateY(-1px);
   border-color: var(--home-pri);
 }
 
-.btn-edit-username {
+.home-hero-header .title-glyph {
+  color: var(--home-pri);
+  font-size: 11px;
+  margin-right: 1px;
+}
+
+.home-hero-header .btn-edit-name {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
-  min-width: 40px;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
+  color: var(--text-ter);
   background: transparent;
-  border: 1px solid transparent;
-  color: var(--text-muted);
+  border: none;
   cursor: pointer;
+  transition: color var(--trans-fast), background var(--trans-fast), transform var(--trans-fast);
   padding: 0;
-  transition: all var(--transition-fast);
 }
 
-.btn-edit-username:hover {
-  background-color: var(--surface-soft);
-  border-color: var(--border);
-  color: var(--text);
+.home-hero-header .btn-edit-name:hover {
+  color: var(--home-ink);
+  background: var(--surface-glass);
+  transform: scale(1.05);
 }
 
-.btn-edit-username:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.hero-greeting-line2 {
+.home-hero-header .hero-greeting-line2 {
   display: flex;
-  align-items: center;
+  padding-left: 30px;
 }
 
-.hero-greeting-sub {
-  color: var(--text-muted);
+.home-hero-header .hero-greeting-sub {
   font-size: var(--font-14);
+  color: var(--text-sec);
   line-height: 1.4;
 }
 
-/* 3. Heading: Focal Point with Gradient Text (36px Headline Step) */
-.home-hero-title {
-  font-size: var(--font-36);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: var(--text);
-  margin: 6px 0 8px 0;
+/* 3. Heading & Road Motif (Single Focal Point) */
+.home-hero-header .hero-heading-block {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-.home-hero-title .hero-title-prefix {
-  display: inline;
-  font-size: var(--font-36);
+.home-hero-header .hero-title-prefix {
+  font-size: var(--font-20);
+  font-weight: 500;
+  color: var(--home-ink);
+  margin-bottom: 2px;
+  letter-spacing: -0.01em;
+}
+
+.home-hero-header .home-hero-title {
+  font-size: 36px;
   font-weight: 700;
-  color: var(--text);
-  line-height: 1.15;
+  line-height: 1.1;
   letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
+  color: var(--text-pri);
 }
 
-.home-hero-title .hero-accent {
-  display: inline;
-  font-size: var(--font-36);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--home-pri); /* Solid fallback */
+.home-hero-header .hero-accent {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
   background: linear-gradient(135deg, var(--home-pri) 0%, var(--home-ink) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: var(--home-pri);
+  display: inline-block;
 }
 
-[data-theme="dark"] .home-hero-title .hero-accent {
-  background: linear-gradient(135deg, var(--home-pri) 0%, #FFFFFF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Road Motif */
+.home-hero-header .hero-road-motif {
+  margin-top: 14px;
+  margin-bottom: 4px;
+  max-width: 420px;
+  width: 100%;
 }
 
-/* 4. Editorial Pull-Quote */
-.hero-quote-editorial {
+.home-hero-header .hero-road-track {
   position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  max-width: 62ch;
-  padding: 4px 0 4px 14px;
-  border-left: 2px solid var(--home-pri);
-  margin: 6px 0 16px 0;
-  box-sizing: border-box;
+  align-items: center;
+  height: 2px;
+  background: var(--home-road-track);
+  border-radius: 1px;
+  width: 100%;
 }
 
-.hero-quote-decor {
-  width: 22px;
-  height: 22px;
-  color: var(--home-pri);
-  opacity: 0.35;
-  flex-shrink: 0;
-  margin-top: 2px;
+.home-hero-header .hero-road-solid {
+  position: relative;
+  height: 2px;
+  background: var(--home-pri);
+  border-radius: 1px;
+  transform-origin: left center;
+  animation: road-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.hero-quote-decor svg {
-  width: 22px;
-  height: 22px;
+@keyframes road-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
-.hero-quote-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+.home-hero-header .hero-road-marker {
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--home-pri);
+  box-shadow: 0 0 6px var(--home-pri);
+}
+
+.home-hero-header .hero-road-dashed {
   flex: 1;
+  height: 2px;
+  background-image: linear-gradient(to right, var(--text-ter) 50%, transparent 50%);
+  background-size: 8px 2px;
+  opacity: 0.45;
 }
 
-.hero-quote-text {
-  font-size: var(--font-16);
-  font-style: italic;
-  color: var(--home-pri);
-  font-weight: 500;
-  line-height: 1.55;
-  margin: 0;
-  text-wrap: pretty;
-}
-
-.hero-quote-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: var(--font-12);
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-quote-num {
-  font-size: var(--font-12);
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-.hero-quote-author {
-  font-size: var(--font-12);
-  color: var(--home-ink);
-  font-weight: 500;
-}
-
-.btn-copy-quote {
+.home-hero-header .hero-road-flag {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  border-radius: var(--radius-control);
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  padding: 0;
-  transition: all var(--transition-fast);
-  margin-left: auto;
+  margin-left: 6px;
+  color: var(--text-sec);
+  opacity: 0.85;
+  flex-shrink: 0;
 }
 
-.btn-copy-quote:hover {
-  background-color: var(--surface-soft);
-  border-color: var(--border);
-  color: var(--text);
-}
-
-.btn-copy-quote:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-/* 5. Progress Block (Right Side / Countdown Panel) */
-.hero-progress-block {
+/* 4. Progress Line & Inline 4px Bar */
+.home-hero-header .hero-progress-row {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  width: 100%;
+  gap: 6px;
 }
 
-.hero-progress-line {
-  font-size: var(--font-13);
-  color: var(--text-muted);
-  margin: 0;
-  line-height: 1.45;
-  text-align: center;
-  max-width: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-progress-num-pri {
-  color: var(--home-pri);
-  font-weight: 700;
+.home-hero-header .hero-progress-line {
   font-size: var(--font-14);
-}
-
-.hero-progress-num {
-  font-weight: 600;
-  color: var(--text);
+  color: var(--text-sec);
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
-.hero-progress-bar-wrap {
-  width: 100%;
-  max-width: 220px;
+.home-hero-header .hero-progress-num-pri {
+  font-weight: 600;
+  color: var(--text-pri);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-hero-header .hero-num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.home-hero-header .hero-inline-progress-wrap {
   height: 4px;
-  border-radius: 999px;
-  background-color: var(--home-line);
+  background: var(--surface-glass);
+  border: 1px solid var(--home-line);
+  border-radius: 2px;
   overflow: hidden;
+  max-width: 380px;
+  width: 100%;
 }
 
-.hero-progress-bar-fill {
+.home-hero-header .hero-inline-progress-fill {
   height: 100%;
-  border-radius: 999px;
-  background-color: var(--home-pri);
-  transition: width 600ms ease-out;
+  background: var(--home-pri);
+  border-radius: 2px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 6. Buttons: Primary & Secondary */
-.hero-actions-row {
+/* 5. Primary and Secondary Action Buttons */
+.home-hero-header .hero-actions-row {
   display: flex;
   align-items: center;
-  gap: var(--space-12, 12px);
-  margin-top: 4px;
+  gap: var(--space-12);
   flex-wrap: wrap;
+  margin-top: 4px;
 }
 
-.btn-primary-hero {
+.home-hero-header .btn-primary-hero {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 42px;
-  min-height: 42px;
+  gap: var(--space-8);
+  height: 44px;
   padding: 0 20px;
-  border-radius: var(--radius-control);
+  background: var(--home-pri);
+  color: var(--home-on);
   font-size: var(--font-14);
   font-weight: 600;
-  background-color: var(--home-pri);
-  color: var(--home-on);
-  border: 1px solid transparent;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform var(--trans-fast), box-shadow var(--trans-fast), filter var(--trans-fast);
+  width: auto;
+  flex-shrink: 0;
 }
 
-.btn-primary-hero:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1.5px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+.home-hero-header .btn-primary-hero:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  filter: brightness(1.05);
 }
 
-.btn-primary-hero:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+.home-hero-header .btn-primary-hero:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
 }
 
-.btn-secondary-hero {
+.home-hero-header .btn-icon-circle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 42px;
-  min-height: 42px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.14);
+  color: currentColor;
+}
+
+.home-hero-header .btn-secondary-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 44px;
   padding: 0 18px;
-  border-radius: var(--radius-control);
+  background: var(--surface-glass);
+  color: var(--text-pri);
   font-size: var(--font-14);
   font-weight: 500;
-  background-color: var(--home-glass-bg);
+  border: 1px solid var(--home-line);
+  border-radius: var(--radius-md);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: var(--text);
-  border: 1px solid var(--home-line);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--home-card-highlight);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast);
+  width: auto;
+  flex-shrink: 0;
 }
 
-.btn-secondary-hero:hover {
-  background-color: var(--surface-soft);
-  border-color: var(--border-strong);
-  transform: translateY(-1.5px);
-  color: var(--text);
+.home-hero-header .btn-secondary-hero:hover {
+  background: var(--home-tint);
+  border-color: var(--home-pri);
 }
 
-.btn-secondary-hero:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+.home-hero-header .btn-secondary-hero:hover .btn-icon-nudge {
+  transform: translateY(2px);
 }
 
-/* 7. Countdown Section (Right Column) - Clean, Unboxed Floating Ring */
-.hero-countdown-panel {
+.home-hero-header .btn-icon-nudge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--trans-fast);
+}
+
+/* Right Column: Mission Clock Unified Glass Panel */
+.home-hero-header .hero-clock-panel {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  padding: 8px 12px;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: none;
-  border-radius: var(--radius-card);
-  box-shadow: none;
-  min-width: 196px;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.countdown-glow {
-  position: absolute;
-  inset: -15px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--home-tint) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.65;
-}
-
-.circular-wrap-176,
-.circular-wrap-144 {
-  position: relative;
-  width: 176px;
-  height: 176px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-}
-
-.circular-svg-176,
-.circular-svg-144 {
-  width: 176px;
-  height: 176px;
-  transform: rotate(-90deg);
-}
-
-.circular-svg-176 .circle-track,
-.circular-svg-144 .circle-track {
-  fill: none;
-  stroke: var(--home-line);
-  stroke-width: 10;
-  opacity: 0.35;
-}
-
-.circular-svg-176 .circle-meter,
-.circular-svg-144 .circle-meter {
-  fill: none;
-  stroke-width: 10;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 800ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.countdown-center {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-.countdown-num {
-  font-size: 38px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  letter-spacing: -0.02em;
-}
-
-.countdown-sub {
-  font-size: var(--font-12);
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-top: 4px;
-}
-
-/* Segmented Hero Digital Timer (hours, minutes, seconds) */
-.hero-timer-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-top: 10px;
-  padding: 8px 16px 6px 16px;
-  background: var(--home-glass);
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass);
   border: 1px solid var(--home-line);
-  border-radius: var(--radius-card);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-  z-index: 1;
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--home-card-highlight);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-sizing: border-box;
+  text-align: center;
+  gap: 14px;
+  min-width: 280px;
+  max-width: 340px;
+  overflow: hidden;
 }
 
-.hero-timer-grid {
+.home-hero-header .hero-clock-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--home-card-highlight), transparent 70%);
+  opacity: 0.14;
+  pointer-events: none;
+  border-radius: inherit;
+  transition: opacity 0.3s ease;
+}
+
+.home-hero-header .mission-clock-header {
+  width: 100%;
   display: flex;
-  align-items: baseline;
   justify-content: center;
-  gap: 20px;
 }
 
-.timer-unit-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-}
-
-.timer-unit-num {
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-
-[data-theme="dark"] .timer-unit-num {
-  color: #FFFFFF;
-}
-
-.timer-unit-label {
+.home-hero-header .mission-clock-badge {
   font-size: 11px;
-  font-weight: 400;
-  color: var(--text-muted);
-  text-transform: lowercase;
-  letter-spacing: 0.02em;
-  margin-top: 2px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--home-ink);
+  text-transform: uppercase;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--home-tint);
+  border: 1px solid var(--home-line);
   user-select: none;
 }
 
-.timer-meta-row {
+/* 152px Precision Ring Instrument Gauge */
+.home-hero-header .circular-wrap-152 {
+  position: relative;
+  width: 152px;
+  height: 152px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 6px;
-  padding-top: 5px;
-  border-top: 1px solid var(--home-line);
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.home-hero-header .circular-svg-152 {
+  width: 152px;
+  height: 152px;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.home-hero-header .bezel-tick {
+  stroke: var(--home-line);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.home-hero-header .circle-track {
+  fill: none;
+  stroke: var(--home-line);
+  stroke-width: 7;
+  opacity: 0.35;
+}
+
+.home-hero-header .circle-meter {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-hero-header .circle-end-dot {
+  fill: var(--home-pri);
+  filter: drop-shadow(0 0 4px var(--home-pri));
+}
+
+.home-hero-header .countdown-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.home-hero-header .countdown-num {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-pri);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-hero-header .countdown-sub {
+  font-size: var(--font-12);
+  font-weight: 600;
+  color: var(--text-sec);
+  text-transform: none;
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
+/* Live Time Tiles (HH : MM : SS) */
+.home-hero-header .mission-time-tiles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   width: 100%;
 }
 
-.timer-date-text {
-  font-size: 11px;
+.home-hero-header .time-tile {
+  flex: 1;
+  min-width: 58px;
+  max-width: 72px;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-glass);
+  border: 1px solid var(--home-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 var(--home-card-highlight);
+}
+
+.home-hero-header .time-tile-digits {
+  font-family: inherit;
+  font-size: var(--font-16);
+  font-weight: 700;
+  color: var(--text-pri);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.home-hero-header .time-tile-label {
+  font-size: 10px;
   font-weight: 500;
-  color: var(--text-muted);
-  letter-spacing: 0.02em;
+  color: var(--text-ter);
+  text-transform: none;
+  margin-top: 2px;
+}
+
+.home-hero-header .time-tile-colon {
+  font-size: var(--font-16);
+  font-weight: 700;
+  color: var(--text-ter);
+  animation: colon-blink 1.8s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes colon-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Mission Clock Footer Row (Today -> Exam) */
+.home-hero-header .mission-clock-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid var(--home-line);
+  gap: 6px;
+  font-size: var(--font-12);
+}
+
+.home-hero-header .clock-footer-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-variant-numeric: tabular-nums;
 }
 
-.timer-ist-badge {
-  font-size: 9px;
+.home-hero-header .cell-label-dim {
+  font-size: 11px;
+  color: var(--text-ter);
+}
+
+.home-hero-header .cell-date-val {
+  font-weight: 600;
+  color: var(--text-sec);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-hero-header .cell-ist-badge {
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
   padding: 1px 4px;
   border-radius: 3px;
   background: var(--home-tint);
-  color: var(--home-pri);
-  border: 1px solid var(--home-line);
-  text-transform: uppercase;
+  color: var(--home-ink);
 }
 
-.countdown-date-chip {
+.home-hero-header .clock-footer-connector {
+  color: var(--text-ter);
+  opacity: 0.5;
+  font-size: 10px;
+  user-select: none;
+}
+
+.home-hero-header .cell-calendar-icon {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  font-size: 11px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  background-color: var(--home-tint);
+  color: var(--text-ter);
+  width: 13px;
+  height: 13px;
+}
+
+.home-hero-header .cell-calendar-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Row 2 Spanning Both Columns: Quote Ribbon */
+.home-hero-header .hero-quote-ribbon {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface-glass);
   border: 1px solid var(--home-line);
-  color: var(--home-ink);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--home-card-highlight);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.home-hero-header .hero-quote-ribbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--home-card-highlight), transparent 70%);
+  opacity: 0.12;
+  pointer-events: none;
+  border-radius: inherit;
+  transition: opacity 0.3s ease;
+}
+
+.home-hero-header .hero-quote-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-hero-header .hero-quote-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--home-tint);
+  border: 1px solid var(--home-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--home-pri);
+  flex-shrink: 0;
   box-shadow: var(--shadow-sm);
-  z-index: 1;
 }
 
-.countdown-date-caption {
-  color: inherit;
+.home-hero-header .hero-quote-badge svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
 }
 
-/* Responsive & Mobile Stacking (<= 768px) */
+.home-hero-header .hero-quote-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.home-hero-header .hero-quote-text-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-hero-header .hero-quote-body-text {
+  margin: 0;
+  font-size: var(--font-14);
+  line-height: 1.55;
+  color: var(--home-ink);
+  font-style: italic;
+  display: block;
+}
+
+.home-hero-header .quote-mark {
+  color: var(--home-pri);
+  font-weight: 700;
+  margin: 0 1px;
+}
+
+/* ==========================================================================
+   Container Queries (@container on .home-hero-header) with @media Fallbacks
+   ========================================================================== */
+
+/* Breakpoint 1: Desktop (>= 880px) */
+@container (min-width: 880px) {
+  .home-hero-header {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .home-hero-header .hero-quote-ribbon {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+}
+
+/* Breakpoint 2: Tablet / Narrow Desktop (560px - 879px) */
+@container (min-width: 560px) and (max-width: 879px) {
+  .home-hero-header {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 28px;
+  }
+
+  .home-hero-header .hero-clock-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home-hero-header .hero-quote-ribbon {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .home-hero-header .hero-quote-meta-col {
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+  }
+}
+
+/* Breakpoint 3: Mobile (< 559px) */
+@container (max-width: 559px) {
+  .home-hero-header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 16px;
+  }
+
+  .home-hero-photo {
+    opacity: 0.12;
+  }
+
+  .home-hero-header .home-hero-title {
+    font-size: var(--font-28);
+  }
+
+  .home-hero-header .hero-actions-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .home-hero-header .btn-primary-hero,
+  .home-hero-header .btn-secondary-hero {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .home-hero-header .hero-clock-panel {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px 14px;
+  }
+
+  .home-hero-header .hero-quote-ribbon {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    padding: 14px 14px;
+  }
+
+  .home-hero-header .hero-quote-left {
+    display: none;
+  }
+
+  .home-hero-header .hero-quote-meta-col {
+    justify-content: flex-start;
+  }
+}
+
+/* Fallback for environments lacking CSS container queries (<= 768px) */
 @media (max-width: 768px) {
   .home-hero-header {
     grid-template-columns: 1fr;
@@ -1406,42 +1602,53 @@ textarea.input-text {
   }
 
   .home-hero-photo {
-    width: 100%;
     opacity: 0.12;
   }
 
-  .home-hero-title {
+  .home-hero-header .home-hero-title {
     font-size: var(--font-28);
   }
 
-  .hero-actions-row {
+  .home-hero-header .hero-actions-row {
     flex-direction: column;
     width: 100%;
   }
 
-  .btn-primary-hero,
-  .btn-secondary-hero {
+  .home-hero-header .btn-primary-hero,
+  .home-hero-header .btn-secondary-hero {
     width: 100%;
+    justify-content: center;
   }
 
-  .hero-countdown-panel {
+  .home-hero-header .hero-clock-panel {
     width: 100%;
-    padding: 12px 0;
-    background: transparent;
-    border: none;
-    box-shadow: none;
+    max-width: 100%;
+  }
+
+  .home-hero-header .hero-quote-ribbon {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .home-hero-header .hero-quote-left {
+    display: none;
+  }
+
+  .home-hero-header .hero-quote-meta-col {
+    justify-content: flex-start;
   }
 }
 
 /* Accessibility: Prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   .home-hero-header,
-  .eyebrow-dot,
-  .btn-primary-hero,
-  .btn-secondary-hero,
-  .circular-svg-176 .circle-meter,
-  .circular-svg-144 .circle-meter,
-  .hero-progress-bar-fill {
+  .home-hero-header .eyebrow-dot,
+  .home-hero-header .btn-primary-hero,
+  .home-hero-header .btn-secondary-hero,
+  .home-hero-header .hero-road-solid,
+  .home-hero-header .time-tile-colon,
+  .home-hero-header .circle-meter,
+  .home-hero-header .hero-inline-progress-fill {
     animation: none !important;
     transition: none !important;
     transform: none !important;

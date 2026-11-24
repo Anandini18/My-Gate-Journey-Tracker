@@ -30,10 +30,12 @@
   --home-glass-bg: rgba(255, 255, 255, 0.75);
   --home-glass-border: rgba(255, 255, 255, 0.90);
   --home-glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --home-scrim-left: rgba(255, 255, 255, 0.94);
-  --home-scrim-mid: rgba(255, 255, 255, 0.80);
+  --home-scrim-left: rgba(255, 255, 255, 0.86);
+  --home-scrim-mid: rgba(255, 255, 255, 0.65);
   --home-scrim-right: rgba(255, 255, 255, 0.12);
-  --home-accent-glow: radial-gradient(circle at 85% 25%, rgba(51, 65, 85, 0.14) 0%, transparent 65%);
+  --home-accent-glow: radial-gradient(circle at 85% 25%, var(--home-pri, #334155) 0%, transparent 65%);
+  --home-card-highlight: rgba(255, 255, 255, 0.85);
+  --home-road-track: rgba(0, 0, 0, 0.08);
 
   /* ========================================================================
      2. Fallback Subject Tokens (Slate-blue)
@@ -240,10 +242,12 @@
   --home-glass-bg: rgba(28, 27, 32, 0.72);
   --home-glass-border: rgba(255, 255, 255, 0.12);
   --home-glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.25);
-  --home-scrim-left: rgba(20, 19, 22, 0.96);
-  --home-scrim-mid: rgba(20, 19, 22, 0.84);
-  --home-scrim-right: rgba(20, 19, 22, 0.16);
-  --home-accent-glow: radial-gradient(circle at 85% 25%, rgba(148, 163, 184, 0.22) 0%, transparent 65%);
+  --home-scrim-left: rgba(20, 19, 22, 0.88);
+  --home-scrim-mid: rgba(20, 19, 22, 0.68);
+  --home-scrim-right: rgba(20, 19, 22, 0.14);
+  --home-accent-glow: radial-gradient(circle at 85% 25%, var(--home-pri, #94A3B8) 0%, transparent 65%);
+  --home-card-highlight: rgba(255, 255, 255, 0.12);
+  --home-road-track: rgba(255, 255, 255, 0.12);
 
   /* 2. Fallback Subject Tokens (Dark Theme) */
   --sub-pri: #829AB1;
