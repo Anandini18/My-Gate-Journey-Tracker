@@ -342,7 +342,7 @@
     if (!container) return;
     const greetingData = getGreetingData();
     const userName = (store && typeof store.getUserName === 'function') ? store.getUserName() : '';
-    const displayName = userName ? escapeHtml(userName) : 'Nandini';
+    const displayName = (userName && userName !== 'Nandini') ? escapeHtml(userName) : 'Nandini :)';
     const selectedTitle = (store && typeof store.getSelectedTitle === 'function') ? store.getSelectedTitle() : 'Novice Aspirant';
 
     const todIconMap = {
@@ -356,7 +356,7 @@
     container.innerHTML = `
       <div class="hero-greeting-line1">
         <span class="greeting-tod-icon-wrap" aria-hidden="true">${todIcon}</span>
-        <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
+        <span class="hero-greeting-word">${greetingData.title}, <span class="hero-greeting-name">${displayName}</span></span>
         <button class="greeting-title-badge" data-action="open-title-selector" title="Earned Rank: ${escapeHtml(selectedTitle)}" aria-label="Change title: ${escapeHtml(selectedTitle)}">
           <span class="title-glyph" aria-hidden="true">★</span>
           <span>${escapeHtml(selectedTitle)}</span>
@@ -589,7 +589,7 @@
       }
 
       const userName = (store && typeof store.getUserName === 'function') ? store.getUserName() : '';
-      const displayName = userName ? escapeHtml(userName) : 'Nandini';
+      const displayName = (userName && userName !== 'Nandini') ? escapeHtml(userName) : 'Nandini :)';
 
       // Journey Day N calculation
       const prepStartStr = (store.state && store.state.prep_start_date) || '2026-11-01';
@@ -649,7 +649,7 @@
             <div class="hero-greeting-block" id="hero-greeting-container">
               <div class="hero-greeting-line1">
                 <span class="greeting-tod-icon-wrap" aria-hidden="true">${todIcon}</span>
-                <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
+                <span class="hero-greeting-word">${greetingData.title}, <span class="hero-greeting-name">${displayName}</span></span>
                 <button class="greeting-title-badge" data-action="open-title-selector" title="Earned Rank: ${escapeHtml(selectedTitle)}" aria-label="Change title: ${escapeHtml(selectedTitle)}">
                   <span class="title-glyph" aria-hidden="true">★</span>
                   <span>${escapeHtml(selectedTitle)}</span>
@@ -737,36 +737,28 @@
               </div>
             </div>
 
-            <!-- Live Time Tiles (HH : MM : SS) -->
+            <!-- Live Time (HH MM SS) -->
             <div class="mission-time-tiles" role="timer" aria-live="off" aria-label="Current Indian Standard Time">
               <div class="time-tile">
                 <span class="time-tile-digits" id="hero-timer-hours">${istDateTime.hours}</span>
                 <span class="time-tile-label">hours</span>
               </div>
-              <span class="time-tile-colon" aria-hidden="true">:</span>
               <div class="time-tile">
                 <span class="time-tile-digits" id="hero-timer-minutes">${istDateTime.minutes}</span>
                 <span class="time-tile-label">minutes</span>
               </div>
-              <span class="time-tile-colon" aria-hidden="true">:</span>
               <div class="time-tile">
                 <span class="time-tile-digits" id="hero-timer-seconds">${istDateTime.seconds}</span>
                 <span class="time-tile-label">seconds</span>
               </div>
             </div>
 
-            <!-- Footer Row: Today -> Exam -->
+            <!-- Footer Row: Today Date (IST) Capsule -->
             <div class="mission-clock-footer">
-              <div class="clock-footer-cell cell-today" title="Today in Indian Standard Time">
-                <span class="cell-label-dim">Today</span>
-                <span class="cell-date-val" id="hero-ist-date">${istDateTime.date}</span>
-                <span class="cell-ist-badge">IST</span>
-              </div>
-              <span class="clock-footer-connector" aria-hidden="true">┄┄</span>
-              <div class="clock-footer-cell cell-exam" title="GATE CSE 2028 Exam Date">
-                <span class="cell-label-dim">Exam</span>
-                <span class="cell-date-val">02 Feb 2028</span>
-                <span class="cell-calendar-icon" aria-hidden="true">${ICONS.calendar}</span>
+              <div class="mission-date-capsule" title="Current Date: Indian Standard Time (IST)">
+                <span class="mission-date-badge">Today</span>
+                <span class="mission-date-text" id="hero-ist-date">${istDateTime.date}</span>
+                <span class="mission-ist-chip">IST</span>
               </div>
             </div>
           </div>
@@ -2410,7 +2402,7 @@
     if (!container) return;
     const currentName = (storeOrName && typeof storeOrName.getUserName === 'function')
       ? storeOrName.getUserName()
-      : (typeof storeOrName === 'string' ? storeOrName : 'Nandini');
+      : (typeof storeOrName === 'string' && storeOrName !== 'Nandini' ? storeOrName : 'Nandini :)');
 
     container.innerHTML = `
       <div class="modal-backdrop" data-action="close-modal">
@@ -2424,7 +2416,7 @@
           <div class="modal-body" style="display: flex; flex-direction: column; gap: var(--space-16);">
             <div>
               <label for="user-name-input" class="text-sm font-semibold" style="display: block; margin-bottom: 6px;">Your name</label>
-              <input type="text" id="user-name-input" maxlength="40" value="${escapeHtml(currentName)}" class="input-text" placeholder="e.g. Nandini">
+              <input type="text" id="user-name-input" maxlength="40" value="${escapeHtml(currentName)}" class="input-text" placeholder="e.g. Nandini :)">
               <span class="text-xs text-muted" style="display: block; margin-top: 6px;">Shown in your daily study desk greeting.</span>
             </div>
           </div>

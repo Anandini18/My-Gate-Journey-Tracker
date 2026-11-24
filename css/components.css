@@ -888,6 +888,11 @@ textarea.input-text {
   letter-spacing: -0.01em;
 }
 
+.home-hero-header .hero-greeting-name {
+  color: var(--home-pri);
+  font-weight: 700;
+}
+
 .home-hero-header .greeting-title-badge {
   display: inline-flex;
   align-items: center;
@@ -1110,7 +1115,7 @@ textarea.input-text {
   font-size: var(--font-14);
   font-weight: 600;
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
   cursor: pointer;
   transition: transform var(--trans-fast), box-shadow var(--trans-fast), filter var(--trans-fast);
@@ -1151,7 +1156,7 @@ textarea.input-text {
   font-size: var(--font-14);
   font-weight: 500;
   border: 1px solid var(--home-line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: var(--shadow-sm), inset 0 1px 0 var(--home-card-highlight);
@@ -1186,7 +1191,7 @@ textarea.input-text {
   justify-content: space-between;
   align-items: center;
   padding: 20px 22px;
-  border-radius: var(--radius-lg);
+  border-radius: 28px;
   background: var(--surface-glass);
   border: 1px solid var(--home-line);
   box-shadow: var(--shadow-card), inset 0 1px 0 var(--home-card-highlight);
@@ -1303,122 +1308,118 @@ textarea.input-text {
   letter-spacing: 0.02em;
 }
 
-/* Live Time Tiles (HH : MM : SS) */
+/* Live Time Display (HH MM SS) - Minimalist Typographic Layout */
 .home-hero-header .mission-time-tiles {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  justify-content: space-around;
   width: 100%;
+  padding: 4px 12px;
+  box-sizing: border-box;
 }
 
 .home-hero-header .time-tile {
   flex: 1;
-  min-width: 58px;
-  max-width: 72px;
-  padding: 6px 4px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-glass);
-  border: 1px solid var(--home-line);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 1px 0 var(--home-card-highlight);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  min-width: 0;
 }
 
 .home-hero-header .time-tile-digits {
   font-family: inherit;
-  font-size: var(--font-16);
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 500;
   color: var(--text-pri);
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .home-hero-header .time-tile-label {
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--text-ter);
-  text-transform: none;
-  margin-top: 2px;
+  font-size: var(--font-12);
+  font-weight: 400;
+  color: var(--text-sec);
+  text-transform: lowercase;
+  margin-top: 4px;
+  letter-spacing: 0.01em;
 }
 
 .home-hero-header .time-tile-colon {
-  font-size: var(--font-16);
-  font-weight: 700;
-  color: var(--text-ter);
-  animation: colon-blink 1.8s ease-in-out infinite;
-  user-select: none;
+  display: none !important;
 }
 
-@keyframes colon-blink {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.3;
-  }
-}
-
-/* Mission Clock Footer Row (Today -> Exam) */
+/* Mission Clock Footer Row (Today Date IST Capsule) */
 .home-hero-header .mission-clock-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   width: 100%;
   padding-top: 10px;
   border-top: 1px solid var(--home-line);
-  gap: 6px;
-  font-size: var(--font-12);
 }
 
-.home-hero-header .clock-footer-cell {
+.home-hero-header .mission-date-capsule {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-variant-numeric: tabular-nums;
-}
-
-.home-hero-header .cell-label-dim {
-  font-size: 11px;
-  color: var(--text-ter);
-}
-
-.home-hero-header .cell-date-val {
-  font-weight: 600;
-  color: var(--text-sec);
-  font-variant-numeric: tabular-nums;
-}
-
-.home-hero-header .cell-ist-badge {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 4px;
-  border-radius: 3px;
-  background: var(--home-tint);
-  color: var(--home-ink);
-}
-
-.home-hero-header .clock-footer-connector {
-  color: var(--text-ter);
-  opacity: 0.5;
-  font-size: 10px;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  border: 1px solid var(--home-line);
+  box-shadow: inset 0 1px 0 var(--home-card-highlight), 0 2px 6px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   user-select: none;
 }
 
-.home-hero-header .cell-calendar-icon {
+.home-hero-header .mission-date-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--home-ink);
+  background: var(--home-tint);
+  border: 1px solid var(--home-line);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
-  color: var(--text-ter);
-  width: 13px;
-  height: 13px;
+  gap: 4px;
 }
 
-.home-hero-header .cell-calendar-icon svg {
-  width: 13px;
-  height: 13px;
+.home-hero-header .mission-date-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--home-pri);
+  box-shadow: 0 0 5px var(--home-pri);
+  flex-shrink: 0;
+}
+
+.home-hero-header .mission-date-text {
+  font-size: var(--font-12);
+  font-weight: 600;
+  color: var(--text-pri);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.home-hero-header .mission-ist-chip {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--home-pri);
+  background: var(--home-tint);
+  border: 1px solid var(--home-line);
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
 /* Row 2 Spanning Both Columns: Quote Ribbon */

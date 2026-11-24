@@ -128,7 +128,7 @@
         lecture_dates: {},
         activity_log: {},
         prep_start_date: '2026-11-01',
-        userName: 'Nandini',
+        userName: 'Nandini :)',
         weeklyTarget: null,
         celebrated_wins: [],
         mocks: [],
@@ -292,10 +292,10 @@
       let userName = (typeof data.userName === 'string') ? data.userName.trim() : '';
       if (!userName && typeof window !== 'undefined' && window.localStorage) {
         try {
-          userName = window.localStorage.getItem('gate_user_name_v1') || 'Nandini';
+          userName = window.localStorage.getItem('gate_user_name_v1') || 'Nandini :)';
         } catch (e) {}
       }
-      if (!userName) userName = 'Nandini';
+      if (!userName || userName === 'Nandini') userName = 'Nandini :)';
 
       const weeklyTarget = (typeof data.weeklyTarget === 'number' && data.weeklyTarget > 0)
         ? Math.round(data.weeklyTarget)
@@ -1150,7 +1150,9 @@
     }
 
     getUserName() {
-      return this.state.userName || 'Nandini';
+      const name = this.state.userName;
+      if (!name || name === 'Nandini') return 'Nandini :)';
+      return name;
     }
 
     setWeeklyTarget(target) {
