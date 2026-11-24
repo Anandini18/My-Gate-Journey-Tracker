@@ -804,6 +804,11 @@
         localStorage.setItem('gate_theme', newTheme);
       }
       Render.renderSidebar(store, sidebarContainer);
+      if (store.activeCourseId === 'home') {
+        Render.renderHeader(store, headerContainer);
+        const paneHome = document.getElementById('pane-home');
+        if (paneHome) Render.renderHomeView(store, paneHome);
+      }
       return;
     }
 

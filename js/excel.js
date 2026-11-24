@@ -249,11 +249,11 @@
         const chDoneCount = chVids.filter(v => state.completed_ids && state.completed_ids[v.id]).length;
         
         let status = 'Not started';
-        if (chDoneCount > 0 && chDoneCount < chVids.length) status = 'In progress';
+        if (chDoneCount > 0 && chDoneCount < chVids.length) status = 'Started';
         else if (chVids.length > 0 && chDoneCount === chVids.length) {
           if (chData.r1 && chData.r2 && chData.r3 && chData.r4 && chData.pyq1 && chData.pyq2) status = 'Mastered';
           else if (chData.r1 || chData.r2 || chData.r3 || chData.r4 || chData.pyq1 || chData.pyq2) status = 'Revision';
-          else status = 'Lectures done';
+          else status = 'Lectures Done';
         }
 
         const row = wsChapters.getRow(chRowIdx++);
@@ -376,11 +376,11 @@
         const chDoneCount = chVids.filter(v => state.completed_ids && state.completed_ids[v.id]).length;
 
         let status = 'Not started';
-        if (chDoneCount > 0 && chDoneCount < chVids.length) status = 'In progress';
+        if (chDoneCount > 0 && chDoneCount < chVids.length) status = 'Started';
         else if (chVids.length > 0 && chDoneCount === chVids.length) {
           if (chData.r1 && chData.r2 && chData.r3 && chData.r4 && chData.pyq1 && chData.pyq2) status = 'Mastered';
           else if (chData.r1 || chData.r2 || chData.r3 || chData.r4 || chData.pyq1 || chData.pyq2) status = 'Revision';
-          else status = 'Lectures done';
+          else status = 'Lectures Done';
         }
 
         const row = wsCourse.getRow(curRow++);

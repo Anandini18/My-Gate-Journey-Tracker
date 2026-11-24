@@ -710,7 +710,7 @@ textarea.input-text {
 /* Home Hero Header Card */
 .home-hero-header {
   position: relative;
-  background: linear-gradient(135deg, var(--home-tint) 0%, var(--surface) 100%);
+  background: var(--home-grad, linear-gradient(135deg, var(--home-tint) 0%, var(--surface) 100%));
   border: 1px solid var(--home-line);
   border-radius: var(--radius-card);
   padding: 28px 32px;
@@ -723,41 +723,32 @@ textarea.input-text {
   box-sizing: border-box;
 }
 
-/* Atmospheric Time-Based Tints */
-.home-hero-header.time-dawn {
-  background: linear-gradient(135deg, rgba(254, 243, 199, 0.45) 0%, var(--home-tint) 50%, var(--surface) 100%);
-  border-color: rgba(245, 158, 11, 0.25);
-}
-[data-theme="dark"] .home-hero-header.time-dawn {
-  background: linear-gradient(135deg, rgba(120, 53, 15, 0.25) 0%, var(--home-tint) 50%, var(--surface) 100%);
-  border-color: rgba(245, 158, 11, 0.2);
-}
-
-.home-hero-header.time-day {
-  background: linear-gradient(135deg, var(--home-tint) 0%, var(--surface) 100%);
-  border-color: var(--home-line);
-}
-[data-theme="dark"] .home-hero-header.time-day {
-  background: linear-gradient(135deg, var(--home-tint) 0%, var(--surface) 100%);
-  border-color: var(--home-line);
-}
-
-.home-hero-header.time-dusk {
-  background: linear-gradient(135deg, rgba(254, 215, 170, 0.4) 0%, var(--home-tint) 55%, var(--surface) 100%);
-  border-color: rgba(249, 115, 22, 0.25);
-}
-[data-theme="dark"] .home-hero-header.time-dusk {
-  background: linear-gradient(135deg, rgba(154, 52, 18, 0.25) 0%, var(--home-tint) 55%, var(--surface) 100%);
-  border-color: rgba(249, 115, 22, 0.2);
-}
-
-.home-hero-header.time-night {
-  background: linear-gradient(135deg, rgba(88, 28, 135, 0.12) 0%, var(--home-tint) 50%, var(--surface) 100%);
-  border-color: rgba(147, 51, 234, 0.2);
-}
+/* Atmospheric Time-Based Tints (Subtle Fallback / Accent Border) */
+.home-hero-header.time-dawn,
+[data-theme="dark"] .home-hero-header.time-dawn,
+.home-hero-header.time-day,
+[data-theme="dark"] .home-hero-header.time-day,
+.home-hero-header.time-dusk,
+[data-theme="dark"] .home-hero-header.time-dusk,
+.home-hero-header.time-night,
 [data-theme="dark"] .home-hero-header.time-night {
-  background: linear-gradient(135deg, rgba(59, 7, 100, 0.35) 0%, var(--home-tint) 50%, var(--surface) 100%);
-  border-color: rgba(168, 85, 247, 0.2);
+  background: var(--home-grad, linear-gradient(135deg, var(--home-tint) 0%, var(--surface) 100%));
+  border-color: var(--home-line);
+}
+
+.hero-theme-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--home-tint);
+  color: var(--home-pri);
+  border: 1px solid var(--home-line);
+  letter-spacing: normal;
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
 }
 
 /* Subtle IIT Bombay Campus Photo Decoration */
@@ -4155,6 +4146,7 @@ textarea.input-text {
   border: 1px solid var(--status-not-started-line);
 }
 
+.status-started,
 .status-in-progress {
   background-color: var(--status-in-progress-bg);
   color: var(--status-in-progress-ink);
@@ -4190,6 +4182,7 @@ textarea.input-text {
   border-color: var(--border);
 }
 
+[data-subject] .status-started,
 [data-subject] .status-in-progress {
   background-color: var(--sub-tint);
   color: var(--sub-ink);

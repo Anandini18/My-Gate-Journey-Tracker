@@ -242,6 +242,40 @@
     return quotes[quoteIndex] || quotes[0];
   }
 
+  /**
+   * 400 Daily Gradients Engine for Home Page
+   * Strictly for the Home page. All other pages remain untouched.
+   */
+  function getDailyGradientInfo(store) {
+    const gradientsLib = (typeof window !== 'undefined' && window.GATE_GRADIENTS) ? window.GATE_GRADIENTS : (root.GATE_GRADIENTS || null);
+    if (!gradientsLib || !gradientsLib.getDailyGradient) {
+      return null;
+    }
+    const prepStartStr = (store && store.state && store.state.prep_start_date) || '2026-11-01';
+    const startDate = new Date(prepStartStr + 'T00:00:00');
+    const todayStr = getTodayDateStr();
+    const todayDate = new Date(todayStr + 'T00:00:00');
+    const dayN = Math.max(1, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
+
+    // Day 1 -> Index 0, Day 24 -> Index 23, ..., Day 400 -> Index 399
+    const themeIdx = (dayN - 1) % 400;
+    const gradTheme = gradientsLib.getDailyGradient(themeIdx);
+    if (!gradTheme) return null;
+
+    const isDark = (store && store.theme === 'dark');
+    return {
+      theme: gradTheme,
+      dayN,
+      index: themeIdx,
+      gradient: isDark ? gradTheme.gradientDark : gradTheme.gradientLight,
+      pri: isDark ? gradTheme.priDark : gradTheme.priLight,
+      on: isDark ? gradTheme.onDark : gradTheme.onLight,
+      ink: isDark ? gradTheme.inkDark : gradTheme.inkLight,
+      tint: isDark ? gradTheme.tintDark : gradTheme.tintLight,
+      line: isDark ? gradTheme.lineDark : gradTheme.lineLight
+    };
+  }
+
   function updateGreetingOnly(store, container) {
     if (!container) return;
     const greetingData = getGreetingData();
@@ -439,6 +473,27 @@
       const goal = getStoredGoal();
       const greetingData = getGreetingData();
       const quote = getDailyQuote(daysLeft);
+      const gradInfo = getDailyGradientInfo(store);
+
+      if (gradInfo) {
+        if (container) {
+          container.style.setProperty('--home-pri', gradInfo.pri);
+          container.style.setProperty('--home-on', gradInfo.on);
+          container.style.setProperty('--home-ink', gradInfo.ink);
+          container.style.setProperty('--home-tint', gradInfo.tint);
+          container.style.setProperty('--home-line', gradInfo.line);
+          container.style.setProperty('--home-grad', gradInfo.gradient);
+        }
+        const paneHome = document.getElementById('pane-home');
+        if (paneHome) {
+          paneHome.style.setProperty('--home-pri', gradInfo.pri);
+          paneHome.style.setProperty('--home-on', gradInfo.on);
+          paneHome.style.setProperty('--home-ink', gradInfo.ink);
+          paneHome.style.setProperty('--home-tint', gradInfo.tint);
+          paneHome.style.setProperty('--home-line', gradInfo.line);
+          paneHome.style.setProperty('--home-grad', gradInfo.gradient);
+        }
+      }
 
       const userName = (store && typeof store.getUserName === 'function') ? store.getUserName() : '';
       const displayName = userName ? escapeHtml(userName) : 'Nandini';
@@ -468,6 +523,7 @@
             <div class="home-eyebrow-tag">
               <span class="eyebrow-dot"></span>
               <span>${eyebrowText}</span>
+              ${gradInfo ? `<span class="hero-theme-badge" title="Daily Home Theme ${gradInfo.theme.id + 1} of 400: ${escapeHtml(gradInfo.theme.name)} (${gradInfo.theme.category}) · Changes every day at 6 AM">Theme: ${escapeHtml(gradInfo.theme.name)}</span>` : ''}
             </div>
 
             <div class="hero-greeting-row" id="hero-greeting-container">
@@ -569,6 +625,15 @@
    * Render Home View: Structured Dashboard
    */
   function renderHomeView(store, container) {
+    const gradInfo = getDailyGradientInfo(store);
+    if (gradInfo && container) {
+      container.style.setProperty('--home-pri', gradInfo.pri);
+      container.style.setProperty('--home-on', gradInfo.on);
+      container.style.setProperty('--home-ink', gradInfo.ink);
+      container.style.setProperty('--home-tint', gradInfo.tint);
+      container.style.setProperty('--home-line', gradInfo.line);
+      container.style.setProperty('--home-grad', gradInfo.gradient);
+    }
     const overall = store.overallStats();
     const daysLeft = store.getDaysRemainingToExam();
     const chaptersLeft = store.getChaptersRemaining();
@@ -1779,7 +1844,7 @@
           <!-- 6. Status Pill -->
           <td class="chapter-col-status chapter-status-cell">
             <span class="status-pill status-${st.status}">
-              ${st.status === 'mastered' ? 'Mastered' : (st.status === 'revising' ? 'Revision' : (st.status === 'lectures_done' ? 'Lectures done' : (st.status === 'in_progress' ? 'In progress' : 'Not started')))}
+              ${st.statusLabel || (st.status === 'mastered' ? 'Mastered' : (st.status === 'revising' ? 'Revision' : (st.status === 'lectures-done' ? 'Lectures Done' : (st.status === 'started' || st.status === 'in-progress' ? 'Started' : 'Not started'))))}
             </span>
           </td>
         </tr>
@@ -1882,12 +1947,12 @@
             <table class="chapters-matrix-table" aria-label="Chapter progress matrix">
               <thead>
                 <tr>
-                  <th scope="col" style="width: 28%;">Chapter</th>
-                  <th scope="col" style="width: 22%;">Lectures</th>
-                  <th scope="col" style="width: 14%;">Completed on</th>
+                  <th scope="col" style="width: 26%;">Chapter</th>
+                  <th scope="col" style="width: 20%;">Lectures</th>
+                  <th scope="col" style="width: 13%;">Completed on</th>
                   <th scope="col" style="width: 16%;">Revisions</th>
                   <th scope="col" style="width: 10%;">PYQs</th>
-                  <th scope="col" style="width: 10%;">Status</th>
+                  <th scope="col" style="width: 15%;">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -2426,6 +2491,7 @@
     DEFAULT_GOAL,
     getGreetingData,
     getDailyQuote,
+    getDailyGradientInfo,
     updateGreetingOnly,
     renderSidebar,
     renderHeader,

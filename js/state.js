@@ -579,8 +579,8 @@
       let statusLabel = 'Not started';
 
       if (completedVideos > 0 && completedVideos < totalVideos) {
-        status = 'in-progress';
-        statusLabel = 'In progress';
+        status = 'started';
+        statusLabel = 'Started';
       } else if (isLecturesDone) {
         const hasAllRevs = chData.r1 && chData.r2 && chData.r3 && chData.r4 && chData.pyq1 && chData.pyq2;
         const hasAnyRev = chData.r1 || chData.r2 || chData.r3 || chData.r4 || chData.pyq1 || chData.pyq2;
@@ -592,7 +592,7 @@
           statusLabel = 'Revision';
         } else {
           status = 'lectures-done';
-          statusLabel = 'Lectures done';
+          statusLabel = 'Lectures Done';
         }
       }
 
