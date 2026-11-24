@@ -26,6 +26,15 @@
   --home-line: #CBD5E1;
   --focus-ring: #0284C7;
 
+  /* Hero Glass, Scrim & Texture Tokens (Light Theme) */
+  --home-glass-bg: rgba(255, 255, 255, 0.75);
+  --home-glass-border: rgba(255, 255, 255, 0.90);
+  --home-glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --home-scrim-left: rgba(255, 255, 255, 0.94);
+  --home-scrim-mid: rgba(255, 255, 255, 0.80);
+  --home-scrim-right: rgba(255, 255, 255, 0.12);
+  --home-accent-glow: radial-gradient(circle at 85% 25%, rgba(51, 65, 85, 0.14) 0%, transparent 65%);
+
   /* ========================================================================
      2. Fallback Subject Tokens (Slate-blue)
      ======================================================================== */
@@ -116,13 +125,13 @@
   --sub-line: #D9D2F5;
 }
 
-/* C, DS & Algo (45) - Warm Saddle Mahogany / Dark Chestnut */
+/* C, DS & Algo (45) - Dusty Rosewood (#CD7D88 Theme) */
 [data-subject="45"] {
-  --sub-pri: #7C2D12;
+  --sub-pri: #9E4756;
   --sub-on: #FFFFFF;
-  --sub-ink: #581C0C;
-  --sub-tint: #FDF4ED;
-  --sub-line: #EAD0BC;
+  --sub-ink: #5C1D28;
+  --sub-tint: #FAF0F2;
+  --sub-line: #E8C5CC;
 }
 
 /* Theory of Computation (35) - Deep Slate Steel */
@@ -227,6 +236,15 @@
   --home-tint: #1E293B;
   --home-line: #334155;
 
+  /* Hero Glass, Scrim & Texture Tokens (Dark Theme) */
+  --home-glass-bg: rgba(28, 27, 32, 0.72);
+  --home-glass-border: rgba(255, 255, 255, 0.12);
+  --home-glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --home-scrim-left: rgba(20, 19, 22, 0.96);
+  --home-scrim-mid: rgba(20, 19, 22, 0.84);
+  --home-scrim-right: rgba(20, 19, 22, 0.16);
+  --home-accent-glow: radial-gradient(circle at 85% 25%, rgba(148, 163, 184, 0.22) 0%, transparent 65%);
+
   /* 2. Fallback Subject Tokens (Dark Theme) */
   --sub-pri: #829AB1;
   --sub-on: #1C1B20;
@@ -275,11 +293,11 @@
 }
 
 [data-theme="dark"] [data-subject="45"] {
-  --sub-pri: #D4A373;
+  --sub-pri: #CD7D88;
   --sub-on: #1C1B20;
-  --sub-ink: #F7E6D4;
-  --sub-tint: #361E13;
-  --sub-line: #7C2D12;
+  --sub-ink: #F7E4E7;
+  --sub-tint: #33181E;
+  --sub-line: #6B323D;
 }
 
 [data-theme="dark"] [data-subject="35"] {

@@ -1441,4 +1441,21 @@
     }
   }, 60000);
 
+  // 1-second live clock update for the Hero Segmented Timer
+  setInterval(() => {
+    const hEl = document.getElementById('hero-timer-hours');
+    const mEl = document.getElementById('hero-timer-minutes');
+    const sEl = document.getElementById('hero-timer-seconds');
+    const dEl = document.getElementById('hero-ist-date');
+    if (hEl && mEl && sEl) {
+      if (Render && typeof Render.getISTDateTime === 'function') {
+        const ist = Render.getISTDateTime();
+        if (hEl.textContent !== ist.hours) hEl.textContent = ist.hours;
+        if (mEl.textContent !== ist.minutes) mEl.textContent = ist.minutes;
+        if (sEl.textContent !== ist.seconds) sEl.textContent = ist.seconds;
+        if (dEl && dEl.textContent !== ist.date) dEl.textContent = ist.date;
+      }
+    }
+  }, 1000);
+
 })();

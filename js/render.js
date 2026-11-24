@@ -45,7 +45,8 @@
     rotate: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>',
     bell: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>',
     bellOff: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M13.73 21a2 2 0 0 1-3.46 0"></path><path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path><path d="M18 8a6 6 0 0 0-9.33-5"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>',
-    shield: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>'
+    shield: '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+    listCalendar: '<svg class="icon-svg icon-list-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3" ry="3"></rect><line x1="16" y1="2" x2="16" y2="5"></line><line x1="8" y1="2" x2="8" y2="5"></line><line x1="3" y1="9" x2="21" y2="9"></line><circle cx="7" cy="13" r="0.8" fill="currentColor"></circle><line x1="10" y1="13" x2="17" y2="13"></line><circle cx="7" cy="17" r="0.8" fill="currentColor"></circle><line x1="10" y1="17" x2="17" y2="17"></line></svg>'
   };
 
   // Pure outlined Lucide-style 1.75px stroke subject icons (ZERO fill, themed by subject)
@@ -243,6 +244,65 @@
   }
 
   /**
+   * Returns current Indian Standard Time (IST) time and formatted date
+   */
+  function getISTDateTime() {
+    const now = new Date();
+    try {
+      const timeFormatter = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      const dateFormatter = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      const parts = timeFormatter.formatToParts ? timeFormatter.formatToParts(now) : null;
+      let hours = '00', minutes = '00', seconds = '00';
+      if (parts) {
+        parts.forEach(p => {
+          if (p.type === 'hour') hours = p.value;
+          if (p.type === 'minute') minutes = p.value;
+          if (p.type === 'second') seconds = p.value;
+        });
+      } else {
+        const timeStr = timeFormatter.format(now);
+        const [h, m, s] = timeStr.split(':');
+        hours = h || '00'; minutes = m || '00'; seconds = s || '00';
+      }
+      return {
+        hours,
+        minutes,
+        seconds,
+        time: `${hours}:${minutes}:${seconds}`,
+        date: dateFormatter.format(now).replace(/,/g, '')
+      };
+    } catch (e) {
+      const pad = n => String(n).padStart(2, '0');
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const ist = new Date(utc + (3600000 * 5.5));
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const hours = pad(ist.getHours());
+      const minutes = pad(ist.getMinutes());
+      const seconds = pad(ist.getSeconds());
+      return {
+        hours,
+        minutes,
+        seconds,
+        time: `${hours}:${minutes}:${seconds}`,
+        date: `${days[ist.getDay()]} ${pad(ist.getDate())} ${months[ist.getMonth()]} ${ist.getFullYear()}`
+      };
+    }
+  }
+
+  /**
    * 400 Daily Gradients Engine for Home Page
    * Strictly for the Home page. All other pages remain untouched.
    */
@@ -285,15 +345,15 @@
     const selectedTitle = (store && typeof store.getSelectedTitle === 'function') ? store.getSelectedTitle() : 'Novice Aspirant';
 
     container.innerHTML = `
-      <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
-      <button class="greeting-title-badge" data-action="open-title-selector" title="Select your earned title" aria-label="Change title: ${escapeHtml(selectedTitle)}">
-        ${escapeHtml(selectedTitle)}
-      </button>
-      <button class="btn-edit-username" data-action="edit-user-name" title="Set or change your name" aria-label="Edit your name">
-        ${ICONS.pencil}
-      </button>
-      <span class="hero-greeting-sep">·</span>
-      <span class="hero-greeting-sub">${greetingData.phrase}</span>
+      <div class="hero-greeting-line1">
+        <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
+        <button class="greeting-title-badge" data-action="open-title-selector" title="Select your earned title" aria-label="Change title: ${escapeHtml(selectedTitle)}">
+          ${escapeHtml(selectedTitle)}
+        </button>
+      </div>
+      <div class="hero-greeting-line2">
+        <span class="hero-greeting-sub">${greetingData.phrase}</span>
+      </div>
     `;
 
     const heroHeader = container.closest('.home-hero-header');
@@ -348,6 +408,16 @@
    * Render Sidebar (240px default / 68px collapsed)
    */
   function renderSidebar(store, container) {
+    const gradInfo = getDailyGradientInfo(store);
+    if (gradInfo && container) {
+      container.style.setProperty('--home-pri', gradInfo.pri);
+      container.style.setProperty('--home-on', gradInfo.on);
+      container.style.setProperty('--home-ink', gradInfo.ink);
+      container.style.setProperty('--home-tint', gradInfo.tint);
+      container.style.setProperty('--home-line', gradInfo.line);
+      container.style.setProperty('--home-grad', gradInfo.gradient);
+    }
+
     const overall = store.overallStats();
     const daysLeft = store.getDaysRemainingToExam();
     const consistency = store.getOverallConsistencyStats();
@@ -474,6 +544,7 @@
       const greetingData = getGreetingData();
       const quote = getDailyQuote(daysLeft);
       const gradInfo = getDailyGradientInfo(store);
+      const istDateTime = getISTDateTime();
 
       if (gradInfo) {
         if (container) {
@@ -509,79 +580,113 @@
       const elapsedDays = Math.max(0, Math.min(totalJourneyDays, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24))));
       const elapsedPct = Math.min(100, Math.max(0, Math.round((elapsedDays / totalJourneyDays) * 100)));
 
-      // 120px Circular Ring: r=48, circumference = 2 * PI * 48 = 301.59
-      const circ120 = 301.59;
-      const offset120 = (circ120 * (1 - elapsedPct / 100)).toFixed(2);
+      // 176px Circular Ring: r=72, circumference = 2 * PI * 72 = 452.39
+      const circ176 = 452.39;
+      const offset176 = (circ176 * (1 - elapsedPct / 100)).toFixed(2);
 
       const underOneYear = daysLeft < 365;
       const eyebrowText = `GATE CSE 2028 · Day ${dayN} of your journey${underOneYear ? ' · Under a year to go' : ''}`;
-      const targetAccent = goal.campus ? goal.campus : 'your best rank';
+      const targetAccent = goal.campus ? escapeHtml(goal.campus) : 'IIT Bombay';
 
       container.innerHTML = `
-        <div class="home-hero-header ${greetingData.atmClass} anim-fade-up">
+        <section class="home-hero-header ${greetingData.atmClass} anim-fade-up" aria-label="GATE CSE Overview and Countdown">
+          <div class="home-hero-scrim" aria-hidden="true"></div>
+          <div class="home-hero-photo" aria-hidden="true"></div>
+          <div class="home-hero-glow" aria-hidden="true"></div>
+
           <div class="home-hero-text">
             <div class="home-eyebrow-tag">
-              <span class="eyebrow-dot"></span>
+              <span class="eyebrow-dot" aria-hidden="true"></span>
               <span>${eyebrowText}</span>
-              ${gradInfo ? `<span class="hero-theme-badge" title="Daily Home Theme ${gradInfo.theme.id + 1} of 400: ${escapeHtml(gradInfo.theme.name)} (${gradInfo.theme.category}) · Changes every day at 6 AM">Theme: ${escapeHtml(gradInfo.theme.name)}</span>` : ''}
             </div>
 
-            <div class="hero-greeting-row" id="hero-greeting-container">
-              <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
-              <button class="greeting-title-badge" data-action="open-title-selector" title="Select your earned title" aria-label="Change title: ${escapeHtml(store.getSelectedTitle ? store.getSelectedTitle() : 'Novice Aspirant')}">
-                ${escapeHtml(store.getSelectedTitle ? store.getSelectedTitle() : 'Novice Aspirant')}
-              </button>
-              <button class="btn-edit-username" data-action="edit-user-name" title="Set or change your name" aria-label="Edit your name">
-                ${ICONS.pencil}
-              </button>
-              <span class="hero-greeting-sep">·</span>
-              <span class="hero-greeting-sub">${greetingData.phrase}</span>
-            </div>
-
-            <h1 class="home-hero-title">Your road to <span class="hero-accent">${targetAccent}</span></h1>
-
-            <div class="hero-quote-row">
-              ${ICONS.quote}
-              <div class="hero-quote-content">
-                <span class="hero-quote-text">"${escapeHtml(quote.text)}"</span>
-                ${quote.author ? `<span class="hero-quote-author">— ${escapeHtml(quote.author)}</span>` : ''}
-                <span class="hero-quote-badge">Quote ${quote.id + 1} of 436</span>
+            <div class="hero-greeting-block" id="hero-greeting-container">
+              <div class="hero-greeting-line1">
+                <span class="hero-greeting-word">${greetingData.title}, ${displayName}</span>
+                <button class="greeting-title-badge" data-action="open-title-selector" title="Select your earned title" aria-label="Change title: ${escapeHtml(store.getSelectedTitle ? store.getSelectedTitle() : 'Novice Aspirant')}">
+                  ${escapeHtml(store.getSelectedTitle ? store.getSelectedTitle() : 'Novice Aspirant')}
+                </button>
               </div>
-              <button class="btn-copy-quote" data-action="copy-quote" data-quote-text="${escapeHtml(quote.text)}" title="Copy quote to clipboard" aria-label="Copy quote to clipboard">
-                ${ICONS.copy}
-              </button>
+              <div class="hero-greeting-line2">
+                <span class="hero-greeting-sub">${greetingData.phrase}</span>
+              </div>
             </div>
 
-            <p class="hero-progress-line">
-              You have watched ${overall.completedLectures} of ${overall.totalLectures} lectures. ${chaptersLeft} chapters to go.
-            </p>
+            <h1 class="home-hero-title">
+              <span class="hero-title-prefix">Your road to</span>
+              <span class="hero-accent">${targetAccent}</span>
+            </h1>
+
+            <div class="hero-quote-editorial">
+              <span class="hero-quote-decor" aria-hidden="true">${ICONS.quote}</span>
+              <div class="hero-quote-body">
+                <p class="hero-quote-text">"${escapeHtml(quote.text)}"</p>
+                ${quote.author ? `
+                  <div class="hero-quote-meta">
+                    <span class="hero-quote-author">— ${escapeHtml(quote.author)}</span>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
 
             <div class="hero-actions-row">
-              <button class="btn btn-secondary-hero" data-action="download-full-syllabus-txt" title="Download complete syllabus in compact text format">
-                ${ICONS.download}
-                <span>Download syllabus (.txt)</span>
-              </button>
               <button class="btn btn-primary-hero" data-action="export-overall-excel" title="Download overall progress of all subjects in different Excel sheets">
                 ${ICONS.fileText}
                 <span>Export Excel (.xlsx)</span>
               </button>
+              <button class="btn btn-secondary-hero" data-action="download-full-syllabus-txt" title="Download complete syllabus in compact text format">
+                ${ICONS.download}
+                <span>Download syllabus (.txt)</span>
+              </button>
             </div>
           </div>
 
-          <div class="hero-countdown-wrap">
-            <div class="circular-wrap-120" title="${elapsedDays} days done, ${daysLeft} to go (${elapsedPct}% elapsed)">
-              <svg class="circular-svg-120" viewBox="0 0 120 120">
-                <circle class="circle-track" cx="60" cy="60" r="48"></circle>
-                <circle class="circle-meter" cx="60" cy="60" r="48" style="stroke-dasharray: ${circ120}; stroke-dashoffset: ${offset120};"></circle>
+          <div class="hero-countdown-panel" role="region" aria-label="Exam countdown and current IST time">
+            <div class="countdown-glow" aria-hidden="true"></div>
+            <div class="circular-wrap-176" title="${elapsedDays} days done, ${daysLeft} to go (${elapsedPct}% elapsed)" role="progressbar" aria-valuenow="${daysLeft}" aria-valuemin="0" aria-valuemax="${totalJourneyDays}" aria-label="${daysLeft} days left until GATE on 02 Feb 2028">
+              <svg class="circular-svg-176" viewBox="0 0 176 176" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heroCountdownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--home-pri)" />
+                    <stop offset="100%" stop-color="var(--home-pri)" stop-opacity="0.75" />
+                  </linearGradient>
+                </defs>
+                <circle class="circle-track" cx="88" cy="88" r="72"></circle>
+                <circle class="circle-meter" cx="88" cy="88" r="72" style="stroke-dasharray: ${circ176}; stroke-dashoffset: ${offset176}; stroke: url(#heroCountdownGrad);"></circle>
               </svg>
               <div class="countdown-center">
                 <span class="countdown-num">${daysLeft}</span>
                 <span class="countdown-sub">days to GATE</span>
               </div>
             </div>
-            <span class="countdown-date-caption">02 Feb 2028</span>
+
+            <div class="hero-timer-block" id="hero-segmented-timer" role="timer" aria-label="Current Indian Standard Time">
+              <div class="hero-timer-grid">
+                <div class="timer-unit-col">
+                  <span class="timer-unit-num" id="hero-timer-hours">${istDateTime.hours}</span>
+                  <span class="timer-unit-label">hours</span>
+                </div>
+                <div class="timer-unit-col">
+                  <span class="timer-unit-num" id="hero-timer-minutes">${istDateTime.minutes}</span>
+                  <span class="timer-unit-label">minutes</span>
+                </div>
+                <div class="timer-unit-col">
+                  <span class="timer-unit-num" id="hero-timer-seconds">${istDateTime.seconds}</span>
+                  <span class="timer-unit-label">seconds</span>
+                </div>
+              </div>
+              <div class="timer-meta-row">
+                <span class="timer-date-text" id="hero-ist-date">${istDateTime.date}</span>
+                <span class="timer-ist-badge">IST</span>
+              </div>
+            </div>
+
+            <div class="countdown-date-chip" title="GATE CSE 2028 Exam Date">
+              ${ICONS.calendar}
+              <span class="countdown-date-caption">Exam: 02 Feb 2028</span>
+            </div>
           </div>
-        </div>
+        </section>
       `;
       return;
     }
@@ -1376,36 +1481,130 @@
 
     const currentReasonText = reasonsList[currentReasonIdx] || reasonsList[0] || 'Proof to myself that consistency works';
 
-    const goalCompassHtml = `
-      <div class="goal-compass-card anim-fade-up anim-stagger-4" id="goal-compass-widget">
+    // -----------------------------------------------------------------
+    // Section: Today's Tasks (Bullets of Lectures/Rev/PYQ Done + Little Summary)
+    // -----------------------------------------------------------------
+    const todayActivity = (store && typeof store.getTodayActivity === 'function') 
+      ? store.getTodayActivity(todayStr) 
+      : { lectures: [], revisions: [], pyqs: [], chaptersCompleted: [], mocks: [], hours: 0, totalItems: 0 };
+    const latestActiveDate = (store && typeof store.getLatestActivityDate === 'function')
+      ? store.getLatestActivityDate()
+      : null;
+
+    let todayBulletsHtml = '';
+    if (todayActivity.totalItems > 0) {
+      const bullets = [];
+      todayActivity.lectures.forEach(lec => {
+        bullets.push(`
+          <li class="today-bullet-item">
+            <span class="today-bullet-icon bullet-icon-lec" aria-label="Lecture completed" title="Lecture completed">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><polygon points="5,3 13,8 5,13"></polygon></svg>
+            </span>
+            <span class="today-bullet-text">
+              <strong class="bullet-subj" data-subject="${lec.courseId}">[${escapeHtml(lec.courseName || 'Subject')}]</strong>
+              <span>${escapeHtml(lec.title)}</span>
+              ${lec.duration ? `<span class="bullet-meta">(${escapeHtml(lec.duration)})</span>` : ''}
+            </span>
+          </li>
+        `);
+      });
+
+      todayActivity.revisions.forEach(rev => {
+        bullets.push(`
+          <li class="today-bullet-item">
+            <span class="today-bullet-icon bullet-icon-rev" aria-label="Revision pass completed" title="Revision pass completed">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L13.5 5.5m0-3.5v3.5h-3.5M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2.5 10.5m0 3.5v-3.5h3.5"/></svg>
+            </span>
+            <span class="today-bullet-text">
+              <strong class="bullet-subj" data-subject="${rev.courseId}">[${escapeHtml(rev.courseName)}]</strong>
+              <span>${escapeHtml(rev.chapterName)} · Revision Pass ${escapeHtml(rev.pass)}</span>
+            </span>
+          </li>
+        `);
+      });
+
+      todayActivity.pyqs.forEach(p => {
+        bullets.push(`
+          <li class="today-bullet-item">
+            <span class="today-bullet-icon bullet-icon-pyq" aria-label="PYQ completed" title="PYQ completed">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>
+            </span>
+            <span class="today-bullet-text">
+              <strong class="bullet-subj" data-subject="${p.courseId}">[${escapeHtml(p.courseName)}]</strong>
+              <span>${escapeHtml(p.chapterName)} · PYQ ${escapeHtml(p.pass)}</span>
+            </span>
+          </li>
+        `);
+      });
+
+      todayActivity.chaptersCompleted.forEach(ch => {
+        bullets.push(`
+          <li class="today-bullet-item">
+            <span class="today-bullet-icon bullet-icon-ch" aria-label="Chapter completed" title="Chapter completed">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+            </span>
+            <span class="today-bullet-text">
+              <strong class="bullet-subj" data-subject="${ch.courseId}">[${escapeHtml(ch.courseName)}]</strong>
+              <span>Completed chapter: ${escapeHtml(ch.chapterName)}</span>
+            </span>
+          </li>
+        `);
+      });
+
+      todayBulletsHtml = `
+        <ul class="today-bullets-list">
+          ${bullets.join('')}
+        </ul>
+      `;
+    } else {
+      todayBulletsHtml = `
+        <ul class="today-bullets-list empty">
+          <li class="today-bullet-item text-muted">
+            <span class="today-bullet-icon bullet-icon-empty" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg>
+            </span>
+            <span class="today-bullet-text">No tasks completed yet today. Mark lectures or revisions in your subjects to log today's progress.</span>
+          </li>
+        </ul>
+        ${missionCourse ? `
+          <div class="today-bullet-resume-wrap">
+            <button class="btn btn-xs btn-sub-tint today-quick-resume-btn" data-action="select-course" data-course-id="${missionCourse.id}">
+              <span>Start session: ${escapeHtml(missionCourse.cleanName || missionCourse.name)}</span>
+              ${ICONS.chevronRight}
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    const todaySummaryText = `${todayActivity.lectures.length} lectures / ${todayActivity.revisions.length} rev / ${todayActivity.pyqs.length} pyq${todayActivity.hours > 0 ? ` · ${todayActivity.hours} hrs` : ''}`;
+
+    // -----------------------------------------------------------------
+    // Section 1.5: Unified 50/50 Split Card (Today's Tasks & Readiness)
+    // -----------------------------------------------------------------
+    const todayReadinessCardHtml = `
+      <div class="goal-compass-card anim-fade-up anim-stagger-1" id="goal-compass-widget">
         <div class="goal-compass-body">
 
-          <!-- Goal Zone (Left, ~40%) -->
-          <div class="goal-zone">
-            <div class="goal-campus-bg-wrap">
-              <img src="assets/hero-iitb.jpg" class="goal-campus-bg-img" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-              <div class="goal-campus-fallback-scrim" style="display:none;" aria-hidden="true">
-                <span class="fallback-icon">${ICONS.building}</span>
+          <!-- Left Half (50%): Today's Tasks -->
+          <div class="today-tasks-zone">
+            <div class="today-tasks-header">
+              <div class="today-title-row">
+                <span class="today-cute-icon" aria-hidden="true">${ICONS.listCalendar}</span>
+                <span class="today-tasks-title">Today's tasks</span>
+                <span class="today-date-badge">${formatShortDate(todayStr)}</span>
               </div>
-              <div class="goal-zone-scrim"></div>
+              <div class="today-summary-line">
+                <span class="today-summary-chip">${todaySummaryText}</span>
+              </div>
             </div>
 
-            <div class="goal-zone-content">
-              <div class="goal-zone-top-row">
-                <span class="goal-target-tag">TARGET</span>
-                <button class="goal-edit-btn-touch" data-action="open-goal-editor" title="Edit your goal & target rank" aria-label="Edit goal">
-                  ${ICONS.pencil}
-                </button>
-              </div>
-
-              <div class="goal-zone-main">
-                <span class="goal-rank-title">AIR ${goal.air}</span>
-                <span class="goal-campus-sub">${escapeHtml(goal.campus)} · ${escapeHtml(goal.course)}</span>
-              </div>
+            <div class="today-tasks-content">
+              ${todayBulletsHtml}
             </div>
           </div>
 
-          <!-- Readiness Zone (Right, ~60%) -->
+          <!-- Right Half (50%): Readiness (estimate) -->
           <div class="readiness-zone">
             <div class="readiness-header-row">
               <div class="readiness-title-wrap">
@@ -1529,9 +1728,9 @@
 
                   <div class="mock-items-list">
                     ${mockTrend.mocksList.map(m => {
-      const pct = Math.round((m.score / m.total) * 100);
-      const isHit = pct >= mockTrend.targetScore;
-      return `
+                      const pct = Math.round((m.score / m.total) * 100);
+                      const isHit = pct >= mockTrend.targetScore;
+                      return `
                         <div class="mock-list-item">
                           <div class="mock-item-left">
                             <span class="mock-item-date">${formatShortDate(m.date)}</span>
@@ -1545,7 +1744,7 @@
                           </div>
                         </div>
                       `;
-    }).join('')}
+                    }).join('')}
                   </div>
                 ` : `
                   <div class="mock-empty-state">
@@ -1572,34 +1771,30 @@
     container.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: var(--space-24);">
 
-        <!-- Section 1: Stats Strip (4 Cells) -->
+        <!-- Section 1: Stats Strip (4 Cells: Chapters, Lectures, Hours, Active Days) -->
         <div class="stats-strip anim-fade-up anim-stagger-1">
-          <div class="stats-cell">
-            <div class="stats-cell-icon">
-              ${ICONS.clock}
-            </div>
-            <div class="stats-cell-text">
-              <span class="stats-cell-num">${(overall.totalHours - overall.completedHours).toFixed(1)}h / ${overall.totalHours}h</span>
-              <span class="stats-cell-lbl">${overall.completedHours}h watched (${overall.percent}%)</span>
-              <div class="stats-mini-bar">
-                <div class="stats-mini-bar-fill" style="width: ${overall.percent}%;"></div>
-              </div>
-            </div>
-          </div>
+          <!-- 1. Chapters -->
           <div class="stats-cell">
             <div class="stats-cell-icon">
               ${ICONS.book}
             </div>
             <div class="stats-cell-text">
+              <span class="stats-cell-tag">Chapters</span>
               <span class="stats-cell-num">${chaptersLeft} left of ${overall.totalChapters}</span>
               <span class="stats-cell-lbl">${overall.completedChapters} done (${overall.totalChapters > 0 ? Math.round((overall.completedChapters / overall.totalChapters) * 100) : 0}%)</span>
+              <div class="stats-mini-bar">
+                <div class="stats-mini-bar-fill" style="width: ${overall.totalChapters > 0 ? Math.round((overall.completedChapters / overall.totalChapters) * 100) : 0}%;"></div>
+              </div>
             </div>
           </div>
+
+          <!-- 2. Lectures -->
           <div class="stats-cell">
             <div class="stats-cell-icon">
               ${ICONS.playCircle}
             </div>
             <div class="stats-cell-text">
+              <span class="stats-cell-tag">Lectures</span>
               <span class="stats-cell-num">${overall.totalLectures - overall.completedLectures} left of ${overall.totalLectures}</span>
               <span class="stats-cell-lbl">${overall.completedLectures} done (${overall.percent}%)</span>
               <div class="stats-mini-bar">
@@ -1607,16 +1802,37 @@
               </div>
             </div>
           </div>
+
+          <!-- 3. Hours -->
+          <div class="stats-cell">
+            <div class="stats-cell-icon">
+              ${ICONS.clock}
+            </div>
+            <div class="stats-cell-text">
+              <span class="stats-cell-tag">Hours</span>
+              <span class="stats-cell-num">${(overall.totalHours - overall.completedHours).toFixed(1)}h / ${overall.totalHours}h left</span>
+              <span class="stats-cell-lbl">${overall.completedHours}h watched (${overall.percent}%)</span>
+              <div class="stats-mini-bar">
+                <div class="stats-mini-bar-fill" style="width: ${overall.percent}%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Active Days -->
           <div class="stats-cell">
             <div class="stats-cell-icon">
               ${ICONS.flame}
             </div>
             <div class="stats-cell-text">
+              <span class="stats-cell-tag">Active Days</span>
               <span class="stats-cell-num">${consistency.totalActive} active days</span>
               <span class="stats-cell-lbl">Longest streak ${consistency.longestStreak} days · Current ${consistency.currentStreak}</span>
             </div>
           </div>
         </div>
+
+        <!-- Section 1.5: Today's Tasks & Readiness (50/50 Horizontal Split Card) -->
+        ${todayReadinessCardHtml}
 
         <!-- Section 2: Preparation Journey & This Week's Focus -->
         ${journeyCardHtml}
@@ -1686,10 +1902,7 @@
 
         </div>
 
-        <!-- Section 5: "Goal compass" Card -->
-        ${goalCompassHtml}
-
-        <!-- Section 6: Overall Syllabus Trajectory Card -->
+        <!-- Section 5: Overall Syllabus Trajectory Card -->
         <div class="trajectory-card anim-fade-up anim-stagger-4">
           <div class="trajectory-header">
             <div class="trajectory-title-wrap">
@@ -2491,6 +2704,7 @@
     DEFAULT_GOAL,
     getGreetingData,
     getDailyQuote,
+    getISTDateTime,
     getDailyGradientInfo,
     updateGreetingOnly,
     renderSidebar,

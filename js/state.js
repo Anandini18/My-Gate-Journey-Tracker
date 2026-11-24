@@ -1032,6 +1032,111 @@
       };
     }
 
+    // Read-only helper: Get all activity and marks completed on a given date (defaults to today)
+    getTodayActivity(customDate) {
+      const todayStr = customDate || getLocalDateString();
+      const lectures = [];
+      const revisions = [];
+      const pyqs = [];
+      const chaptersCompleted = [];
+      let totalDurationSecs = 0;
+
+      // 1. Lectures watched on todayStr
+      if (this.state.lecture_dates) {
+        for (const [vidId, dStr] of Object.entries(this.state.lecture_dates)) {
+          if (dStr === todayStr && this.isLectureCompleted(vidId)) {
+            const vid = this.videoMap.get(String(vidId));
+            if (vid) {
+              totalDurationSecs += (vid.duration_in_secs || 0);
+              const course = this.courses.find(c => c.id === vid.course_id);
+              lectures.push({
+                id: vid.id,
+                title: vid.title,
+                duration: vid.duration,
+                durationSecs: vid.duration_in_secs || 0,
+                courseId: vid.course_id,
+                courseName: course ? (course.cleanName || course.displayName || course.name) : '',
+                chapter: vid.chapter || ''
+              });
+            } else {
+              lectures.push({
+                id: vidId,
+                title: `Lecture ${vidId}`,
+                duration: '',
+                durationSecs: 0,
+                courseId: '',
+                courseName: '',
+                chapter: ''
+              });
+            }
+          }
+        }
+      }
+
+      // 2. Chapter progress: completed_date, revisions, pyqs on todayStr
+      if (this.state.chapter_progress) {
+        for (const [key, ch] of Object.entries(this.state.chapter_progress)) {
+          if (!ch) continue;
+          const [courseId, chName] = key.split(':::');
+          const course = this.courses.find(c => c.id === courseId);
+          const courseName = course ? (course.cleanName || course.displayName || course.name) : '';
+
+          if (ch.completed_date === todayStr) {
+            chaptersCompleted.push({
+              courseId,
+              courseName,
+              chapterName: chName
+            });
+          }
+          ['r1', 'r2', 'r3', 'r4'].forEach(rk => {
+            if (ch[rk] && ch[rk + '_date'] === todayStr) {
+              revisions.push({
+                courseId,
+                courseName,
+                chapterName: chName,
+                pass: rk.toUpperCase()
+              });
+            }
+          });
+          ['pyq1', 'pyq2'].forEach(pk => {
+            if (ch[pk] && ch[pk + '_date'] === todayStr) {
+              pyqs.push({
+                courseId,
+                courseName,
+                chapterName: chName,
+                pass: pk.toUpperCase()
+              });
+            }
+          });
+        }
+      }
+
+      // 3. Mocks taken on todayStr
+      const mocks = (this.state.mocks || []).filter(m => m && m.date === todayStr);
+
+      const hours = +(totalDurationSecs / 3600).toFixed(1);
+      const totalItems = lectures.length + revisions.length + pyqs.length + chaptersCompleted.length + mocks.length;
+
+      return {
+        date: todayStr,
+        lectures,
+        revisions,
+        pyqs,
+        chaptersCompleted,
+        mocks,
+        totalDurationSecs,
+        hours,
+        totalItems
+      };
+    }
+
+    // Read-only helper: Get most recent active study date
+    getLatestActivityDate() {
+      const map = this.getActivityMap();
+      const dates = Object.keys(map).sort();
+      return dates.length > 0 ? dates[dates.length - 1] : null;
+    }
+
     setUserName(name) {
       const clean = (typeof name === 'string') ? name.trim() : '';
       this.state.userName = clean;

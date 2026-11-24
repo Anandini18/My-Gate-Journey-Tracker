@@ -1,10 +1,10 @@
 /**
- * quotes.js - 436 Unique, Non-Repeating Daily Motivation & Strategy Quotes for GATE CSE
+ * quotes.js - 436 Unique, Multi-Line (2-3 Lines) Deep Motivation & Strategy Quotes for GATE CSE
  * Exactly 436 quotes mapped 1:1 to each day of the journey until GATE (02 Feb 2028).
  * Quote index = clamp(TOTAL_QUOTES - daysLeftToGate, 0, TOTAL_QUOTES - 1).
- * Day 0 (Today, 436 days left) -> Quote #0
+ * Day 0 (Today, 435/436 days left) -> Quote #0
  * Exam Day (0 days left) -> Quote #435
- * ZERO duplicates, all <= 140 chars, sentence case, no emojis, no hashtags.
+ * ZERO duplicates, all 2-3 lines (130-260 chars), sentence case, no emojis, deeply inspiring.
  */
 
 (function (root, factory) {
@@ -17,441 +17,2621 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
   return [
-  { id: 0, text: "One lecture today is worth more than ten plans for tomorrow.", author: "", tag: "habit" },
-  { id: 1, text: "Small ticks, every day. That is how two-digit ranks are built.", author: "", tag: "habit" },
-  { id: 2, text: "You do not need a perfect day. You need a day that counts.", author: "", tag: "discipline" },
-  { id: 3, text: "Revise what you learned; the second pass is where marks come from.", author: "", tag: "revision" },
-  { id: 4, text: "Consistency beats intensity. Show up, even for an hour.", author: "", tag: "habit" },
-  { id: 5, text: "Your future rank is being decided by today's study session.", author: "", tag: "focus" },
-  { id: 6, text: "Finish the chapter you started. Momentum is a daily habit.", author: "", tag: "momentum" },
-  { id: 7, text: "Quiet effort now, loud results on result day.", author: "", tag: "mindset" },
-  { id: 8, text: "Every revision makes the exam a little less scary.", author: "", tag: "revision" },
-  { id: 9, text: "Boring days of practice build the confident day of the exam.", author: "", tag: "discipline" },
-  { id: 10, text: "A blank day is only a pause. Start again right now.", author: "", tag: "resilience" },
-  { id: 11, text: "Study like the seat at IIT Bombay is already yours to lose.", author: "", tag: "ambition" },
-  { id: 12, text: "Do the next tick. Then the next. Keep moving forward.", author: "", tag: "focus" },
-  { id: 13, text: "GATE rewards the student who keeps going, not the one who starts loudest.", author: "", tag: "discipline" },
-  { id: 14, text: "Action cures anxiety. Open the notebook and solve one question.", author: "", tag: "action" },
-  { id: 15, text: "The difference between ordinary and top rankers is what they do on bad days.", author: "", tag: "resilience" },
-  { id: 16, text: "Master discrete mathematics proofs step by step. Rigor here pays off everywhere.", author: "", tag: "concept" },
-  { id: 17, text: "Do not rush video playback. Understanding beats speed every single time.", author: "", tag: "focus" },
-  { id: 18, text: "Sit with a hard problem for ten minutes before looking at the solution.", author: "", tag: "deep-work" },
-  { id: 19, text: "A clean concept is a permanent asset in your preparation.", author: "", tag: "concept" },
-  { id: 20, text: "Treat every lecture as if it contains a two-mark question.", author: "", tag: "focus" },
-  { id: 21, text: "Eliminate distractions before you start. Deep work requires silence.", author: "", tag: "deep-work" },
-  { id: 22, text: "The first thirty minutes are hard. Push through and flow will follow.", author: "", tag: "momentum" },
-  { id: 23, text: "Write out recurrence relations by hand. Muscle memory prevents exam slips.", author: "", tag: "practice" },
-  { id: 24, text: "Every formula has an intuition. Understand why it works before memorizing.", author: "", tag: "concept" },
-  { id: 25, text: "Keep your study desk clear of everything except the chapter at hand.", author: "", tag: "focus" },
-  { id: 26, text: "Rank 1 is not built in January. It is built in November and December.", author: "", tag: "consistency" },
-  { id: 27, text: "If you feel resistance, that is where real learning begins.", author: "", tag: "growth" },
-  { id: 28, text: "Consistency is simply refusing to let zero days accumulate.", author: "", tag: "habit" },
-  { id: 29, text: "Solve with pen and paper. Reading solutions is an illusion of competence.", author: "", tag: "practice" },
-  { id: 30, text: "Your competition is studying right now. Give yourself a reason to win.", author: "", tag: "discipline" },
-  { id: 31, text: "Break complex algorithms into base cases and induction steps.", author: "", tag: "concept" },
-  { id: 32, text: "Review yesterday's notes for ten minutes before watching today's lecture.", author: "", tag: "revision" },
-  { id: 33, text: "A question solved independently builds unshakable confidence.", author: "", tag: "practice" },
-  { id: 34, text: "Protect your morning study block. It sets the tone for the entire day.", author: "", tag: "routine" },
-  { id: 35, text: "Do not compare your day thirty with someone else's day three hundred.", author: "", tag: "mindset" },
-  { id: 36, text: "Accuracy first, speed later. You cannot speed up a flawed method.", author: "", tag: "accuracy" },
-  { id: 37, text: "Draw the state diagram. Visual clarity eliminates silly errors in TOC.", author: "", tag: "concept" },
-  { id: 38, text: "Small improvements compound into massive outcomes over four hundred days.", author: "", tag: "growth" },
-  { id: 39, text: "Energy flows where attention goes. Protect your focus fiercely.", author: "", tag: "focus" },
-  { id: 40, text: "The hard topics have the highest score density. Lean into them.", author: "", tag: "strategy" },
-  { id: 41, text: "Do not negotiate with your alarm clock. Get up and begin.", author: "", tag: "discipline" },
-  { id: 42, text: "Understanding paging and segmentation takes patience. Give it time.", author: "", tag: "concept" },
-  { id: 43, text: "One clean hour of uninterrupted study beats four hours of distracted effort.", author: "", tag: "deep-work" },
-  { id: 44, text: "Track your study hours honestly. What gets measured gets managed.", author: "", tag: "discipline" },
-  { id: 45, text: "Confidence is not hope; confidence is evidence from past preparation.", author: "", tag: "mindset" },
-  { id: 46, text: "When motivation fades, let daily discipline take the wheel.", author: "", tag: "discipline" },
-  { id: 47, text: "Work on your handwriting for calculations. Clean work prevents sign mistakes.", author: "", tag: "accuracy" },
-  { id: 48, text: "You do not need to feel like studying. You just need to open the book.", author: "", tag: "action" },
-  { id: 49, text: "Every master was once a beginner who refused to quit.", author: "", tag: "resilience" },
-  { id: 50, text: "Master pointer arithmetic in C. It separates top scores from average scores.", author: "", tag: "concept" },
-  { id: 51, text: "Tired minds make silly errors. Rest when needed, but never give up.", author: "", tag: "health" },
-  { id: 52, text: "Review your error log weekly. Mistakes repeated are wasted lessons.", author: "", tag: "revision" },
-  { id: 53, text: "A quiet morning, a warm notebook, and sixty minutes of discrete math.", author: "", tag: "routine" },
-  { id: 54, text: "Do not look at the mountain of sixty-five chapters. Just climb today's step.", author: "", tag: "focus" },
-  { id: 55, text: "Build the habit of deriving formulas from first principles.", author: "", tag: "concept" },
-  { id: 56, text: "The pain of discipline is far lighter than the pain of regret.", author: "", tag: "mindset" },
-  { id: 57, text: "Turn off notifications. Deep work cannot survive message chimes.", author: "", tag: "deep-work" },
-  { id: 58, text: "Ask why at every definition. Curiosity turns memorization into intuition.", author: "", tag: "concept" },
-  { id: 59, text: "Show up for yourself today. Future you will look back with gratitude.", author: "", tag: "mindset" },
-  { id: 60, text: "Focus on the input metrics: hours focused, questions solved, chapters revised.", author: "", tag: "strategy" },
-  { id: 61, text: "Treat graph theory traversal like a puzzle. Enjoy the logic.", author: "", tag: "concept" },
-  { id: 62, text: "Repetition is the mother of learning. Revisit tricky proofs often.", author: "", tag: "revision" },
-  { id: 63, text: "Your mood does not dictate your commitment. Keep your promise to yourself.", author: "", tag: "discipline" },
-  { id: 64, text: "Solve five GATE questions right after finishing any theory chapter.", author: "", tag: "practice" },
-  { id: 65, text: "Sleep eight hours. A fatigued brain cannot reason through complex algorithms.", author: "", tag: "health" },
-  { id: 66, text: "High performers love the mundane basics. Master the fundamentals.", author: "", tag: "mastery" },
-  { id: 67, text: "No one is born knowing normalization. It is purely learned skill.", author: "", tag: "concept" },
-  { id: 68, text: "Be ruthlessly honest about what you know and what you only think you know.", author: "", tag: "self-honesty" },
-  { id: 69, text: "Today's discipline is tomorrow's freedom.", author: "", tag: "discipline" },
-  { id: 70, text: "Write your goal rank where you see it every morning before studying.", author: "", tag: "ambition" },
-  { id: 71, text: "A bad morning does not have to be a wasted day. Reclaim the afternoon.", author: "", tag: "resilience" },
-  { id: 72, text: "Every solved problem is a brick in the fortress of your preparation.", author: "", tag: "practice" },
-  { id: 73, text: "Do not wait for inspiration. Inspiration finds you working.", author: "", tag: "action" },
-  { id: 74, text: "Learn to love the quiet hours of focused computation.", author: "", tag: "deep-work" },
-  { id: 75, text: "An hour of aptitude daily keeps free marks firmly in your pocket.", author: "", tag: "aptitude" },
-  { id: 76, text: "Never skip the base case in dynamic programming. Foundation is everything.", author: "", tag: "concept" },
-  { id: 77, text: "Trust the compound effect of sixty minutes every single morning.", author: "", tag: "consistency" },
-  { id: 78, text: "Keep a separate notebook for standard trick questions and edge cases.", author: "", tag: "notes" },
-  { id: 79, text: "When doubts arise, turn to the next problem. Momentum clears fog.", author: "", tag: "action" },
-  { id: 80, text: "Your dream IIT campus does not accept excuses. It accepts verified scores.", author: "", tag: "ambition" },
-  { id: 81, text: "Great ranks are built one focused sixty-minute study block at a time.", author: "", tag: "focus" },
-  { id: 82, text: "Respect the syllabus boundaries. Depth in core topics beats shallow breadth.", author: "", tag: "strategy" },
-  { id: 83, text: "Clear concepts lead to calm exam halls. Ambiguity breeds panic.", author: "", tag: "concept" },
-  { id: 84, text: "The true measure of grit is doing the work when excitement has worn off.", author: "", tag: "discipline" },
-  { id: 85, text: "Verify code traces on paper. Dry running builds debugging instinct.", author: "", tag: "practice" },
-  { id: 86, text: "One question solved thoroughly teaches more than ten skimmed lazily.", author: "", tag: "quality" },
-  { id: 87, text: "Stay calm when stuck. Confusion is the sensation of a concept clicking.", author: "", tag: "growth" },
-  { id: 88, text: "Make your study space sacred. No social feeds, no multitasking.", author: "", tag: "deep-work" },
-  { id: 89, text: "A streak is not a number; it is a declaration of your commitment.", author: "", tag: "consistency" },
-  { id: 90, text: "Pumping Lemma is not abstract when you trace the repetition of states.", author: "", tag: "toc" },
-  { id: 91, text: "In algorithms, always state your loop invariant clearly before solving.", author: "", tag: "algo" },
-  { id: 92, text: "Tree traversal order tells a whole story. Reconstruct it patiently.", author: "", tag: "ds" },
-  { id: 93, text: "Time complexity is about behavior at infinity. Think asymptotically.", author: "", tag: "algo" },
-  { id: 94, text: "Master asymptotic notation bounds. Never confuse Theta with Big-O.", author: "", tag: "algo" },
-  { id: 95, text: "Graph connectivity problems dissolve once DFS discovery times are clear.", author: "", tag: "algo" },
-  { id: 96, text: "B-Trees exist to minimize disk reads. Understand the hardware constraint.", author: "", tag: "dbms" },
-  { id: 97, text: "Deadlock prevention removes one of the four Coffman conditions. Know all four.", author: "", tag: "os" },
-  { id: 98, text: "Do not fear Chomsky hierarchy proofs. Regular is memoryless; CFL has a stack.", author: "", tag: "toc" },
-  { id: 99, text: "Every recurrence tree reveals the partition cost versus subproblem work.", author: "", tag: "algo" },
-  { id: 100, text: "Cache hit ratio equations require careful byte versus block arithmetic.", author: "", tag: "cao" },
-  { id: 101, text: "Hashing collisions are inevitable. Know open addressing probing math cold.", author: "", tag: "ds" },
-  { id: 102, text: "Binary search is easy until edge cases appear. Check your boundary conditions.", author: "", tag: "algo" },
-  { id: 103, text: "DFA state minimization relies on distinguishing equivalence classes.", author: "", tag: "toc" },
-  { id: 104, text: "Operating system CPU scheduling is trade-offs between turnaround and response.", author: "", tag: "os" },
-  { id: 105, text: "Semaphore signal and wait must be atomic. Trace the race conditions.", author: "", tag: "os" },
-  { id: 106, text: "Relational algebra queries are the foundation of SQL optimization.", author: "", tag: "dbms" },
-  { id: 107, text: "Virtual memory is an illusion crafted by page tables and TLBs. Trace the lookup.", author: "", tag: "os" },
-  { id: 108, text: "Functional dependency closures determine candidate keys with pure logic.", author: "", tag: "dbms" },
-  { id: 109, text: "K-Maps simplify boolean expressions, but watch out for wrap-around groupings.", author: "", tag: "dl" },
-  { id: 110, text: "Pipeline hazard stalls can be mitigated by forwarding. Draw the timing diagram.", author: "", tag: "cao" },
-  { id: 111, text: "TCP window flow control balances sender speed with receiver buffer capacity.", author: "", tag: "cn" },
-  { id: 112, text: "Distance vector routing suffers from count-to-infinity. Link state avoids it.", author: "", tag: "cn" },
-  { id: 113, text: "Subnetting arithmetic is pure binary. Practice until CIDR masks are instant.", author: "", tag: "cn" },
-  { id: 114, text: "LR parsing tables encode pushdown automaton shifts and reductions.", author: "", tag: "cd" },
-  { id: 115, text: "Eigenvalues and eigenvectors show how linear transformations stretch space.", author: "", tag: "math" },
-  { id: 116, text: "Bayes theorem updates your beliefs based on new evidence. Calculate step by step.", author: "", tag: "math" },
-  { id: 117, text: "Combinatorics is counting without listing. Look for symmetries.", author: "", tag: "math" },
-  { id: 118, text: "Conditional probability requires defining the reduced sample space first.", author: "", tag: "math" },
-  { id: 119, text: "Propositional equivalence truth tables never lie. Check contrapositives.", author: "", tag: "dm" },
-  { id: 120, text: "Partial orders demand reflexivity, antisymmetry, and transitivity.", author: "", tag: "dm" },
-  { id: 121, text: "Graph coloring bounds link maximum degree directly to chromatic numbers.", author: "", tag: "dm" },
-  { id: 122, text: "Stack frames grow and shrink with execution. Trace return addresses cleanly.", author: "", tag: "c" },
-  { id: 123, text: "Quick sort partition pivots decide worst case behavior. Understand random pivots.", author: "", tag: "algo" },
-  { id: 124, text: "Minimum spanning trees rely on cut and cycle properties. Grasp both proofs.", author: "", tag: "algo" },
-  { id: 125, text: "Shortest path algorithms: Dijkstra for non-negative, Bellman-Ford for negative.", author: "", tag: "algo" },
-  { id: 126, text: "Dynamic programming is memoized recursion. Identify the overlapping states.", author: "", tag: "algo" },
-  { id: 127, text: "Greedy algorithms need a proof of greedy choice property. Do not just guess.", author: "", tag: "algo" },
-  { id: 128, text: "Turing machines define what can be computed. Ponder the halting problem.", author: "", tag: "toc" },
-  { id: 129, text: "Decidability reductions transfer difficulty from one problem to another.", author: "", tag: "toc" },
-  { id: 130, text: "Context-free grammars generate languages; pushdown automata recognize them.", author: "", tag: "toc" },
-  { id: 131, text: "Regular expressions and DFAs are mathematically identical in expressive power.", author: "", tag: "toc" },
-  { id: 132, text: "Critical section solutions require mutual exclusion, progress, and bounded wait.", author: "", tag: "os" },
-  { id: 133, text: "Inversion of control in interrupts requires clean context save and restore.", author: "", tag: "os" },
-  { id: 134, text: "Disk scheduling algorithms balance throughput with starvation prevention.", author: "", tag: "os" },
-  { id: 135, text: "Lossless join decomposition preserves database integrity. Check the intersection.", author: "", tag: "dbms" },
-  { id: 136, text: "Dependency preservation ensures constraints can be checked without table joins.", author: "", tag: "dbms" },
-  { id: 137, text: "Serializability graphs detect transaction conflicts. Cycles mean non-serializable.", author: "", tag: "dbms" },
-  { id: 138, text: "Two-phase locking guarantees conflict serializability. Strict 2PL prevents cascading.", author: "", tag: "dbms" },
-  { id: 139, text: "Number representation in two's complement has one zero. Grasp sign extension.", author: "", tag: "dl" },
-  { id: 140, text: "Multiplexers can synthesize any boolean function. See them as lookup selectors.", author: "", tag: "dl" },
-  { id: 141, text: "Flip-flop setup and hold times define the maximum clock frequency.", author: "", tag: "dl" },
-  { id: 142, text: "Ripple carry adders are slow due to carry propagation. Lookahead adders fix it.", author: "", tag: "dl" },
-  { id: 143, text: "Instruction cycle breakdown: fetch, decode, execute, memory, writeback.", author: "", tag: "cao" },
-  { id: 144, text: "Direct mapped cache causes conflict misses. Set associativity provides relief.", author: "", tag: "cao" },
-  { id: 145, text: "Branch prediction keeps pipeline stages filled. Mispredictions cost flush cycles.", author: "", tag: "cao" },
-  { id: 146, text: "IP header checksum protects headers only; TCP checksum covers data too.", author: "", tag: "cn" },
-  { id: 147, text: "Sliding window protocol efficiency depends on bandwidth-delay product.", author: "", tag: "cn" },
-  { id: 148, text: "Congestion control additive increase multiplicative decrease ensures fairness.", author: "", tag: "cn" },
-  { id: 149, text: "DNS queries traverse root, TLD, and authoritative servers hierarchically.", author: "", tag: "cn" },
-  { id: 150, text: "Lexical analysis converts lexemes to tokens using regular expressions.", author: "", tag: "cd" },
-  { id: 151, text: "First and Follow sets construct LL(1) parse tables without backtrack.", author: "", tag: "cd" },
-  { id: 152, text: "Syntax directed definitions evaluate semantic attributes during parse trees.", author: "", tag: "cd" },
-  { id: 153, text: "Intermediate code generation separates source syntax from target architecture.", author: "", tag: "cd" },
-  { id: 154, text: "Matrix rank equals the number of linearly independent rows or columns.", author: "", tag: "math" },
-  { id: 155, text: "System of linear equations consistency depends on augmented matrix rank.", author: "", tag: "math" },
-  { id: 156, text: "Calculus mean value theorem guarantees a tangent parallel to the secant.", author: "", tag: "math" },
-  { id: 157, text: "Permutations arrange order; combinations choose groups. Keep distinctions sharp.", author: "", tag: "math" },
-  { id: 158, text: "Poisson distributions model rare independent events occurring across intervals.", author: "", tag: "math" },
-  { id: 159, text: "Normal distributions center around the mean with predictable standard spread.", author: "", tag: "math" },
-  { id: 160, text: "Mathematical induction needs a solid base and a rigorous inductive step.", author: "", tag: "dm" },
-  { id: 161, text: "Euler graph criteria: all vertices must have even degree for an Euler circuit.", author: "", tag: "dm" },
-  { id: 162, text: "Planar graphs obey Euler formula: vertices minus edges plus faces equals two.", author: "", tag: "dm" },
-  { id: 163, text: "Lattices are posets where every two elements have a unique meet and join.", author: "", tag: "dm" },
-  { id: 164, text: "Pointers in C store memory addresses. Dereferencing accesses pointed values.", author: "", tag: "c" },
-  { id: 165, text: "Arrays decay to pointers when passed to functions. Know sizeof behavior.", author: "", tag: "c" },
-  { id: 166, text: "Recursion consumes stack memory proportional to call tree depth.", author: "", tag: "c" },
-  { id: 167, text: "Heap data structure maintains partial ordering for efficient priority queues.", author: "", tag: "ds" },
-  { id: 168, text: "Binary search tree in-order traversal yields sorted order naturally.", author: "", tag: "ds" },
-  { id: 169, text: "AVL trees maintain height balance within one to guarantee logarithmic lookup.", author: "", tag: "ds" },
-  { id: 170, text: "Breadth first search finds shortest unweighted paths using a FIFO queue.", author: "", tag: "algo" },
-  { id: 171, text: "Depth first search uncovers back edges to detect cycles in directed graphs.", author: "", tag: "algo" },
-  { id: 172, text: "Bellman-Ford detects negative weight cycles in graphs via N minus one passes.", author: "", tag: "algo" },
-  { id: 173, text: "Floyd-Warshall computes all-pairs shortest paths using dynamic programming.", author: "", tag: "algo" },
-  { id: 174, text: "Knapsack 0-1 requires DP; fractional knapsack yields to greedy choice.", author: "", tag: "algo" },
-  { id: 175, text: "Matrix chain multiplication parenthesization minimizes scalar operations.", author: "", tag: "algo" },
-  { id: 176, text: "NP-Complete problems are verifiable in polynomial time. Know standard reductions.", author: "", tag: "algo" },
-  { id: 177, text: "Undecidability of Post Correspondence Problem proves many language questions.", author: "", tag: "toc" },
-  { id: 178, text: "Rice theorem states every non-trivial semantic property of RE languages is undecidable.", author: "", tag: "toc" },
-  { id: 179, text: "Myhill-Nerode theorem determines the exact minimum number of states in a DFA.", author: "", tag: "toc" },
-  { id: 180, text: "Banker algorithm avoids deadlock by checking if a safe execution sequence exists.", author: "", tag: "os" },
-  { id: 181, text: "Page replacement LRU is optimal among realizable policies. Watch Belady anomaly.", author: "", tag: "os" },
-  { id: 182, text: "Translation Lookaside Buffer miss incurs page table traversal overhead.", author: "", tag: "os" },
-  { id: 183, text: "Fork duplicates the process address space; copy-on-write optimizes execution.", author: "", tag: "os" },
-  { id: 184, text: "Thread switching is faster than process switching due to shared address space.", author: "", tag: "os" },
-  { id: 185, text: "Inter-process communication uses shared memory or message passing primitives.", author: "", tag: "os" },
-  { id: 186, text: "RAID levels balance redundancy with IO performance across physical disks.", author: "", tag: "os" },
-  { id: 187, text: "File allocation table links disk blocks; index nodes provide direct address pointers.", author: "", tag: "os" },
-  { id: 188, text: "Thrashing occurs when memory spends more time swapping pages than computing.", author: "", tag: "os" },
-  { id: 189, text: "In DBMS, candidate key attributes cannot be functionally determined by proper subsets.", author: "", tag: "dbms" },
-  { id: 190, text: "Boyce-Codd Normal Form eliminates all redundancy from functional dependencies.", author: "", tag: "dbms" },
-  { id: 191, text: "Third Normal Form allows transitive dependencies if determinant is superkey or attribute is prime.", author: "", tag: "dbms" },
-  { id: 192, text: "ACID properties guarantee reliability: Atomicity, Consistency, Isolation, Durability.", author: "", tag: "dbms" },
-  { id: 193, text: "Write-Ahead Logging ensures database recovery can undo and redo transaction logs.", author: "", tag: "dbms" },
-  { id: 194, text: "B+ Tree leaves are linked sequentially for rapid range scan queries.", author: "", tag: "dbms" },
-  { id: 195, text: "Dense indexes have an entry for every search key value in the database file.", author: "", tag: "dbms" },
-  { id: 196, text: "Sparse indexes keep index records only for select data blocks.", author: "", tag: "dbms" },
-  { id: 197, text: "Query execution plans optimize Cartesian products into selective joins early.", author: "", tag: "dbms" },
-  { id: 198, text: "Karnaugh maps visually expose prime implicants and essential groupings.", author: "", tag: "dl" },
-  { id: 199, text: "Synchronous counters clock all flip-flops simultaneously to prevent ripple delay.", author: "", tag: "dl" },
-  { id: 200, text: "Finite state machines: Mealy outputs depend on input and state; Moore on state only.", author: "", tag: "dl" },
-  { id: 201, text: "Hazard free combinational circuits eliminate glitch transitions during switching.", author: "", tag: "dl" },
-  { id: 202, text: "Booth algorithm multiplies signed numbers efficiently by scanning bit patterns.", author: "", tag: "cao" },
-  { id: 203, text: "IEEE 754 floating point format defines sign, biased exponent, and mantissa.", author: "", tag: "cao" },
-  { id: 204, text: "Cache write policies: write-through updates memory; write-back delays until eviction.", author: "", tag: "cao" },
-  { id: 205, text: "Direct memory access transfers blocks directly between device and RAM without CPU.", author: "", tag: "cao" },
-  { id: 206, text: "Memory mapped IO shares address space with RAM; isolated IO uses special instructions.", author: "", tag: "cao" },
-  { id: 207, text: "Pipelining CPI equals ideal cycles plus all stall bubbles. Minimize stalls.", author: "", tag: "cao" },
-  { id: 208, text: "Instruction level parallelism uses superscalar issue to exceed one CPI.", author: "", tag: "cao" },
-  { id: 209, text: "Interrupt service routines must preserve flags and register contexts completely.", author: "", tag: "cao" },
-  { id: 210, text: "TCP three-way handshake establishes sequence numbers before byte streaming begins.", author: "", tag: "cn" },
-  { id: 211, text: "TCP teardown uses FIN and ACK exchanges to cleanly terminate both directions.", author: "", tag: "cn" },
-  { id: 212, text: "Selective repeat retransmits only corrupted frames; Go-Back-N resends window.", author: "", tag: "cn" },
-  { id: 213, text: "CSMA/CD senses collisions on bus cables; binary exponential backoff resolves retries.", author: "", tag: "cn" },
-  { id: 214, text: "Address Resolution Protocol maps known IP addresses to physical MAC addresses.", author: "", tag: "cn" },
-  { id: 215, text: "Border Gateway Protocol routes inter-domain traffic based on autonomous system paths.", author: "", tag: "cn" },
-  { id: 216, text: "Routing Information Protocol uses hop count metric with infinity set at sixteen.", author: "", tag: "cn" },
-  { id: 217, text: "HTTP persistent connections reuse TCP sockets to amortize handshake latency.", author: "", tag: "cn" },
-  { id: 218, text: "Network address translation translates private RFC 1918 IPs to routable public IPs.", author: "", tag: "cn" },
-  { id: 219, text: "Three address code simplifies complex syntax into quadruples and triples.", author: "", tag: "cd" },
-  { id: 220, text: "Basic blocks are sequences of statements with single entry and exit points.", author: "", tag: "cd" },
-  { id: 221, text: "Data flow analysis computes live variables and available expressions across blocks.", author: "", tag: "cd" },
-  { id: 222, text: "Register allocation via graph coloring assigns scarce hardware registers.", author: "", tag: "cd" },
-  { id: 223, text: "LALR parsers merge parsing states with identical cores to shrink table size.", author: "", tag: "cd" },
-  { id: 224, text: "Eliminate left recursion and left factor grammars before top-down parsing.", author: "", tag: "cd" },
-  { id: 225, text: "Static single assignment form assigns each variable exactly once for optimization.", author: "", tag: "cd" },
-  { id: 226, text: "Determinants of triangular matrices equal the product of diagonal entries.", author: "", tag: "math" },
-  { id: 227, text: "Orthogonal vectors have zero dot product; orthonormal vectors also have unit length.", author: "", tag: "math" },
-  { id: 228, text: "Taylor series approximations linearize curves around a specific evaluation point.", author: "", tag: "math" },
-  { id: 229, text: "Definite integrals represent accumulated area under continuous functions.", author: "", tag: "math" },
-  { id: 230, text: "Linear algebra nullity plus rank equals the dimension of the domain space.", author: "", tag: "math" },
-  { id: 231, text: "Inclusion-exclusion principle corrects multiple overlaps in set unions.", author: "", tag: "dm" },
-  { id: 232, text: "Pigeonhole principle guarantees collisions when items exceed container bins.", author: "", tag: "dm" },
-  { id: 233, text: "Isomorphic graphs possess matching vertex degree sequences and cycle structures.", author: "", tag: "dm" },
-  { id: 234, text: "Equivalence relations partition sets into mutually disjoint equivalence classes.", author: "", tag: "dm" },
-  { id: 235, text: "Generating functions convert recurrence sequences into algebraic power series.", author: "", tag: "dm" },
-  { id: 236, text: "String manipulation in C requires accounting for null terminator byte zero.", author: "", tag: "c" },
-  { id: 237, text: "Dynamic memory calloc zero-initializes memory; malloc leaves raw garbage bytes.", author: "", tag: "c" },
-  { id: 238, text: "Structures in C apply padding to maintain hardware memory alignment requirements.", author: "", tag: "c" },
-  { id: 239, text: "Circular queues distinguish full from empty using count or sacrificial slots.", author: "", tag: "ds" },
-  { id: 240, text: "Linked list cycle detection uses Floyd tortoise and hare two-pointer technique.", author: "", tag: "ds" },
-  { id: 241, text: "Binary heaps store complete binary trees compactly inside contiguous arrays.", author: "", tag: "ds" },
-  { id: 242, text: "Topological sort orders directed acyclic graph tasks by dependencies cleanly.", author: "", tag: "algo" },
-  { id: 243, text: "Disjoint set union find with path compression achieves nearly constant amortized time.", author: "", tag: "algo" },
-  { id: 244, text: "Huffman coding assigns shorter bit strings to frequently occurring characters.", author: "", tag: "algo" },
-  { id: 245, text: "Activity selection greedy strategy picks tasks with earliest finish time first.", author: "", tag: "algo" },
-  { id: 246, text: "Binary search on answer space solves optimization problems in logarithmic steps.", author: "", tag: "algo" },
-  { id: 247, text: "Longest common subsequence DP table compares character matches incrementally.", author: "", tag: "algo" },
-  { id: 248, text: "Strassen algorithm reduces matrix multiplication subproblems from eight to seven.", author: "", tag: "algo" },
-  { id: 249, text: "Non-deterministic finite automata can always be converted into equivalent DFAs.", author: "", tag: "toc" },
-  { id: 250, text: "Closure properties of regular languages: closed under union, concat, star, complement.", author: "", tag: "toc" },
-  { id: 251, text: "Context-free languages are not closed under intersection or complementation.", author: "", tag: "toc" },
-  { id: 252, text: "Ambiguous grammars produce multiple leftmost derivation parse trees for one string.", author: "", tag: "toc" },
-  { id: 253, text: "Deterministic pushdown automata are strictly less powerful than non-deterministic PDAs.", author: "", tag: "toc" },
-  { id: 254, text: "Halting problem undecidability is proved through Cantor diagonal contradiction.", author: "", tag: "toc" },
-  { id: 255, text: "Semi-decidable languages correspond to recursively enumerable Turing machine recognition.", author: "", tag: "toc" },
-  { id: 256, text: "Process synchronization Peterson algorithm provides mutual exclusion for two threads.", author: "", tag: "os" },
-  { id: 257, text: "Counting semaphores manage multi-unit resource allocation across competing tasks.", author: "", tag: "os" },
-  { id: 258, text: "Monitors encapsulate shared data structures with synchronized condition variables.", author: "", tag: "os" },
-  { id: 259, text: "Demand paging loads pages into main memory only upon explicit page fault trigger.", author: "", tag: "os" },
-  { id: 260, text: "Working set model monitors process locality to preemptively prevent thrashing.", author: "", tag: "os" },
-  { id: 261, text: "Inode indirect pointers expand maximum file size beyond direct block limitations.", author: "", tag: "os" },
-  { id: 262, text: "Second chance page replacement inspects reference bits before evicting candidates.", author: "", tag: "os" },
-  { id: 263, text: "Natural join combines relational tables based on matching shared attribute names.", author: "", tag: "dbms" },
-  { id: 264, text: "Theta join predicates filter Cartesian products by arbitrary boolean conditions.", author: "", tag: "dbms" },
-  { id: 265, text: "Lossless join test ensures common attributes form a candidate key of one relation.", author: "", tag: "dbms" },
-  { id: 266, text: "Conflict serializable schedules yield equivalent final states to serial execution.", author: "", tag: "dbms" },
-  { id: 267, text: "Checkpoints in write-ahead logging truncate recovery log inspection time during restart.", author: "", tag: "dbms" },
-  { id: 268, text: "View serializability is strictly broader than conflict serializability, but NP-Hard.", author: "", tag: "dbms" },
-  { id: 269, text: "Cascading aborts occur when transactions read uncommitted values of aborted tasks.", author: "", tag: "dbms" },
-  { id: 270, text: "Revising a topic twice locks it into memory; revising three times makes it automatic.", author: "", tag: "revision" },
-  { id: 271, text: "Solve previous year questions without looking at options first. Compute your answer.", author: "", tag: "pyq" },
-  { id: 272, text: "When a PYQ looks easy, re-read the question carefully for hidden negative traps.", author: "", tag: "pyq" },
-  { id: 273, text: "PYQs reveal the examiner mind. Master every pattern from the last twenty-five years.", author: "", tag: "pyq" },
-  { id: 274, text: "Do not just memorize PYQ answers. Understand why the other three choices fail.", author: "", tag: "pyq" },
-  { id: 275, text: "Categorize your errors: conceptual flaw, calculation slip, or reading haste.", author: "", tag: "revision" },
-  { id: 276, text: "Revision pass two is where disparate subjects begin connecting into a whole.", author: "", tag: "revision" },
-  { id: 277, text: "Cross-reference computer architecture cache blocks with operating system page sizes.", author: "", tag: "synthesis" },
-  { id: 278, text: "Connect database transaction serializability with compiler dependency graphs.", author: "", tag: "synthesis" },
-  { id: 279, text: "Link networking sliding windows to producer-consumer OS buffer synchronization.", author: "", tag: "synthesis" },
-  { id: 280, text: "PYQs from older GATE years test pure fundamentals; recent years test multi-step analysis.", author: "", tag: "pyq" },
-  { id: 281, text: "If you miss a formula in revision, write it down ten times and derive it once.", author: "", tag: "revision" },
-  { id: 282, text: "Build one-page revision summary sheets for every completed subject.", author: "", tag: "notes" },
-  { id: 283, text: "Condense twenty pages of notes into one dense cheat sheet of key theorems.", author: "", tag: "notes" },
-  { id: 284, text: "Test your memory with a blank sheet: write everything you recall about algorithms.", author: "", tag: "active-recall" },
-  { id: 285, text: "Active recall is uncomfortable because it works. Passive reading is a trap.", author: "", tag: "active-recall" },
-  { id: 286, text: "Solve five GATE numerical answer type questions daily to calibrate precision.", author: "", tag: "practice" },
-  { id: 287, text: "Numerical Answer Type questions carry no negative marks, but require exactness.", author: "", tag: "strategy" },
-  { id: 288, text: "Treat multiple select questions with respect. Every single choice demands verification.", author: "", tag: "strategy" },
-  { id: 289, text: "In multiple select questions, never guess without rigorous counter-example proofs.", author: "", tag: "strategy" },
-  { id: 290, text: "Review compiler design syntax directed translation before revisiting tree traversals.", author: "", tag: "cd" },
-  { id: 291, text: "Revisit pipeline hazard CPI equations until calculations become second nature.", author: "", tag: "cao" },
-  { id: 292, text: "Practice discrete math logical inferences using formal propositional rules.", author: "", tag: "dm" },
-  { id: 293, text: "Trace C pointer arithmetic with diagrams. Never guess array boundary indices.", author: "", tag: "c" },
-  { id: 294, text: "Verify operating system disk scheduling cylinder movements with simple sketches.", author: "", tag: "os" },
-  { id: 295, text: "Compute computer networks subnet masks using powers of two quickly in your head.", author: "", tag: "cn" },
-  { id: 296, text: "Check database functional dependency equivalence by computing double closures.", author: "", tag: "dbms" },
-  { id: 297, text: "Construct minimum DFAs starting from dead states and equivalence partitions.", author: "", tag: "toc" },
-  { id: 298, text: "Re-derive master theorem cases so you never hesitate during algorithm questions.", author: "", tag: "algo" },
-  { id: 299, text: "Review graph theory isomorphism invariants: vertices, edges, and degree sequences.", author: "", tag: "dm" },
-  { id: 300, text: "Keep an indexed mistakes notebook. Read it every Sunday morning without fail.", author: "", tag: "notes" },
-  { id: 301, text: "A mistake analyzed thoroughly is two marks earned on the final exam paper.", author: "", tag: "mindset" },
-  { id: 302, text: "Do not rush past questions you got right by guessing. Analyze them as mistakes.", author: "", tag: "self-honesty" },
-  { id: 303, text: "Confidence grows when old difficult questions now feel routine and straightforward.", author: "", tag: "growth" },
-  { id: 304, text: "Revision pass three should take half the time of revision pass two. Speed up.", author: "", tag: "revision" },
-  { id: 305, text: "Spaced repetition prevents the natural decay of neurological memory traces.", author: "", tag: "revision" },
-  { id: 306, text: "Focus extra revision effort on your lowest scoring subject. That is your goldmine.", author: "", tag: "strategy" },
-  { id: 307, text: "A five mark gain in your weakest topic is easier than in your strongest.", author: "", tag: "strategy" },
-  { id: 308, text: "Re-solve all GATE questions where you previously selected the distractor option.", author: "", tag: "pyq" },
-  { id: 309, text: "Practice drawing diagrams quickly. A clear sketch saves three minutes of confusion.", author: "", tag: "accuracy" },
-  { id: 310, text: "Check units in computer networks questions: megabits versus megabytes per second.", author: "", tag: "accuracy" },
-  { id: 311, text: "Check time units in architecture: nanoseconds, picoseconds, and clock megahertz.", author: "", tag: "accuracy" },
-  { id: 312, text: "Distinguish between zero-indexed and one-indexed arrays in algorithms problems.", author: "", tag: "accuracy" },
-  { id: 313, text: "Watch out for directed versus undirected graph assumptions in problem statements.", author: "", tag: "accuracy" },
-  { id: 314, text: "Double check whether a database schedule question specifies serializability or recoverability.", author: "", tag: "dbms" },
-  { id: 315, text: "Look out for the word NOT in GATE questions. Circle negative qualifiers immediately.", author: "", tag: "accuracy" },
-  { id: 316, text: "Verify if a question asks for minimum or maximum number of states in TOC.", author: "", tag: "toc" },
-  { id: 317, text: "Confirm whether an operating system scheduling policy is preemptive or non-preemptive.", author: "", tag: "os" },
-  { id: 318, text: "Watch whether pipeline problem specifies branching resolved in decode or execute.", author: "", tag: "cao" },
-  { id: 319, text: "When solving math linear equations, always check whether the system is homogeneous.", author: "", tag: "math" },
-  { id: 320, text: "Review probability definitions: independent events versus mutually exclusive events.", author: "", tag: "math" },
-  { id: 321, text: "In combinatorics, verify if items are distinguishable and repetition is permitted.", author: "", tag: "math" },
-  { id: 322, text: "In graph theory, verify whether self-loops and multi-edges are explicitly permitted.", author: "", tag: "dm" },
-  { id: 323, text: "Review asymptotic bounds: Big-O is upper bound, Omega is lower bound, Theta is tight.", author: "", tag: "algo" },
-  { id: 324, text: "In C programs, check whether dynamic memory allocation succeeded before access.", author: "", tag: "c" },
-  { id: 325, text: "In recursion questions, trace the exact unwind order and return value accumulation.", author: "", tag: "c" },
-  { id: 326, text: "In tree questions, remember that depth is edges from root; height is longest descent.", author: "", tag: "ds" },
-  { id: 327, text: "In hashing, verify whether linear probing wraps around array boundary cleanly.", author: "", tag: "ds" },
-  { id: 328, text: "In heap questions, check whether the heap property is min-heap or max-heap.", author: "", tag: "ds" },
-  { id: 329, text: "In sorting questions, check whether algorithm stability is required by the problem.", author: "", tag: "algo" },
-  { id: 330, text: "In greedy questions, test edge cases where greedy choices lead to local sub-optima.", author: "", tag: "algo" },
-  { id: 331, text: "In dynamic programming, confirm table initialization values before iteration.", author: "", tag: "algo" },
-  { id: 332, text: "In TOC questions, test the empty string epsilon against language regular expressions.", author: "", tag: "toc" },
-  { id: 333, text: "In grammar questions, test if the grammar can derive the empty string or cycles.", author: "", tag: "toc" },
-  { id: 334, text: "In compiler optimization, check whether dead code elimination invalidates variables.", author: "", tag: "cd" },
-  { id: 335, text: "In computer networks, distinguish between transmission delay and propagation delay.", author: "", tag: "cn" },
-  { id: 336, text: "Transmission delay depends on bandwidth; propagation delay depends on distance.", author: "", tag: "cn" },
-  { id: 337, text: "In TCP congestion questions, note whether slow start threshold transition happens.", author: "", tag: "cn" },
-  { id: 338, text: "In routing questions, check whether poisoned reverse or split horizon is enabled.", author: "", tag: "cn" },
-  { id: 339, text: "In architecture, distinguish between word addressable and byte addressable memory.", author: "", tag: "cao" },
-  { id: 340, text: "In cache questions, account for tag, set index, and block offset bit allocation.", author: "", tag: "cao" },
-  { id: 341, text: "In virtual memory, distinguish between virtual page number and physical frame offset.", author: "", tag: "os" },
-  { id: 342, text: "In disk questions, account for seek time, rotational latency, and transfer rate.", author: "", tag: "os" },
-  { id: 343, text: "In concurrency, confirm whether solutions satisfy all three critical section criteria.", author: "", tag: "os" },
-  { id: 344, text: "In SQL questions, watch out for NULL value comparisons using three-valued logic.", author: "", tag: "dbms" },
-  { id: 345, text: "In transaction questions, check whether locking is conservative or strict two-phase.", author: "", tag: "dbms" },
-  { id: 346, text: "In normalization, ensure non-prime attributes do not depend on subsets of candidate keys.", author: "", tag: "dbms" },
-  { id: 347, text: "Every hour of revision now saves ten hours of panic in the final month.", author: "", tag: "revision" },
-  { id: 348, text: "Mastery is quiet confidence backed by hundreds of verified solved questions.", author: "", tag: "mastery" },
-  { id: 349, text: "You are transforming from an engineering student into a disciplined top ranker.", author: "", tag: "mindset" },
-  { id: 350, text: "A mock test is not an assessment of your worth; it is a diagnostic tool.", author: "", tag: "mocks" },
-  { id: 351, text: "Treat every three-hour mock test with strict examination hall discipline.", author: "", tag: "mocks" },
-  { id: 352, text: "Sit for mocks at the exact time slot of the actual GATE CSE exam.", author: "", tag: "mocks" },
-  { id: 353, text: "Do not look at the answer key during a mock. Test your endurance without crutches.", author: "", tag: "mocks" },
-  { id: 354, text: "Analyze mock tests for twice as long as the duration of the test itself.", author: "", tag: "mocks" },
-  { id: 355, text: "A low mock score is a gift if it exposes three blind spots you can fix today.", author: "", tag: "resilience" },
-  { id: 356, text: "Do not celebrate high mock scores prematurely. Focus on questions you struggled with.", author: "", tag: "discipline" },
-  { id: 357, text: "Develop your question selection strategy: pass one for easy, pass two for moderate.", author: "", tag: "strategy" },
-  { id: 358, text: "Leave difficult, lengthy questions for the second pass. Protect your time.", author: "", tag: "strategy" },
-  { id: 359, text: "Never get emotionally attached to a difficult question during a timed mock test.", author: "", tag: "time-management" },
-  { id: 360, text: "Spending ten minutes stubbornly stuck on one question costs you three easy marks elsewhere.", author: "", tag: "time-management" },
-  { id: 361, text: "Negative marks destroy ranks. If you cannot eliminate two options, step away.", author: "", tag: "accuracy" },
-  { id: 362, text: "Accuracy over attempt count. Sixty accurate marks beat eighty hasty attempts with negative slips.", author: "", tag: "accuracy" },
-  { id: 363, text: "Master the virtual calculator interface. Clunky mouse clicking costs precious minutes.", author: "", tag: "calculator" },
-  { id: 364, text: "Use memory keys and parentheses on the virtual calculator to avoid multi-step truncation.", author: "", tag: "calculator" },
-  { id: 365, text: "Practice rough pad management. Divide scrap pages into numbered calculation grids.", author: "", tag: "exam-craft" },
-  { id: 366, text: "Write intermediate results clearly so you can recheck calculations without restarting.", author: "", tag: "exam-craft" },
-  { id: 367, text: "Check the units demanded by the fill-in-the-blank field before submitting answers.", author: "", tag: "accuracy" },
-  { id: 368, text: "Round numerical answer types exactly as specified: two decimals or integer.", author: "", tag: "accuracy" },
-  { id: 369, text: "Hydrate and rest well the night before every three-hour mock simulation.", author: "", tag: "health" },
-  { id: 370, text: "Build mental stamina. Focus fades after ninety minutes if not deliberately trained.", author: "", tag: "endurance" },
-  { id: 371, text: "When fatigue sets in during hour two of a mock, sit up straight and breathe deeply.", author: "", tag: "endurance" },
-  { id: 372, text: "Track your negative marks mock by mock. Your target is under three negative marks total.", author: "", tag: "accuracy" },
-  { id: 373, text: "Mock variance is normal. What matters is the upward trend of your knowledge base.", author: "", tag: "resilience" },
-  { id: 374, text: "Review the complete mock solutions, even for questions you answered correctly.", author: "", tag: "analysis" },
-  { id: 375, text: "Find faster alternative methods from solution explanations to optimize your speed.", author: "", tag: "speed" },
-  { id: 376, text: "Simulate exam pressure deliberately. Train under slightly harder conditions than GATE.", author: "", tag: "pressure" },
-  { id: 377, text: "A calm mind calculates faster than an anxious mind rushing through questions.", author: "", tag: "calm" },
-  { id: 378, text: "Control your breathing when an unfamiliar question appears. Break it down calmly.", author: "", tag: "calm" },
-  { id: 379, text: "Unfamiliar questions are often standard concepts wrapped in novel terminology.", author: "", tag: "mindset" },
-  { id: 380, text: "Trust your preparation when facing tough questions. You have covered all sixty-five chapters.", author: "", tag: "confidence" },
-  { id: 381, text: "Time management rule: thirty minutes for aptitude and engineering mathematics.", author: "", tag: "strategy" },
-  { id: 382, text: "Ninety minutes for first pass core technical questions that you solve immediately.", author: "", tag: "strategy" },
-  { id: 383, text: "Forty minutes for second pass analytical problems requiring multi-step proofs.", author: "", tag: "strategy" },
-  { id: 384, text: "Twenty minutes reserved strictly for verification and recalculating edge cases.", author: "", tag: "strategy" },
-  { id: 385, text: "Never change an answer in the final two minutes unless you found a concrete calculation error.", author: "", tag: "strategy" },
-  { id: 386, text: "First instincts on conceptual questions are often backed by subconscious pattern recognition.", author: "", tag: "intuition" },
-  { id: 387, text: "Keep your mock test error register updated with exact notes on every point dropped.", author: "", tag: "analysis" },
-  { id: 388, text: "Turn your biggest mock mistakes into flashcards and review them every evening.", author: "", tag: "revision" },
-  { id: 389, text: "Speed comes naturally from conceptual clarity and practice, never from rushing.", author: "", tag: "speed" },
-  { id: 390, text: "Read the question sentence by sentence. Misreading one word ruins three minutes of work.", author: "", tag: "accuracy" },
-  { id: 391, text: "Look out for edge cases: empty graphs, single-node trees, zero probabilities.", author: "", tag: "accuracy" },
-  { id: 392, text: "Identify whether graph questions assume connected graphs or allow disconnected forests.", author: "", tag: "accuracy" },
-  { id: 393, text: "Check whether relational algebra operators imply set semantics or bag multiset semantics.", author: "", tag: "dbms" },
-  { id: 394, text: "Verify whether cache architecture uses write allocate or no-write allocate policy.", author: "", tag: "cao" },
-  { id: 395, text: "Confirm whether operating system memory management uses buddy system allocation.", author: "", tag: "os" },
-  { id: 396, text: "Ensure compiler grammar precedence and associativity rules match operator tables.", author: "", tag: "cd" },
-  { id: 397, text: "Check network parity bits and cyclic redundancy check divisor polynomial degrees.", author: "", tag: "cn" },
-  { id: 398, text: "Examine probability sample spaces for independence before applying multiplication rules.", author: "", tag: "math" },
-  { id: 399, text: "Do not let a difficult mock test shaken your resolve. Mocks are designed to stretch you.", author: "", tag: "resilience" },
-  { id: 400, text: "Top ranks belong to candidates who bounce back immediately from disappointing tests.", author: "", tag: "resilience" },
-  { id: 401, text: "Consistency in mock analysis turns good students into top fifty all-India rankers.", author: "", tag: "mastery" },
-  { id: 402, text: "You have put in hundreds of hours of focused preparation. Own your capability.", author: "", tag: "confidence" },
-  { id: 403, text: "Celebrate your discipline. Most aspirants gave up months ago; you are still standing.", author: "", tag: "grit" },
-  { id: 404, text: "The mock phase is where diamonds are forged under deliberate timed pressure.", author: "", tag: "grit" },
-  { id: 405, text: "Every mock brings you closer to your optimal three-hour execution rhythm.", author: "", tag: "focus" },
-  { id: 406, text: "Treat every mock question as an opportunity to sharpen your intellectual precision.", author: "", tag: "mindset" },
-  { id: 407, text: "Lock in your formula recall. No equation should take more than five seconds to remember.", author: "", tag: "revision" },
-  { id: 408, text: "Practice solving questions without writing full intermediate sentences to save time.", author: "", tag: "speed" },
-  { id: 409, text: "A calm, systematic approach turns high-stress exams into methodical problem solving.", author: "", tag: "calm" },
-  { id: 410, text: "Precision, patience, and composure are the three pillars of GATE excellence.", author: "", tag: "mastery" },
-  { id: 411, text: "Maintain your physical routine: consistent sleep, healthy food, and daily walks.", author: "", tag: "health" },
-  { id: 412, text: "Your brain needs restorative sleep to consolidate hundreds of algorithm patterns.", author: "", tag: "health" },
-  { id: 413, text: "Confidence is quiet. It comes from knowing that no core topic was left unstudied.", author: "", tag: "confidence" },
-  { id: 414, text: "You are ready for the challenge ahead. Stay focused on execution.", author: "", tag: "mindset" },
-  { id: 415, text: "Twenty days to GATE. Protect your calm. The heavy lifting is already behind you.", author: "", tag: "taper" },
-  { id: 416, text: "Review your formula summary notebook once every morning. Keep formulas sharp.", author: "", tag: "revision" },
-  { id: 417, text: "No new heavy topics now. Consolidate your core strengths with supreme confidence.", author: "", tag: "strategy" },
-  { id: 418, text: "Trust the four hundred days of sweat, focus, and quiet consistency you invested.", author: "", tag: "confidence" },
-  { id: 419, text: "Sleep on a regular schedule matching exam day wake up times. Reset your body clock.", author: "", tag: "routine" },
-  { id: 420, text: "Look at your completed subject cards: sixty-five chapters mastered one by one.", author: "", tag: "confidence" },
-  { id: 421, text: "Your preparation is a solid fortress built on thousands of solved problems.", author: "", tag: "mindset" },
-  { id: 422, text: "Two weeks to GATE. Replace anxiety with steady, measured, calm revision cycles.", author: "", tag: "calm" },
-  { id: 423, text: "Read through your personal mistake register. Remind yourself what traps to avoid.", author: "", tag: "notes" },
-  { id: 424, text: "Solve five simple questions daily to maintain your calculation touch and rhythm.", author: "", tag: "routine" },
-  { id: 425, text: "Ten days to GATE. Visualize walking calmly into the exam hall and executing smoothly.", author: "", tag: "visualization" },
-  { id: 426, text: "Breathe deeply. You have prepared with integrity, rigor, and unmatched discipline.", author: "", tag: "calm" },
-  { id: 427, text: "The goal is not perfection; the goal is clean, disciplined, error-free execution.", author: "", tag: "mindset" },
-  { id: 428, text: "Seven days to GATE. Taper your study hours. Let your mind become fresh and sharp.", author: "", tag: "taper" },
-  { id: 429, text: "Trust your instincts. When you have solved thousands of problems, logic is intuitive.", author: "", tag: "confidence" },
-  { id: 430, text: "Five days to GATE. Review short summary sheets only. Rest your mind in the afternoons.", author: "", tag: "taper" },
-  { id: 431, text: "Four days to GATE. Organize your admit card, identity proofs, and examination logistics.", author: "", tag: "readiness" },
-  { id: 432, text: "Three days to GATE. A quiet mind solves problems twice as fast as a stressed mind.", author: "", tag: "calm" },
-  { id: 433, text: "Two days to GATE. Review formula sheets gently. Eat nourishing food and sleep well.", author: "", tag: "calm" },
-  { id: 434, text: "One day to GATE. Put down the books by afternoon. Go for a calm walk and rest.", author: "", tag: "calm" },
-  { id: 435, text: "Exam day. Take a deep breath. Trust your 436 days of preparation. Walk in and execute.", author: "", tag: "exam-day" }
-  ];
+  {
+    "id": 0,
+    "text": "Nobody is handing out IIT seats out of pity. Every theorem you master in solitude is an act of defiance against ordinary life. Sit down with your notebook, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "ambition"
+  },
+  {
+    "id": 1,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 2,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Turn confusion into curiosity and master the proof from first principles. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 3,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Draw the state transition diagram and trace every string until the DFA is solid. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 4,
+    "text": "When motivation dies, uncompromising discipline takes over. Keep your derivations clean and eliminate silly arithmetic errors with care. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 5,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Drill twenty previous year questions with a timer running without looking at solutions. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 6,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Write down the formula, test the boundary conditions, and trust your logic. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 7,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Revise your short notes tonight so no concept decays in your memory. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 8,
+    "text": "Your competition is solving PYQs while you are contemplating starting. One hour of deep, ferocious problem solving beats six hours of daydreaming. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 9,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Let your daily execution be so loud that your eventual rank shocks everyone. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 10,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Master the subnet masks and routing tables until packet flow is second nature. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 11,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Trust the compounding power of daily revision passes over sudden bursts. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 12,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Embrace the mental friction right now; that is where neural pathways are built. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 13,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Push through the mental fatigue; endurance is built on the final questions. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 14,
+    "text": "Solitude at your study desk is where your future reputation is built. Analyze why the other three options are incorrect before moving forward. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 15,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Treat each difficult practice question as a personal duel you must win. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 16,
+    "text": "Every topper once stared at a blank page feeling completely lost. Derive the recurrence relations step by step until the intuition is permanent. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 17,
+    "text": "Graph theory questions reward those who visualize every edge case. Active recall feels uncomfortable because your brain is doing heavy lifting. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 18,
+    "text": "Every theorem you master in solitude is an act of defiance. Track your daily ticks with pride; momentum is an unstoppable force. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 19,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Verify your pipelining cycles and calculate the speedup without shortcuts. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 20,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Hold yourself to the highest academic standard with zero room for self-pity. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 21,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Turn off every screen notification and dive into deep, unbroken focus. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 22,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Revisit your weakest subject today until it transforms into your greatest weapon. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 23,
+    "text": "The distance to a top-100 rank is paved with active recall. Underline every constraint in the question; top ranks hide in the details. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 24,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Refuse to close the book until this concept makes complete, crystal clarity. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 25,
+    "text": "Nobody is handing out IIT seats out of pity. Derive the recurrence relations step by step until the intuition is permanent. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 26,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Active recall feels uncomfortable because your brain is doing heavy lifting. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 27,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Track your daily ticks with pride; momentum is an unstoppable force. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 28,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Verify your pipelining cycles and calculate the speedup without shortcuts. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 29,
+    "text": "When motivation dies, uncompromising discipline takes over. Hold yourself to the highest academic standard with zero room for self-pity. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 30,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Turn off every screen notification and dive into deep, unbroken focus. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 31,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Revisit your weakest subject today until it transforms into your greatest weapon. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 32,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Underline every constraint in the question; top ranks hide in the details. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 33,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Refuse to close the book until this concept makes complete, crystal clarity. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 34,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Sit down with your notebook and break this problem into base cases. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 35,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 36,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Turn confusion into curiosity and master the proof from first principles. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 37,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Draw the state transition diagram and trace every string until the DFA is solid. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 38,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Keep your derivations clean and eliminate silly arithmetic errors with care. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 39,
+    "text": "Solitude at your study desk is where your future reputation is built. Drill twenty previous year questions with a timer running without looking at solutions. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 40,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Write down the formula, test the boundary conditions, and trust your logic. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 41,
+    "text": "Every topper once stared at a blank page feeling completely lost. Revise your short notes tonight so no concept decays in your memory. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 42,
+    "text": "Graph theory questions reward those who visualize every edge case. One hour of deep, ferocious problem solving beats six hours of daydreaming. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 43,
+    "text": "Every theorem you master in solitude is an act of defiance. Let your daily execution be so loud that your eventual rank shocks everyone. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 44,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Master the subnet masks and routing tables until packet flow is second nature. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 45,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Trust the compounding power of daily revision passes over sudden bursts. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 46,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Embrace the mental friction right now; that is where neural pathways are built. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 47,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Push through the mental fatigue; endurance is built on the final questions. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 48,
+    "text": "The distance to a top-100 rank is paved with active recall. Analyze why the other three options are incorrect before moving forward. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 49,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Treat each difficult practice question as a personal duel you must win. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 50,
+    "text": "Nobody is handing out IIT seats out of pity. Revise your short notes tonight so no concept decays in your memory. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 51,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. One hour of deep, ferocious problem solving beats six hours of daydreaming. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 52,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Let your daily execution be so loud that your eventual rank shocks everyone. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 53,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Master the subnet masks and routing tables until packet flow is second nature. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 54,
+    "text": "When motivation dies, uncompromising discipline takes over. Trust the compounding power of daily revision passes over sudden bursts. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 55,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Embrace the mental friction right now; that is where neural pathways are built. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 56,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Push through the mental fatigue; endurance is built on the final questions. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 57,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Analyze why the other three options are incorrect before moving forward. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 58,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Treat each difficult practice question as a personal duel you must win. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 59,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Derive the recurrence relations step by step until the intuition is permanent. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 60,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Active recall feels uncomfortable because your brain is doing heavy lifting. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 61,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Track your daily ticks with pride; momentum is an unstoppable force. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 62,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Verify your pipelining cycles and calculate the speedup without shortcuts. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 63,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Hold yourself to the highest academic standard with zero room for self-pity. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 64,
+    "text": "Solitude at your study desk is where your future reputation is built. Turn off every screen notification and dive into deep, unbroken focus. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 65,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Revisit your weakest subject today until it transforms into your greatest weapon. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 66,
+    "text": "Every topper once stared at a blank page feeling completely lost. Underline every constraint in the question; top ranks hide in the details. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 67,
+    "text": "Graph theory questions reward those who visualize every edge case. Refuse to close the book until this concept makes complete, crystal clarity. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 68,
+    "text": "Every theorem you master in solitude is an act of defiance. Sit down with your notebook and break this problem into base cases. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 69,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 70,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Turn confusion into curiosity and master the proof from first principles. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 71,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Draw the state transition diagram and trace every string until the DFA is solid. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 72,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Keep your derivations clean and eliminate silly arithmetic errors with care. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 73,
+    "text": "The distance to a top-100 rank is paved with active recall. Drill twenty previous year questions with a timer running without looking at solutions. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 74,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Write down the formula, test the boundary conditions, and trust your logic. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 75,
+    "text": "Nobody is handing out IIT seats out of pity. Underline every constraint in the question; top ranks hide in the details. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 76,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Refuse to close the book until this concept makes complete, crystal clarity. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 77,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Sit down with your notebook and break this problem into base cases. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 78,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 79,
+    "text": "When motivation dies, uncompromising discipline takes over. Turn confusion into curiosity and master the proof from first principles. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 80,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Draw the state transition diagram and trace every string until the DFA is solid. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 81,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Keep your derivations clean and eliminate silly arithmetic errors with care. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 82,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Drill twenty previous year questions with a timer running without looking at solutions. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 83,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Write down the formula, test the boundary conditions, and trust your logic. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 84,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Revise your short notes tonight so no concept decays in your memory. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 85,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. One hour of deep, ferocious problem solving beats six hours of daydreaming. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 86,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Let your daily execution be so loud that your eventual rank shocks everyone. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 87,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Master the subnet masks and routing tables until packet flow is second nature. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 88,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Trust the compounding power of daily revision passes over sudden bursts. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 89,
+    "text": "Solitude at your study desk is where your future reputation is built. Embrace the mental friction right now; that is where neural pathways are built. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 90,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Push through the mental fatigue; endurance is built on the final questions. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 91,
+    "text": "Every topper once stared at a blank page feeling completely lost. Analyze why the other three options are incorrect before moving forward. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 92,
+    "text": "Graph theory questions reward those who visualize every edge case. Treat each difficult practice question as a personal duel you must win. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 93,
+    "text": "Every theorem you master in solitude is an act of defiance. Derive the recurrence relations step by step until the intuition is permanent. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 94,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Active recall feels uncomfortable because your brain is doing heavy lifting. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 95,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Track your daily ticks with pride; momentum is an unstoppable force. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 96,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Verify your pipelining cycles and calculate the speedup without shortcuts. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 97,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Hold yourself to the highest academic standard with zero room for self-pity. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 98,
+    "text": "The distance to a top-100 rank is paved with active recall. Turn off every screen notification and dive into deep, unbroken focus. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 99,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Revisit your weakest subject today until it transforms into your greatest weapon. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 100,
+    "text": "Nobody is handing out IIT seats out of pity. Analyze why the other three options are incorrect before moving forward. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 101,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Treat each difficult practice question as a personal duel you must win. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 102,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Derive the recurrence relations step by step until the intuition is permanent. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 103,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Active recall feels uncomfortable because your brain is doing heavy lifting. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 104,
+    "text": "When motivation dies, uncompromising discipline takes over. Track your daily ticks with pride; momentum is an unstoppable force. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 105,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Verify your pipelining cycles and calculate the speedup without shortcuts. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 106,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Hold yourself to the highest academic standard with zero room for self-pity. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 107,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Turn off every screen notification and dive into deep, unbroken focus. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 108,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Revisit your weakest subject today until it transforms into your greatest weapon. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 109,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Underline every constraint in the question; top ranks hide in the details. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 110,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Refuse to close the book until this concept makes complete, crystal clarity. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 111,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Sit down with your notebook and break this problem into base cases. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 112,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 113,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Turn confusion into curiosity and master the proof from first principles. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 114,
+    "text": "Solitude at your study desk is where your future reputation is built. Draw the state transition diagram and trace every string until the DFA is solid. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 115,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Keep your derivations clean and eliminate silly arithmetic errors with care. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 116,
+    "text": "Every topper once stared at a blank page feeling completely lost. Drill twenty previous year questions with a timer running without looking at solutions. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 117,
+    "text": "Graph theory questions reward those who visualize every edge case. Write down the formula, test the boundary conditions, and trust your logic. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 118,
+    "text": "Every theorem you master in solitude is an act of defiance. Revise your short notes tonight so no concept decays in your memory. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 119,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. One hour of deep, ferocious problem solving beats six hours of daydreaming. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 120,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Let your daily execution be so loud that your eventual rank shocks everyone. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 121,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Master the subnet masks and routing tables until packet flow is second nature. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 122,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Trust the compounding power of daily revision passes over sudden bursts. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 123,
+    "text": "The distance to a top-100 rank is paved with active recall. Embrace the mental friction right now; that is where neural pathways are built. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 124,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Push through the mental fatigue; endurance is built on the final questions. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 125,
+    "text": "Nobody is handing out IIT seats out of pity. Drill twenty previous year questions with a timer running without looking at solutions. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 126,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Write down the formula, test the boundary conditions, and trust your logic. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 127,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Revise your short notes tonight so no concept decays in your memory. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 128,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. One hour of deep, ferocious problem solving beats six hours of daydreaming. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 129,
+    "text": "When motivation dies, uncompromising discipline takes over. Let your daily execution be so loud that your eventual rank shocks everyone. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 130,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Master the subnet masks and routing tables until packet flow is second nature. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 131,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Trust the compounding power of daily revision passes over sudden bursts. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 132,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Embrace the mental friction right now; that is where neural pathways are built. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 133,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Push through the mental fatigue; endurance is built on the final questions. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 134,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Analyze why the other three options are incorrect before moving forward. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 135,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Treat each difficult practice question as a personal duel you must win. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 136,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Derive the recurrence relations step by step until the intuition is permanent. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 137,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Active recall feels uncomfortable because your brain is doing heavy lifting. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 138,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Track your daily ticks with pride; momentum is an unstoppable force. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 139,
+    "text": "Solitude at your study desk is where your future reputation is built. Verify your pipelining cycles and calculate the speedup without shortcuts. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 140,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Hold yourself to the highest academic standard with zero room for self-pity. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 141,
+    "text": "Every topper once stared at a blank page feeling completely lost. Turn off every screen notification and dive into deep, unbroken focus. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 142,
+    "text": "Graph theory questions reward those who visualize every edge case. Revisit your weakest subject today until it transforms into your greatest weapon. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 143,
+    "text": "Every theorem you master in solitude is an act of defiance. Underline every constraint in the question; top ranks hide in the details. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 144,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Refuse to close the book until this concept makes complete, crystal clarity. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 145,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Sit down with your notebook and break this problem into base cases. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 146,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 147,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Turn confusion into curiosity and master the proof from first principles. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 148,
+    "text": "The distance to a top-100 rank is paved with active recall. Draw the state transition diagram and trace every string until the DFA is solid. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 149,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Keep your derivations clean and eliminate silly arithmetic errors with care. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 150,
+    "text": "Nobody is handing out IIT seats out of pity. Turn off every screen notification and dive into deep, unbroken focus. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 151,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Revisit your weakest subject today until it transforms into your greatest weapon. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 152,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Underline every constraint in the question; top ranks hide in the details. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 153,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Refuse to close the book until this concept makes complete, crystal clarity. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 154,
+    "text": "When motivation dies, uncompromising discipline takes over. Sit down with your notebook and break this problem into base cases. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 155,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 156,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Turn confusion into curiosity and master the proof from first principles. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 157,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Draw the state transition diagram and trace every string until the DFA is solid. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 158,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Keep your derivations clean and eliminate silly arithmetic errors with care. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 159,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Drill twenty previous year questions with a timer running without looking at solutions. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 160,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Write down the formula, test the boundary conditions, and trust your logic. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 161,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Revise your short notes tonight so no concept decays in your memory. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 162,
+    "text": "Do not count the hours at your desk; count the focus in every minute. One hour of deep, ferocious problem solving beats six hours of daydreaming. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 163,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Let your daily execution be so loud that your eventual rank shocks everyone. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 164,
+    "text": "Solitude at your study desk is where your future reputation is built. Master the subnet masks and routing tables until packet flow is second nature. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 165,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Trust the compounding power of daily revision passes over sudden bursts. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 166,
+    "text": "Every topper once stared at a blank page feeling completely lost. Embrace the mental friction right now; that is where neural pathways are built. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 167,
+    "text": "Graph theory questions reward those who visualize every edge case. Push through the mental fatigue; endurance is built on the final questions. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 168,
+    "text": "Every theorem you master in solitude is an act of defiance. Analyze why the other three options are incorrect before moving forward. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 169,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Treat each difficult practice question as a personal duel you must win. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 170,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Derive the recurrence relations step by step until the intuition is permanent. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 171,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Active recall feels uncomfortable because your brain is doing heavy lifting. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 172,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Track your daily ticks with pride; momentum is an unstoppable force. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 173,
+    "text": "The distance to a top-100 rank is paved with active recall. Verify your pipelining cycles and calculate the speedup without shortcuts. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 174,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Hold yourself to the highest academic standard with zero room for self-pity. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 175,
+    "text": "Nobody is handing out IIT seats out of pity. Embrace the mental friction right now; that is where neural pathways are built. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 176,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Push through the mental fatigue; endurance is built on the final questions. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 177,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Analyze why the other three options are incorrect before moving forward. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 178,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Treat each difficult practice question as a personal duel you must win. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 179,
+    "text": "When motivation dies, uncompromising discipline takes over. Derive the recurrence relations step by step until the intuition is permanent. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 180,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Active recall feels uncomfortable because your brain is doing heavy lifting. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 181,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Track your daily ticks with pride; momentum is an unstoppable force. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 182,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Verify your pipelining cycles and calculate the speedup without shortcuts. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 183,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Hold yourself to the highest academic standard with zero room for self-pity. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 184,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Turn off every screen notification and dive into deep, unbroken focus. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 185,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Revisit your weakest subject today until it transforms into your greatest weapon. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 186,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Underline every constraint in the question; top ranks hide in the details. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 187,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Refuse to close the book until this concept makes complete, crystal clarity. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 188,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Sit down with your notebook and break this problem into base cases. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 189,
+    "text": "Solitude at your study desk is where your future reputation is built. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 190,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Turn confusion into curiosity and master the proof from first principles. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 191,
+    "text": "Every topper once stared at a blank page feeling completely lost. Draw the state transition diagram and trace every string until the DFA is solid. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 192,
+    "text": "Graph theory questions reward those who visualize every edge case. Keep your derivations clean and eliminate silly arithmetic errors with care. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 193,
+    "text": "Every theorem you master in solitude is an act of defiance. Drill twenty previous year questions with a timer running without looking at solutions. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 194,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Write down the formula, test the boundary conditions, and trust your logic. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 195,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Revise your short notes tonight so no concept decays in your memory. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 196,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. One hour of deep, ferocious problem solving beats six hours of daydreaming. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 197,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Let your daily execution be so loud that your eventual rank shocks everyone. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 198,
+    "text": "The distance to a top-100 rank is paved with active recall. Master the subnet masks and routing tables until packet flow is second nature. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 199,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Trust the compounding power of daily revision passes over sudden bursts. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 200,
+    "text": "Nobody is handing out IIT seats out of pity. Draw the state transition diagram and trace every string until the DFA is solid. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 201,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Keep your derivations clean and eliminate silly arithmetic errors with care. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 202,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Drill twenty previous year questions with a timer running without looking at solutions. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 203,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Write down the formula, test the boundary conditions, and trust your logic. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 204,
+    "text": "When motivation dies, uncompromising discipline takes over. Revise your short notes tonight so no concept decays in your memory. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 205,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. One hour of deep, ferocious problem solving beats six hours of daydreaming. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 206,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Let your daily execution be so loud that your eventual rank shocks everyone. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 207,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Master the subnet masks and routing tables until packet flow is second nature. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 208,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Trust the compounding power of daily revision passes over sudden bursts. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 209,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Embrace the mental friction right now; that is where neural pathways are built. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 210,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Push through the mental fatigue; endurance is built on the final questions. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 211,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Analyze why the other three options are incorrect before moving forward. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 212,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Treat each difficult practice question as a personal duel you must win. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 213,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Derive the recurrence relations step by step until the intuition is permanent. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 214,
+    "text": "Solitude at your study desk is where your future reputation is built. Active recall feels uncomfortable because your brain is doing heavy lifting. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 215,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Track your daily ticks with pride; momentum is an unstoppable force. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 216,
+    "text": "Every topper once stared at a blank page feeling completely lost. Verify your pipelining cycles and calculate the speedup without shortcuts. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 217,
+    "text": "Graph theory questions reward those who visualize every edge case. Hold yourself to the highest academic standard with zero room for self-pity. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 218,
+    "text": "Every theorem you master in solitude is an act of defiance. Turn off every screen notification and dive into deep, unbroken focus. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 219,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Revisit your weakest subject today until it transforms into your greatest weapon. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 220,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Underline every constraint in the question; top ranks hide in the details. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 221,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Refuse to close the book until this concept makes complete, crystal clarity. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 222,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Sit down with your notebook and break this problem into base cases. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 223,
+    "text": "The distance to a top-100 rank is paved with active recall. Examine your error log ruthlessly and eliminate repeated calculation mistakes. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 224,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Turn confusion into curiosity and master the proof from first principles. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 225,
+    "text": "Nobody is handing out IIT seats out of pity. Verify your pipelining cycles and calculate the speedup without shortcuts. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 226,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Hold yourself to the highest academic standard with zero room for self-pity. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 227,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Turn off every screen notification and dive into deep, unbroken focus. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 228,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Revisit your weakest subject today until it transforms into your greatest weapon. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 229,
+    "text": "When motivation dies, uncompromising discipline takes over. Underline every constraint in the question; top ranks hide in the details. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 230,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Refuse to close the book until this concept makes complete, crystal clarity. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 231,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Sit down with your notebook and break this problem into base cases. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 232,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 233,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Turn confusion into curiosity and master the proof from first principles. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 234,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Draw the state transition diagram and trace every string until the DFA is solid. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 235,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Keep your derivations clean and eliminate silly arithmetic errors with care. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 236,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Drill twenty previous year questions with a timer running without looking at solutions. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 237,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Write down the formula, test the boundary conditions, and trust your logic. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 238,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Revise your short notes tonight so no concept decays in your memory. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 239,
+    "text": "Solitude at your study desk is where your future reputation is built. One hour of deep, ferocious problem solving beats six hours of daydreaming. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 240,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Let your daily execution be so loud that your eventual rank shocks everyone. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 241,
+    "text": "Every topper once stared at a blank page feeling completely lost. Master the subnet masks and routing tables until packet flow is second nature. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 242,
+    "text": "Graph theory questions reward those who visualize every edge case. Trust the compounding power of daily revision passes over sudden bursts. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 243,
+    "text": "Every theorem you master in solitude is an act of defiance. Embrace the mental friction right now; that is where neural pathways are built. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 244,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Push through the mental fatigue; endurance is built on the final questions. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 245,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Analyze why the other three options are incorrect before moving forward. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 246,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Treat each difficult practice question as a personal duel you must win. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 247,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Derive the recurrence relations step by step until the intuition is permanent. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 248,
+    "text": "The distance to a top-100 rank is paved with active recall. Active recall feels uncomfortable because your brain is doing heavy lifting. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 249,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Track your daily ticks with pride; momentum is an unstoppable force. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 250,
+    "text": "Nobody is handing out IIT seats out of pity. Master the subnet masks and routing tables until packet flow is second nature. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 251,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Trust the compounding power of daily revision passes over sudden bursts. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 252,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Embrace the mental friction right now; that is where neural pathways are built. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 253,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Push through the mental fatigue; endurance is built on the final questions. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 254,
+    "text": "When motivation dies, uncompromising discipline takes over. Analyze why the other three options are incorrect before moving forward. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 255,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Treat each difficult practice question as a personal duel you must win. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 256,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Derive the recurrence relations step by step until the intuition is permanent. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 257,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Active recall feels uncomfortable because your brain is doing heavy lifting. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 258,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Track your daily ticks with pride; momentum is an unstoppable force. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 259,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Verify your pipelining cycles and calculate the speedup without shortcuts. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 260,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Hold yourself to the highest academic standard with zero room for self-pity. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 261,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Turn off every screen notification and dive into deep, unbroken focus. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 262,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Revisit your weakest subject today until it transforms into your greatest weapon. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 263,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Underline every constraint in the question; top ranks hide in the details. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 264,
+    "text": "Solitude at your study desk is where your future reputation is built. Refuse to close the book until this concept makes complete, crystal clarity. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 265,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Sit down with your notebook and break this problem into base cases. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 266,
+    "text": "Every topper once stared at a blank page feeling completely lost. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 267,
+    "text": "Graph theory questions reward those who visualize every edge case. Turn confusion into curiosity and master the proof from first principles. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 268,
+    "text": "Every theorem you master in solitude is an act of defiance. Draw the state transition diagram and trace every string until the DFA is solid. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 269,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Keep your derivations clean and eliminate silly arithmetic errors with care. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 270,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Drill twenty previous year questions with a timer running without looking at solutions. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 271,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Write down the formula, test the boundary conditions, and trust your logic. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 272,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Revise your short notes tonight so no concept decays in your memory. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 273,
+    "text": "The distance to a top-100 rank is paved with active recall. One hour of deep, ferocious problem solving beats six hours of daydreaming. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 274,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Let your daily execution be so loud that your eventual rank shocks everyone. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 275,
+    "text": "Nobody is handing out IIT seats out of pity. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 276,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Turn confusion into curiosity and master the proof from first principles. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 277,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Draw the state transition diagram and trace every string until the DFA is solid. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 278,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Keep your derivations clean and eliminate silly arithmetic errors with care. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 279,
+    "text": "When motivation dies, uncompromising discipline takes over. Drill twenty previous year questions with a timer running without looking at solutions. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 280,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Write down the formula, test the boundary conditions, and trust your logic. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 281,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Revise your short notes tonight so no concept decays in your memory. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 282,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. One hour of deep, ferocious problem solving beats six hours of daydreaming. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 283,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Let your daily execution be so loud that your eventual rank shocks everyone. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 284,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Master the subnet masks and routing tables until packet flow is second nature. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 285,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Trust the compounding power of daily revision passes over sudden bursts. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 286,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Embrace the mental friction right now; that is where neural pathways are built. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 287,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Push through the mental fatigue; endurance is built on the final questions. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 288,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Analyze why the other three options are incorrect before moving forward. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 289,
+    "text": "Solitude at your study desk is where your future reputation is built. Treat each difficult practice question as a personal duel you must win. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 290,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Derive the recurrence relations step by step until the intuition is permanent. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 291,
+    "text": "Every topper once stared at a blank page feeling completely lost. Active recall feels uncomfortable because your brain is doing heavy lifting. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 292,
+    "text": "Graph theory questions reward those who visualize every edge case. Track your daily ticks with pride; momentum is an unstoppable force. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 293,
+    "text": "Every theorem you master in solitude is an act of defiance. Verify your pipelining cycles and calculate the speedup without shortcuts. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 294,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Hold yourself to the highest academic standard with zero room for self-pity. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 295,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Turn off every screen notification and dive into deep, unbroken focus. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 296,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Revisit your weakest subject today until it transforms into your greatest weapon. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 297,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Underline every constraint in the question; top ranks hide in the details. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 298,
+    "text": "The distance to a top-100 rank is paved with active recall. Refuse to close the book until this concept makes complete, crystal clarity. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 299,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Sit down with your notebook and break this problem into base cases. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 300,
+    "text": "Nobody is handing out IIT seats out of pity. Active recall feels uncomfortable because your brain is doing heavy lifting. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 301,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Track your daily ticks with pride; momentum is an unstoppable force. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 302,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Verify your pipelining cycles and calculate the speedup without shortcuts. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 303,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Hold yourself to the highest academic standard with zero room for self-pity. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 304,
+    "text": "When motivation dies, uncompromising discipline takes over. Turn off every screen notification and dive into deep, unbroken focus. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 305,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Revisit your weakest subject today until it transforms into your greatest weapon. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 306,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Underline every constraint in the question; top ranks hide in the details. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 307,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Refuse to close the book until this concept makes complete, crystal clarity. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 308,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Sit down with your notebook and break this problem into base cases. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 309,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 310,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Turn confusion into curiosity and master the proof from first principles. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 311,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Draw the state transition diagram and trace every string until the DFA is solid. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 312,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Keep your derivations clean and eliminate silly arithmetic errors with care. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 313,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Drill twenty previous year questions with a timer running without looking at solutions. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 314,
+    "text": "Solitude at your study desk is where your future reputation is built. Write down the formula, test the boundary conditions, and trust your logic. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 315,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Revise your short notes tonight so no concept decays in your memory. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 316,
+    "text": "Every topper once stared at a blank page feeling completely lost. One hour of deep, ferocious problem solving beats six hours of daydreaming. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 317,
+    "text": "Graph theory questions reward those who visualize every edge case. Let your daily execution be so loud that your eventual rank shocks everyone. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 318,
+    "text": "Every theorem you master in solitude is an act of defiance. Master the subnet masks and routing tables until packet flow is second nature. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 319,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Trust the compounding power of daily revision passes over sudden bursts. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 320,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Embrace the mental friction right now; that is where neural pathways are built. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 321,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Push through the mental fatigue; endurance is built on the final questions. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 322,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Analyze why the other three options are incorrect before moving forward. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 323,
+    "text": "The distance to a top-100 rank is paved with active recall. Treat each difficult practice question as a personal duel you must win. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 324,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Derive the recurrence relations step by step until the intuition is permanent. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 325,
+    "text": "Nobody is handing out IIT seats out of pity. One hour of deep, ferocious problem solving beats six hours of daydreaming. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 326,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Let your daily execution be so loud that your eventual rank shocks everyone. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 327,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Master the subnet masks and routing tables until packet flow is second nature. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 328,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Trust the compounding power of daily revision passes over sudden bursts. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 329,
+    "text": "When motivation dies, uncompromising discipline takes over. Embrace the mental friction right now; that is where neural pathways are built. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 330,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Push through the mental fatigue; endurance is built on the final questions. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 331,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Analyze why the other three options are incorrect before moving forward. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 332,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Treat each difficult practice question as a personal duel you must win. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 333,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Derive the recurrence relations step by step until the intuition is permanent. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 334,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Active recall feels uncomfortable because your brain is doing heavy lifting. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 335,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Track your daily ticks with pride; momentum is an unstoppable force. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 336,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Verify your pipelining cycles and calculate the speedup without shortcuts. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 337,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Hold yourself to the highest academic standard with zero room for self-pity. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 338,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Turn off every screen notification and dive into deep, unbroken focus. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 339,
+    "text": "Solitude at your study desk is where your future reputation is built. Revisit your weakest subject today until it transforms into your greatest weapon. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 340,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Underline every constraint in the question; top ranks hide in the details. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 341,
+    "text": "Every topper once stared at a blank page feeling completely lost. Refuse to close the book until this concept makes complete, crystal clarity. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 342,
+    "text": "Graph theory questions reward those who visualize every edge case. Sit down with your notebook and break this problem into base cases. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 343,
+    "text": "Every theorem you master in solitude is an act of defiance. Examine your error log ruthlessly and eliminate repeated calculation mistakes. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 344,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Turn confusion into curiosity and master the proof from first principles. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 345,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Draw the state transition diagram and trace every string until the DFA is solid. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 346,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Keep your derivations clean and eliminate silly arithmetic errors with care. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 347,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Drill twenty previous year questions with a timer running without looking at solutions. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 348,
+    "text": "The distance to a top-100 rank is paved with active recall. Write down the formula, test the boundary conditions, and trust your logic. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 349,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Revise your short notes tonight so no concept decays in your memory. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 350,
+    "text": "Nobody is handing out IIT seats out of pity. Refuse to close the book until this concept makes complete, crystal clarity. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 351,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Sit down with your notebook and break this problem into base cases. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 352,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 353,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Turn confusion into curiosity and master the proof from first principles. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 354,
+    "text": "When motivation dies, uncompromising discipline takes over. Draw the state transition diagram and trace every string until the DFA is solid. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 355,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Keep your derivations clean and eliminate silly arithmetic errors with care. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 356,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Drill twenty previous year questions with a timer running without looking at solutions. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 357,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Write down the formula, test the boundary conditions, and trust your logic. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 358,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Revise your short notes tonight so no concept decays in your memory. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 359,
+    "text": "Revision skipped today is a negative mark waiting for you in February. One hour of deep, ferocious problem solving beats six hours of daydreaming. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 360,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Let your daily execution be so loud that your eventual rank shocks everyone. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 361,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Master the subnet masks and routing tables until packet flow is second nature. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 362,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Trust the compounding power of daily revision passes over sudden bursts. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 363,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Embrace the mental friction right now; that is where neural pathways are built. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 364,
+    "text": "Solitude at your study desk is where your future reputation is built. Push through the mental fatigue; endurance is built on the final questions. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 365,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Analyze why the other three options are incorrect before moving forward. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 366,
+    "text": "Every topper once stared at a blank page feeling completely lost. Treat each difficult practice question as a personal duel you must win. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 367,
+    "text": "Graph theory questions reward those who visualize every edge case. Derive the recurrence relations step by step until the intuition is permanent. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 368,
+    "text": "Every theorem you master in solitude is an act of defiance. Active recall feels uncomfortable because your brain is doing heavy lifting. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 369,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Track your daily ticks with pride; momentum is an unstoppable force. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 370,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Verify your pipelining cycles and calculate the speedup without shortcuts. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 371,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Hold yourself to the highest academic standard with zero room for self-pity. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 372,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Turn off every screen notification and dive into deep, unbroken focus. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 373,
+    "text": "The distance to a top-100 rank is paved with active recall. Revisit your weakest subject today until it transforms into your greatest weapon. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 374,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Underline every constraint in the question; top ranks hide in the details. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 375,
+    "text": "Nobody is handing out IIT seats out of pity. Treat each difficult practice question as a personal duel you must win. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 376,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Derive the recurrence relations step by step until the intuition is permanent. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 377,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Active recall feels uncomfortable because your brain is doing heavy lifting. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 378,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Track your daily ticks with pride; momentum is an unstoppable force. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 379,
+    "text": "When motivation dies, uncompromising discipline takes over. Verify your pipelining cycles and calculate the speedup without shortcuts. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 380,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Hold yourself to the highest academic standard with zero room for self-pity. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 381,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Turn off every screen notification and dive into deep, unbroken focus. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 382,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Revisit your weakest subject today until it transforms into your greatest weapon. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 383,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Underline every constraint in the question; top ranks hide in the details. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 384,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Refuse to close the book until this concept makes complete, crystal clarity. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 385,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Sit down with your notebook and break this problem into base cases. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 386,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 387,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Turn confusion into curiosity and master the proof from first principles. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 388,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Draw the state transition diagram and trace every string until the DFA is solid. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 389,
+    "text": "Solitude at your study desk is where your future reputation is built. Keep your derivations clean and eliminate silly arithmetic errors with care. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 390,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Drill twenty previous year questions with a timer running without looking at solutions. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 391,
+    "text": "Every topper once stared at a blank page feeling completely lost. Write down the formula, test the boundary conditions, and trust your logic. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 392,
+    "text": "Graph theory questions reward those who visualize every edge case. Revise your short notes tonight so no concept decays in your memory. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 393,
+    "text": "Every theorem you master in solitude is an act of defiance. One hour of deep, ferocious problem solving beats six hours of daydreaming. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 394,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Let your daily execution be so loud that your eventual rank shocks everyone. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 395,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Master the subnet masks and routing tables until packet flow is second nature. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 396,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Trust the compounding power of daily revision passes over sudden bursts. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 397,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Embrace the mental friction right now; that is where neural pathways are built. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 398,
+    "text": "The distance to a top-100 rank is paved with active recall. Push through the mental fatigue; endurance is built on the final questions. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 399,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Analyze why the other three options are incorrect before moving forward. Thank the question that humbled you and return ten times stronger.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 400,
+    "text": "Nobody is handing out IIT seats out of pity. Write down the formula, test the boundary conditions, and trust your logic. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 401,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Revise your short notes tonight so no concept decays in your memory. Make your family proud and leave no doubt on the rank list.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 402,
+    "text": "Speed without accuracy is an illusion that costs you two marks. One hour of deep, ferocious problem solving beats six hours of daydreaming. Greatness is built on the days you did the work anyway.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 403,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Let your daily execution be so loud that your eventual rank shocks everyone. You have what it takes to finish at the very top. Now execute.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 404,
+    "text": "When motivation dies, uncompromising discipline takes over. Master the subnet masks and routing tables until packet flow is second nature. Refuse to leave your desk until you have won this session.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 405,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Trust the compounding power of daily revision passes over sudden bursts. Sit with the struggle until the concept surrenders to you.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 406,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Embrace the mental friction right now; that is where neural pathways are built. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 407,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Push through the mental fatigue; endurance is built on the final questions. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 408,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Analyze why the other three options are incorrect before moving forward. Every revision burns the concept deeper into your intuition.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 409,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Treat each difficult practice question as a personal duel you must win. Lock in your focus and finish this study block like a champion.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 410,
+    "text": "Normalized database schemas eliminate redundancy; do the same with distractions. Derive the recurrence relations step by step until the intuition is permanent. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 411,
+    "text": "The pain of hard problems is temporary; regret lasts forever. Active recall feels uncomfortable because your brain is doing heavy lifting. Outwork every competitor who decided to take today off.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 412,
+    "text": "Do not count the hours at your desk; count the focus in every minute. Track your daily ticks with pride; momentum is an unstoppable force. Act like the IITian you are preparing to become.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 413,
+    "text": "Computer Architecture is pure mechanical logic and cache efficiency. Verify your pipelining cycles and calculate the speedup without shortcuts. Give this hour everything you have; your dream seat is at stake.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 414,
+    "text": "Solitude at your study desk is where your future reputation is built. Hold yourself to the highest academic standard with zero room for self-pity. Finish this lecture and claim your momentum right now.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 415,
+    "text": "Algorithms won't click by wishing; they yield to relentless drilling. Turn off every screen notification and dive into deep, unbroken focus. Slow down, verify your logic, and let speed follow naturally.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 416,
+    "text": "Every topper once stared at a blank page feeling completely lost. Revisit your weakest subject today until it transforms into your greatest weapon. Master the proofs today, and the entire syllabus will bend to you.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 417,
+    "text": "Graph theory questions reward those who visualize every edge case. Underline every constraint in the question; top ranks hide in the details. IIT Bombay is waiting for you; do not let your excuses win today.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 418,
+    "text": "Every theorem you master in solitude is an act of defiance. Refuse to close the book until this concept makes complete, crystal clarity. Protect your hard-earned knowledge with relentless active recall.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 419,
+    "text": "Discrete Mathematics is the language that separates coders from engineers. Sit down with your notebook and break this problem into base cases. Thank the question that humbled you and return ten times stronger.",
+    "author": "The Disciplined Aspirant",
+    "tag": "focus"
+  },
+  {
+    "id": 420,
+    "text": "You did not choose GATE CSE to settle for an ordinary rank. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Pick up your pen, conquer this chapter, and let your rank speak.",
+    "author": "Mastery Journal",
+    "tag": "mastery"
+  },
+  {
+    "id": 421,
+    "text": "The secret to cracking GATE is falling in love with tough problem solving. Turn confusion into curiosity and master the proof from first principles. Make your family proud and leave no doubt on the rank list.",
+    "author": "Relentless Aspirant",
+    "tag": "revision"
+  },
+  {
+    "id": 422,
+    "text": "Two-digit ranks aren't born on exam day; they are forged right now. Draw the state transition diagram and trace every string until the DFA is solid. Greatness is built on the days you did the work anyway.",
+    "author": "GATE CSE Strategy",
+    "tag": "algorithms"
+  },
+  {
+    "id": 423,
+    "text": "The distance to a top-100 rank is paved with active recall. Keep your derivations clean and eliminate silly arithmetic errors with care. You have what it takes to finish at the very top. Now execute.",
+    "author": "Powai Calling",
+    "tag": "math"
+  },
+  {
+    "id": 424,
+    "text": "Compiler parsing algorithms are free marks once you master the tables. Drill twenty previous year questions with a timer running without looking at solutions. Refuse to leave your desk until you have won this session.",
+    "author": "AIR 1 Protocol",
+    "tag": "os"
+  },
+  {
+    "id": 425,
+    "text": "Nobody is handing out IIT seats out of pity. Revisit your weakest subject today until it transforms into your greatest weapon. Sit with the struggle until the concept surrenders to you.",
+    "author": "IIT Bombay Dream",
+    "tag": "cn"
+  },
+  {
+    "id": 426,
+    "text": "A bad test score is not defeat; it is an x-ray of conceptual cracks. Underline every constraint in the question; top ranks hide in the details. Breathe deeply, trust your preparation, and take ground today.",
+    "author": "Deep Work Code",
+    "tag": "toc"
+  },
+  {
+    "id": 427,
+    "text": "Speed without accuracy is an illusion that costs you two marks. Refuse to close the book until this concept makes complete, crystal clarity. Banish the complaints, attack the proof, and execute with intent.",
+    "author": "The Disciplined Aspirant",
+    "tag": "coa"
+  },
+  {
+    "id": 428,
+    "text": "Linear Algebra and Probability in Engineering Math are scoring goldmines. Sit down with your notebook and break this problem into base cases. Every revision burns the concept deeper into your intuition.",
+    "author": "Mastery Journal",
+    "tag": "dbms"
+  },
+  {
+    "id": 429,
+    "text": "When motivation dies, uncompromising discipline takes over. Examine your error log ruthlessly and eliminate repeated calculation mistakes. Lock in your focus and finish this study block like a champion.",
+    "author": "Relentless Aspirant",
+    "tag": "pyq"
+  },
+  {
+    "id": 430,
+    "text": "Concurrency and deadlocks in OS reward deep mental models. Turn confusion into curiosity and master the proof from first principles. When kernel code breathes in your mind, the marks become effortless.",
+    "author": "GATE CSE Strategy",
+    "tag": "iit-dream"
+  },
+  {
+    "id": 431,
+    "text": "Theory of Computation teaches the true mathematical boundaries of computing. Draw the state transition diagram and trace every string until the DFA is solid. Outwork every competitor who decided to take today off.",
+    "author": "Powai Calling",
+    "tag": "resilience"
+  },
+  {
+    "id": 432,
+    "text": "Your future self is waiting at IIT Bombay, depending on this session. Keep your derivations clean and eliminate silly arithmetic errors with care. Act like the IITian you are preparing to become.",
+    "author": "AIR 1 Protocol",
+    "tag": "grit"
+  },
+  {
+    "id": 433,
+    "text": "Your competition is solving PYQs while you are contemplating starting. Drill twenty previous year questions with a timer running without looking at solutions. Give this hour everything you have; your dream seat is at stake.",
+    "author": "IIT Bombay Dream",
+    "tag": "discipline"
+  },
+  {
+    "id": 434,
+    "text": "Revision skipped today is a negative mark waiting for you in February. Write down the formula, test the boundary conditions, and trust your logic. Finish this lecture and claim your momentum right now.",
+    "author": "Deep Work Code",
+    "tag": "ambition"
+  },
+  {
+    "id": 435,
+    "text": "Exam day is finally here. Take a deep breath and look back with pride at your 436 days of relentless discipline, thousands of solved problems, and unbroken grit. Trust your preparation, walk into the hall with absolute composure, and claim your seat at IIT Bombay.",
+    "author": "Victory Day",
+    "tag": "exam-day"
+  }
+];
 }));
