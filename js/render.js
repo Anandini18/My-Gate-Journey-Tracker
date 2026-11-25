@@ -853,6 +853,18 @@
   /**
    * Render Home View: Structured Dashboard
    */
+  function homeHeadingAnim(kind) {
+    const svgs = {
+      revisions: `<svg class="home-hdr-svg is-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/><polyline points="3 3 3 8 8 8"/><path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/><polyline points="21 21 21 16 16 16"/></svg>`,
+      week: `<svg class="home-hdr-svg is-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+      journey: `<svg class="home-hdr-svg is-float" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L10 9 L14 14 L18 7 L22 20 Z"/><path d="M18 7 V3 L22 4.5 L18 6"/></svg>`,
+      pace: `<svg class="home-hdr-svg is-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="16 7 21 7 21 12"/></svg>`,
+      trajectory: `<svg class="home-hdr-svg is-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg>`,
+      subjects: `<svg class="home-hdr-svg is-float" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6 Q7 4 12 7 Q17 4 22 6 V19 Q17 17 12 20 Q7 17 2 19 Z"/><line x1="12" y1="7" x2="12" y2="20"/></svg>`
+    };
+    return `<span class="home-hdr-anim" aria-hidden="true">${svgs[kind] || ''}</span>`;
+  }
+
   function renderHomeView(store, container) {
     const gradInfo = getDailyGradientInfo(store);
     if (gradInfo && container) {
@@ -1088,9 +1100,10 @@
     const revCardHtml = `
       <div class="rev-card">
         <div class="rev-card-header">
-          <div>
+          <div class="home-hdr-with-anim">
+            ${homeHeadingAnim('revisions')}
             <span class="section-heading">Revisions & PYQs</span>
-            <span class="text-sm text-muted" style="margin-left: 8px;">Across all ${revStats.totalChapters} syllabus chapters</span>
+            <span class="text-sm text-muted">Across all ${revStats.totalChapters} syllabus chapters</span>
           </div>
         </div>
 
@@ -1318,6 +1331,7 @@
       <div class="week-focus-section" id="week-focus-widget">
         <div class="week-focus-top-bar">
           <div class="week-focus-title-wrap">
+            ${homeHeadingAnim('week')}
             <span class="week-focus-title">This week's focus</span>
             <span class="week-focus-subtitle">Mon–Sun · 6 AM day rollover · One-time completion by 30 Sep 2027</span>
             <span class="week-focus-info-btn" title="${escapeHtml(weekProgress.mathTooltip)}" aria-label="Calculation explanation">
@@ -1367,9 +1381,10 @@
     const journeyCardHtml = `
       <div class="home-journey-card anim-fade-up anim-stagger-2">
         <div class="journey-card-top">
-          <div>
+          <div class="home-hdr-with-anim">
+            ${homeHeadingAnim('journey')}
             <span class="section-heading">Preparation journey</span>
-            <span class="text-sm text-muted" style="margin-left: 8px;">Day ${dayN} of ${totalJourneyDays} · Target 02 Feb 2028</span>
+            <span class="text-sm text-muted">Day ${dayN} of ${totalJourneyDays} · Target 02 Feb 2028</span>
           </div>
           <span class="journey-status-tag">${daysLeft} days remaining</span>
         </div>
@@ -1541,7 +1556,7 @@
     const paceForecastCardHtml = `
       <div class="home-pace-card">
         <div class="pace-card-top">
-          <span class="section-heading">Study pace & forecast</span>
+          <span class="home-hdr-with-anim">${homeHeadingAnim('pace')}<span class="section-heading">Study pace & forecast</span></span>
           <span class="pace-status-pill on-track">On track</span>
         </div>
         <div class="pace-card-metrics">
@@ -1839,8 +1854,23 @@
                   <span>${studyTimerLabel} studied</span>
                 </button>
               </div>
-              <div class="today-summary-line">
-                <span class="today-summary-chip">${todaySummaryText}</span>
+              <div class="today-kpi-grid" aria-label="${escapeHtml(todaySummaryText)}">
+                <div class="today-kpi-tile is-pri">
+                  <span class="today-kpi-lbl">Studied</span>
+                  <strong class="today-kpi-val">${studyTimerLabel}</strong>
+                </div>
+                <div class="today-kpi-tile">
+                  <span class="today-kpi-lbl">Lecture hrs</span>
+                  <strong class="today-kpi-val">${lectureHoursLabel}</strong>
+                </div>
+                <div class="today-kpi-tile">
+                  <span class="today-kpi-lbl">Lectures</span>
+                  <strong class="today-kpi-val">${todayActivity.lectures.length}</strong>
+                </div>
+                <div class="today-kpi-tile">
+                  <span class="today-kpi-lbl">PYQ / Rev</span>
+                  <strong class="today-kpi-val">${todayActivity.pyqs.length} / ${todayActivity.revisions.length}</strong>
+                </div>
               </div>
             </div>
 
@@ -1851,6 +1881,11 @@
 
           <!-- Right Half (50%): Readiness (estimate) -->
           <div class="readiness-zone">
+            ${(() => {
+              const rScore = readiness ? readiness.score : 0;
+              const rCirc = 131.95;
+              const rOff = (rCirc * (1 - Math.min(100, Math.max(0, rScore)) / 100)).toFixed(1);
+              return `
             <div class="readiness-header-row">
               <div class="readiness-title-wrap">
                 <span class="readiness-title">Readiness (estimate)</span>
@@ -1858,10 +1893,16 @@
                   ${ICONS.help}
                 </span>
               </div>
-              <div class="readiness-score-badge">
-                <span class="readiness-score-num">${readiness ? readiness.score : 0}%</span>
+              <div class="readiness-ring-wrap" title="Estimated overall readiness: ${rScore}%">
+                <svg class="readiness-ring-svg" viewBox="0 0 52 52" width="52" height="52" aria-hidden="true">
+                  <circle cx="26" cy="26" r="21" fill="none" stroke="var(--surface-soft)" stroke-width="5"/>
+                  <circle cx="26" cy="26" r="21" fill="none" stroke="var(--home-pri)" stroke-width="5" stroke-linecap="round"
+                    stroke-dasharray="${rCirc}" stroke-dashoffset="${rOff}" transform="rotate(-90 26 26)"/>
+                </svg>
+                <span class="readiness-ring-num">${rScore}%</span>
               </div>
-            </div>
+            </div>`;
+            })()}
 
             <div class="readiness-overall-bar-wrap" role="progressbar" aria-valuenow="${readiness ? readiness.score : 0}" aria-valuemin="0" aria-valuemax="100" aria-label="Estimated overall readiness: ${readiness ? readiness.score : 0}%">
               <div class="readiness-overall-bar-fill" style="width: ${readiness ? readiness.score : 0}%;"></div>
@@ -2005,11 +2046,17 @@
         <!-- Row 4: Your Why Footer (Daily Reminder + Always Remember Stacked Vertically) -->
         <div class="goal-why-footer-row">
           <div class="goal-why-content">
-            <span class="goal-why-label">Daily reminder:</span>
+            <span class="goal-why-label">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span>Daily reminder</span>
+            </span>
             <span class="goal-why-quote-text" id="goal-why-text">“${escapeHtml(currentReasonText)}”</span>
           </div>
           <div class="goal-why-content goal-why-daily-quote">
-            <span class="goal-why-label">Always remember:</span>
+            <span class="goal-why-label">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Always remember</span>
+            </span>
             <span class="goal-why-quote-text" id="goal-daily-quote-text">“${escapeHtml(getDailyQuote(daysLeft).text)}”</span>
           </div>
         </div>
@@ -2155,7 +2202,7 @@
         <div class="trajectory-card anim-fade-up anim-stagger-4">
           <div class="trajectory-header">
             <div class="trajectory-title-wrap">
-              <span class="section-heading">Overall syllabus trajectory</span>
+              <span class="home-hdr-with-anim">${homeHeadingAnim('trajectory')}<span class="section-heading">Overall syllabus trajectory</span></span>
               <span class="text-sm text-muted">${overall.completedLectures} of ${overall.totalLectures} lectures watched</span>
             </div>
             <span class="percent-pill">${overall.percent}% done</span>
@@ -2184,7 +2231,7 @@
         <!-- Section 7: Your Subjects (2x2 Grid) -->
         <div style="display: flex; flex-direction: column; gap: var(--space-12);" class="anim-fade-up anim-stagger-5">
           <div class="section-header-row">
-            <span class="section-heading">Your subjects</span>
+            <span class="home-hdr-with-anim">${homeHeadingAnim('subjects')}<span class="section-heading">Your subjects</span></span>
             <span class="text-sm text-muted">${store.courses.length} GATE CSE subjects</span>
           </div>
           <div class="subjects-2x2-grid">

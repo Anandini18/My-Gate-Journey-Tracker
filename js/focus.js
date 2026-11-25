@@ -292,10 +292,9 @@
     return `<svg class="fx-clock-svg" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
       <circle cx="22" cy="22" r="18" fill="var(--home-tint)" stroke="var(--home-pri)" stroke-width="2.2"/>
       <circle cx="22" cy="8.5" r="1.4" fill="var(--home-pri)"/>
-      <line x1="22" y1="22" x2="15.5" y2="16.5" stroke="var(--home-ink)" stroke-width="2.6" stroke-linecap="round"/>
-      <line x1="22" y1="22" x2="22" y2="10.5" stroke="var(--home-pri)" stroke-width="2.2" stroke-linecap="round"
+      <line x1="22" y1="22" x2="22" y2="10.5" stroke="var(--home-pri)" stroke-width="2.4" stroke-linecap="round"
             style="transform-origin: 22px 22px; animation: fx-clock-sec 60s steps(60, end) infinite;"/>
-      <circle cx="22" cy="22" r="2.6" fill="var(--home-ink)"/>
+      <circle cx="22" cy="22" r="2.6" fill="var(--home-pri)"/>
     </svg>`;
   }
 
@@ -452,9 +451,6 @@
     const ledger = engine.getLedger();
     const d = display();
     const subjId = d.running ? ledger.running.subjectId : ledger.lastSubjectId;
-    const streaks = engine.computeStreaks();
-    const gSecs = goalSecs();
-    const todaySum = engine.getTodaySummary();
     const goalMet = d.gPct >= 100;
     const modeLocked = d.running || d.paused;
     const ringPct = d.countdown ? d.pct : d.gPct;
@@ -497,13 +493,6 @@
           </div>
         </section>
 
-        <div class="fx-today" aria-label="Today progress">
-          <div class="fx-today-row">
-            <span>Today <strong id="focus-today-inline-dur">${engine.formatDurationLabel(d.todaySecs)}</strong> of ${engine.formatDurationLabel(gSecs)}</span>
-            <span class="fx-muted" id="focus-today-meta">${todaySum.sessionCount} ${todaySum.sessionCount === 1 ? 'session' : 'sessions'}${streaks.current > 0 ? ` · ${streaks.current} day streak` : ''}</span>
-          </div>
-          <div class="fx-bar"><div class="fx-bar-fill ${goalMet ? 'is-met' : ''}" id="focus-today-bar-fill" style="width:${Math.round(d.gPct)}%"></div></div>
-        </div>
         <div id="focus-live-region" class="sr-only" aria-live="polite"></div>
       </div>`;
   }
@@ -584,13 +573,187 @@
     return consWindowStats(weeks, dayTotals, today).summaryText;
   }
 
+  function renderThisWeekMiniCard(today, gSecs) {
+    const engine = E();
+    const wk = engine.computePeriodStats('week', today, null);
+    const dates = wk.period.dates;
+    const dayTotals = wk.dayTotals;
+    const letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+    let maxSecs = gSecs;
+    let goalDays = 0;
+    dates.forEach(d => {
+      const s = dayTotals.get(d) || 0;
+      if (s > maxSecs) maxSecs = s;
+      if (d <= today && s >= gSecs && s > 0) goalDays++;
+    });
+
+    const goalPct = Math.min(100, Math.round((gSecs / Math.max(1, maxSecs)) * 100));
+    const barsHtml = dates.map((dStr, i) => {
+      const isFuture = dStr > today;
+      const isToday = dStr === today;
+      const secs = isFuture ? 0 : (dayTotals.get(dStr) || 0);
+      const hPct = secs > 0 ? Math.max(6, Math.round((secs / Math.max(1, maxSecs)) * 100)) : 0;
+      const isMet = secs >= gSecs && secs > 0;
+      const durLbl = secs >= 60 ? engine.formatDurationLabel(secs) : '';
+      const tip = isFuture
+        ? `${WEEKDAYS_SHORT[(i + 1) % 7]}, ${engine.formatPrettyDate(dStr)} · upcoming`
+        : consTooltip(dStr, secs, gSecs);
+
+      if (isFuture) {
+        return `<div class="fx-cons-wk-col">
+          <span class="fx-cons-wk-dur"></span>
+          <div class="fx-cons-wk-slot"><span class="fx-cons-wk-bar is-future" aria-hidden="true"></span></div>
+          <span class="fx-cons-wk-lbl">${letters[i]}</span>
+        </div>`;
+      }
+      return `<div class="fx-cons-wk-col">
+        <span class="fx-cons-wk-dur" ${isToday ? 'id="fx-cons-week-today-dur"' : ''}>${esc(durLbl)}</span>
+        <div class="fx-cons-wk-slot">
+          <button type="button" ${isToday ? 'id="fx-cons-week-today" ' : ''}class="fx-cons-wk-bar${isMet ? ' is-met' : ''}${isToday ? ' is-today' : ''}${secs === 0 ? ' is-zero' : ''}"
+            style="height:${secs > 0 ? hPct : 4}%" data-action="focus-consistency-open-day" data-date="${dStr}" data-tooltip="${esc(tip)}" aria-label="${esc(tip)}"></button>
+        </div>
+        <span class="fx-cons-wk-lbl">${letters[i]}</span>
+      </div>`;
+    }).join('');
+
+    const sub = `${engine.formatDurationLabel(wk.totalSecs)} this week · ${goalDays} of 7 days on goal`;
+    return `<section class="fx-cons-mini" aria-label="This week">
+      <div class="fx-cons-mini-hdr">
+        <h4 class="fx-cons-mini-title">This week</h4>
+        <p class="fx-cons-mini-sub" id="fx-cons-week-sub">${esc(sub)}</p>
+      </div>
+      <div class="fx-cons-wk-chart">
+        <div class="fx-cons-wk-goal" style="bottom:${goalPct}%" aria-hidden="true"></div>
+        ${barsHtml}
+      </div>
+    </section>`;
+  }
+
+  function renderSubjects30MiniCard(today) {
+    const engine = E();
+    const cutoff = engine.addDaysStr(today, -29);
+    const slices = engine.getAllSlices(true, null).filter(sl => sl.dateKey >= cutoff && sl.dateKey <= today);
+    const bySubj = new Map();
+    let totalSecs = 0;
+    slices.forEach(sl => {
+      const k = sl.session && sl.session.subjectId ? String(sl.session.subjectId) : '__untagged__';
+      bySubj.set(k, (bySubj.get(k) || 0) + sl.secs);
+      totalSecs += sl.secs;
+    });
+
+    if (totalSecs <= 0) {
+      return `<section class="fx-cons-mini" aria-label="Last 30 days by subject">
+        <div class="fx-cons-mini-hdr">
+          <h4 class="fx-cons-mini-title">Last 30 days by subject</h4>
+          <p class="fx-cons-mini-sub">No sessions logged in the last 30 days</p>
+        </div>
+        <p class="fx-cons-mini-empty">Tag your sessions with a subject to see where your time goes.</p>
+      </section>`;
+    }
+
+    const sorted = Array.from(bySubj.entries()).sort((a, b) => b[1] - a[1]);
+    const top4 = sorted.slice(0, 4);
+    const restSecs = sorted.slice(4).reduce((a, [, s]) => a + s, 0);
+    const items = top4.map(([k, s]) => ({
+      key: k,
+      label: k === '__untagged__' ? 'No subject' : subjAbbr(k),
+      secs: s,
+      pct: Math.max(1, Math.round((s / totalSecs) * 100))
+    }));
+    if (restSecs > 0) {
+      items.push({ key: '__other__', label: 'Other', secs: restSecs, pct: Math.max(1, Math.round((restSecs / totalSecs) * 100)) });
+    }
+
+    const segsHtml = items.map(it => {
+      const attr = (it.key !== '__untagged__' && it.key !== '__other__') ? `data-subject="${esc(it.key)}"` : '';
+      const cls = it.key === '__untagged__' ? 'is-neutral' : (it.key === '__other__' ? 'is-other' : '');
+      const tip = `${it.label} · ${engine.formatDurationLabel(it.secs)} (${it.pct}%)`;
+      return `<span class="fx-cons-stack-seg ${cls}" ${attr} style="width:${(it.secs / totalSecs) * 100}%" data-tooltip="${esc(tip)}" aria-label="${esc(tip)}"></span>`;
+    }).join('');
+
+    const legendHtml = items.map(it => {
+      const attr = (it.key !== '__untagged__' && it.key !== '__other__') ? `data-subject="${esc(it.key)}"` : '';
+      const cls = it.key === '__untagged__' ? 'is-neutral' : (it.key === '__other__' ? 'is-other' : '');
+      return `<span class="fx-cons-subj-item" ${attr}>
+        <span class="focus-subj-dot ${cls}"></span>
+        <span class="fx-cons-subj-name">${esc(it.label)}</span>
+        <span class="fx-muted">${engine.formatDurationLabel(it.secs)} · ${it.pct}%</span>
+      </span>`;
+    }).join('');
+
+    return `<section class="fx-cons-mini" aria-label="Last 30 days by subject">
+      <div class="fx-cons-mini-hdr">
+        <h4 class="fx-cons-mini-title">Last 30 days by subject</h4>
+        <p class="fx-cons-mini-sub">${engine.formatDurationLabel(totalSecs)} across ${sorted.length} ${sorted.length === 1 ? 'category' : 'categories'}</p>
+      </div>
+      <div class="fx-cons-stack-bar" role="img" aria-label="Subject time distribution">${segsHtml}</div>
+      <div class="fx-cons-subj-legend">${legendHtml}</div>
+    </section>`;
+  }
+
+  function renderBestTimeMiniCard() {
+    const engine = E();
+    const slices = engine.getAllSlices(true, null);
+    const prod = engine.computeProductiveHours(slices);
+    const hasEnough = prod.sessionCount >= 5;
+    const maxMins = Math.max(1, ...prod.bins6am);
+    const gStart = prod.goldenStart24;
+    const gNext = (gStart + 1) % 24;
+
+    const cellsHtml = prod.bins6am.map((mins, idx6) => {
+      const h24 = (6 + idx6) % 24;
+      const lvl = (!hasEnough || mins <= 0) ? 0 : Math.min(5, Math.ceil((mins / maxMins) * 5));
+      const isGolden = hasEnough && (h24 === gStart || h24 === gNext);
+      const secs = Math.round(mins * 60);
+      const tip = `${engine.formatHourLabel(h24)} · ${engine.formatDurationLabel(secs)} total`;
+      return `<button type="button" class="fx-cons-hr-cell l${lvl}${isGolden ? ' is-golden' : ''}" data-tooltip="${esc(tip)}" aria-label="${esc(tip)}"></button>`;
+    }).join('');
+
+    const sub = hasEnough
+      ? `Golden hours: ${engine.formatHourLabel(gStart)} to ${engine.formatHourLabel(prod.goldenEnd24)} · ${prod.chronotype}`
+      : 'Log 5 sessions to reveal your golden hours.';
+
+    const cartoonSvg = `<div class="fx-cons-cartoon" aria-hidden="true">
+      <svg viewBox="0 0 320 46" fill="none" stroke="var(--home-pri)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path class="fx-cartoon-ground" d="M8 40 H312" opacity="0.45"/>
+        <path class="fx-cartoon-draw" d="M44 40 C42 30, 46 21, 54 19 L56 12 L62 17 C65 16.5, 69 16.5, 72 17 L78 12 L80 19 C88 21, 92 30, 90 40"/>
+        <circle cx="62" cy="25" r="1" fill="var(--home-pri)" stroke="none"/>
+        <circle cx="72" cy="25" r="1" fill="var(--home-pri)" stroke="none"/>
+        <path d="M65.5 28.5 Q67 30 68.5 28.5"/>
+        <path class="fx-cartoon-tail" d="M90 36 Q102 34 101 25 Q100 20 95 22"/>
+        <path class="fx-cartoon-draw" d="M128 40 L128 24 Q142 21 156 26 Q170 21 184 24 L184 40 Q170 37 156 40 Q142 37 128 40 Z"/>
+        <line x1="156" y1="26" x2="156" y2="40"/>
+        <line x1="135" y1="29" x2="149" y2="30" opacity="0.65"/>
+        <line x1="135" y1="33.5" x2="147" y2="34.5" opacity="0.65"/>
+        <line x1="163" y1="30" x2="177" y2="29" opacity="0.65"/>
+        <line x1="165" y1="34.5" x2="177" y2="33.5" opacity="0.65"/>
+        <path class="fx-cartoon-draw" d="M214 26 H232 V36 C232 38.5 230 40 227 40 H219 C216 40 214 38.5 214 36 Z"/>
+        <path d="M232 28.5 H235.5 C237.5 28.5 238.5 30 238.5 32 C238.5 34 237.5 35.5 235.5 35.5 H232"/>
+        <path class="fx-cartoon-steam s1" d="M219 22 Q217 18 220 14"/>
+        <path class="fx-cartoon-steam s2" d="M226 22 Q228 17 225 13"/>
+        <path class="fx-cartoon-twinkle" d="M276 14 L277.5 18.5 L282 20 L277.5 21.5 L276 26 L274.5 21.5 L270 20 L274.5 18.5 Z"/>
+        <path class="fx-cartoon-twinkle t2" d="M296 24 A6 6 0 1 0 303 31 A4.5 4.5 0 1 1 296 24 Z"/>
+      </svg>
+    </div>`;
+
+    return `<section class="fx-cons-mini fx-cons-mini-grow" aria-label="Best time of day">
+      <div class="fx-cons-mini-hdr">
+        <h4 class="fx-cons-mini-title">Best time of day</h4>
+        <p class="fx-cons-mini-sub">${esc(sub)}</p>
+      </div>
+      <div class="fx-cons-hr-strip" role="group" aria-label="24-hour study intensity">${cellsHtml}</div>
+      <div class="fx-cons-hr-labels" aria-hidden="true"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+      ${cartoonSvg}
+    </section>`;
+  }
+
   function renderConsistencyCard() {
     const engine = E();
     const today = todayKey();
     const gSecs = goalSecs();
     const { weeks, dayTotals } = consWindowTotals(today);
     const meta = consWindowStats(weeks, dayTotals, today);
-    const gridW = weeks.length * 19;
 
     const monthHeaders = weeks.map(wk => {
       const firstOfMo = wk.find(dStr => dStr.slice(8, 10) === '01');
@@ -625,7 +788,6 @@
     const activeYrPct = Math.min(100, Math.round((meta.studyDays / 365) * 100));
     const streakPct = meta.streaks.longest > 0 ? Math.min(100, Math.round((meta.streaks.current / meta.streaks.longest) * 100)) : 0;
 
-    // Last 7 days mini sparkline inside Total logged tile
     const last7 = [];
     for (let i = 6; i >= 0; i--) last7.push(dayTotals.get(engine.addDaysStr(today, -i)) || 0);
     const max7 = Math.max(gSecs, ...last7, 1);
@@ -640,63 +802,70 @@
     const icoTarget = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`;
 
     return `
-      <section class="fx-card fx-cons-card" aria-label="Consistency">
-        <div class="fx-cons-hdr">
-          <div class="fx-cons-hdr-left">
-            <h3 class="fx-cons-title">Consistency</h3>
-            <p class="fx-cons-summary" id="fx-cons-summary">${esc(meta.summaryText)}</p>
+      <div class="fx-cons-col-stack">
+        <section class="fx-card fx-cons-card" aria-label="Consistency">
+          <div class="fx-cons-hdr">
+            <div class="fx-cons-hdr-left">
+              <h3 class="fx-cons-title">Consistency</h3>
+              <p class="fx-cons-summary" id="fx-cons-summary">${esc(meta.summaryText)}</p>
+            </div>
+            <div class="fx-cons-legend" aria-hidden="true"><span>Less</span>${legendSwatches}<span>More</span></div>
           </div>
-          <div class="fx-cons-legend" aria-hidden="true"><span>Less</span>${legendSwatches}<span>More</span></div>
-        </div>
-        <div class="fx-cons-layout">
-          <div class="fx-cons-wk-labels" aria-hidden="true"><span class="fx-cons-wk-mo-gap"></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>
-          <div class="fx-cons-scroll" id="fx-cons-scroll">
-            <div class="fx-cons-outer">
-              <div class="fx-cons-mo-track" style="width:${gridW}px">${monthHeaders}</div>
-              <div class="fx-cons-grid" role="group" aria-label="Study consistency over the last year" style="width:${gridW}px">${colsHtml}</div>
+          <div class="fx-cons-subfoot">
+            ${bestHtml}
+            <span class="fx-muted">Click any cell to open that day</span>
+          </div>
+          <div class="fx-cons-layout">
+            <div class="fx-cons-wk-labels" aria-hidden="true"><span class="fx-cons-wk-mo-gap"></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>
+            <div class="fx-cons-scroll" id="fx-cons-scroll">
+              <div class="fx-cons-outer">
+                <div class="fx-cons-mo-track">${monthHeaders}</div>
+                <div class="fx-cons-grid" role="group" aria-label="Study consistency over the last year">${colsHtml}</div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="fx-cons-metrics">
-          <div class="fx-cons-metric is-hero">
-            <div class="fx-cons-m-top"><span class="fx-cons-m-ico">${icoClock}</span><span class="fx-muted">Total logged (1y)</span></div>
-            <div class="fx-cons-m-mid">
-              <strong class="fx-cons-m-val">${engine.formatDurationLabel(meta.totalSecs)}</strong>
-              <span class="fx-cons-spark" aria-hidden="true">${sparkBars}</span>
+          <div class="fx-cons-metrics">
+            <div class="fx-cons-metric is-hero">
+              <div class="fx-cons-m-top"><span class="fx-cons-m-ico">${icoClock}</span><span class="fx-muted">Total logged (1y)</span></div>
+              <div class="fx-cons-m-mid">
+                <strong class="fx-cons-m-val">${engine.formatDurationLabel(meta.totalSecs)}</strong>
+                <span class="fx-cons-spark" aria-hidden="true">${sparkBars}</span>
+              </div>
+              <span class="fx-cons-m-sub">${avgPerStudyDay > 0 ? `${engine.formatDurationLabel(avgPerStudyDay)} / active day` : 'No sessions yet'}</span>
             </div>
-            <span class="fx-cons-m-sub">${avgPerStudyDay > 0 ? `${engine.formatDurationLabel(avgPerStudyDay)} / active day` : 'No sessions yet'}</span>
+            <div class="fx-cons-metric">
+              <div class="fx-cons-m-top"><span class="fx-cons-m-ico">${icoCal}</span><span class="fx-muted">Active study days</span></div>
+              <strong class="fx-cons-m-val">${meta.studyDays} <span class="fx-cons-m-unit">/ 365</span></strong>
+              <span class="fx-cons-m-bar"><span style="width:${activeYrPct}%"></span></span>
+              <span class="fx-cons-m-sub">${activeYrPct}% of the year</span>
+            </div>
+            <div class="fx-cons-metric ${meta.streaks.current > 0 ? 'is-lit' : ''}">
+              <div class="fx-cons-m-top"><span class="fx-cons-m-ico">${icoBolt}</span><span class="fx-muted">Current streak</span></div>
+              <strong class="fx-cons-m-val">${meta.streaks.current} ${meta.streaks.current === 1 ? 'day' : 'days'}</strong>
+              <span class="fx-cons-m-bar"><span style="width:${streakPct}%"></span></span>
+              <span class="fx-cons-m-sub">Best streak: ${meta.streaks.longest} ${meta.streaks.longest === 1 ? 'day' : 'days'}</span>
+            </div>
+            <div class="fx-cons-metric is-goal">
+              <div class="fx-cons-m-top"><span class="fx-cons-m-ico">${icoTarget}</span><span class="fx-muted">Goal days met</span></div>
+              <strong class="fx-cons-m-val">${meta.goalDays}</strong>
+              <span class="fx-cons-m-bar"><span style="width:${goalRatePct}%"></span></span>
+              <span class="fx-cons-m-sub">${goalRatePct}% of active days</span>
+            </div>
           </div>
-          <div class="fx-cons-metric">
-            <div class="fx-cons-m-top"><span class="fx-cons-m-ico">${icoCal}</span><span class="fx-muted">Active study days</span></div>
-            <strong class="fx-cons-m-val">${meta.studyDays} <span class="fx-cons-m-unit">/ 365</span></strong>
-            <span class="fx-cons-m-bar"><span style="width:${activeYrPct}%"></span></span>
-            <span class="fx-cons-m-sub">${activeYrPct}% of the year</span>
-          </div>
-          <div class="fx-cons-metric ${meta.streaks.current > 0 ? 'is-lit' : ''}">
-            <div class="fx-cons-m-top"><span class="fx-cons-m-ico">${icoBolt}</span><span class="fx-muted">Current streak</span></div>
-            <strong class="fx-cons-m-val">${meta.streaks.current} ${meta.streaks.current === 1 ? 'day' : 'days'}</strong>
-            <span class="fx-cons-m-bar"><span style="width:${streakPct}%"></span></span>
-            <span class="fx-cons-m-sub">Best streak: ${meta.streaks.longest} ${meta.streaks.longest === 1 ? 'day' : 'days'}</span>
-          </div>
-          <div class="fx-cons-metric is-goal">
-            <div class="fx-cons-m-top"><span class="fx-cons-m-ico">${icoTarget}</span><span class="fx-muted">Goal days met</span></div>
-            <strong class="fx-cons-m-val">${meta.goalDays}</strong>
-            <span class="fx-cons-m-bar"><span style="width:${goalRatePct}%"></span></span>
-            <span class="fx-cons-m-sub">${goalRatePct}% of active days</span>
-          </div>
+        </section>
+        <div class="fx-cons-minis">
+          ${renderThisWeekMiniCard(today, gSecs)}
+          ${renderBestTimeMiniCard()}
         </div>
-        <div class="fx-cons-foot">
-          ${bestHtml}
-          <span class="fx-muted">Click any cell to open that day</span>
-        </div>
-      </section>`;
+      </div>`;
   }
 
   function updateConsistencyTodayCell() {
     if (!containerRef || !containerRef.classList.contains('active') || uiState.page !== 'timer') return;
     const cell = document.getElementById('fx-cons-today');
     const sumEl = document.getElementById('fx-cons-summary');
-    if (!cell && !sumEl) return;
+    const wkBar = document.getElementById('fx-cons-week-today');
+    if (!cell && !sumEl && !wkBar) return;
 
     const engine = E();
     const today = todayKey();
@@ -710,6 +879,31 @@
       cell.setAttribute('data-date', today);
       cell.setAttribute('data-tooltip', tip);
       cell.setAttribute('aria-label', tip);
+    }
+    if (wkBar) {
+      const wk = engine.computePeriodStats('week', today, null);
+      let maxSecs = gSecs;
+      let goalDays = 0;
+      wk.period.dates.forEach(d => {
+        const s = (d === today) ? todaySecs : (wk.dayTotals.get(d) || 0);
+        if (s > maxSecs) maxSecs = s;
+        if (d <= today && s >= gSecs && s > 0) goalDays++;
+      });
+      const hPct = todaySecs > 0 ? Math.max(6, Math.round((todaySecs / Math.max(1, maxSecs)) * 100)) : 4;
+      const isMet = todaySecs >= gSecs && todaySecs > 0;
+      const tip = consTooltip(today, todaySecs, gSecs);
+      wkBar.className = `fx-cons-wk-bar${isMet ? ' is-met' : ''} is-today${todaySecs === 0 ? ' is-zero' : ''}`;
+      wkBar.style.height = `${hPct}%`;
+      wkBar.setAttribute('data-tooltip', tip);
+      wkBar.setAttribute('aria-label', tip);
+      const durEl = document.getElementById('fx-cons-week-today-dur');
+      if (durEl) durEl.textContent = todaySecs >= 60 ? engine.formatDurationLabel(todaySecs) : '';
+      const subEl = document.getElementById('fx-cons-week-sub');
+      if (subEl) {
+        const prevToday = wk.dayTotals.get(today) || 0;
+        const wkTotal = Math.max(0, wk.totalSecs - prevToday + todaySecs);
+        subEl.textContent = `${engine.formatDurationLabel(wkTotal)} this week · ${goalDays} of 7 days on goal`;
+      }
     }
     if (sumEl) {
       const { weeks, dayTotals } = consWindowTotals(today);
@@ -831,6 +1025,51 @@
       <button type="button" class="fx-icon-btn" data-action="${prevAct}" aria-label="Previous">${ICONS.chevLeft}</button>
       <span class="fx-stepper-label">${esc(label)}</span>
       <button type="button" class="fx-icon-btn" data-action="${nextAct}" aria-label="Next" ${nextDisabled ? 'disabled' : ''}>${ICONS.chevRight}</button>
+    </div>`;
+  }
+
+  function outlinedArtStripHtml(kind) {
+    if (kind === 'subjects') {
+      return `<div class="fx-cons-cartoon fx-insights-art" aria-hidden="true">
+        <svg viewBox="0 0 260 44" fill="none" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 38 H248" opacity="0.4"/>
+          <rect class="fx-cartoon-draw" x="38" y="27" width="54" height="11" rx="2"/>
+          <line x1="46" y1="32.5" x2="78" y2="32.5" opacity="0.6"/>
+          <rect class="fx-cartoon-draw" x="45" y="16" width="44" height="11" rx="2"/>
+          <path class="fx-cartoon-draw" d="M116 38 L124 14 L132 16 L124 38 Z"/>
+          <path class="fx-cartoon-twinkle" d="M158 14 L159.5 18 L163.5 19.5 L159.5 21 L158 25 L156.5 21 L152.5 19.5 L156.5 18 Z"/>
+          <circle class="fx-cartoon-steam" cx="192" cy="25" r="7"/>
+          <path d="M189 25 L191.5 27.5 L196 22.5"/>
+          <path class="fx-cartoon-twinkle t2" d="M222 18 A5 5 0 1 0 228 24 A3.8 3.8 0 1 1 222 18 Z"/>
+        </svg>
+      </div>`;
+    }
+    if (kind === 'sessions') {
+      return `<div class="fx-cons-cartoon fx-insights-art" aria-hidden="true">
+        <svg viewBox="0 0 260 44" fill="none" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 38 H248" opacity="0.4"/>
+          <path class="fx-cartoon-draw" d="M46 38 H68 M57 38 V20 L70 12"/>
+          <path class="fx-cartoon-draw" d="M66 10 L78 16 L71 22 Z"/>
+          <path class="fx-cartoon-steam" d="M72 25 L70 29 M77 24 L78 29"/>
+          <rect class="fx-cartoon-draw" x="114" y="24" width="42" height="14" rx="2"/>
+          <line x1="122" y1="29" x2="148" y2="29" opacity="0.65"/>
+          <line x1="122" y1="33" x2="140" y2="33" opacity="0.65"/>
+          <circle class="fx-cartoon-twinkle" cx="196" cy="24" r="9"/>
+          <path d="M196 24 L196 19 M196 24 L200 26"/>
+        </svg>
+      </div>`;
+    }
+    // rail: mountain climb + waving flag + stars
+    return `<div class="fx-cons-cartoon fx-insights-art fx-rail-art" aria-hidden="true">
+      <svg viewBox="0 0 220 46" fill="none" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 40 H212" opacity="0.4"/>
+        <path class="fx-cartoon-draw" d="M24 40 L62 16 L94 40"/>
+        <path class="fx-cartoon-draw" d="M72 40 L118 10 L166 40"/>
+        <line x1="118" y1="10" x2="118" y2="3"/>
+        <path class="fx-cartoon-tail" d="M118 3 L129 6 L118 9 Z"/>
+        <path class="fx-cartoon-twinkle" d="M178 14 L179.3 17.7 L183 19 L179.3 20.3 L178 24 L176.7 20.3 L173 19 L176.7 17.7 Z"/>
+        <path class="fx-cartoon-twinkle t2" d="M196 22 A4.5 4.5 0 1 0 201.5 27.5 A3.5 3.5 0 1 1 196 22 Z"/>
+      </svg>
     </div>`;
   }
 
@@ -1033,7 +1272,7 @@
               <button type="button" class="fx-icon-btn" data-action="focus-trash-session" data-session-id="${esc(s.id)}" aria-label="Move session to trash">${ICONS.trash}</button>` : '<span class="fx-live-pill">Live</span>'}
           </div>`).join('');
       return `<section class="fx-card"><div class="fx-card-hdr"><h3 class="fx-card-title">Sessions</h3>
-        <button type="button" class="btn btn-sm" data-action="focus-open-add-session">${ICONS.plus}<span>Add past session</span></button></div><div class="fx-sessions-list">${rows}</div></section>`;
+        <button type="button" class="btn btn-sm" data-action="focus-open-add-session">${ICONS.plus}<span>Add past session</span></button></div><div class="fx-sessions-list">${rows}</div>${stats.sessions.length <= 2 ? outlinedArtStripHtml('sessions') : ''}</section>`;
     }
 
     if (v === 'month') {
@@ -1070,11 +1309,11 @@
     const total = Math.max(1, stats.totalSecs);
     return `<section class="fx-card"><div class="fx-card-hdr"><h3 class="fx-card-title">Subjects</h3><span class="fx-muted">Tap to filter</span></div>
       ${entries.map(([sk, secs]) => {
-        const pct = Math.round((secs / total) * 100);
-        return `<button type="button" class="fx-subj ${uiState.subjectFilter === sk ? 'is-active' : ''}" ${sk !== '__untagged__' ? `data-subject="${esc(sk)}"` : ''} data-action="focus-toggle-subject-filter" data-subject-id="${esc(sk)}">
+      const pct = Math.round((secs / total) * 100);
+      return `<button type="button" class="fx-subj ${uiState.subjectFilter === sk ? 'is-active' : ''}" ${sk !== '__untagged__' ? `data-subject="${esc(sk)}"` : ''} data-action="focus-toggle-subject-filter" data-subject-id="${esc(sk)}">
           <span class="fx-subj-top"><span class="fx-subj-name"><span class="focus-subj-dot ${sk === '__untagged__' ? 'is-neutral' : ''}"></span>${esc(subjName(sk))}</span><span class="fx-muted">${engine.formatDurationLabel(secs)} · ${pct}%</span></span>
           <span class="fx-bar"><span class="fx-bar-fill fx-subj-fill" style="width:${pct}%"></span></span></button>`;
-      }).join('')}</section>`;
+    }).join('')}${entries.length <= 3 ? outlinedArtStripHtml('subjects') : ''}</section>`;
   }
 
   function insightsPageHtml() {
@@ -1096,13 +1335,16 @@
     const subs = subjectsHtml(stats);
 
     let mainBody = '';
-    const pairCls = subs ? 'fx-insights-pair' : 'fx-insights-pair is-single';
     if (uiState.view === 'week') {
+      const pairCls = subs ? 'fx-insights-pair' : 'fx-insights-pair is-single';
       mainBody = `${summary}<div class="${pairCls}">${chart}${subs}</div>`;
     } else if (uiState.view === 'year') {
-      mainBody = `${summary}<div class="${pairCls}">${chart}${subs}</div>${extra}`;
+      const pairCls = subs ? 'fx-insights-pair' : 'fx-insights-pair is-single';
+      mainBody = `${summary}${extra}<div class="${pairCls}">${chart}${subs}</div>`;
     } else {
-      mainBody = `${summary}${chart}<div class="${pairCls}">${extra}${subs}</div>`;
+      // Day and Month: 2-row bento so nothing ever overflows vertically
+      const leftCol = subs ? `<div class="fx-insights-stack">${chart}${subs}</div>` : chart;
+      mainBody = `${summary}<div class="fx-insights-pair fx-insights-bento">${leftCol}${extra}</div>`;
     }
 
     return `
@@ -1123,6 +1365,7 @@
         <aside class="fx-rail ${uiState.railSheetOpen ? 'is-open' : ''}" id="fx-rail" aria-label="Jump to a date">
           <div class="fx-rail-sheet-hdr"><strong>Choose date</strong><button type="button" class="modal-close-btn" data-action="focus-close-rail" aria-label="Close">&times;</button></div>
           ${railHtml()}
+          ${outlinedArtStripHtml('rail')}
         </aside>
         <div class="fx-main fx-main-${uiState.view}">
           ${mainBody}
@@ -1355,13 +1598,13 @@
     const wkNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const chartSvg = r.kind === 'week'
       ? charts.renderBarChartSvg(r.stats.period.dates.map((key, i) => {
-          const secs = r.stats.dayTotals.get(key) || 0;
-          return { label: wkNames[i], valSecs: secs, isBest: key === r.stats.bestDay && secs > 0, isToday: key === tKey, tooltip: `${wkNames[i]} ${engine.formatPrettyDate(key)}: ${engine.formatDurationLabel(secs)}` };
-        }), { goalSecs: gSecs, showTopLabels: true, emptyText: 'No study logged this week yet.' })
+        const secs = r.stats.dayTotals.get(key) || 0;
+        return { label: wkNames[i], valSecs: secs, isBest: key === r.stats.bestDay && secs > 0, isToday: key === tKey, tooltip: `${wkNames[i]} ${engine.formatPrettyDate(key)}: ${engine.formatDurationLabel(secs)}` };
+      }), { goalSecs: gSecs, showTopLabels: true, emptyText: 'No study logged this week yet.' })
       : charts.renderBarChartSvg(r.stats.period.dates.map((key, i) => {
-          const secs = r.stats.dayTotals.get(key) || 0;
-          return { label: String(i + 1), showLabel: i === 0 || (i + 1) % 5 === 0, valSecs: secs, isBest: key === r.stats.bestDay && secs > 0, isToday: key === tKey, tooltip: `${engine.formatPrettyDate(key)}: ${engine.formatDurationLabel(secs)}` };
-        }), { goalSecs: gSecs, emptyText: 'No study logged this month yet.' });
+        const secs = r.stats.dayTotals.get(key) || 0;
+        return { label: String(i + 1), showLabel: i === 0 || (i + 1) % 5 === 0, valSecs: secs, isBest: key === r.stats.bestDay && secs > 0, isToday: key === tKey, tooltip: `${engine.formatPrettyDate(key)}: ${engine.formatDurationLabel(secs)}` };
+      }), { goalSecs: gSecs, emptyText: 'No study logged this month yet.' });
 
     const topSubs = Array.from(r.stats.subjectTotals.entries())
       .filter(([k]) => k !== '__untagged__')
@@ -1370,15 +1613,15 @@
     const totalSubSecs = Math.max(1, r.stats.totalSecs);
     const topSubsHtml = topSubs.length
       ? topSubs.map(([sk, secs]) => {
-          const pct = Math.round((secs / totalSubSecs) * 100);
-          return `<div class="fx-report-sub-row" data-subject="${esc(sk)}">
+        const pct = Math.round((secs / totalSubSecs) * 100);
+        return `<div class="fx-report-sub-row" data-subject="${esc(sk)}">
             <div class="fx-report-sub-top"><span><span class="focus-subj-dot"></span>${esc(subjName(sk))}</span><span class="fx-muted">${engine.formatDurationLabel(secs)} · ${pct}%</span></div>
             <span class="fx-bar"><span class="fx-bar-fill fx-subj-fill" style="width:${pct}%"></span></span>
           </div>`;
-        }).join('')
+      }).join('')
       : (r.mostStudied
-          ? `<p class="fx-report-note">Most active in lectures: <strong>${esc(r.mostStudied.name)}</strong> (${esc(r.mostStudied.note)})</p>`
-          : '<p class="fx-muted" style="margin:0;">Sessions in this period were logged without subject tags.</p>');
+        ? `<p class="fx-report-note">Most active in lectures: <strong>${esc(r.mostStudied.name)}</strong> (${esc(r.mostStudied.note)})</p>`
+        : '<p class="fx-muted" style="margin:0;">Sessions in this period were logged without subject tags.</p>');
 
     const neglectedHtml = r.neglected.length
       ? `<div class="fx-report-chips">${r.neglected.map(ab => `<span class="fx-report-chip is-muted">${esc(ab)}</span>`).join('')}</div>`
@@ -1387,12 +1630,12 @@
     const chaptersHtml = r.chaptersCompleted.length === 0
       ? '<p class="fx-muted" style="margin:0;">No chapters marked completed in this period yet.</p>'
       : `<div class="fx-report-chapters">${r.chaptersCompleted.slice(0, 12).map(ch =>
-          `<div class="fx-report-ch-item" data-subject="${esc(ch.courseId)}">
+        `<div class="fx-report-ch-item" data-subject="${esc(ch.courseId)}">
             <span class="focus-subj-dot"></span>
             <span class="fx-report-ch-name"><strong>${esc(ch.abbr)}</strong> · ${esc(ch.title)}</span>
             <span class="fx-muted">${esc(engine.formatPrettyDate(ch.date))}</span>
           </div>`
-        ).join('')}</div>`;
+      ).join('')}</div>`;
 
     const gi = (root.AppRender && root.AppRender.getDailyGradientInfo) ? root.AppRender.getDailyGradientInfo(storeRef) : null;
     const themeVars = gi
