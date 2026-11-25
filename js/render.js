@@ -867,6 +867,10 @@
 
   function renderHomeView(store, container) {
     const gradInfo = getDailyGradientInfo(store);
+    if (typeof document !== 'undefined' && document.body) {
+      if (document.body.removeAttribute) document.body.removeAttribute('data-subject');
+      if (gradInfo && document.body.style) document.body.style.setProperty('--home-pri', gradInfo.pri);
+    }
     if (gradInfo && container) {
       container.style.setProperty('--home-pri', gradInfo.pri);
       container.style.setProperty('--home-on', gradInfo.on);
@@ -2459,6 +2463,9 @@
   function renderChaptersView(store, container) {
     const course = store.courses.find(c => c.id === store.activeCourseId);
     if (!course) return;
+    if (typeof document !== 'undefined' && document.body && document.body.setAttribute) {
+      document.body.setAttribute('data-subject', course.id);
+    }
 
     const cStats = store.courseStats(course.id);
     const hoursPct = cStats.totalHours > 0 ? Math.round((cStats.completedHours / cStats.totalHours) * 100) : 0;
