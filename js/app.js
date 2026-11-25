@@ -70,7 +70,21 @@
   }
 
   function renderActiveTab() {
-    [paneHome, paneChapters].forEach(pane => pane && pane.classList.remove('active'));
+    const paneFocus = document.getElementById('pane-focus');
+    [paneHome, paneChapters, paneFocus].forEach(pane => pane && pane.classList.remove('active'));
+
+    if (store.activeCourseId === 'focus') {
+      if (headerContainer) headerContainer.style.display = 'none';
+      if (paneFocus) {
+        paneFocus.classList.add('active');
+        if (window.AppFocus && typeof window.AppFocus.renderPage === 'function') {
+          window.AppFocus.renderPage(store, paneFocus);
+        }
+      }
+      return;
+    }
+
+    if (headerContainer) headerContainer.style.display = '';
 
     if (store.activeCourseId === 'home') {
       if (paneHome) {
@@ -310,6 +324,11 @@
   // Event Delegation on Document
   // ----------------------------------------------------
   document.addEventListener('click', async (e) => {
+    // Backdrop click closes any active modal cleanly without blocking buttons inside .modal-card
+    if (e.target && e.target.classList && e.target.classList.contains('modal-backdrop')) {
+      closeModal();
+      return;
+    }
     // Close active date popover if clicking outside
     if (activeColorPopover && !e.target.closest('#active-cal-color-popover') && !e.target.closest('[data-action="open-date-color-picker"]')) {
       closeColorPopover();
@@ -322,7 +341,10 @@
     // 1. Select Course / Home
     if (action === 'select-course') {
       const courseId = actionEl.getAttribute('data-course-id');
-      if (courseId && courseId !== store.activeCourseId) {
+      if (courseId === 'focus' && window.AppFocus && typeof window.AppFocus.showTimerTab === 'function') {
+        window.AppFocus.showTimerTab();
+      }
+      if (courseId && (courseId !== store.activeCourseId || courseId === 'focus')) {
         store.activeCourseId = courseId;
         renderAll();
       }
@@ -862,7 +884,7 @@
       closeModal();
       showToast('Goal updated successfully.');
       Render.renderHeader(store, headerContainer);
-      Render.renderHomeView(store, mainContainer);
+      if (paneHome) Render.renderHomeView(store, paneHome);
       return;
     }
 
@@ -892,7 +914,7 @@
     // 13c. Goal Compass: Mock Tests Collapsible & Logging
     if (action === 'toggle-mock-log') {
       store.mockLogOpen = !store.mockLogOpen;
-      Render.renderHomeView(store, mainContainer);
+      if (paneHome) Render.renderHomeView(store, paneHome);
       return;
     }
 
@@ -926,7 +948,7 @@
       closeModal();
       const pct = Math.round((score / total) * 100);
       showToast(`Mock logged: ${score}/${total} (${pct}%)`);
-      Render.renderHomeView(store, mainContainer);
+      if (paneHome) Render.renderHomeView(store, paneHome);
       checkAndCelebrateWins(false);
       return;
     }
@@ -937,7 +959,7 @@
       if (confirm('Delete this mock test record?')) {
         store.deleteMock(mockId);
         showToast('Mock test record deleted.');
-        Render.renderHomeView(store, mainContainer);
+        if (paneHome) Render.renderHomeView(store, paneHome);
         checkAndCelebrateWins(false);
       }
       return;
@@ -1065,7 +1087,7 @@
     }
 
     // 15. User Name Editor (gate_user_name_v1)
-    if (action === 'edit-user-name') {
+    if (action === 'edit-user-name' || action === 'open-name-modal') {
       closeColorPopover();
       Render.renderUserNameModal(store, modalContainer);
       return;
@@ -1095,7 +1117,7 @@
         store.setWeeklyTarget(val);
         closeModal();
         showToast(`Weekly target updated to ${val} lectures/week.`);
-        Render.renderHomeView(store, mainContainer);
+        if (paneHome) Render.renderHomeView(store, paneHome);
       } else {
         showToast('Please enter a valid target (1–500 lectures).');
       }
@@ -1106,7 +1128,7 @@
       store.setWeeklyTarget(null);
       closeModal();
       showToast('Weekly target reset to automatic pace calculation.');
-      Render.renderHomeView(store, mainContainer);
+      if (paneHome) Render.renderHomeView(store, paneHome);
       return;
     }
 
@@ -1240,8 +1262,8 @@
     }
 
     modalContainer.innerHTML = `
-      <div class="modal-backdrop" data-action="close-modal">
-        <div class="date-picker-card" data-subject="${courseId || '5'}" onclick="event.stopPropagation()">
+      <div class="modal-backdrop">
+        <div class="date-picker-card" data-subject="${courseId || '5'}">
           <div class="date-picker-header">
             ${title || 'Select date'}
           </div>
@@ -1319,8 +1341,8 @@
 
   function openImportModal() {
     modalContainer.innerHTML = `
-      <div class="modal-backdrop" data-action="close-modal">
-        <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-backdrop">
+        <div class="modal-card">
           <div class="modal-header">
             <span class="modal-title">Import progress</span>
             <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
@@ -1455,15 +1477,28 @@
 
   // 1-second live clock update for the Hero Mission Clock (Targeted node updates)
   let clockIntervalId = null;
+  let lastRenderedDateKey = (Render && typeof Render.getISTDateTime === 'function') ? Render.getISTDateTime().date : null;
 
   function tickLiveClock() {
     const hEl = document.getElementById('hero-timer-hours');
     const mEl = document.getElementById('hero-timer-minutes');
     const sEl = document.getElementById('hero-timer-seconds');
     const dEl = document.getElementById('hero-ist-date');
-    if (hEl && mEl && sEl) {
-      if (Render && typeof Render.getISTDateTime === 'function') {
-        const ist = Render.getISTDateTime();
+    if (Render && typeof Render.getISTDateTime === 'function') {
+      const ist = Render.getISTDateTime();
+      // Automatically roll over daily gradient, quote, and Day N right after 12:00 AM midnight
+      if (lastRenderedDateKey && lastRenderedDateKey !== ist.date) {
+        lastRenderedDateKey = ist.date;
+        if (typeof renderApp === 'function') {
+          renderApp();
+        } else {
+          Render.renderHeader(store, headerContainer);
+        }
+        return;
+      }
+      if (!lastRenderedDateKey) lastRenderedDateKey = ist.date;
+
+      if (hEl && mEl && sEl) {
         if (hEl.textContent !== ist.hours) hEl.textContent = ist.hours;
         if (mEl.textContent !== ist.minutes) mEl.textContent = ist.minutes;
         if (sEl.textContent !== ist.seconds) sEl.textContent = ist.seconds;

@@ -245,6 +245,16 @@
     return quotes[quoteIndex] || quotes[0];
   }
 
+  function getHeroQuote(daysLeftToGate) {
+    const heroQuotes = (typeof window !== 'undefined' && window.GATE_HERO_QUOTES) ? window.GATE_HERO_QUOTES : (root.GATE_HERO_QUOTES || []);
+    if (!heroQuotes || heroQuotes.length === 0) {
+      return getDailyQuote(daysLeftToGate);
+    }
+    const dayIndex = Math.max(0, 436 - (parseInt(daysLeftToGate, 10) || 0));
+    const idx = dayIndex % heroQuotes.length;
+    return heroQuotes[idx] || heroQuotes[0];
+  }
+
   /**
    * Returns current Indian Standard Time (IST) time and formatted date
    */
@@ -305,8 +315,9 @@
   }
 
   /**
-   * 400 Daily Gradients Engine for Home Page
-   * Strictly for the Home page. All other pages remain untouched.
+   * 500 Unique Daily Gradients Engine for Home Page (Golden-Angle Non-Repeating)
+   * Strictly for the Home page. All other pages remain unchanged.
+   * Advances daily at 12:00 AM (midnight).
    */
   function getDailyGradientInfo(store) {
     const gradientsLib = (typeof window !== 'undefined' && window.GATE_GRADIENTS) ? window.GATE_GRADIENTS : (root.GATE_GRADIENTS || null);
@@ -319,8 +330,7 @@
     const todayDate = new Date(todayStr + 'T00:00:00');
     const dayN = Math.max(1, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
 
-    // Day 1 -> Index 0, Day 24 -> Index 23, ..., Day 400 -> Index 399
-    const themeIdx = (dayN - 1) % 400;
+    const themeIdx = Math.max(0, dayN - 1);
     const gradTheme = gradientsLib.getDailyGradient(themeIdx);
     if (!gradTheme) return null;
 
@@ -418,19 +428,37 @@
     return DEFAULT_GOAL;
   }
 
+  function applyDailyThemeVars(gradInfo, extraTargets) {
+    if (!gradInfo) return;
+    const targets = [];
+    if (typeof document !== 'undefined') {
+      if (document.documentElement) targets.push(document.documentElement);
+      const paneHome = document.getElementById('pane-home');
+      if (paneHome) targets.push(paneHome);
+      const paneFocus = document.getElementById('pane-focus');
+      if (paneFocus) targets.push(paneFocus);
+    }
+    if (Array.isArray(extraTargets)) {
+      extraTargets.forEach(el => {
+        if (el && !targets.includes(el)) targets.push(el);
+      });
+    }
+    targets.forEach(el => {
+      el.style.setProperty('--home-pri', gradInfo.pri);
+      el.style.setProperty('--home-on', gradInfo.on);
+      el.style.setProperty('--home-ink', gradInfo.ink);
+      el.style.setProperty('--home-tint', gradInfo.tint);
+      el.style.setProperty('--home-line', gradInfo.line);
+      el.style.setProperty('--home-grad', gradInfo.gradient);
+    });
+  }
+
   /**
    * Render Sidebar (240px default / 68px collapsed)
    */
   function renderSidebar(store, container) {
     const gradInfo = getDailyGradientInfo(store);
-    if (gradInfo && container) {
-      container.style.setProperty('--home-pri', gradInfo.pri);
-      container.style.setProperty('--home-on', gradInfo.on);
-      container.style.setProperty('--home-ink', gradInfo.ink);
-      container.style.setProperty('--home-tint', gradInfo.tint);
-      container.style.setProperty('--home-line', gradInfo.line);
-      container.style.setProperty('--home-grad', gradInfo.gradient);
-    }
+    applyDailyThemeVars(gradInfo, [container]);
 
     const overall = store.overallStats();
     const daysLeft = store.getDaysRemainingToExam();
@@ -506,6 +534,14 @@
           </span>
         </button>
 
+        <button class="nav-item ${store.activeCourseId === 'focus' ? 'active' : ''}" data-action="select-course" data-course-id="focus" aria-label="Study timer" title="Study timer and analytics">
+          <span class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5"></path><path d="M9 2h6"></path><path d="M12 2v3"></path></svg>
+            <span class="course-title-text">Study timer</span>
+          </span>
+          ${(typeof window !== 'undefined' && window.AppFocus && typeof window.AppFocus.sidebarBadgeHtml === 'function') ? window.AppFocus.sidebarBadgeHtml(store) : ''}
+        </button>
+
         <span class="nav-section-title">Courses</span>
         ${coursesHtml}
       </nav>
@@ -556,36 +592,12 @@
       const todayStr = getTodayDateStr();
       const goal = getStoredGoal();
       const greetingData = getGreetingData();
-      const quote = getDailyQuote(daysLeft);
+      const quote = getHeroQuote(daysLeft);
       const gradInfo = getDailyGradientInfo(store);
       const istDateTime = getISTDateTime();
 
       if (gradInfo) {
-        if (typeof document !== 'undefined' && document.documentElement) {
-          document.documentElement.style.setProperty('--home-pri', gradInfo.pri);
-          document.documentElement.style.setProperty('--home-on', gradInfo.on);
-          document.documentElement.style.setProperty('--home-ink', gradInfo.ink);
-          document.documentElement.style.setProperty('--home-tint', gradInfo.tint);
-          document.documentElement.style.setProperty('--home-line', gradInfo.line);
-          document.documentElement.style.setProperty('--home-grad', gradInfo.gradient);
-        }
-        if (container) {
-          container.style.setProperty('--home-pri', gradInfo.pri);
-          container.style.setProperty('--home-on', gradInfo.on);
-          container.style.setProperty('--home-ink', gradInfo.ink);
-          container.style.setProperty('--home-tint', gradInfo.tint);
-          container.style.setProperty('--home-line', gradInfo.line);
-          container.style.setProperty('--home-grad', gradInfo.gradient);
-        }
-        const paneHome = document.getElementById('pane-home');
-        if (paneHome) {
-          paneHome.style.setProperty('--home-pri', gradInfo.pri);
-          paneHome.style.setProperty('--home-on', gradInfo.on);
-          paneHome.style.setProperty('--home-ink', gradInfo.ink);
-          paneHome.style.setProperty('--home-tint', gradInfo.tint);
-          paneHome.style.setProperty('--home-line', gradInfo.line);
-          paneHome.style.setProperty('--home-grad', gradInfo.gradient);
-        }
+        applyDailyThemeVars(gradInfo, [container]);
       }
 
       const userName = (store && typeof store.getUserName === 'function') ? store.getUserName() : '';
@@ -774,7 +786,7 @@
 
             <div class="hero-quote-content">
               <div class="hero-quote-text-wrap" id="hero-quote-wrap">
-                <blockquote class="hero-quote-body-text" id="hero-quote-text">
+                <blockquote class="hero-quote-body-text" id="hero-quote-text" title="${escapeHtml(quote.author || '')}">
                   <span class="quote-mark">“</span>${escapeHtml(quote.text)}<span class="quote-mark">”</span>
                 </blockquote>
               </div>
@@ -890,6 +902,9 @@
       } else if (status === 'active') {
         cellClass += ' cal-day-active';
         title = `${dateStr}: Active study day (completed)`;
+      } else if (status === 'rest') {
+        cellClass += ' cal-day-rest';
+        title = `${dateStr}: Sunday (planned day off)`;
       } else if (status === 'missed') {
         cellClass += ' cal-day-missed';
         title = `${dateStr}: Missed day (no activity before 6 AM cutoff)`;
@@ -935,6 +950,7 @@
         let cls = 'cal-day-cell';
         if (st === 'exam') cls += ' cal-day-exam';
         else if (st === 'active') cls += ' cal-day-active';
+        else if (st === 'rest') cls += ' cal-day-rest';
         else if (st === 'missed') cls += ' cal-day-missed';
         else if (st === 'today' || st === 'pending') { }
         else cls += ' cal-day-future';
@@ -1303,7 +1319,7 @@
         <div class="week-focus-top-bar">
           <div class="week-focus-title-wrap">
             <span class="week-focus-title">This week's focus</span>
-            <span class="week-focus-subtitle">Mon–Sun · 6 AM day rollover</span>
+            <span class="week-focus-subtitle">Mon–Sun · 6 AM day rollover · One-time completion by 30 Sep 2027</span>
             <span class="week-focus-info-btn" title="${escapeHtml(weekProgress.mathTooltip)}" aria-label="Calculation explanation">
               ${ICONS.help}
             </span>
@@ -1377,53 +1393,127 @@
     `;
 
     // -----------------------------------------------------------------
-    // 4. Today's Mission & Pace Forecast Card
+    // 4. Upcoming Lectures from In-Progress Chapters / Subjects
     // -----------------------------------------------------------------
-    let missionLecture = null;
-    let missionCourse = null;
-    let missionChapter = null;
+    const upcomingInProgressChapters = [];
+    const upcomingInProgressSubjects = [];
+    const fallbackItems = [];
 
     for (const c of store.courses) {
       const cStats = store.courseStats(c.id);
-      if (cStats.percent < 100) {
-        for (const ch of c.chapters) {
-          if (ch.isSyllabus) continue;
-          const lecs = ch.videos || ch.lectures || [];
-          for (const lec of lecs) {
-            if (!store.isLectureCompleted(lec.id)) {
-              missionLecture = lec;
-              missionCourse = c;
-              missionChapter = ch;
-              break;
-            }
+      if (cStats.percent >= 100) continue;
+
+      const isSubjectInProgress = cStats.completedLectures > 0 && cStats.percent < 100;
+      let foundChapterInProgressForCourse = false;
+      let firstUnfinishedForCourse = null;
+
+      for (const ch of c.chapters) {
+        if (ch.isSyllabus) continue;
+        const lecs = ch.videos || ch.lectures || [];
+        if (lecs.length === 0) continue;
+
+        let chDone = 0;
+        let nextLec = null;
+        for (const lec of lecs) {
+          if (store.isLectureCompleted(lec.id)) {
+            chDone++;
+          } else if (!nextLec) {
+            nextLec = lec;
           }
-          if (missionLecture) break;
+        }
+
+        if (!nextLec) continue;
+
+        if (!firstUnfinishedForCourse) {
+          firstUnfinishedForCourse = {
+            lecture: nextLec,
+            course: c,
+            chapter: ch,
+            chDone,
+            chTotal: lecs.length,
+            coursePercent: cStats.percent,
+            kind: isSubjectInProgress ? 'subject-in-progress' : 'not-started'
+          };
+        }
+
+        if (chDone > 0 && chDone < lecs.length) {
+          foundChapterInProgressForCourse = true;
+          upcomingInProgressChapters.push({
+            lecture: nextLec,
+            course: c,
+            chapter: ch,
+            chDone,
+            chTotal: lecs.length,
+            coursePercent: cStats.percent,
+            kind: 'chapter-in-progress'
+          });
         }
       }
-      if (missionLecture) break;
+
+      if (isSubjectInProgress && !foundChapterInProgressForCourse && firstUnfinishedForCourse) {
+        upcomingInProgressSubjects.push(firstUnfinishedForCourse);
+      } else if (!isSubjectInProgress && firstUnfinishedForCourse && fallbackItems.length === 0) {
+        fallbackItems.push(firstUnfinishedForCourse);
+      }
     }
+
+    const upcomingItems = upcomingInProgressChapters.length > 0 || upcomingInProgressSubjects.length > 0
+      ? [...upcomingInProgressChapters, ...upcomingInProgressSubjects]
+      : fallbackItems;
+
+    const primaryMission = upcomingItems[0] || null;
+    const missionLecture = primaryMission ? primaryMission.lecture : null;
+    const missionCourse = primaryMission ? primaryMission.course : null;
+    const missionChapter = primaryMission ? primaryMission.chapter : null;
 
     const activeDaysCount = Math.max(1, consistency.totalActive || 1);
     const completedLecturesCount = overall.completedLectures || 0;
     const remainingLecturesCount = Math.max(0, overall.totalLectures - completedLecturesCount);
     const lecturesPerActiveDay = (completedLecturesCount / activeDaysCount).toFixed(2);
-    const requiredLecturesPerDay = daysLeft > 0 ? (remainingLecturesCount / daysLeft).toFixed(2) : '0';
+    const lectureDaysLeft = store.getStudyDaysRemainingToLectureTarget ? store.getStudyDaysRemainingToLectureTarget() : daysLeft;
+    const requiredLecturesPerDay = lectureDaysLeft > 0 ? (remainingLecturesCount / lectureDaysLeft).toFixed(2) : '0';
 
     let missionCardHtml = '';
-    if (missionLecture && missionCourse) {
+    if (primaryMission && missionLecture && missionCourse) {
       const cleanSubName = missionCourse.cleanName || missionCourse.displayName || missionCourse.name;
+      const statusLabel = primaryMission.kind === 'chapter-in-progress'
+        ? `${primaryMission.chDone}/${primaryMission.chTotal} done`
+        : (primaryMission.coursePercent > 0 ? `${primaryMission.coursePercent}% subject done` : 'Up next');
+
+      const extraUpcoming = upcomingItems.slice(1, 5);
+      const extraListHtml = extraUpcoming.length > 0 ? `
+        <div class="mission-upcoming-list" aria-label="More upcoming lectures in progress">
+          ${extraUpcoming.map(item => {
+            const subTitle = item.course.cleanName || item.course.displayName || item.course.name;
+            const progLabel = item.kind === 'chapter-in-progress'
+              ? `${item.chDone}/${item.chTotal}`
+              : `${item.coursePercent}%`;
+            return `
+              <button type="button" class="mission-upcoming-row" data-action="select-course" data-course-id="${item.course.id}" data-subject="${item.course.id}" title="${escapeHtml(subTitle)} · ${escapeHtml(item.chapter ? item.chapter.name : '')}">
+                <span class="mission-upcoming-dot"></span>
+                <span class="mission-upcoming-main">
+                  <span class="mission-upcoming-lec">${escapeHtml(item.lecture.title || 'Next lecture')}</span>
+                  <span class="mission-upcoming-sub">${escapeHtml(subTitle)}${item.chapter ? ` · ${escapeHtml(item.chapter.name)}` : ''}</span>
+                </span>
+                <span class="mission-upcoming-prog">${progLabel}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
       missionCardHtml = `
         <div class="home-mission-card">
           <div class="mission-card-top">
             <span class="mission-tag-pill" data-subject="${missionCourse.id}">
               <span class="mission-tag-dot"></span>
-              <span>Next up: ${cleanSubName}</span>
+              <span>In progress: ${escapeHtml(cleanSubName)}</span>
             </span>
-            <span class="text-xs text-muted">${missionChapter ? missionChapter.name : ''}</span>
+            <span class="text-xs text-muted">${missionChapter ? escapeHtml(missionChapter.name) : ''} · ${statusLabel}</span>
           </div>
           <div class="mission-card-body">
             <span class="mission-lecture-title">${escapeHtml(missionLecture.title || 'Next lecture')}</span>
-            <span class="mission-lecture-meta">${missionLecture.duration ? `${missionLecture.duration}` : '~1h study block'} · Recommended study session</span>
+            <span class="mission-lecture-meta">${missionLecture.duration ? `${escapeHtml(missionLecture.duration)}` : '~1h study block'} · Upcoming lecture from active progress</span>
           </div>
           <div class="mission-card-action">
             <button class="btn btn-sm btn-sub-tint" data-action="select-course" data-course-id="${missionCourse.id}">
@@ -1431,6 +1521,7 @@
               ${ICONS.chevronRight}
             </button>
           </div>
+          ${extraListHtml}
         </div>
       `;
     } else {
@@ -1461,11 +1552,11 @@
           <div class="pace-metric-sep">/</div>
           <div class="pace-metric-item">
             <span class="pace-metric-num">${requiredLecturesPerDay}</span>
-            <span class="pace-metric-lbl">Required / day to GATE</span>
+            <span class="pace-metric-lbl">Required / day (by 30 Sep 2027)</span>
           </div>
         </div>
         <div class="pace-card-explanation">
-          Based on <strong>${completedLecturesCount}</strong> lectures across <strong>${activeDaysCount}</strong> active study days. ${remainingLecturesCount} lectures remaining.
+          Based on <strong>${completedLecturesCount}</strong> lectures across <strong>${activeDaysCount}</strong> active study days. ${remainingLecturesCount} lectures remaining (one-time completion by 30 Sep 2027).
         </div>
       </div>
     `;
@@ -1603,17 +1694,47 @@
       ? store.getLatestActivityDate()
       : null;
 
+    const focusSecsToday = (typeof window !== 'undefined' && window.AppFocusEngine && typeof window.AppFocusEngine.getTodaySecs === 'function')
+      ? window.AppFocusEngine.getTodaySecs()
+      : 0;
+    const studyTimerLabel = (() => {
+      if (focusSecsToday >= 60) {
+        const totalMins = Math.round(focusSecsToday / 60);
+        const h = Math.floor(totalMins / 60);
+        const m = totalMins % 60;
+        return h > 0 ? (m > 0 ? `${h}h ${m}m` : `${h}h`) : `${m}m`;
+      }
+      return '0h';
+    })();
+    const studyTimerHours = focusSecsToday >= 60
+      ? `${(focusSecsToday / 3600).toFixed(1).replace(/\.0$/, '')} hrs`
+      : '0 hrs';
+    const lectureHoursLabel = todayActivity.hours > 0
+      ? `${Number(todayActivity.hours).toFixed(1).replace(/\.0$/, '')} hrs`
+      : '0 hrs';
+
+    const formatBulletSubjAbbr = (courseId, fallbackName) => {
+      if (typeof window !== 'undefined' && window.AppState && typeof window.AppState.getSubjectAbbreviation === 'function') {
+        const ab = window.AppState.getSubjectAbbreviation(courseId, fallbackName || '');
+        if (ab) return ab;
+      }
+      const c = store && Array.isArray(store.courses) ? store.courses.find(x => String(x.id) === String(courseId)) : null;
+      if (c && c.abbr) return c.abbr;
+      return fallbackName || 'Subject';
+    };
+
     let todayBulletsHtml = '';
     if (todayActivity.totalItems > 0) {
       const bullets = [];
       todayActivity.lectures.forEach(lec => {
+        const subjAbbr = formatBulletSubjAbbr(lec.courseId, lec.courseName);
         bullets.push(`
           <li class="today-bullet-item">
             <span class="today-bullet-icon bullet-icon-lec" aria-label="Lecture completed" title="Lecture completed">
-              <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><polygon points="5,3 13,8 5,13"></polygon></svg>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5,3 13,8 5,13"></polygon></svg>
             </span>
             <span class="today-bullet-text">
-              <strong class="bullet-subj" data-subject="${lec.courseId}">[${escapeHtml(lec.courseName || 'Subject')}]</strong>
+              <strong class="bullet-subj" data-subject="${lec.courseId}" title="${escapeHtml(lec.courseName || subjAbbr)}">[${escapeHtml(subjAbbr)}]</strong>
               <span>${escapeHtml(lec.title)}</span>
               ${lec.duration ? `<span class="bullet-meta">(${escapeHtml(lec.duration)})</span>` : ''}
             </span>
@@ -1622,13 +1743,14 @@
       });
 
       todayActivity.revisions.forEach(rev => {
+        const subjAbbr = formatBulletSubjAbbr(rev.courseId, rev.courseName);
         bullets.push(`
           <li class="today-bullet-item">
             <span class="today-bullet-icon bullet-icon-rev" aria-label="Revision pass completed" title="Revision pass completed">
-              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L13.5 5.5m0-3.5v3.5h-3.5M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2.5 10.5m0 3.5v-3.5h3.5"/></svg>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L13.5 5.5m0-3.5v3.5h-3.5M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2.5 10.5m0 3.5v-3.5h3.5"/></svg>
             </span>
             <span class="today-bullet-text">
-              <strong class="bullet-subj" data-subject="${rev.courseId}">[${escapeHtml(rev.courseName)}]</strong>
+              <strong class="bullet-subj" data-subject="${rev.courseId}" title="${escapeHtml(rev.courseName || subjAbbr)}">[${escapeHtml(subjAbbr)}]</strong>
               <span>${escapeHtml(rev.chapterName)} · Revision Pass ${escapeHtml(rev.pass)}</span>
             </span>
           </li>
@@ -1636,13 +1758,14 @@
       });
 
       todayActivity.pyqs.forEach(p => {
+        const subjAbbr = formatBulletSubjAbbr(p.courseId, p.courseName);
         bullets.push(`
           <li class="today-bullet-item">
             <span class="today-bullet-icon bullet-icon-pyq" aria-label="PYQ completed" title="PYQ completed">
-              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2"/></svg>
             </span>
             <span class="today-bullet-text">
-              <strong class="bullet-subj" data-subject="${p.courseId}">[${escapeHtml(p.courseName)}]</strong>
+              <strong class="bullet-subj" data-subject="${p.courseId}" title="${escapeHtml(p.courseName || subjAbbr)}">[${escapeHtml(subjAbbr)}]</strong>
               <span>${escapeHtml(p.chapterName)} · PYQ ${escapeHtml(p.pass)}</span>
             </span>
           </li>
@@ -1650,13 +1773,14 @@
       });
 
       todayActivity.chaptersCompleted.forEach(ch => {
+        const subjAbbr = formatBulletSubjAbbr(ch.courseId, ch.courseName);
         bullets.push(`
           <li class="today-bullet-item">
             <span class="today-bullet-icon bullet-icon-ch" aria-label="Chapter completed" title="Chapter completed">
-              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
             </span>
             <span class="today-bullet-text">
-              <strong class="bullet-subj" data-subject="${ch.courseId}">[${escapeHtml(ch.courseName)}]</strong>
+              <strong class="bullet-subj" data-subject="${ch.courseId}" title="${escapeHtml(ch.courseName || subjAbbr)}">[${escapeHtml(subjAbbr)}]</strong>
               <span>Completed chapter: ${escapeHtml(ch.chapterName)}</span>
             </span>
           </li>
@@ -1669,13 +1793,16 @@
         </ul>
       `;
     } else {
+      const emptyTodayMsg = focusSecsToday >= 60
+        ? `${studyTimerLabel} (${studyTimerHours}) studied on Study timer today. Mark lectures or revisions in your subjects to log syllabus progress.`
+        : 'No tasks completed yet today. Mark lectures or revisions in your subjects to log today\'s progress.';
       todayBulletsHtml = `
         <ul class="today-bullets-list empty">
           <li class="today-bullet-item text-muted">
             <span class="today-bullet-icon bullet-icon-empty" aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><polyline points="8 5.2 8 8 10 9.5"/></svg>
             </span>
-            <span class="today-bullet-text">No tasks completed yet today. Mark lectures or revisions in your subjects to log today's progress.</span>
+            <span class="today-bullet-text">${escapeHtml(emptyTodayMsg)}</span>
           </li>
         </ul>
         ${missionCourse ? `
@@ -1689,22 +1816,28 @@
       `;
     }
 
-    const todaySummaryText = `${todayActivity.lectures.length} lectures / ${todayActivity.revisions.length} rev / ${todayActivity.pyqs.length} pyq${todayActivity.hours > 0 ? ` · ${todayActivity.hours} hrs` : ''}`;
+    const todaySummaryText = `Lecture hrs: ${lectureHoursLabel} · Studied: ${studyTimerLabel} · ${todayActivity.lectures.length} lectures / ${todayActivity.pyqs.length} pyq / ${todayActivity.revisions.length} revisions`;
 
     // -----------------------------------------------------------------
-    // Section 1.5: Unified 50/50 Split Card (Today's Tasks & Readiness)
+    // Section 1.5: Unified 50/50 Split Card (Today's Summary & Readiness)
     // -----------------------------------------------------------------
     const todayReadinessCardHtml = `
       <div class="goal-compass-card anim-fade-up anim-stagger-1" id="goal-compass-widget">
         <div class="goal-compass-body">
 
-          <!-- Left Half (50%): Today's Tasks -->
+          <!-- Left Half (50%): Today's Summary -->
           <div class="today-tasks-zone">
             <div class="today-tasks-header">
               <div class="today-title-row">
-                <span class="today-cute-icon" aria-hidden="true">${ICONS.listCalendar}</span>
-                <span class="today-tasks-title">Today's tasks</span>
-                <span class="today-date-badge">${formatShortDate(todayStr)}</span>
+                <div class="today-title-main">
+                  <span class="today-cute-icon" aria-hidden="true">${ICONS.listCalendar}</span>
+                  <span class="today-tasks-title">Today's summary</span>
+                  <span class="today-date-badge">${formatShortDate(todayStr)}</span>
+                </div>
+                <button type="button" class="today-study-pill" data-action="select-course" data-course-id="focus" title="Open Study timer (${studyTimerHours} studied)">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                  <span>${studyTimerLabel} studied</span>
+                </button>
               </div>
               <div class="today-summary-line">
                 <span class="today-summary-chip">${todaySummaryText}</span>
@@ -1869,11 +2002,15 @@
           </div>
         </div>
 
-        <!-- Row 4: Your Why Footer (Deterministic Daily Reminder) -->
+        <!-- Row 4: Your Why Footer (Daily Reminder + Always Remember Stacked Vertically) -->
         <div class="goal-why-footer-row">
           <div class="goal-why-content">
             <span class="goal-why-label">Daily reminder:</span>
             <span class="goal-why-quote-text" id="goal-why-text">“${escapeHtml(currentReasonText)}”</span>
+          </div>
+          <div class="goal-why-content goal-why-daily-quote">
+            <span class="goal-why-label">Always remember:</span>
+            <span class="goal-why-quote-text" id="goal-daily-quote-text">“${escapeHtml(getDailyQuote(daysLeft).text)}”</span>
           </div>
         </div>
       </div>
@@ -2302,8 +2439,8 @@
     const targetMockScore = store ? store.getTargetMockScore() : 70;
 
     container.innerHTML = `
-      <div class="modal-backdrop" data-action="close-modal">
-        <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-backdrop">
+        <div class="modal-card">
           <div class="modal-header">
             <span class="modal-title">Edit goal & compass</span>
             <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
@@ -2354,8 +2491,8 @@
     const todayStr = getTodayDateStr();
 
     container.innerHTML = `
-      <div class="modal-backdrop" data-action="close-modal">
-        <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-backdrop">
+        <div class="modal-card">
           <div class="modal-header">
             <span class="modal-title">Log a mock test</span>
             <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
@@ -2405,8 +2542,8 @@
       : (typeof storeOrName === 'string' && storeOrName !== 'Nandini' ? storeOrName : 'Nandini :)');
 
     container.innerHTML = `
-      <div class="modal-backdrop" data-action="close-modal">
-        <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-backdrop">
+        <div class="modal-card">
           <div class="modal-header">
             <span class="modal-title">Set your name</span>
             <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
@@ -2443,8 +2580,8 @@
     const isCustom = weekProgress.isCustomTarget;
 
     container.innerHTML = `
-      <div class="modal-backdrop" data-action="close-modal">
-        <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-backdrop">
+        <div class="modal-card">
           <div class="modal-header">
             <span class="modal-title">Edit weekly target</span>
             <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
@@ -2503,8 +2640,8 @@
     ];
 
     container.innerHTML = `
-      <div class="modal-backdrop" data-action="close-modal" role="dialog" aria-modal="true" aria-labelledby="title-modal-heading">
-        <div class="modal-card modal-card-sm" onclick="event.stopPropagation()">
+      <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-modal-heading">
+        <div class="modal-card modal-card-sm">
           <div class="modal-header">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span class="modal-title" id="title-modal-heading">Aspirant Titles</span>
@@ -2555,8 +2692,8 @@
     const bragText = `🏆 Unlocked Legendary Achievement in GATE CSE Tracker: "${win.title}" — ${win.desc}! Earned +${win.xp} XP.`;
 
     container.innerHTML = `
-      <div class="modal-backdrop" data-action="close-modal" role="dialog" aria-modal="true" aria-labelledby="legendary-modal-title">
-        <div class="modal-card modal-card-legendary" onclick="event.stopPropagation()">
+      <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legendary-modal-title">
+        <div class="modal-card modal-card-legendary">
           <div class="legendary-crown-glow">
             <svg class="legendary-crown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
@@ -2644,8 +2781,8 @@
     const isSoundOn = store && store.isWinsSoundEnabled ? store.isWinsSoundEnabled() : false;
 
     container.innerHTML = `
-      <div class="modal-backdrop" data-action="close-modal" role="dialog" aria-modal="true" aria-labelledby="wins-gallery-title">
-        <div class="modal-card modal-card-gallery" onclick="event.stopPropagation()">
+      <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wins-gallery-title">
+        <div class="modal-card modal-card-gallery">
           <div class="modal-header gallery-modal-header">
             <div class="gallery-header-left">
               <div class="gallery-trophy-wrap">${ICONS.trophy}</div>
@@ -2818,6 +2955,7 @@
     getDailyQuote,
     getISTDateTime,
     getDailyGradientInfo,
+    applyDailyThemeVars,
     updateGreetingOnly,
     renderSidebar,
     renderHeader,

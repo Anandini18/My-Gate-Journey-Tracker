@@ -52,6 +52,7 @@
 
   // Single source of truth for the exam date
   const EXAM_DATE = '2028-02-02';
+  const LECTURE_TARGET_DATE = '2027-09-30';
 
   // Extract numerical lecture index from title
   function extractLectureNumber(title) {
@@ -873,6 +874,25 @@
       return Math.max(0, Math.round((examDate - todayDate) / (1000 * 60 * 60 * 24)));
     }
 
+    getDaysRemainingToLectureTarget() {
+      const today = getLocalDateString();
+      const targetDate = new Date(LECTURE_TARGET_DATE + 'T00:00:00');
+      const todayDate = new Date(today + 'T00:00:00');
+      return Math.max(0, Math.round((targetDate - todayDate) / (1000 * 60 * 60 * 24)));
+    }
+
+    getStudyDaysRemainingToLectureTarget() {
+      const today = getLocalDateString();
+      const targetDate = new Date(LECTURE_TARGET_DATE + 'T00:00:00');
+      const cur = new Date(today + 'T00:00:00');
+      let studyDays = 0;
+      while (cur < targetDate) {
+        if (cur.getDay() !== 0) studyDays++; // Sundays off
+        cur.setDate(cur.getDate() + 1);
+      }
+      return studyDays;
+    }
+
     getChaptersRemaining() {
       const overall = this.overallStats();
       return Math.max(0, overall.totalChapters - overall.completedChapters);
@@ -941,6 +961,8 @@
 
       if (activityMap[dateStr]) return 'active';
       if (dateStr > today) return 'future';
+      const [sy, sm, sd] = dateStr.split('-').map(Number);
+      if (new Date(sy, sm - 1, sd).getDay() === 0) return 'rest'; // Sundays are planned day off
       if (dateStr === today) return 'today';
 
       // dateStr < today
@@ -973,15 +995,20 @@
         }
       }
 
-      // Calculate streak ending on today or yesterday
+      // Calculate streak ending on today or yesterday (Sundays off don't break streaks)
       let streak = 0;
       let checkDate = today;
-      if (this.getDateStatus(today) !== 'active') {
-        checkDate = addDays(today, -1);
-      }
-      while (checkDate && this.getDateStatus(checkDate) === 'active') {
-        streak++;
+      while (checkDate && this.getDateStatus(checkDate) === 'rest') {
         checkDate = addDays(checkDate, -1);
+      }
+      if (this.getDateStatus(checkDate) !== 'active') {
+        checkDate = addDays(checkDate, -1);
+      }
+      while (checkDate) {
+        const st = this.getDateStatus(checkDate);
+        if (st === 'active') { streak++; checkDate = addDays(checkDate, -1); }
+        else if (st === 'rest') { checkDate = addDays(checkDate, -1); }
+        else break;
       }
 
       return {
@@ -1001,7 +1028,12 @@
       let prevDate = null;
       for (const d of activeDates) {
         if (prevDate) {
-          const expected = addDays(prevDate, 1);
+          let expected = addDays(prevDate, 1);
+          while (expected < d) {
+            const [ey, em, ed] = expected.split('-').map(Number);
+            if (new Date(ey, em - 1, ed).getDay() === 0) expected = addDays(expected, 1);
+            else break;
+          }
           if (d === expected) {
             tempStreak++;
           } else {
@@ -1015,14 +1047,17 @@
       }
 
       const today = getLocalDateString();
+      const isSun = (ds) => { const [y, m, day] = ds.split('-').map(Number); return new Date(y, m - 1, day).getDay() === 0; };
       let currentStreak = 0;
       let checkDate = today;
-      if (!map[today]) {
-        checkDate = addDays(today, -1);
-      }
-      while (checkDate && map[checkDate]) {
-        currentStreak++;
+      while (checkDate && !map[checkDate] && isSun(checkDate)) checkDate = addDays(checkDate, -1);
+      if (!map[checkDate]) {
         checkDate = addDays(checkDate, -1);
+      }
+      while (checkDate) {
+        if (map[checkDate]) { currentStreak++; checkDate = addDays(checkDate, -1); }
+        else if (isSun(checkDate)) { checkDate = addDays(checkDate, -1); }
+        else break;
       }
 
       return {
@@ -1426,8 +1461,8 @@
   function getWeekProgress(store, nowDateInput) {
     const effective = getEffectiveStudyDateObj(nowDateInput);
     const dayOfWeek = (effective.getDay() + 6) % 7; // 0=Mon ... 6=Sun
-    const daysElapsed = dayOfWeek + 1; // 1 to 7
-    const daysRemaining = 7 - dayOfWeek; // 7 (on Mon) down to 1 (on Sun)
+    const daysElapsed = Math.min(6, dayOfWeek + 1); // 1 to 6 study days (Mon-Sat)
+    const daysRemaining = Math.max(0, 6 - dayOfWeek); // 6 (on Mon) down to 0 (on Sun, day off)
 
     // Monday of this study week
     const mon = new Date(effective);
@@ -1449,11 +1484,11 @@
       }
     }
 
-    // Default target = ceil(remainingLectures / weeksLeft)
+    // Default target = ceil(remainingLectures / weeksLeft to Oct 31, 2027)
     const overall = store.overallStats();
     const remainingLectures = Math.max(0, overall.totalLectures - overall.completedLectures);
-    const daysLeftToExam = store.getDaysRemainingToExam ? store.getDaysRemainingToExam() : 436;
-    const weeksLeft = Math.max(1, Math.ceil(daysLeftToExam / 7));
+    const daysLeftToTarget = store.getDaysRemainingToLectureTarget ? store.getDaysRemainingToLectureTarget() : 309;
+    const weeksLeft = Math.max(1, Math.ceil(daysLeftToTarget / 7));
     const defaultTarget = Math.max(1, Math.ceil(remainingLectures / weeksLeft));
 
     // Custom user target override
@@ -1494,7 +1529,7 @@
 
     const mathTooltip = isCustomTarget
       ? `User target: ${target} lectures/week (${daysRemaining} days left in cycle: ${monStr} to ${sunStr}). Completed: ${completedThisWeek}. Default pace would be ${defaultTarget}/wk.`
-      : `Default pace target: ceil(${remainingLectures} remaining lectures / ${weeksLeft} weeks left to 02 Feb 2028) = ${defaultTarget} lectures/week. Week runs ${monStr} to ${sunStr} (6 AM day rollover).`;
+      : `Default pace target: ceil(${remainingLectures} remaining lectures / ${weeksLeft} weeks left for one-time completion by 30 Sep 2027) = ${defaultTarget} lectures/week. Week runs ${monStr} to ${sunStr} (6 AM day rollover).`;
 
     return {
       monStr,
