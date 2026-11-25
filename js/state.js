@@ -50,9 +50,10 @@
     return getLocalDateString(dt);
   }
 
-  // Single source of truth for the exam date
+  // Single source of truth for exam & daily lecture target
   const EXAM_DATE = '2028-02-02';
-  const LECTURE_TARGET_DATE = '2027-09-30';
+  const DAILY_LECTURE_TARGET = 2.5;
+  const LECTURE_TARGET_DATE = '2027-07-15';
 
   // Extract numerical lecture index from title
   function extractLectureNumber(title) {
@@ -876,21 +877,29 @@
 
     getDaysRemainingToLectureTarget() {
       const today = getLocalDateString();
+      const overall = this.overallStats ? this.overallStats() : { totalLectures: 0, completedLectures: 0 };
+      const remaining = Math.max(0, (overall.totalLectures || 0) - (overall.completedLectures || 0));
+      if (remaining > 0) {
+        return Math.max(1, Math.ceil(remaining / DAILY_LECTURE_TARGET));
+      }
       const targetDate = new Date(LECTURE_TARGET_DATE + 'T00:00:00');
       const todayDate = new Date(today + 'T00:00:00');
       return Math.max(0, Math.round((targetDate - todayDate) / (1000 * 60 * 60 * 24)));
     }
 
     getStudyDaysRemainingToLectureTarget() {
+      return this.getDaysRemainingToLectureTarget();
+    }
+
+    getDailyLectureTarget() {
+      return DAILY_LECTURE_TARGET;
+    }
+
+    getLectureTargetDateStr() {
       const today = getLocalDateString();
-      const targetDate = new Date(LECTURE_TARGET_DATE + 'T00:00:00');
-      const cur = new Date(today + 'T00:00:00');
-      let studyDays = 0;
-      while (cur < targetDate) {
-        if (cur.getDay() !== 0) studyDays++; // Sundays off
-        cur.setDate(cur.getDate() + 1);
-      }
-      return studyDays;
+      const overall = this.overallStats ? this.overallStats() : { totalLectures: 0, completedLectures: 0 };
+      const remaining = Math.max(0, (overall.totalLectures || 0) - (overall.completedLectures || 0));
+      return remaining > 0 ? addDays(today, Math.ceil(remaining / DAILY_LECTURE_TARGET)) : today;
     }
 
     getChaptersRemaining() {
@@ -1461,8 +1470,8 @@
   function getWeekProgress(store, nowDateInput) {
     const effective = getEffectiveStudyDateObj(nowDateInput);
     const dayOfWeek = (effective.getDay() + 6) % 7; // 0=Mon ... 6=Sun
-    const daysElapsed = Math.min(6, dayOfWeek + 1); // 1 to 6 study days (Mon-Sat)
-    const daysRemaining = Math.max(0, 6 - dayOfWeek); // 6 (on Mon) down to 0 (on Sun, day off)
+    const daysElapsed = dayOfWeek + 1; // 1 to 7 everyday (Mon-Sun)
+    const daysRemaining = Math.max(1, 7 - dayOfWeek); // 7 (on Mon) down to 1 (on Sun)
 
     // Monday of this study week
     const mon = new Date(effective);
@@ -1484,12 +1493,11 @@
       }
     }
 
-    // Default target = ceil(remainingLectures / weeksLeft to Oct 31, 2027)
+    // Default target = 2.5 lectures/day * 7 days = 18 lectures/week (everyday pace)
     const overall = store.overallStats();
     const remainingLectures = Math.max(0, overall.totalLectures - overall.completedLectures);
-    const daysLeftToTarget = store.getDaysRemainingToLectureTarget ? store.getDaysRemainingToLectureTarget() : 309;
-    const weeksLeft = Math.max(1, Math.ceil(daysLeftToTarget / 7));
-    const defaultTarget = Math.max(1, Math.ceil(remainingLectures / weeksLeft));
+    const baseWeekly = Math.ceil(DAILY_LECTURE_TARGET * 7);
+    const defaultTarget = remainingLectures > 0 ? Math.max(1, Math.min(remainingLectures, baseWeekly)) : baseWeekly;
 
     // Custom user target override
     const userTarget = (store.state && typeof store.state.weeklyTarget === 'number' && store.state.weeklyTarget > 0)
@@ -1514,7 +1522,7 @@
       status = 'target_reached';
       statusLabel = surplus > 0 ? `Target reached (+${surplus})` : 'Target reached';
     } else {
-      const expectedSoFar = (target / 7) * daysElapsed;
+      const expectedSoFar = isCustomTarget ? ((target / 7) * daysElapsed) : (DAILY_LECTURE_TARGET * daysElapsed);
       if (completedThisWeek > Math.ceil(expectedSoFar)) {
         status = 'ahead';
         statusLabel = 'Ahead';
@@ -1527,9 +1535,11 @@
       }
     }
 
+    const targetFinishIso = store.getLectureTargetDateStr ? store.getLectureTargetDateStr() : LECTURE_TARGET_DATE;
+    const targetFinishPretty = formatShortDate(targetFinishIso);
     const mathTooltip = isCustomTarget
-      ? `User target: ${target} lectures/week (${daysRemaining} days left in cycle: ${monStr} to ${sunStr}). Completed: ${completedThisWeek}. Default pace would be ${defaultTarget}/wk.`
-      : `Default pace target: ceil(${remainingLectures} remaining lectures / ${weeksLeft} weeks left for one-time completion by 30 Sep 2027) = ${defaultTarget} lectures/week. Week runs ${monStr} to ${sunStr} (6 AM day rollover).`;
+      ? `User target: ${target} lectures/week (${daysRemaining} days left in cycle: ${monStr} to ${sunStr}). Completed: ${completedThisWeek}. Everyday 2.5/day default is ${defaultTarget}/wk.`
+      : `Everyday pace target: 2.5 lectures/day × 7 days = ${defaultTarget} lectures/week (est. syllabus finish ${targetFinishPretty}). Week runs ${monStr} to ${sunStr} (6 AM day rollover).`;
 
     return {
       monStr,
@@ -2027,8 +2037,8 @@
       ? window.GATE_REASONS
       : (Array.isArray(reasons) && reasons.length ? reasons : ['Proof to myself that consistency works']);
 
-    const effective = getEffectiveStudyDateObj(nowDateInput);
-    const today = getLocalDateString(effective);
+    const refDate = nowDateInput ? new Date(nowDateInput) : new Date();
+    const today = getLocalDateString(refDate);
     const examDate = new Date(EXAM_DATE + 'T00:00:00');
     const todayDate = new Date(today + 'T00:00:00');
     const daysRemaining = Math.max(0, Math.round((examDate - todayDate) / (1000 * 60 * 60 * 24)));

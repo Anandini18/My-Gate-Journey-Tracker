@@ -74,6 +74,9 @@
     [paneHome, paneChapters, paneFocus].forEach(pane => pane && pane.classList.remove('active'));
 
     if (store.activeCourseId === 'focus') {
+      if (window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
+        window.PageCritters.destroyPageCritters();
+      }
       if (headerContainer) headerContainer.style.display = 'none';
       if (paneFocus) {
         paneFocus.classList.add('active');
@@ -830,6 +833,18 @@
         Render.renderHeader(store, headerContainer);
         const paneHome = document.getElementById('pane-home');
         if (paneHome) Render.renderHomeView(store, paneHome);
+      }
+      return;
+    }
+
+    if (action === 'toggle-critters') {
+      if (window.PageCritters) {
+        const next = !window.PageCritters.isEnabled();
+        window.PageCritters.setEnabled(next);
+        Render.renderSidebar(store, sidebarContainer);
+        if (next && store.activeCourseId && store.activeCourseId !== 'home' && store.activeCourseId !== 'focus') {
+          window.PageCritters.initPageCritters(store.activeCourseId);
+        }
       }
       return;
     }

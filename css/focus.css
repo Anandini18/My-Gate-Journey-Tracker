@@ -15,10 +15,10 @@
   --f-r3: color-mix(in srgb, var(--home-pri) 56%, var(--surface));
   --f-r4: color-mix(in srgb, var(--home-pri) 78%, var(--surface));
   --f-r5: var(--home-pri);
-  --f-accent2: #D4912A;
-  --f-good: #4F9A78;
+  --f-accent2: color-mix(in srgb, var(--home-pri) 75%, var(--home-ink));
+  --f-good: var(--home-pri);
   --f-bad: #D9776B;
-  --f-warn: #D9A441;
+  --f-warn: color-mix(in srgb, var(--home-pri) 65%, var(--text));
   --f-grid: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
@@ -30,10 +30,10 @@
   --f-r3: color-mix(in srgb, var(--home-pri) 62%, var(--surface));
   --f-r4: color-mix(in srgb, var(--home-pri) 82%, var(--surface));
   --f-r5: var(--home-pri);
-  --f-accent2: #F2B84B;
-  --f-good: #7CC9A0;
+  --f-accent2: color-mix(in srgb, var(--home-pri) 75%, var(--home-ink));
+  --f-good: var(--home-pri);
   --f-bad: #EE8F84;
-  --f-warn: #F0C46A;
+  --f-warn: color-mix(in srgb, var(--home-pri) 65%, var(--text));
 }
 
 #pane-focus[data-palette="twilight"] {

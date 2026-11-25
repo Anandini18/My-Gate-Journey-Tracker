@@ -458,6 +458,30 @@
     return `
       <div class="fx-timer-wrap">
         <section class="fx-stage ${d.running ? 'is-running' : ''} ${goalMet ? 'is-goal-reached' : ''}" id="focus-hero-card" aria-label="Study timer">
+          <div class="fx-swing-art" aria-hidden="true">
+            <svg width="136" height="82" viewBox="0 0 136 82" fill="none" stroke="var(--home-pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="20" y1="4" x2="116" y2="4" stroke-opacity="0.35" stroke-width="1.6" />
+              <path class="fx-swing-star" style="animation-delay:0s" d="M26 22 L27.3 25 L30.3 26.3 L27.3 27.6 L26 30.6 L24.7 27.6 L21.7 26.3 L24.7 25 Z" stroke-width="1.2" />
+              <path class="fx-swing-star" style="animation-delay:1.2s" d="M110 20 L111.2 22.8 L114 24 L111.2 25.2 L110 28 L108.8 25.2 L106 24 L108.8 22.8 Z" stroke-width="1.2" />
+              <g class="fx-girl-swing">
+                <!-- Swing ropes -->
+                <line x1="55" y1="4" x2="51" y2="62" stroke-opacity="0.72" />
+                <line x1="81" y1="4" x2="85" y2="62" stroke-opacity="0.72" />
+                <!-- Seat -->
+                <path d="M47 62 H89" stroke-width="2.4" />
+                <!-- Cute girl with pigtails -->
+                <path d="M58 34 C51 32 49 38 52 42" stroke-width="1.6" />
+                <path d="M78 34 C85 32 87 38 84 42" stroke-width="1.6" />
+                <circle cx="68" cy="35" r="9.5" fill="var(--home-tint)" />
+                <circle class="fx-swing-eye" cx="64.5" cy="34.2" r="1.3" fill="var(--home-pri)" stroke="none" />
+                <circle class="fx-swing-eye" cx="71.5" cy="34.2" r="1.3" fill="var(--home-pri)" stroke="none" />
+                <path d="M65.5 38.5 Q68 40.5 70.5 38.5" stroke-width="1.4" />
+                <!-- Dress/torso & swinging legs -->
+                <path d="M62 44.5 L59 60.5 H77 L74 44.5 Z" fill="var(--home-tint)" />
+                <path d="M63.5 60.5 L60.5 72 M72.5 60.5 L75.5 72" stroke-width="1.8" />
+              </g>
+            </svg>
+          </div>
           <div class="fx-mode" role="tablist" aria-label="Timer mode">
             <button type="button" class="fx-mode-btn ${!d.countdown ? 'is-active' : ''}" data-action="focus-set-mode" data-mode="stopwatch" ${modeLocked ? 'disabled' : ''} role="tab" aria-selected="${!d.countdown}">Stopwatch</button>
             <button type="button" class="fx-mode-btn ${d.countdown ? 'is-active' : ''}" data-action="focus-set-mode" data-mode="countdown" ${modeLocked ? 'disabled' : ''} role="tab" aria-selected="${d.countdown}">Countdown</button>
@@ -1509,6 +1533,15 @@
       const avg = wkCnt[i] > 0 ? wkSum[i] / wkCnt[i] : 0;
       if (avg > bestDowAvg) { bestDowAvg = avg; bestDow = i; }
     }
+    const WK_SHORT_MON = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const MON_TO_SUN_DOW = [1, 2, 3, 4, 5, 6, 0];
+    const wkAvgsMonSun = MON_TO_SUN_DOW.map((dow, idx) => ({
+      day: WK_SHORT_MON[idx],
+      full: WK_FULL[dow],
+      avgSecs: wkCnt[dow] > 0 ? Math.round(wkSum[dow] / wkCnt[dow]) : 0,
+      isBest: dow === bestDow && bestDowAvg > 0
+    }));
+    const elapsedDays = Math.max(1, dates.filter(d => d <= tKey).length || dates.length);
 
     // 3. Lectures watched & chapters completed from storeRef
     let lecturesWatched = 0;
@@ -1540,12 +1573,13 @@
       });
     });
 
-    // Pace target for this period (using weekly target * weeks in period)
+    // Pace target for this period (everyday 2.5 lectures/day default, or custom weekly target)
     const wp = (storeRef && typeof storeRef.getWeekProgress === 'function') ? storeRef.getWeekProgress() : null;
-    const weeklyTarget = wp ? wp.target : 13;
-    const paceTarget = viewKind === 'week'
-      ? weeklyTarget
-      : Math.max(1, Math.round((weeklyTarget / 7) * dates.length));
+    const dailyLecTarget = (storeRef && typeof storeRef.getDailyLectureTarget === 'function') ? storeRef.getDailyLectureTarget() : 2.5;
+    const weeklyTarget = wp ? wp.target : Math.ceil(dailyLecTarget * 7);
+    const paceTarget = (wp && wp.isCustomTarget)
+      ? (viewKind === 'week' ? weeklyTarget : Math.max(1, Math.round((weeklyTarget / 7) * dates.length)))
+      : (viewKind === 'week' ? weeklyTarget : Math.max(1, Math.round(dailyLecTarget * dates.length)));
 
     // 4. Most-studied & neglected subjects
     const subEntries = Array.from(stats.subjectTotals.entries()).filter(([k]) => k !== '__untagged__').sort((a, b) => b[1] - a[1]);
@@ -1571,10 +1605,14 @@
     return {
       kind: viewKind,
       title,
+      todayKey: tKey,
       stats,
       longestStreak,
       bestWeekday: bestDow >= 0 ? `${WK_FULL[bestDow]} (${engine.formatDurationLabel(bestDowAvg)} avg)` : 'No sessions yet',
+      wkAvgsMonSun,
+      elapsedDays,
       lecturesWatched,
+      lecturesByCourse,
       paceTarget,
       mostStudied,
       neglected,
@@ -1583,151 +1621,47 @@
     };
   }
 
-  function openReportCard(kind) {
-    const engine = E(), charts = C();
+  function openReportCard(kind, slideDir) {
+    const engine = E();
+    const rc = root.AppReportCard;
+    if (!rc || typeof rc.openReportCard !== 'function') return;
     const r = buildRetrospectiveData(kind || (uiState.view === 'week' ? 'week' : 'month'));
-    const tKey = todayKey();
     const gSecs = goalSecs();
-    const prevLabel = r.kind === 'week' ? 'prior week' : 'prior month';
-    const lecPct = Math.min(100, Math.round((r.lecturesWatched / Math.max(1, r.paceTarget)) * 100));
-    const goalPct = r.stats.totalDaysCount > 0 ? Math.round((r.goalHitDays / r.stats.totalDaysCount) * 100) : 0;
     const periodName = r.kind === 'week'
       ? `${engine.formatPrettyDate(r.stats.period.start)} – ${engine.formatPrettyDate(r.stats.period.end)}, ${r.stats.period.start.slice(0, 4)}`
       : `${MONTHS_FULL[uiState.month]} ${uiState.year}`;
-
-    const wkNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    const chartSvg = r.kind === 'week'
-      ? charts.renderBarChartSvg(r.stats.period.dates.map((key, i) => {
-        const secs = r.stats.dayTotals.get(key) || 0;
-        return { label: wkNames[i], valSecs: secs, isBest: key === r.stats.bestDay && secs > 0, isToday: key === tKey, tooltip: `${wkNames[i]} ${engine.formatPrettyDate(key)}: ${engine.formatDurationLabel(secs)}` };
-      }), { goalSecs: gSecs, showTopLabels: true, emptyText: 'No study logged this week yet.' })
-      : charts.renderBarChartSvg(r.stats.period.dates.map((key, i) => {
-        const secs = r.stats.dayTotals.get(key) || 0;
-        return { label: String(i + 1), showLabel: i === 0 || (i + 1) % 5 === 0, valSecs: secs, isBest: key === r.stats.bestDay && secs > 0, isToday: key === tKey, tooltip: `${engine.formatPrettyDate(key)}: ${engine.formatDurationLabel(secs)}` };
-      }), { goalSecs: gSecs, emptyText: 'No study logged this month yet.' });
-
-    const topSubs = Array.from(r.stats.subjectTotals.entries())
-      .filter(([k]) => k !== '__untagged__')
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 4);
-    const totalSubSecs = Math.max(1, r.stats.totalSecs);
-    const topSubsHtml = topSubs.length
-      ? topSubs.map(([sk, secs]) => {
-        const pct = Math.round((secs / totalSubSecs) * 100);
-        return `<div class="fx-report-sub-row" data-subject="${esc(sk)}">
-            <div class="fx-report-sub-top"><span><span class="focus-subj-dot"></span>${esc(subjName(sk))}</span><span class="fx-muted">${engine.formatDurationLabel(secs)} · ${pct}%</span></div>
-            <span class="fx-bar"><span class="fx-bar-fill fx-subj-fill" style="width:${pct}%"></span></span>
-          </div>`;
-      }).join('')
-      : (r.mostStudied
-        ? `<p class="fx-report-note">Most active in lectures: <strong>${esc(r.mostStudied.name)}</strong> (${esc(r.mostStudied.note)})</p>`
-        : '<p class="fx-muted" style="margin:0;">Sessions in this period were logged without subject tags.</p>');
-
-    const neglectedHtml = r.neglected.length
-      ? `<div class="fx-report-chips">${r.neglected.map(ab => `<span class="fx-report-chip is-muted">${esc(ab)}</span>`).join('')}</div>`
-      : '<p class="fx-report-note">Every pending subject was touched in this period.</p>';
-
-    const chaptersHtml = r.chaptersCompleted.length === 0
-      ? '<p class="fx-muted" style="margin:0;">No chapters marked completed in this period yet.</p>'
-      : `<div class="fx-report-chapters">${r.chaptersCompleted.slice(0, 12).map(ch =>
-        `<div class="fx-report-ch-item" data-subject="${esc(ch.courseId)}">
-            <span class="focus-subj-dot"></span>
-            <span class="fx-report-ch-name"><strong>${esc(ch.abbr)}</strong> · ${esc(ch.title)}</span>
-            <span class="fx-muted">${esc(engine.formatPrettyDate(ch.date))}</span>
-          </div>`
-      ).join('')}</div>`;
-
     const gi = (root.AppRender && root.AppRender.getDailyGradientInfo) ? root.AppRender.getDailyGradientInfo(storeRef) : null;
     const themeVars = gi
       ? `--home-pri:${gi.pri};--home-on:${gi.on};--home-ink:${gi.ink};--home-tint:${gi.tint};--home-line:${gi.line};`
       : '';
-    const body = `<div class="fx-report-sheet" id="fx-report-sheet" data-palette="daily" style="${esc(themeVars)}">
-      <div class="fx-report-controls no-print">
-        <div class="fx-mode" role="tablist" aria-label="Report period">
-          <button type="button" class="fx-mode-btn ${r.kind === 'week' ? 'is-active' : ''}" data-action="focus-report-mode" data-kind="week">Weekly</button>
-          <button type="button" class="fx-mode-btn ${r.kind === 'month' ? 'is-active' : ''}" data-action="focus-report-mode" data-kind="month">Monthly</button>
-        </div>
-        <div class="fx-report-nav">
-          <button type="button" class="fx-icon-btn" data-action="focus-report-nav" data-dir="-1" data-kind="${r.kind}" aria-label="Previous">${ICONS.chevLeft}</button>
-          <span class="fx-report-nav-lbl">${esc(periodName)}</span>
-          <button type="button" class="fx-icon-btn" data-action="focus-report-nav" data-dir="1" data-kind="${r.kind}" aria-label="Next" ${isCurrentPeriod(r.stats) ? 'disabled' : ''}>${ICONS.chevRight}</button>
-        </div>
-      </div>
+    const userName = (N() && N().FOCUS_USER_NAME) || 'Nandini';
 
-      <div class="fx-report-banner">
-        <div class="fx-report-banner-left">
-          <span class="fx-report-eyebrow">${r.kind === 'week' ? 'Weekly retrospective' : 'Monthly retrospective'}</span>
-          <h2 class="fx-report-heading">${esc(periodName)}</h2>
-          <p class="fx-report-meta">${esc((N() && N().FOCUS_USER_NAME) || 'Nandini')} · GATE CSE 2028 · One-time completion by 30 Sep 2027</p>
-        </div>
-        <div class="fx-report-banner-right">${deltaChip(r.stats.deltaSecs, prevLabel)}</div>
-      </div>
-
-      <div class="fx-report-kpis">
-        <div class="fx-report-kpi">
-          <span class="fx-muted">Total timer hours</span>
-          <strong>${engine.formatDurationLabel(r.stats.totalSecs)}</strong>
-          <span class="fx-muted">${r.stats.activeDays} / ${r.stats.totalDaysCount} active days</span>
-        </div>
-        <div class="fx-report-kpi">
-          <span class="fx-muted">Lectures vs. pace target</span>
-          <strong>${r.lecturesWatched} <span class="fx-report-kpi-sub">/ ${r.paceTarget}</span></strong>
-          <span class="fx-bar" style="margin-top:2px;"><span class="fx-bar-fill ${lecPct >= 100 ? 'is-met' : ''}" style="width:${lecPct}%"></span></span>
-        </div>
-        <div class="fx-report-kpi">
-          <span class="fx-muted">Longest streak</span>
-          <strong>${r.longestStreak} ${r.longestStreak === 1 ? 'day' : 'days'}</strong>
-          <span class="fx-muted">${r.goalHitDays} goal ${r.goalHitDays === 1 ? 'day' : 'days'} (${goalPct}%)</span>
-        </div>
-        <div class="fx-report-kpi">
-          <span class="fx-muted">Best weekday</span>
-          <strong>${esc(r.bestWeekday.split(' (')[0])}</strong>
-          <span class="fx-muted">${r.bestWeekday.includes('(') ? esc(r.bestWeekday.split('(')[1].replace(')', '')) : '—'}</span>
-        </div>
-      </div>
-
-      <div class="fx-report-box fx-report-chart-box">
-        <div class="fx-report-box-hdr">
-          <h4>Daily study rhythm</h4>
-          <span class="fx-muted">Dashed line = ${engine.formatDurationLabel(gSecs)} daily goal</span>
-        </div>
-        ${chartSvg}
-      </div>
-
-      <div class="fx-report-split">
-        <div class="fx-report-box">
-          <div class="fx-report-box-hdr"><h4>Subject breakdown</h4><span class="fx-muted">${topSubs.length ? 'By timer hours' : 'Summary'}</span></div>
-          ${topSubsHtml}
-          <div class="fx-report-sub-divider"></div>
-          <div class="fx-report-box-hdr"><h4>Neglected subjects</h4><span class="fx-muted">${r.neglected.length} untouched</span></div>
-          ${neglectedHtml}
-        </div>
-        <div class="fx-report-box">
-          <div class="fx-report-box-hdr"><h4>Consistency & highlights</h4><span class="fx-muted">${r.stats.sessionCount} sessions</span></div>
-          <div class="fx-report-stat-list">
-            <div class="fx-report-stat-row"><span>Best single day</span><strong>${r.stats.bestDaySecs > 0 ? `${esc(engine.formatPrettyDate(r.stats.bestDay))} · ${engine.formatDurationLabel(r.stats.bestDaySecs)}` : '—'}</strong></div>
-            <div class="fx-report-stat-row"><span>Average per study day</span><strong>${engine.formatDurationLabel(r.stats.avgPerActiveDay)}</strong></div>
-            <div class="fx-report-stat-row"><span>Daily goal hit days</span><strong>${r.goalHitDays} / ${r.stats.totalDaysCount}</strong></div>
-            <div class="fx-report-stat-row"><span>Lecture pace achieved</span><strong>${lecPct}% of target</strong></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="fx-report-box">
-        <div class="fx-report-box-hdr"><h4>Chapters completed</h4><span class="fx-muted">${r.chaptersCompleted.length} total</span></div>
-        ${chaptersHtml}
-      </div>
-    </div>`;
-
-    openModal('Retrospective report card', body,
-      `<button type="button" class="btn no-print" data-action="close-modal">Close</button><button type="button" class="btn btn-primary no-print" data-action="focus-print-report">Print / Save PDF</button>`,
-      'modal-card-report');
+    rc.openReportCard({
+      r,
+      engine,
+      gSecs,
+      periodName,
+      userName,
+      themeVars,
+      icons: ICONS,
+      subjName,
+      openModal,
+      isCurrentPeriod,
+      slideDir: slideDir || 0
+    });
   }
 
   // =======================================================================
   // Modals (unchanged behaviour from v1, palette option removed)
   // =======================================================================
-  function closeModal() { const mc = document.getElementById('modal-container'); if (mc) mc.innerHTML = ''; gapOpen = false; }
+  function closeModal() {
+    if (root.AppReportCard && typeof root.AppReportCard.cleanup === 'function') {
+      root.AppReportCard.cleanup(true);
+    }
+    const mc = document.getElementById('modal-container');
+    if (mc) mc.innerHTML = '';
+    gapOpen = false;
+  }
   function openModal(title, body, footer, cardClass) {
     const mc = document.getElementById('modal-container');
     if (!mc) return;
@@ -2019,9 +1953,47 @@
         }
         case 'focus-report-nav': {
           const k = attr('data-kind') === 'week' ? 'week' : 'month';
+          const dir = parseInt(attr('data-dir'), 10) || 0;
           uiState.view = k;
-          navigatePeriod(parseInt(attr('data-dir'), 10) || 0);
-          openReportCard(k); renderIfActive(); return;
+          navigatePeriod(dir);
+          openReportCard(k, dir); renderIfActive(); return;
+        }
+        case 'focus-report-chart-mode': {
+          if (root.AppReportCard && typeof root.AppReportCard.toggleChartMode === 'function') {
+            root.AppReportCard.toggleChartMode(attr('data-mode'));
+          }
+          return;
+        }
+        case 'focus-report-celebrate': {
+          const sheet = document.getElementById('fx-report-sheet');
+          if (sheet && root.AppReportCard) {
+            const seal = sheet.querySelector('.rc2-stamp-stage');
+            if (seal) {
+              seal.classList.remove('is-restamp');
+              void seal.offsetWidth;
+              seal.classList.add('is-restamp');
+            }
+            const kindNow = sheet.getAttribute('data-kind') === 'week' ? 'week' : 'month';
+            root.AppReportCard.fireCelebration(kindNow, sheet, btn);
+            chime(false);
+          }
+          return;
+        }
+        case 'focus-report-sticker': {
+          btn.classList.remove('is-wiggling');
+          void btn.offsetWidth;
+          btn.classList.add('is-wiggling');
+          const earned = attr('data-earned') === '1';
+          const stTitle = attr('data-title') || 'Sticker';
+          const stDesc = attr('data-desc') || '';
+          if (earned) {
+            const sheet = document.getElementById('fx-report-sheet');
+            if (sheet && root.AppReportCard) root.AppReportCard.fireCelebration('week', sheet, btn);
+            toast(`${stTitle} unlocked!`);
+          } else {
+            toast(`To unlock ${stTitle}: ${stDesc}`);
+          }
+          return;
         }
         case 'focus-print-report': if (typeof window !== 'undefined' && window.print) window.print(); return;
         case 'focus-bank-now': closeModal(); stopAction({}); refreshBadge(); renderIfActive(); return;
