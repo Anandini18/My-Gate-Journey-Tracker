@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preparation Dashboard — GATE 2028</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-wrap">
+    <section class="prep-shell" id="prep-dashboard" aria-label="Preparation Dashboard">
+      <div class="bento-grid" id="bento-grid"></div>
+    </section>
+  </main>
+
+  <!-- Floating custom tooltip (shared, no library) -->
+  <div class="pd-tooltip" id="pd-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Native Wins Gallery Dialog (focus-trapped via showModal) -->
+  <dialog class="pd-dialog" id="pd-wins-dialog" aria-labelledby="pd-wins-modal-title">
+    <div class="pd-modal-card">
+      <header class="pd-modal-hdr">
+        <div>
+          <h2 class="pd-modal-title" id="pd-wins-modal-title">All Wins</h2>
+          <p class="pd-modal-sub" id="pd-wins-modal-sub"></p>
+        </div>
+        <button type="button" class="pd-icon-btn" id="pd-wins-close" aria-label="Close wins dialog">&times;</button>
+      </header>
+      <div class="pd-modal-grid" id="pd-wins-modal-grid"></div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

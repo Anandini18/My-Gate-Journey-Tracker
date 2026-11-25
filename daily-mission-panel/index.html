@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Mission Panel — GATE 2028</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="dm-page">
+    <section class="dm-shell" id="daily-mission-panel" aria-label="Daily Mission Panel">
+      <div class="dm-layout" id="dm-root"></div>
+    </section>
+  </main>
+
+  <!-- Shared floating tooltip (no external library) -->
+  <div class="dm-tooltip" id="dm-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Copy confirmation toast -->
+  <div class="dm-toast" id="dm-toast" role="status" aria-live="polite" hidden>Copied ✓</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

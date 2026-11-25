@@ -1140,36 +1140,88 @@
     `;
 
     // -----------------------------------------------------------------
-    // 3. Journey Timeline & Milestone Badges
+    // 3. Preparation Journey, Weekly Focus, Subject Progress & Wins Bento
     // -----------------------------------------------------------------
-    const prepStartStr = (store.state && store.state.prep_start_date) || '2026-11-01';
-    const startDate = new Date(prepStartStr + 'T00:00:00');
+    const DAY_MS = 864e5;
     const todayDate = new Date(todayStr + 'T00:00:00');
-    const examDate = new Date('2028-02-02T00:00:00');
+    const examIso = '2028-02-02';
+    const targetDt = new Date(examIso + 'T00:00:00');
+    const prepStartStr = (store.state && store.state.prep_start_date) || '2026-08-31';
+    const journeyStartDt = new Date(prepStartStr + 'T00:00:00');
 
-    const dayN = Math.max(1, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
-    const totalJourneyDays = Math.max(1, Math.round((examDate - startDate) / (1000 * 60 * 60 * 24)));
-    const elapsedDays = Math.max(0, Math.min(totalJourneyDays, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24))));
-    const elapsedPct = Math.min(100, Math.max(0, Math.round((elapsedDays / totalJourneyDays) * 100)));
+    const totalJourneyDays = 519;
+    const prepDaysLeft = Math.max(0, Math.ceil((targetDt.getTime() - todayDate.getTime()) / DAY_MS));
+    const dayN = Math.max(1, Math.round((todayDate.getTime() - journeyStartDt.getTime()) / DAY_MS) + 1);
+    const journeyPctExact = ((dayN / totalJourneyDays) * 100).toFixed(1);
 
     const phases = [
-      { name: 'Foundation', range: 'Nov 26 – Jan 27', desc: 'Build steady daily habits, Discrete Maths & fundamental logic' },
-      { name: 'Core coverage', range: 'Feb 27 – May 27', desc: 'Master Algorithms, Data Structures, OS, DBMS & Networks' },
-      { name: 'Revision cycles', range: 'Jun 27 – Aug 27', desc: 'Multi-pass active recall & formula compression' },
-      { name: 'PYQs & mocks', range: 'Sep 27 – Nov 27', desc: '30-year GATE papers & 3-hour exam simulations' },
-      { name: 'Final sprint', range: 'Dec 27 – Feb 28', desc: 'Error register review, peak accuracy & calm execution' }
+      { id: 'foundation', name: 'Foundation', startISO: '2026-11-26', endISO: '2027-01-31', startMon: 'Nov', startYr: '’26', endMon: 'Jan', endYr: '’27' },
+      { id: 'core', name: 'Core coverage', startISO: '2027-02-01', endISO: '2027-05-31', startMon: 'Feb', startYr: '’27', endMon: 'May', endYr: '’27' },
+      { id: 'revision', name: 'Revision cycles', startISO: '2027-06-01', endISO: '2027-08-31', startMon: 'Jun', startYr: '’27', endMon: 'Aug', endYr: '’27' },
+      { id: 'pyqs', name: 'PYQs & mocks', startISO: '2027-09-01', endISO: '2027-11-30', startMon: 'Sep', startYr: '’27', endMon: 'Nov', endYr: '’27' },
+      { id: 'final', name: 'Final sprint', startISO: '2027-12-01', endISO: '2028-02-02', startMon: 'Dec', startYr: '’27', endMon: 'Feb', endYr: '’28' }
+    ].map((ph, idx) => ({
+      ...ph,
+      idx,
+      phStart: new Date(ph.startISO + 'T00:00:00'),
+      phEnd: new Date(ph.endISO + 'T00:00:00')
+    }));
+
+    const stops = [
+      { id: 'start', date: journeyStartDt },
+      ...phases.map(ph => ({ id: ph.id, date: ph.phStart })),
+      { id: 'gate', date: targetDt }
     ];
+    const xs = stops.map((_, i) => i / (stops.length - 1));
+    const xAt = (dt) => {
+      const t = +dt;
+      for (let i = 0; i < stops.length - 1; i++) {
+        const a = +stops[i].date, b = +stops[i + 1].date;
+        if (t >= a && t <= b) return xs[i] + (xs[i + 1] - xs[i]) * ((t - a) / Math.max(1, b - a));
+      }
+      return t < +stops[0].date ? 0 : 1;
+    };
+    const prepP = xAt(todayDate);
+    const activeStopIdx = stops.reduce((k, s, i) => (i > 0 && i < stops.length - 1 && s.date <= todayDate) ? i : k, 1);
+    const mergeBubbleWithActive = Math.abs(prepP - xs[activeStopIdx]) * 1000 < 28;
 
-    const timelinePhasesHtml = phases.map(p => `
-      <div class="journey-phase-item" title="${p.name} (${p.range}): ${p.desc}">
-        <span class="phase-name">${p.name}</span>
-        <span class="phase-range">${p.range}</span>
-      </div>
-    `).join('');
+    const startFlagSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
+    const phaseIcons = [
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
+    ];
+    const lockSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
-    // -----------------------------------------------------------------
-    // 3. This Week's Focus (Weekly Target + Next Milestone ETA + Recent Wins)
-    // -----------------------------------------------------------------
+    const roadmapStationsHtml = phases.map((ph, i) => {
+      const stopIdx = i + 1;
+      const state = stopIdx < activeStopIdx ? 'completed' : stopIdx === activeStopIdx ? 'active' : 'future';
+      const cls = state === 'completed' ? 'is-done' : state === 'active' ? 'is-active' : 'is-future';
+      const ico = state === 'future' ? lockSvg : phaseIcons[ph.idx % phaseIcons.length];
+      const days = Math.max(1, Math.round((ph.phEnd - ph.phStart) / DAY_MS) + 1);
+      const startsIn = Math.max(0, Math.ceil((ph.phStart - todayDate) / DAY_MS));
+      const leftInPhase = Math.max(0, Math.ceil((ph.phEnd - todayDate) / DAY_MS));
+      const tip = state === 'completed'
+        ? `${ph.name} · ${days} days · completed`
+        : state === 'active'
+          ? `${ph.name} · ${days} days · ${leftInPhase} days left`
+          : `${ph.name} · ${days} days · starts in ${startsIn} days`;
+      const bubble = (state === 'active' && mergeBubbleWithActive)
+        ? `<span class="prep-roadmap__bubble">You are here · Day ${dayN}</span>`
+        : '';
+      return `<button type="button" class="prep-station ${cls}" style="--x:${xs[stopIdx]};" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">
+        ${bubble}
+        <span class="prep-station__node">${ico}</span>
+        <span class="prep-station__label">
+          <span class="prep-station__name">${escapeHtml(ph.name)}</span>
+          <span class="prep-station__dates">${ph.startMon}<span class="prep-station__year"> ${ph.startYr}</span> – ${ph.endMon}<span class="prep-station__year"> ${ph.endYr}</span></span>
+        </span>
+      </button>`;
+    }).join('');
+
+    // Weekly Focus
     const weekProgress = (typeof store.getWeekProgress === 'function')
       ? store.getWeekProgress()
       : (root.AppState && root.AppState.getWeekProgress ? root.AppState.getWeekProgress(store) : {
@@ -1188,37 +1240,124 @@
         mathTooltip: ''
       });
 
+    // Compute Mon..Sun lecture counts for the current week
+    const dow = todayDate.getDay(); // 0=Sun..6=Sat
+    const mondayOffset = dow === 0 ? -6 : 1 - dow;
+    const todayWeekIdx = dow === 0 ? 6 : dow - 1;
+    const weekDayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const weekStripHtml = weekDayNames.map((dName, idx) => {
+      const dObj = new Date(todayDate);
+      dObj.setDate(todayDate.getDate() + mondayOffset + idx);
+      const y = dObj.getFullYear();
+      const m = String(dObj.getMonth() + 1).padStart(2, '0');
+      const dayNum = String(dObj.getDate()).padStart(2, '0');
+      const dIso = `${y}-${m}-${dayNum}`;
+      const act = (store && typeof store.getTodayActivity === 'function') ? store.getTodayActivity(dIso) : null;
+      const cnt = act && Array.isArray(act.lectures) ? act.lectures.length : 0;
+      const isToday = idx === todayWeekIdx;
+      const isFuture = idx > todayWeekIdx;
+      const lvlCls = cnt >= 3 ? 'lvl-2' : cnt >= 1 ? 'lvl-1' : isFuture ? 'is-future' : '';
+      const tip = `${dName} · ${cnt} ${cnt === 1 ? 'lecture' : 'lectures'}`;
+      return `<button type="button" class="prep-week-cell ${lvlCls} ${isToday ? 'is-today' : ''}" title="${tip}" aria-label="${tip}">
+        <span class="prep-week-day">${dName[0]}</span>
+        <span class="prep-week-cnt tabular">${cnt}</span>
+      </button>`;
+    }).join('');
+
+    const wfRingR = 68;
+    const wfRingCirc = +(2 * Math.PI * wfRingR).toFixed(2);
+    const wfRingOff = +(wfRingCirc * (1 - Math.min(100, weekProgress.percent) / 100)).toFixed(2);
+    const wfRingStroke = weekProgress.status === 'behind'
+      ? '#fbbf24'
+      : (weekProgress.status === 'critical' ? '#f87171' : 'var(--home-pri, #5eead4)');
+
+    let statusChipIcon = ICONS.checkCircle;
+    if (weekProgress.status === 'ahead') statusChipIcon = ICONS.trending;
+    else if (weekProgress.status === 'behind') statusChipIcon = `<span class="prep-alert-pulse">${ICONS.alert}</span>`;
+    else if (weekProgress.status === 'target_reached') statusChipIcon = ICONS.checkCircle;
+
     const nextMilestone = (typeof store.getNextMilestone === 'function')
       ? store.getNextMilestone()
       : (root.AppState && root.AppState.getNextMilestone ? root.AppState.getNextMilestone(store) : null);
 
-    const recentWins = (typeof store.getRecentWins === 'function')
-      ? store.getRecentWins()
-      : (root.AppState && root.AppState.getRecentWins ? root.AppState.getRecentWins(store) : []);
-
-    let statusChipIcon = ICONS.checkCircle;
-    if (weekProgress.status === 'ahead') statusChipIcon = ICONS.trending;
-    else if (weekProgress.status === 'behind') statusChipIcon = ICONS.alert;
-    else if (weekProgress.status === 'target_reached') statusChipIcon = ICONS.checkCircle;
-
-    let milestoneHtml = '';
+    // Subject Progress Card (Next Milestone)
+    let subjectBentoHtml = '';
     if (nextMilestone) {
-      let mIcon = ICONS[nextMilestone.icon] || ICONS.target;
-      milestoneHtml = `
-        <div class="milestone-eta-card" title="Calculated from your active study rate">
-          <div class="milestone-eta-top">
-            <div class="milestone-name-row">
-              <span class="milestone-type-icon">${mIcon}</span>
-              <span class="milestone-title-text">${escapeHtml(nextMilestone.title)}</span>
+      const totalUnits = Math.max(1, Number(nextMilestone.total || (nextMilestone.remaining ? Math.round(nextMilestone.remaining / Math.max(0.01, (100 - nextMilestone.percent) / 100)) : 42)));
+      const segCount = Math.min(48, totalUnits);
+      const doneUnits = Math.max(0, totalUnits - Number(nextMilestone.remaining || 0));
+      const filledSegs = Math.round((nextMilestone.percent / 100) * segCount);
+      const segBlocks = Array.from({ length: segCount }, (_, i) =>
+        `<span class="prep-seg-block ${i < filledSegs ? 'is-filled' : ''}"></span>`
+      ).join('');
+      const isLate = /2028.*(mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|2029/i.test(nextMilestone.etaText || '');
+      const projShort = String(nextMilestone.etaText || 'TBD').replace(/^Projected:\s*/i, '');
+      subjectBentoHtml = `
+        <div class="prep-card">
+          <div class="prep-card__header">
+            <div>
+              <div class="prep-card__label">Subject progress</div>
+              <h3 class="prep-card__title">${escapeHtml(nextMilestone.title)}</h3>
             </div>
-            <span class="milestone-to-go">${nextMilestone.remaining} ${nextMilestone.unit} to go</span>
           </div>
-          <div class="milestone-bar-wrap" role="progressbar" aria-valuenow="${nextMilestone.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(nextMilestone.title)}: ${nextMilestone.percent}%">
-            <div class="milestone-bar-fill" style="width: ${nextMilestone.percent}%;"></div>
+          <div class="prep-card__body">
+            <div class="prep-subj-pct-row">
+              <div class="prep-subj-pct tabular">${nextMilestone.percent}%</div>
+              <span class="prep-pill tabular"><span>${nextMilestone.remaining} ${escapeHtml(nextMilestone.unit)} to go</span></span>
+            </div>
+            <div class="prep-seg-bar" style="--n:${segCount};" role="progressbar" aria-valuenow="${nextMilestone.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(nextMilestone.title)}: ${nextMilestone.percent}%">${segBlocks}</div>
+            <div class="prep-subj-stats tabular">${doneUnits} done · ${nextMilestone.remaining} to go · ${escapeHtml(nextMilestone.rateText || '1.3/day')}</div>
+            <div class="prep-subj-art" aria-hidden="true">
+              <svg viewBox="0 0 240 68" fill="none" stroke="var(--home-pri, #5eead4)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Ground line -->
+                <line x1="40" y1="58" x2="200" y2="58" opacity="0.35"/>
+                <!-- Cute sitting cat -->
+                <g class="prep-cat">
+                  <!-- Gently wagging tail -->
+                  <path class="prep-cat-tail" d="M134 52 C148 52 154 40 147 32"/>
+                  <!-- Body -->
+                  <path d="M106 58 C104 42 110 34 120 34 C130 34 136 42 134 58 Z"/>
+                  <!-- Paws -->
+                  <line x1="114" y1="50" x2="114" y2="58"/>
+                  <line x1="126" y1="50" x2="126" y2="58"/>
+                  <!-- Head & ears -->
+                  <g class="prep-cat-head">
+                    <path d="M108 26 L109 14 L117 20 Q120 19 123 20 L131 14 L132 26 C134 32 128 36 120 36 C112 36 106 32 108 26 Z"/>
+                    <!-- Blinking eyes -->
+                    <circle class="prep-cat-eye" cx="115" cy="26" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
+                    <circle class="prep-cat-eye" cx="125" cy="26" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
+                    <!-- Nose & whiskers -->
+                    <path d="M119 29 L121 29 L120 30.5 Z"/>
+                    <path d="M104 28 L110 29 M104 31 L110 31 M136 28 L130 29 M136 31 L130 31" stroke-width="1.2" opacity="0.75"/>
+                  </g>
+                </g>
+                <!-- Floating little heart / zzz / sparkle -->
+                <path class="prep-subj-star" d="M158 18 L159 20.5 L161.5 21.5 L159 22.5 L158 25 L157 22.5 L154.5 21.5 L157 20.5 Z"/>
+              </svg>
+            </div>
           </div>
-          <div class="milestone-eta-sub">
-            <span class="milestone-pct-badge">${nextMilestone.percent}%</span>
-            <span class="milestone-eta-text">${escapeHtml(nextMilestone.etaText)}</span>
+          <div class="prep-card__footer">
+            <div class="prep-tl ${isLate ? 'is-amber' : ''}">
+              <div class="prep-tl__pt"><i class="dot"></i><small>Today</small><b>${formatShortDate(todayStr)}</b></div>
+              <div class="prep-tl__line"><span class="tabular">ETA</span></div>
+              <div class="prep-tl__pt prep-tl__pt--end">${isLate ? ICONS.alert : ICONS.checkCircle}<small>Projected</small><b>${escapeHtml(projShort)}</b></div>
+            </div>
+            <p class="prep-tl__caption">Based on active study rate</p>
+          </div>
+        </div>
+      `;
+    } else {
+      subjectBentoHtml = `
+        <div class="prep-card">
+          <div class="prep-card__header">
+            <div>
+              <div class="prep-card__label">Subject progress</div>
+              <h3 class="prep-card__title">All milestones complete</h3>
+            </div>
+          </div>
+          <div class="prep-card__body"><div class="prep-subj-pct tabular">100%</div></div>
+          <div class="prep-card__footer">
+            <div class="prep-tl"><div class="prep-tl__pt"><b>${ICONS.checkCircle} Ready for GATE 2028</b></div></div>
           </div>
         </div>
       `;
@@ -1236,12 +1375,10 @@
     const totalXp = winsEngine ? winsEngine.computeTotalXp(winsMap) : 0;
     const levelInfo = winsEngine ? winsEngine.getLevel(totalXp) : { level: 1, name: 'Starter', title: 'Novice Aspirant', percent: 0, xpIntoLevel: 0, xpNeededForLevel: 100, xpToNext: 100 };
 
-    const tierUnlockedCounts = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 };
     const unlockedWinsObjects = [];
     unlockedIds.forEach(id => {
       const winDef = winsList.find(w => w.id === id);
       if (winDef) {
-        if (tierUnlockedCounts[winDef.tier] !== undefined) tierUnlockedCounts[winDef.tier]++;
         unlockedWinsObjects.push({
           ...winDef,
           unlockedAt: winsMap[id].unlockedAt,
@@ -1249,65 +1386,58 @@
         });
       }
     });
-
     unlockedWinsObjects.sort((a, b) => new Date(b.unlockedAt) - new Date(a.unlockedAt));
-    const recentThreeWins = unlockedWinsObjects.slice(0, 3);
+    const recentThreeWins = unlockedWinsObjects.slice(0, 2);
 
-    let hasCloseWin = false;
-    if (winsEngine) {
-      const stats = winsEngine.getStats(store, store.getNow ? store.getNow() : new Date());
-      for (const w of winsList) {
-        if (!winsMap[w.id] && typeof w.progress === 'function') {
-          const prog = w.progress(stats);
-          if (prog && prog.target > 0 && (prog.value / prog.target) >= 0.9) {
-            hasCloseWin = true;
-            break;
-          }
-        }
-      }
-    }
-
-    const winsWidgetHtml = `
-      <div class="home-wins-card">
-        <div class="home-wins-header">
-          <div class="home-wins-level-box">
-            <span class="wins-level-badge">Level ${levelInfo.level}</span>
-            <span class="wins-level-title">${escapeHtml(levelInfo.title)}</span>
-            <span class="wins-xp-fraction">${levelInfo.xpIntoLevel} / ${levelInfo.xpNeededForLevel} XP (${totalXp} XP total)</span>
+    const winsMiniGridHtml = `
+      <div>
+        <div class="prep-wins-grid-wrap">
+          <div class="prep-wins-10x5">
+            ${Array.from({ length: 50 }, (_, i) => {
+      const on = i < unlockedCount;
+      return `<span class="prep-win-dot ${on ? 'is-on' : ''}" title="${on ? `Win #${i + 1} unlocked` : 'Hidden win. Keep going.'}">${on ? '★' : '?'}</span>`;
+    }).join('')}
           </div>
-          <div class="home-wins-actions">
-            ${hasCloseWin ? `
-              <span class="win-close-pulse-chip" title="You are within 90% of completing a secret achievement!">
-                <span class="pulse-beacon"></span>
-                <span>A hidden win is close</span>
-              </span>
-            ` : ''}
-            <button class="btn btn-sm btn-sub-outline btn-open-wins" data-action="open-wins-gallery" title="Open 100 Secret Achievements Gallery">
-              ${ICONS.trophy}
-              <span>View all wins (${unlockedCount}/100)</span>
-            </button>
+          <div class="prep-wins-fog"></div>
+        </div>
+        <p class="prep-wins-caption tabular">Showing 50 of 100 · open to see all</p>
+      </div>
+    `;
+
+    const levelBentoHtml = `
+      <div class="prep-card">
+        <div class="prep-card__header">
+          <div class="prep-level-row">
+            <div class="prep-hex-shield" aria-label="Level ${levelInfo.level}">
+              <div class="prep-hex-inner tabular">${levelInfo.level}</div>
+            </div>
+            <div>
+              <div class="prep-card__label">Level ${levelInfo.level}</div>
+              <div class="prep-card__title">${escapeHtml(levelInfo.title)}</div>
+            </div>
           </div>
         </div>
 
-        <div class="home-wins-level-bar-track" role="progressbar" aria-valuenow="${levelInfo.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Level ${levelInfo.level} XP progress: ${levelInfo.percent}%">
-          <div class="home-wins-level-bar-fill" style="width: ${levelInfo.percent}%;"></div>
-        </div>
-
-        <div class="home-wins-mystery-strip">
-          <div class="wins-mystery-counter">
-            <span class="mystery-label">Wins discovered:</span>
-            <span class="mystery-count-val"><strong>${unlockedCount}</strong> of 100</span>
+        <div class="prep-card__body">
+          <div class="prep-xp-block">
+            <div class="prep-xp-meta tabular">
+              <span>${levelInfo.xpIntoLevel} / ${levelInfo.xpNeededForLevel} XP</span>
+              <span class="prep-xp-next">Next: Level ${levelInfo.level + 1}</span>
+            </div>
+            <div class="prep-xp" style="--xp:${levelInfo.percent};" role="progressbar" aria-valuenow="${levelInfo.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Level ${levelInfo.level} XP progress">
+              <div class="prep-xp__fill"></div>
+            </div>
           </div>
-          <div class="wins-tier-segmented-track" title="Common: ${tierUnlockedCounts.common}/35 | Uncommon: ${tierUnlockedCounts.uncommon}/30 | Rare: ${tierUnlockedCounts.rare}/20 | Epic: ${tierUnlockedCounts.epic}/10 | Legendary: ${tierUnlockedCounts.legendary}/5">
-            <span class="tier-seg tier-seg-common" style="flex: 35;" title="Common: ${tierUnlockedCounts.common}/35"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.common / 35) * 100}%;"></span></span>
-            <span class="tier-seg tier-seg-uncommon" style="flex: 30;" title="Uncommon: ${tierUnlockedCounts.uncommon}/30"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.uncommon / 30) * 100}%;"></span></span>
-            <span class="tier-seg tier-seg-rare" style="flex: 20;" title="Rare: ${tierUnlockedCounts.rare}/20"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.rare / 20) * 100}%;"></span></span>
-            <span class="tier-seg tier-seg-epic" style="flex: 10;" title="Epic: ${tierUnlockedCounts.epic}/10"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.epic / 10) * 100}%;"></span></span>
-            <span class="tier-seg tier-seg-legendary" style="flex: 5;" title="Legendary: ${tierUnlockedCounts.legendary}/5"><span class="tier-seg-fill" style="width: ${(tierUnlockedCounts.legendary / 5) * 100}%;"></span></span>
-          </div>
-        </div>
 
-        <div class="home-wins-recent-showcase">
+          ${unlockedCount === 0 ? `
+            <div class="prep-wins-empty">
+              <span class="prep-float-trophy">${ICONS.trophy}</span>
+              <span>100 hidden wins are waiting ✨</span>
+            </div>
+          ` : ''}
+
+          ${winsMiniGridHtml}
+
           ${recentThreeWins.length > 0 ? `
             <div class="wins-recent-list">
               ${recentThreeWins.map(w => `
@@ -1318,93 +1448,120 @@
                 </div>
               `).join('')}
             </div>
-          ` : `
-            <div class="wins-none-hint">
-              <span class="text-sm text-muted">100 hidden wins are waiting. Keep going and they'll reveal themselves.</span>
-            </div>
-          `}
+          ` : ''}
         </div>
-      </div>
-    `;
 
-    const weekFocusSectionHtml = `
-      <div class="week-focus-section" id="week-focus-widget">
-        <div class="week-focus-top-bar">
-          <div class="week-focus-title-wrap">
-            ${homeHeadingAnim('week')}
-            <span class="week-focus-title">This week's focus</span>
-            <span class="week-focus-subtitle">Mon–Sun · 6 AM day rollover · One-time completion by 30 Sep 2027</span>
-            <span class="week-focus-info-btn" title="${escapeHtml(weekProgress.mathTooltip)}" aria-label="Calculation explanation">
-              ${ICONS.help}
-            </span>
-          </div>
-          <div class="week-focus-controls">
-            <span class="week-status-chip ${weekProgress.status}">
-              ${statusChipIcon}
-              <span>${weekProgress.statusLabel}</span>
-            </span>
-            <button class="btn-icon-touch" data-action="edit-weekly-target" title="Set custom weekly target (current: ${weekProgress.target} lectures)" aria-label="Edit weekly target">
-              ${ICONS.pencil}
+        <div class="prep-card__footer">
+          <div class="prep-btn-wins">
+            <button class="btn btn-sm btn-sub-outline btn-open-wins" data-action="open-wins-gallery" title="Open 100 Secret Achievements Gallery">
+              ${ICONS.trophy}
+              <span>View all wins (${unlockedCount}/100)</span>
             </button>
           </div>
         </div>
-
-        <div class="week-focus-grid">
-          <!-- Col 1: Weekly Target (Primary Element) -->
-          <div class="week-target-col">
-            <div class="week-target-numbers">
-              <span class="week-target-val">${weekProgress.completedThisWeek}</span>
-              <span class="week-target-denom">/ ${weekProgress.target} lectures this week</span>
-            </div>
-            <div class="week-target-bar-wrap" role="progressbar" aria-valuenow="${weekProgress.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Weekly lecture target: ${weekProgress.completedThisWeek} of ${weekProgress.target}">
-              <div class="week-target-bar-fill" style="width: ${weekProgress.percent}%;"></div>
-            </div>
-            <div class="week-target-subtext">
-              ${weekProgress.isTargetReached
-        ? `<span class="target-reached-text">${ICONS.checkCircle} Target reached! <strong>+${weekProgress.surplus}</strong> surplus lectures</span>`
-        : `<span><strong>${weekProgress.remainingThisWeek}</strong> left · <strong>${weekProgress.pacePerDay}</strong>/day for next ${weekProgress.daysRemaining} days</span>`
-      }
-            </div>
-          </div>
-
-          <!-- Col 2: Next Milestone with ETA (Secondary Element) -->
-          <div class="week-milestone-col">
-            ${milestoneHtml}
-          </div>
-        </div>
-
-        <!-- Wins Achievement System Row (100 Secret Achievements) -->
-        ${winsWidgetHtml}
       </div>
     `;
 
     const journeyCardHtml = `
-      <div class="home-journey-card anim-fade-up anim-stagger-2">
-        <div class="journey-card-top">
-          <div class="home-hdr-with-anim">
-            ${homeHeadingAnim('journey')}
-            <span class="section-heading">Preparation journey</span>
-            <span class="text-sm text-muted">Day ${dayN} of ${totalJourneyDays} · Target 02 Feb 2028</span>
-          </div>
-          <span class="journey-status-tag">${daysLeft} days remaining</span>
-        </div>
+      <section class="prep-bento-shell anim-fade-up anim-stagger-2" aria-label="Preparation Dashboard">
+        <div class="prep-bento-grid">
+          <!-- Row 1: Preparation Journey Roadmap -->
+          <div class="prep-card prep-journey-card">
+            <div class="prep-journey-hdr">
+              <div class="prep-card__label" style="margin:0;">Roadmap</div>
+              <div class="prep-journey-center tabular">${journeyPctExact}% of journey complete · ${prepDaysLeft} days left · Phase ${activeStopIdx} of ${phases.length}</div>
+              <span class="prep-pill prep-pill-mint tabular">
+                <span class="prep-pulse-dot"></span>
+                <span>${prepDaysLeft} days to go</span>
+              </span>
+            </div>
 
-        <div class="journey-track-wrap">
-          <div class="journey-track-bar">
-            <div class="journey-track-fill" style="width: ${elapsedPct}%;"></div>
-            <div class="journey-pin-marker" style="left: ${elapsedPct}%;" title="You are here (Day ${dayN})">
-              <span class="pin-dot"></span>
-              <span class="pin-caption">Day ${dayN}</span>
+            <div class="prep-roadmap" style="--p:${prepP};">
+              <div class="prep-roadmap__line" aria-hidden="true">
+                <div class="prep-roadmap__rail"></div>
+                <div class="prep-roadmap__fill"></div>
+              </div>
+              ${mergeBubbleWithActive ? '' : `
+                <div class="prep-roadmap__marker" style="--x:${prepP};">
+                  <span class="prep-roadmap__bubble">You are here · Day ${dayN}</span>
+                  <span class="prep-you-dot"></span>
+                </div>
+              `}
+              <div class="prep-station is-start" style="--x:0;" title="Journey start · Day 1">
+                <span class="prep-station__node">${startFlagSvg}</span>
+                <span class="prep-station__label"><span class="prep-station__name">Day 1</span><span class="prep-station__dates">Start</span></span>
+              </div>
+              ${roadmapStationsHtml}
+              <div class="prep-station is-gate" style="--x:1;" title="GATE Exam · 02 Feb 2028">
+                <span class="prep-station__node">${ICONS.trophy}</span>
+                <span class="prep-station__label">
+                  <span class="prep-station__name">GATE</span>
+                  <span class="prep-station__dates">02 Feb 2028</span>
+                </span>
+              </div>
             </div>
           </div>
-          <div class="journey-phases-grid">
-            ${timelinePhasesHtml}
+
+          <!-- Row 2: Weekly Focus (1.15fr) | Subject Progress (1fr) | Level & Wins (0.85fr) -->
+          <div class="prep-bottom-row">
+            <div class="prep-card" id="week-focus-widget">
+              <div class="prep-card__header">
+                <div>
+                  <div class="prep-card__label">Weekly pace</div>
+                  <div class="prep-card__title prep-card__title--nowrap">This Week's Focus</div>
+                </div>
+                <div class="prep-card-actions">
+                  <button type="button" class="btn-icon-touch" data-action="toggle-prep-info" title="Weekly schedule rules" aria-label="Weekly focus rules" aria-expanded="false">
+                    ${ICONS.help}
+                  </button>
+                  <button type="button" class="btn-icon-touch" data-action="edit-weekly-target" title="Set custom weekly target (current: ${weekProgress.target} lectures)" aria-label="Edit weekly target">
+                    ${ICONS.pencil}
+                  </button>
+                  <div class="prep-popover" id="prep-wf-popover" hidden>
+                    Mon–Sun · 6 AM day rollover · One-time completion by <strong>30 Sep 2027</strong>.
+                    ${weekProgress.mathTooltip ? `<div style="margin-top:4px;opacity:0.85;">${escapeHtml(weekProgress.mathTooltip)}</div>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="prep-card__body">
+                <div class="prep-ring-wrap">
+                  <svg class="prep-ring-svg" viewBox="0 0 160 160" role="img" aria-label="${weekProgress.completedThisWeek} of ${weekProgress.target} lectures">
+                    <circle cx="80" cy="80" r="${wfRingR}" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="12" />
+                    <circle class="prep-ring-prog" cx="80" cy="80" r="${wfRingR}" fill="none" stroke="${wfRingStroke}" stroke-width="12" stroke-linecap="round"
+                      stroke-dasharray="${wfRingCirc}" stroke-dashoffset="${wfRingOff}" />
+                  </svg>
+                  <div class="prep-ring-center tabular">
+                    <span class="prep-ring-val">${weekProgress.completedThisWeek}<small>/${weekProgress.target}</small></span>
+                    <span class="prep-ring-lbl">lectures</span>
+                  </div>
+                </div>
+
+                <div class="prep-wf-status-center">
+                  <span class="week-status-chip ${weekProgress.status}">
+                    ${statusChipIcon}
+                    <span>${weekProgress.statusLabel}</span>
+                  </span>
+                </div>
+
+                <div class="prep-week-strip">${weekStripHtml}</div>
+              </div>
+
+              <div class="prep-card__footer">
+                <div class="prep-insight-chip tabular">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span>${weekProgress.isTargetReached
+        ? `Target reached! <strong>+${weekProgress.surplus}</strong> surplus lectures`
+        : `Need <strong>${weekProgress.pacePerDay}</strong> lectures/day for the next ${weekProgress.daysRemaining} days`}</span>
+                </div>
+              </div>
+            </div>
+
+            ${subjectBentoHtml}
+            ${levelBentoHtml}
           </div>
         </div>
-
-        <!-- This Week's Focus Card replaces the static milestone badges -->
-        ${weekFocusSectionHtml}
-      </div>
+      </section>
     `;
 
     // -----------------------------------------------------------------
@@ -1488,29 +1645,50 @@
     const lectureDaysLeft = store.getStudyDaysRemainingToLectureTarget ? store.getStudyDaysRemainingToLectureTarget() : daysLeft;
     const requiredLecturesPerDay = lectureDaysLeft > 0 ? (remainingLecturesCount / lectureDaysLeft).toFixed(2) : '0';
 
+    const NPF_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmtNpfDate = (d) => `${d.getDate()} ${NPF_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    const fmtNpfMonYr = (d) => `${NPF_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+
     let missionCardHtml = '';
     if (primaryMission && missionLecture && missionCourse) {
       const cleanSubName = missionCourse.cleanName || missionCourse.displayName || missionCourse.name;
-      const statusLabel = primaryMission.kind === 'chapter-in-progress'
-        ? `${primaryMission.chDone}/${primaryMission.chTotal} done`
-        : (primaryMission.coursePercent > 0 ? `${primaryMission.coursePercent}% subject done` : 'Up next');
+      const chDone = primaryMission.kind === 'chapter-in-progress' ? primaryMission.chDone : 0;
+      const chTotal = Math.max(1, primaryMission.kind === 'chapter-in-progress' ? primaryMission.chTotal : 5);
+      const curIdx = Math.min(chTotal - 1, chDone);
+      const pathP = chTotal > 1 ? chDone / (chTotal - 1) : 1;
+      const lecNumMatch = String(missionLecture.title || '').match(/\b(\d+)\b/);
+      const curLecBadge = lecNumMatch ? lecNumMatch[1] : String(curIdx + 1);
+      const pathNodesHtml = Array.from({ length: chTotal }, (_, i) => {
+        if (i < chDone) return '<span class="npf-path__node is-done" title="Completed"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+        if (i === curIdx) return `<span class="npf-path__node is-current tabular" title="Current lecture">${curLecBadge}</span>`;
+        return '<span class="npf-path__node" title="Upcoming"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>';
+      }).join('');
 
-      const extraUpcoming = upcomingItems.slice(1, 5);
-      const extraListHtml = extraUpcoming.length > 0 ? `
-        <div class="mission-upcoming-list" aria-label="More upcoming lectures in progress">
-          ${extraUpcoming.map(item => {
-            const subTitle = item.course.cleanName || item.course.displayName || item.course.name;
-            const progLabel = item.kind === 'chapter-in-progress'
-              ? `${item.chDone}/${item.chTotal}`
-              : `${item.coursePercent}%`;
+      const upNextList = upcomingItems.slice(1, 4);
+      const upNextHtml = upNextList.length > 0 ? `
+        <div class="npf-upnext-wrap">
+          <div class="npf-eyebrow">Up next</div>
+          ${upNextList.map(nextItem => {
+            const upSub = nextItem.course.cleanName || nextItem.course.displayName || nextItem.course.name;
+            const upDone = nextItem.kind === 'chapter-in-progress' ? nextItem.chDone : 0;
+            const upTot = Math.max(1, nextItem.kind === 'chapter-in-progress' ? nextItem.chTotal : 5);
+            const upSegs = Array.from({ length: Math.min(5, upTot) }, (_, i) => `<span class="npf-mini-seg ${i < upDone ? 'is-on' : ''}"></span>`).join('');
+            const m = String(nextItem.lecture.title || '').match(/\b(\d+)\b/);
+            const badgeNum = m ? m[1] : '→';
             return `
-              <button type="button" class="mission-upcoming-row" data-action="select-course" data-course-id="${item.course.id}" data-subject="${item.course.id}" title="${escapeHtml(subTitle)} · ${escapeHtml(item.chapter ? item.chapter.name : '')}">
-                <span class="mission-upcoming-dot"></span>
-                <span class="mission-upcoming-main">
-                  <span class="mission-upcoming-lec">${escapeHtml(item.lecture.title || 'Next lecture')}</span>
-                  <span class="mission-upcoming-sub">${escapeHtml(subTitle)}${item.chapter ? ` · ${escapeHtml(item.chapter.name)}` : ''}</span>
-                </span>
-                <span class="mission-upcoming-prog">${progLabel}</span>
+              <button type="button" class="npf-upnext-btn" data-action="select-course" data-course-id="${nextItem.course.id}" data-subject="${nextItem.course.id}">
+                <div class="npf-upnext-left">
+                  <span class="npf-num-badge tabular">${badgeNum}</span>
+                  <div style="min-width:0;">
+                    <div class="npf-upnext-title">${escapeHtml(nextItem.lecture.title || 'Next lecture')}</div>
+                    <div class="npf-upnext-sub">${escapeHtml(upSub)}${nextItem.chapter ? ` · ${escapeHtml(nextItem.chapter.name)}` : ''}</div>
+                  </div>
+                </div>
+                <div class="npf-upnext-right">
+                  <div class="npf-mini-segs" aria-hidden="true">${upSegs}</div>
+                  <span class="npf-pill tabular"><span>${upDone}/${upTot}</span></span>
+                  <span class="npf-upnext-chev">${ICONS.chevronRight}</span>
+                </div>
               </button>
             `;
           }).join('')}
@@ -1518,62 +1696,166 @@
       ` : '';
 
       missionCardHtml = `
-        <div class="home-mission-card">
-          <div class="mission-card-top">
-            <span class="mission-tag-pill" data-subject="${missionCourse.id}">
-              <span class="mission-tag-dot"></span>
-              <span>In progress: ${escapeHtml(cleanSubName)}</span>
+        <article class="npf-card">
+          <header class="npf-card__header">
+            <span class="npf-pill npf-pill-amber" data-subject="${missionCourse.id}">
+              <span class="npf-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>In progress · ${escapeHtml(cleanSubName)}</span>
             </span>
-            <span class="text-xs text-muted">${missionChapter ? escapeHtml(missionChapter.name) : ''} · ${statusLabel}</span>
-          </div>
-          <div class="mission-card-body">
-            <span class="mission-lecture-title">${escapeHtml(missionLecture.title || 'Next lecture')}</span>
-            <span class="mission-lecture-meta">${missionLecture.duration ? `${escapeHtml(missionLecture.duration)}` : '~1h study block'} · Upcoming lecture from active progress</span>
-          </div>
-          <div class="mission-card-action">
-            <button class="btn btn-sm btn-sub-tint" data-action="select-course" data-course-id="${missionCourse.id}">
+            <span class="npf-eyebrow">${missionChapter ? escapeHtml(missionChapter.name) : ''}</span>
+          </header>
+
+          <div class="npf-card__body">
+            <div class="npf-player-row">
+              <button type="button" class="npf-play-btn" data-action="select-course" data-course-id="${missionCourse.id}" aria-label="Resume ${escapeHtml(missionLecture.title || 'study')}">
+                <svg class="npf-play-ring" viewBox="0 0 72 72" aria-hidden="true">
+                  <circle cx="36" cy="36" r="32" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4" stroke-dasharray="4 4" />
+                </svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
+              <div class="npf-player-info">
+                <div class="npf-eyebrow">Active lecture</div>
+                <h3 class="npf-lec-title" title="${escapeHtml(missionLecture.title || 'Next lecture')}">${escapeHtml(missionLecture.title || 'Next lecture')}</h3>
+                <div class="npf-lec-meta tabular">${ICONS.clock} <span>${missionLecture.duration ? escapeHtml(missionLecture.duration) : '~1h study block'}</span> · <span>Not started</span></div>
+              </div>
+            </div>
+
+            <div class="npf-path-wrap">
+              <div class="npf-path" style="--nodes:${chTotal}; --p:${pathP};" role="img" aria-label="${chDone} of ${chTotal} lectures done">
+                <div class="npf-path__fill"></div>
+                ${pathNodesHtml}
+              </div>
+              <div class="npf-path__caption tabular">${chDone} of ${chTotal} lectures done${missionChapter ? ` in ${escapeHtml(missionChapter.name)}` : ''}</div>
+            </div>
+
+            <button type="button" class="npf-cta-btn" data-action="select-course" data-course-id="${missionCourse.id}">
+              ${ICONS.playCircle}
               <span>Resume study</span>
-              ${ICONS.chevronRight}
+              <span class="npf-cta-arrow">${ICONS.chevronRight}</span>
             </button>
           </div>
-          ${extraListHtml}
-        </div>
+
+          <div class="npf-card__footer">${upNextHtml}</div>
+        </article>
       `;
     } else {
       missionCardHtml = `
-        <div class="home-mission-card">
-          <div class="mission-card-top">
-            <span class="mission-tag-pill">All core syllabus lectures finished!</span>
-          </div>
-          <div class="mission-card-body">
-            <span class="mission-lecture-title">Focus on Revision & Intensive PYQ Passes</span>
-            <span class="mission-lecture-meta">All 641 lectures watched. Continue through revision passes.</span>
-          </div>
-        </div>
+        <article class="npf-card">
+          <header class="npf-card__header"><span class="npf-pill npf-pill-green"><span>All core syllabus lectures finished!</span></span></header>
+          <p class="npf-lec-meta">All ${overall.totalLectures} lectures watched. Continue through revision passes.</p>
+        </article>
       `;
     }
 
+    // Card B: Study Pace & Forecast (Gauge + Tiles + 4-Line Chart + Scenario)
+    const paceActual = parseFloat(lecturesPerActiveDay) || 0;
+    const paceReq = parseFloat(requiredLecturesPerDay) || 0.01;
+    const paceGapVal = paceActual - paceReq;
+    const paceStatus = paceActual >= paceReq * 1.05 ? 'ahead'
+      : paceActual >= paceReq * 0.95 ? 'onTrack'
+        : paceActual >= paceReq * 0.60 ? 'behind'
+          : 'critical';
+    const paceStatusMap = {
+      ahead: { cls: 'npf-pill-green', txt: 'Ahead', ico: ICONS.trending },
+      onTrack: { cls: 'npf-pill-green', txt: 'On track', ico: ICONS.checkCircle },
+      behind: { cls: 'npf-pill-amber', txt: 'Behind', ico: ICONS.alert },
+      critical: { cls: 'npf-pill-red', txt: 'Critical', ico: ICONS.alert }
+    };
+    const paceCfg = paceStatusMap[paceStatus];
+
+    const gCx = 110, gCy = 112, gR = 88;
+    const gMax = Math.max(2 * paceReq, 3);
+    const gAng = (v) => Math.PI * (1 - Math.min(v, gMax) / gMax);
+    const gPt = (v, rad = gR) => [gCx + rad * Math.cos(gAng(v)), gCy - rad * Math.sin(gAng(v))];
+    const [gsx, gsy] = gPt(0), [gex, gey] = gPt(gMax), [gpx, gpy] = gPt(paceActual);
+    const gTrackD = `M ${gsx.toFixed(1)} ${gsy.toFixed(1)} A ${gR} ${gR} 0 0 1 ${gex.toFixed(1)} ${gey.toFixed(1)}`;
+    const gFillD = `M ${gsx.toFixed(1)} ${gsy.toFixed(1)} A ${gR} ${gR} 0 0 1 ${gpx.toFixed(1)} ${gpy.toFixed(1)}`;
+    const [gnx, gny] = gPt(paceActual, gR - 16);
+    const [grx1, gry1] = gPt(paceReq, gR - 5), [grx2, gry2] = gPt(paceReq, gR + 5), [grlx, grly] = gPt(paceReq, gR + 14);
+    const gReqAnchor = grlx < gCx - 12 ? 'end' : grlx > gCx + 12 ? 'start' : 'middle';
+    const gCol = (paceStatus === 'ahead' || paceStatus === 'onTrack') ? '#4ade80' : paceStatus === 'behind' ? '#fbbf24' : '#f87171';
+
+    const totalAllLecs = Math.max(1, completedLecturesCount + remainingLecturesCount);
+    const fStartMs = new Date(((store.state && store.state.prep_start_date) || '2026-08-31') + 'T00:00:00').getTime();
+    const fExamMs = new Date('2028-02-02T00:00:00').getTime();
+    const fDeadMs = new Date('2027-09-30T00:00:00').getTime();
+    const fTodayMs = todayDate.getTime();
+    const fDaysSince = Math.max(1, Math.round((fTodayMs - fStartMs) / DAY_MS));
+    const fActRatio = Math.min(1, Math.max(0.1, activeDaysCount / fDaysSince));
+    const fProjDays = paceActual > 0 ? remainingLecturesCount / (paceActual * fActRatio) : 9999;
+    const fProjDate = new Date(fTodayMs + fProjDays * DAY_MS);
+    const fGapDays = Math.round((fProjDate.getTime() - fDeadMs) / DAY_MS);
+    const fProjStr = fmtNpfDate(fProjDate);
+
+    const fW = 600, fH = 190, fPad = { l: 40, r: 16, t: 20, b: 34 };
+    const fxScale = (ms) => fPad.l + ((ms - fStartMs) / Math.max(1, fExamMs - fStartMs)) * (fW - fPad.l - fPad.r);
+    const fyScale = (v) => fH - fPad.b - (v / totalAllLecs) * (fH - fPad.t - fPad.b);
+    const fx0 = fxScale(fStartMs), fy0 = fyScale(0);
+    const fxT = fxScale(fTodayMs), fyT = fyScale(completedLecturesCount);
+    const fxD = fxScale(fDeadMs), fyFull = fyScale(totalAllLecs);
+    const fxE = fxScale(fExamMs);
+    const fxRealEnd = fxScale(fProjDate.getTime());
+    const realAfterExam = fProjDate.getTime() > fExamMs;
+    const fyRealClip = realAfterExam ? fyT + (fyFull - fyT) * ((fxE - fxT) / Math.max(1, fxRealEnd - fxT)) : fyFull;
+    const fxRealDraw = Math.min(fxE, fxRealEnd);
+    const deadLblY = Math.abs(fxE - fxD) < 64 ? fyFull - 24 : fyFull - 10;
+
+    const minS = 0.5, maxS = 4.0;
+    const nowNotchPct = Math.min(100, Math.max(0, ((paceActual - minS) / (maxS - minS)) * 100));
+    const reqNotchPct = Math.min(100, Math.max(0, ((paceReq - minS) / (maxS - minS)) * 100));
+
     const paceForecastCardHtml = `
-      <div class="home-pace-card">
-        <div class="pace-card-top">
-          <span class="home-hdr-with-anim">${homeHeadingAnim('pace')}<span class="section-heading">Study pace & forecast</span></span>
-          <span class="pace-status-pill on-track">On track</span>
-        </div>
-        <div class="pace-card-metrics">
-          <div class="pace-metric-item">
-            <span class="pace-metric-num">${lecturesPerActiveDay}</span>
-            <span class="pace-metric-lbl">Lectures / active day</span>
+      <article class="npf-card">
+        <header class="npf-card__header">
+          <div class="npf-hdr-left">
+            <span class="npf-icon-chip">${homeHeadingAnim('pace')}</span>
+            <h3 class="npf-card-title">Study pace &amp; forecast</h3>
           </div>
-          <div class="pace-metric-sep">/</div>
-          <div class="pace-metric-item">
-            <span class="pace-metric-num">${requiredLecturesPerDay}</span>
-            <span class="pace-metric-lbl">Required / day (by 30 Sep 2027)</span>
+          <span class="npf-pill ${paceCfg.cls}">${paceCfg.ico}<span>${paceCfg.txt}</span></span>
+        </header>
+
+        <div class="npf-card__body">
+          <div class="npf-gauge-row">
+            <div class="npf-gauge-col">
+              <svg class="npf-gauge-svg" viewBox="0 0 220 140" role="img" aria-label="Pace ${paceActual.toFixed(2)} lectures per active day, required ${paceReq.toFixed(2)}, ${paceCfg.txt}">
+                <path d="${gTrackD}" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10" stroke-linecap="round" />
+                <path d="${gFillD}" fill="none" stroke="${gCol}" stroke-width="10" stroke-linecap="round" />
+                <line x1="${grx1.toFixed(1)}" y1="${gry1.toFixed(1)}" x2="${grx2.toFixed(1)}" y2="${gry2.toFixed(1)}" stroke="var(--text)" stroke-width="2" />
+                <text class="npf-need-lbl" x="${grlx.toFixed(1)}" y="${grly.toFixed(1)}" text-anchor="${gReqAnchor}" fill="var(--text-muted)" font-size="11" font-weight="600">need ${paceReq.toFixed(2)}</text>
+                <line x1="${gCx}" y1="${gCy}" x2="${gnx.toFixed(1)}" y2="${gny.toFixed(1)}" stroke="var(--text)" stroke-width="3" stroke-linecap="round" />
+                <circle cx="${gCx}" cy="${gCy}" r="6" fill="var(--text)" />
+              </svg>
+              <div class="npf-gauge-readout tabular">
+                <div class="npf-gauge-val">${paceActual.toFixed(2)}</div>
+                <div class="npf-gauge-lbl">lectures / active day</div>
+              </div>
+            </div>
+
+            <div class="npf-tiles-col tabular">
+              <div class="npf-stat-tile">
+                <small>Required / day</small>
+                <b>${paceReq.toFixed(2)}</b>
+                <span>by 30 Sep 2027</span>
+              </div>
+              <div class="npf-stat-tile ${paceGapVal >= 0 ? 'is-pos' : 'is-neg'}">
+                <small>Gap</small>
+                <b>${paceGapVal >= 0 ? '+' : '−'}${Math.abs(paceGapVal).toFixed(2)}</b>
+                <span>per day</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="pace-card-explanation">
-          Based on <strong>${completedLecturesCount}</strong> lectures across <strong>${activeDaysCount}</strong> active study days. ${remainingLecturesCount} lectures remaining (one-time completion by 30 Sep 2027).
+
+        <div class="npf-card__footer">
+          <div class="npf-footer-line tabular">
+            <span>Based on ${completedLecturesCount} lectures across ${activeDaysCount} active days · ${remainingLecturesCount} left</span>
+            <button type="button" class="npf-icon-btn" data-action="toggle-npf-info" aria-label="Deadline details" aria-expanded="false">${ICONS.help}</button>
+            <div class="npf-popover" id="npf-live-info-pop" hidden>
+              One-time completion by <strong>30 Sep 2027</strong> (${Math.round(fActRatio * 100)}% active-day ratio).
+            </div>
+          </div>
         </div>
-      </div>
+      </article>
     `;
 
     // -----------------------------------------------------------------
@@ -1702,8 +1984,8 @@
     // -----------------------------------------------------------------
     // Section: Today's Tasks (Bullets of Lectures/Rev/PYQ Done + Little Summary)
     // -----------------------------------------------------------------
-    const todayActivity = (store && typeof store.getTodayActivity === 'function') 
-      ? store.getTodayActivity(todayStr) 
+    const todayActivity = (store && typeof store.getTodayActivity === 'function')
+      ? store.getTodayActivity(todayStr)
       : { lectures: [], revisions: [], pyqs: [], chaptersCompleted: [], mocks: [], hours: 0, totalItems: 0 };
     const latestActiveDate = (store && typeof store.getLatestActivityDate === 'function')
       ? store.getLatestActivityDate()
@@ -1834,233 +2116,214 @@
     const todaySummaryText = `Lecture hrs: ${lectureHoursLabel} · Studied: ${studyTimerLabel} · ${todayActivity.lectures.length} lectures / ${todayActivity.pyqs.length} pyq / ${todayActivity.revisions.length} revisions`;
 
     // -----------------------------------------------------------------
-    // Section 1.5: Unified 50/50 Split Card (Today's Summary & Readiness)
+    // Section 1.5: Daily Mission Panel (Today's Summary + Heatmap Calendar + Reminders)
     // -----------------------------------------------------------------
+    const dailyGoalMin = 120;
+    const focusMinsToday = Math.round(focusSecsToday / 60);
+    const dailyGoalPct = Math.min(100, (focusMinsToday / dailyGoalMin) * 100);
+    const remainingGoalMin = Math.max(0, dailyGoalMin - focusMinsToday);
+    const dmRingR = 20;
+    const dmRingCirc = +(2 * Math.PI * dmRingR).toFixed(2);
+    const dmRingOff = +(dmRingCirc * (1 - dailyGoalPct / 100)).toFixed(2);
+    const dmRingStroke = dailyGoalPct >= 100 ? '#4ade80' : dailyGoalPct >= 50 ? 'var(--home-pri, #5eead4)' : '#fbbf24';
+
+    const dmWalkerProg = focusMinsToday === 0 ? 0 : Math.max(0.05, Math.min(1, dailyGoalPct / 100));
+    const dmWalkX = Math.round(26 + dmWalkerProg * 246);
+    const dmBubbleTxt = focusMinsToday === 0
+      ? 'Your first step starts the streak.'
+      : dailyGoalPct >= 100
+        ? 'Goal met! Great job!'
+        : 'Keep going!';
+    const dmBubbleW = Math.max(72, dmBubbleTxt.length * 5.2);
+
+    const dmTiles = [
+      { label: 'Studied', val: studyTimerLabel, isZero: focusMinsToday === 0, pct: dailyGoalPct, highlight: true, ico: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
+      { label: 'Lecture hrs', val: lectureHoursLabel, isZero: (todayActivity.totalDurationSecs || 0) < 60, pct: Math.min(100, ((todayActivity.totalDurationSecs || 0) / 14400) * 100), highlight: false, ico: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>' },
+      { label: 'Lectures', val: String(todayActivity.lectures.length), isZero: todayActivity.lectures.length === 0, pct: Math.min(100, (todayActivity.lectures.length / 4) * 100), highlight: false, ico: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' },
+      { label: 'PYQ / Rev', val: `${todayActivity.pyqs.length} / ${todayActivity.revisions.length}`, isZero: (todayActivity.pyqs.length + todayActivity.revisions.length) === 0, pct: Math.min(100, ((todayActivity.pyqs.length + todayActivity.revisions.length) / 4) * 100), highlight: false, ico: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>' }
+    ];
+
+    const dmTilesHtml = dmTiles.map(t => `
+      <div class="dm-tile ${t.highlight ? 'is-highlight' : ''} ${t.isZero ? 'is-zero' : ''}">
+        <div class="dm-tile-top">
+          <span class="dm-tile-lbl-wrap">${t.ico}<span class="dm-eyebrow">${t.label}</span></span>
+        </div>
+        <div class="dm-tile-val tabular">${t.val}</div>
+        <div class="dm-tile-bar"><div class="dm-tile-fill" style="width:${t.pct}%"></div></div>
+      </div>
+    `).join('');
+
+    // Build GitHub-style heatmap cells & month stats for curYear/curMonth
+    let dmOnGoal = 0;
+    let dmMissed = 0;
+    let dmCurRun = 0;
+    let dmBestStreak = 0;
+    const dmCalCells = [];
+    for (let pad = 0; pad < firstDayIdx; pad++) {
+      dmCalCells.push('<span class="dm-day-cell is-empty" aria-hidden="true"></span>');
+    }
+    for (let d = 1; d <= totalDaysInMonth; d++) {
+      const dateStr = `${curYear}-${String(curMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const status = store.getDateStatus(dateStr);
+      const isToday = (dateStr === todayStr);
+      let cls = '';
+      let statusDesc = 'Upcoming';
+      if (status === 'exam') { cls = 'is-exam'; statusDesc = 'Target GATE 2028 Exam Day'; }
+      else if (status === 'active') { cls = 'is-met-3'; statusDesc = 'Active study day (goal met)'; dmOnGoal++; dmCurRun++; dmBestStreak = Math.max(dmBestStreak, dmCurRun); }
+      else if (status === 'rest') { cls = 'is-partial'; statusDesc = 'Sunday (planned rest)'; dmCurRun = 0; }
+      else if (status === 'missed') { cls = 'is-missed'; statusDesc = 'Missed day'; dmMissed++; dmCurRun = 0; }
+      else if (isToday || status === 'today' || status === 'pending') { cls = 'is-today'; statusDesc = 'Today (active until 6 AM)'; }
+      else { cls = 'is-future'; }
+      if (isToday && !cls.includes('is-today')) cls += ' is-today';
+      const tip = `${dateStr} · ${statusDesc} · Click to change color`;
+      dmCalCells.push(`
+        <button type="button" role="gridcell" class="dm-day-cell ${cls}" data-action="open-date-color-picker" data-date="${dateStr}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">
+          ${d}
+          ${isToday ? '<span class="dm-today-dot" aria-hidden="true"></span>' : ''}
+          ${status === 'exam' ? '<span class="dm-exam-tri" aria-hidden="true"></span>' : ''}
+        </button>
+      `);
+    }
+
+    const dmYears = [2026, 2027, 2028];
+    const dmActiveYrIdx = Math.max(0, dmYears.indexOf(curYear));
+    const dmInsightTxt = remainingGoalMin > 0
+      ? `${studyTimerLabel} (${studyTimerHours}) studied today · ${remainingGoalMin}m to hit your 2h goal`
+      : `${studyTimerLabel} (${studyTimerHours}) studied today · Daily goal complete!`;
+    const dmCtaCourseId = missionCourse ? missionCourse.id : 'focus';
+    const dmCtaLabel = missionCourse ? `Start session: ${escapeHtml(missionCourse.cleanName || missionCourse.name)}` : 'Start study timer';
+
     const todayReadinessCardHtml = `
-      <div class="goal-compass-card anim-fade-up anim-stagger-1" id="goal-compass-widget">
-        <div class="goal-compass-body">
-
-          <!-- Left Half (50%): Today's Summary -->
-          <div class="today-tasks-zone">
-            <div class="today-tasks-header">
-              <div class="today-title-row">
-                <div class="today-title-main">
-                  <span class="today-cute-icon" aria-hidden="true">${ICONS.listCalendar}</span>
-                  <span class="today-tasks-title">Today's summary</span>
-                  <span class="today-date-badge">${formatShortDate(todayStr)}</span>
-                </div>
-                <button type="button" class="today-study-pill" data-action="select-course" data-course-id="focus" title="Open Study timer (${studyTimerHours} studied)">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
-                  <span>${studyTimerLabel} studied</span>
-                </button>
+      <section class="dm-live-shell anim-fade-up anim-stagger-1" id="goal-compass-widget" aria-label="Daily Mission Panel">
+        <div class="dm-layout">
+          <!-- Left: Today's Summary -->
+          <article class="dm-card">
+            <header class="dm-summary-hdr">
+              <div class="dm-hdr-left">
+                <span class="dm-icon-chip">${ICONS.listCalendar}</span>
+                <h2 class="dm-title">Today's Summary</h2>
+                <time class="dm-pill tabular" datetime="${todayStr}">${formatShortDate(todayStr)}</time>
               </div>
-              <div class="today-kpi-grid" aria-label="${escapeHtml(todaySummaryText)}">
-                <div class="today-kpi-tile is-pri">
-                  <span class="today-kpi-lbl">Studied</span>
-                  <strong class="today-kpi-val">${studyTimerLabel}</strong>
-                </div>
-                <div class="today-kpi-tile">
-                  <span class="today-kpi-lbl">Lecture hrs</span>
-                  <strong class="today-kpi-val">${lectureHoursLabel}</strong>
-                </div>
-                <div class="today-kpi-tile">
-                  <span class="today-kpi-lbl">Lectures</span>
-                  <strong class="today-kpi-val">${todayActivity.lectures.length}</strong>
-                </div>
-                <div class="today-kpi-tile">
-                  <span class="today-kpi-lbl">PYQ / Rev</span>
-                  <strong class="today-kpi-val">${todayActivity.pyqs.length} / ${todayActivity.revisions.length}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="today-tasks-content">
-              ${todayBulletsHtml}
-            </div>
-          </div>
-
-          <!-- Right Half (50%): Readiness (estimate) -->
-          <div class="readiness-zone">
-            ${(() => {
-              const rScore = readiness ? readiness.score : 0;
-              const rCirc = 131.95;
-              const rOff = (rCirc * (1 - Math.min(100, Math.max(0, rScore)) / 100)).toFixed(1);
-              return `
-            <div class="readiness-header-row">
-              <div class="readiness-title-wrap">
-                <span class="readiness-title">Readiness (estimate)</span>
-                <span class="readiness-info-icon" title="${escapeHtml(readiness ? readiness.formulaTooltip : '')}" aria-label="Readiness formula explanation">
-                  ${ICONS.help}
+              <div class="dm-hdr-right">
+                <button type="button" class="dm-pill dm-pill-mint tabular" data-action="select-course" data-course-id="focus" title="Open Study timer">${studyTimerLabel} studied</button>
+                <span class="dm-pill dm-pill-streak tabular">
+                  <svg class="dm-flame" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                  ${consistency.currentStreak}-day streak
                 </span>
               </div>
-              <div class="readiness-ring-wrap" title="Estimated overall readiness: ${rScore}%">
-                <svg class="readiness-ring-svg" viewBox="0 0 52 52" width="52" height="52" aria-hidden="true">
-                  <circle cx="26" cy="26" r="21" fill="none" stroke="var(--surface-soft)" stroke-width="5"/>
-                  <circle cx="26" cy="26" r="21" fill="none" stroke="var(--home-pri)" stroke-width="5" stroke-linecap="round"
-                    stroke-dasharray="${rCirc}" stroke-dashoffset="${rOff}" transform="rotate(-90 26 26)"/>
+            </header>
+
+            <div class="dm-hero-row">
+              <div class="dm-ring-wrap" title="${focusMinsToday} of ${dailyGoalMin} minutes studied (2h goal)">
+                <svg class="dm-ring-svg" viewBox="0 0 48 48" role="img" aria-label="${focusMinsToday} of ${dailyGoalMin} minutes studied">
+                  <circle cx="24" cy="24" r="${dmRingR}" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="4.5" />
+                  <circle class="dm-ring-prog" cx="24" cy="24" r="${dmRingR}" fill="none" stroke="${dmRingStroke}" stroke-width="4.5" stroke-linecap="round"
+                    stroke-dasharray="${dmRingCirc}" stroke-dashoffset="${dmRingOff}" />
                 </svg>
-                <span class="readiness-ring-num">${rScore}%</span>
+                <div class="dm-ring-center tabular">
+                  <span class="dm-ring-val">${studyTimerLabel}</span>
+                </div>
               </div>
-            </div>`;
-            })()}
-
-            <div class="readiness-overall-bar-wrap" role="progressbar" aria-valuenow="${readiness ? readiness.score : 0}" aria-valuemin="0" aria-valuemax="100" aria-label="Estimated overall readiness: ${readiness ? readiness.score : 0}%">
-              <div class="readiness-overall-bar-fill" style="width: ${readiness ? readiness.score : 0}%;"></div>
+              <div class="dm-tiles-grid">${dmTilesHtml}</div>
             </div>
 
-            <!-- 4 Labelled Component Bars Grid -->
-            <div class="readiness-components-grid">
-              <div class="readiness-comp-item">
-                <div class="comp-label-row">
-                  <span class="comp-name">Lectures</span>
-                  <span class="comp-val">${readiness ? readiness.components.lectures.valueStr : ''}</span>
-                </div>
-                <div class="comp-bar-wrap" role="progressbar" aria-valuenow="${readiness ? readiness.components.lectures.percent : 0}" aria-valuemin="0" aria-valuemax="100" aria-label="Lectures: ${readiness ? readiness.components.lectures.percent : 0}%">
-                  <div class="comp-bar-fill" style="width: ${readiness ? readiness.components.lectures.percent : 0}%;"></div>
-                </div>
-              </div>
+            ${(todayActivity.lectures.length + todayActivity.revisions.length + todayActivity.pyqs.length + todayActivity.chaptersCompleted.length) > 0 ? `<div class="dm-today-bullets-wrap">${todayBulletsHtml}</div>` : ''}
 
-              <div class="readiness-comp-item">
-                <div class="comp-label-row">
-                  <span class="comp-name">Revision</span>
-                  <span class="comp-val">${readiness ? readiness.components.revision.valueStr : ''}</span>
-                </div>
-                <div class="comp-bar-wrap" role="progressbar" aria-valuenow="${readiness ? readiness.components.revision.percent : 0}" aria-valuemin="0" aria-valuemax="100" aria-label="Revision: ${readiness ? readiness.components.revision.percent : 0}%">
-                  <div class="comp-bar-fill" style="width: ${readiness ? readiness.components.revision.percent : 0}%;"></div>
-                </div>
-              </div>
-
-              <div class="readiness-comp-item">
-                <div class="comp-label-row">
-                  <span class="comp-name">PYQs</span>
-                  <span class="comp-val">${readiness ? readiness.components.pyqs.valueStr : ''}</span>
-                </div>
-                <div class="comp-bar-wrap" role="progressbar" aria-valuenow="${readiness ? readiness.components.pyqs.percent : 0}" aria-valuemin="0" aria-valuemax="100" aria-label="PYQs: ${readiness ? readiness.components.pyqs.percent : 0}%">
-                  <div class="comp-bar-fill" style="width: ${readiness ? readiness.components.pyqs.percent : 0}%;"></div>
-                </div>
-              </div>
-
-              <div class="readiness-comp-item">
-                ${(readiness && readiness.hasMocks) ? `
-                  <div class="comp-label-row">
-                    <span class="comp-name">Mocks</span>
-                    <span class="comp-val">${readiness.components.mocks.valueStr}</span>
-                  </div>
-                  <div class="comp-bar-wrap" role="progressbar" aria-valuenow="${readiness.components.mocks.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Mocks: ${readiness.components.mocks.percent}% of target">
-                    <div class="comp-bar-fill" style="width: ${readiness.components.mocks.percent}%;"></div>
-                  </div>
-                ` : `
-                  <div class="comp-label-row">
-                    <span class="comp-name" style="opacity: 0.7;">Mocks</span>
-                    <span class="comp-val text-muted">No mocks yet</span>
-                  </div>
-                  <div class="comp-bar-wrap empty-mock" title="Log a mock to unlock the 4th readiness pillar">
-                    <div class="comp-bar-fill" style="width: 0%;"></div>
-                  </div>
-                `}
+            <div class="dm-insight-row">
+              <span class="dm-insight-text tabular">${ICONS.clock} ${escapeHtml(dmInsightTxt)}</span>
+              <button type="button" class="dm-icon-btn" data-action="toggle-dm-info" aria-label="How to log progress" aria-expanded="false">${ICONS.help}</button>
+              <div class="dm-popover" id="dm-live-info-pop" hidden>
+                Mark lectures or revisions in your subjects to log syllabus progress automatically.
               </div>
             </div>
 
-            <!-- Plain-language Focus Line -->
-            <div class="readiness-focus-line">
-              <span class="focus-line-icon">${ICONS.trending}</span>
-              ${(weakestArea && weakestArea.jumpTarget) ? `
-                <button class="focus-line-jump-btn" data-action="${weakestArea.jumpTarget.action || 'select-course'}" data-course-id="${weakestArea.jumpTarget.courseId || ''}">
-                  <span>${escapeHtml(weakestArea.text)}</span>
-                  <span class="focus-jump-arrow">${ICONS.chevronRight}</span>
-                </button>
-              ` : `
-                <span class="focus-line-text">${escapeHtml(weakestArea ? weakestArea.text : 'Balanced')}</span>
-              `}
+            <div class="dm-cta-row">
+              <button type="button" class="dm-cta-btn" data-action="select-course" data-course-id="${dmCtaCourseId}">
+                ${ICONS.playCircle}
+                <span>${dmCtaLabel}</span>
+                <span class="dm-cta-arrow">${ICONS.chevronRight}</span>
+              </button>
             </div>
 
-            <!-- Mock Log (Compact & Collapsible) -->
-            <div class="mock-log-box ${store.mockLogOpen ? 'expanded' : ''}">
-              <div class="mock-log-header">
-                <button class="mock-log-toggle-btn" data-action="toggle-mock-log" aria-expanded="${!!store.mockLogOpen}">
-                  <span class="mock-toggle-chevron">${store.mockLogOpen ? ICONS.chevronDown : ICONS.chevronRight}</span>
-                  <span class="font-semibold text-xs">Mock tests (${mockTrend ? mockTrend.count : 0})</span>
-                </button>
+            <div class="dm-walker-scene" aria-hidden="true">
+              <svg class="dm-walker-svg" viewBox="0 0 320 72" fill="none">
+                <line x1="20" y1="60" x2="298" y2="60" stroke="rgba(148,163,184,0.32)" stroke-width="1.5" stroke-dasharray="5 6" />
+                <path class="dm-twinkle" d="M84 16 L85.5 19.5 L89 21 L85.5 22.5 L84 26 L82.5 22.5 L79 21 L82.5 19.5 Z" stroke="var(--home-pri, #5eead4)" stroke-width="1.2" />
+                <path class="dm-twinkle" d="M214 13 L215 16 L218 17 L215 18 L214 21 L213 18 L210 17 L213 16 Z" stroke="#a78bfa" stroke-width="1.2" />
+                <g transform="translate(286, 24)">
+                  <line x1="0" y1="36" x2="0" y2="0" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M0 1 L16 6 L0 12 Z" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="1.4" stroke-linejoin="round" />
+                </g>
+                <g class="dm-walker-group" style="transform: translate(${dmWalkX}px, 48px);">
+                  <g transform="translate(${-dmBubbleW / 2}, -44)">
+                    <rect class="dm-bubble-bg" width="${dmBubbleW}" height="18" rx="9" />
+                    <text class="dm-bubble-txt" x="${dmBubbleW / 2}" y="12" text-anchor="middle">${escapeHtml(dmBubbleTxt)}</text>
+                  </g>
+                  <circle cx="0" cy="-21" r="4" stroke="var(--home-pri, #5eead4)" stroke-width="1.6" />
+                  <line x1="0" y1="-17" x2="0" y2="-6" stroke="var(--home-pri, #5eead4)" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M0 -14 L-5 -9 M0 -14 L5 -10" stroke="var(--home-pri, #5eead4)" stroke-width="1.5" stroke-linecap="round" />
+                  <line class="dm-leg-l" x1="0" y1="-6" x2="-4" y2="11" stroke="var(--home-pri, #5eead4)" stroke-width="1.6" stroke-linecap="round" />
+                  <line class="dm-leg-r" x1="0" y1="-6" x2="4" y2="11" stroke="var(--home-pri, #5eead4)" stroke-width="1.6" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+          </article>
 
-                <div class="mock-header-actions">
-                  ${(mockTrend && mockTrend.hasMocks) ? `
-                    <div class="mock-trend-summary">
-                      ${mockTrend.sparklineSvg}
-                      <span class="mock-latest-tag">Latest ${mockTrend.latestScorePct}%</span>
-                      ${mockTrend.diffFromPrevious !== null ? `
-                        <span class="mock-diff-tag ${mockTrend.diffFromPrevious >= 0 ? 'pos' : 'neg'}">
-                          ${mockTrend.diffFromPrevious >= 0 ? `+${mockTrend.diffFromPrevious}%` : `${mockTrend.diffFromPrevious}%`}
-                        </span>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                  <button class="btn btn-sm btn-sub-tint" data-action="open-mock-modal">
-                    + Log a mock
-                  </button>
-                </div>
+          <!-- Right: Heatmap Calendar -->
+          <article class="dm-card">
+            <header class="dm-cal-top">
+              <div class="dm-year-seg" role="tablist" aria-label="Select calendar year">
+                <span class="dm-year-slider" style="transform: translateX(${dmActiveYrIdx * 100}%);"></span>
+                ${dmYears.map(yr => `<button type="button" role="tab" aria-selected="${yr === curYear}" class="dm-year-btn ${yr === curYear ? 'is-active' : ''}" data-action="select-calendar-year" data-year="${yr}">${yr}</button>`).join('')}
               </div>
+              <div class="dm-month-nav">
+                <button type="button" class="dm-icon-btn" data-action="prev-calendar-month" aria-label="Previous month">${ICONS.chevronLeft}</button>
+                <h3 class="dm-month-title">${MONTH_NAMES[curMonth]} ${curYear}</h3>
+                <button type="button" class="dm-icon-btn" data-action="next-calendar-month" aria-label="Next month">${ICONS.chevronRight}</button>
+              </div>
+            </header>
 
-              <div class="mock-log-drawer" style="display: ${store.mockLogOpen ? 'flex' : 'none'};">
-                ${(mockTrend && mockTrend.hasMocks) ? `
-                  <table class="sr-only">
-                    <caption>Logged Mock Tests</caption>
-                    <thead><tr><th>Date</th><th>Test name</th><th>Score</th><th>Total</th><th>Pct</th></tr></thead>
-                    <tbody>
-                      ${mockTrend.mocksList.map(m => `
-                        <tr><td>${m.date}</td><td>${m.name || 'Mock test'}</td><td>${m.score}</td><td>${m.total}</td><td>${Math.round((m.score / m.total) * 100)}%</td></tr>
-                      `).join('')}
-                    </tbody>
-                  </table>
-
-                  <div class="mock-items-list">
-                    ${mockTrend.mocksList.map(m => {
-                      const pct = Math.round((m.score / m.total) * 100);
-                      const isHit = pct >= mockTrend.targetScore;
-                      return `
-                        <div class="mock-list-item">
-                          <div class="mock-item-left">
-                            <span class="mock-item-date">${formatShortDate(m.date)}</span>
-                            <span class="mock-item-name">${escapeHtml(m.name || 'Full Mock Exam')}</span>
-                          </div>
-                          <div class="mock-item-right">
-                            <span class="mock-score-badge ${isHit ? 'hit' : ''}">${m.score} / ${m.total} (${pct}%)</span>
-                            <button class="btn-mock-delete" data-action="delete-mock" data-mock-id="${m.id}" title="Delete mock" aria-label="Delete mock">
-                              ${ICONS.close}
-                            </button>
-                          </div>
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
-                ` : `
-                  <div class="mock-empty-state">
-                    <span class="text-xs text-muted">No mocks logged yet. Log your first one to unlock the Mocks bar and trend sparkline.</span>
-                  </div>
-                `}
+            <div class="dm-cal-grid-wrap">
+              <div class="dm-cal-weekdays" aria-hidden="true">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="is-wknd">Sat</span><span class="is-wknd">Sun</span>
+              </div>
+              <div class="dm-cal-grid" role="grid" aria-label="${MONTH_NAMES[curMonth]} ${curYear} study calendar">
+                ${dmCalCells.join('')}
               </div>
             </div>
 
-          </div>
+            <div class="dm-month-stats tabular">
+              <div class="dm-mstat"><strong>${dmOnGoal}</strong><span>days on goal</span></div>
+              <div class="dm-mstat"><strong>${dmMissed}</strong><span>missed</span></div>
+              <div class="dm-mstat"><strong>${dmBestStreak}d</strong><span>best streak</span></div>
+            </div>
+
+            <div class="dm-cal-footer">
+              <button type="button" class="dm-ghost-btn" data-action="toggle-full-year-calendar" aria-expanded="${!!store.calendarFullYearOpen}">
+                ${store.calendarFullYearOpen ? 'Hide full year' : 'Show full year'}
+              </button>
+            </div>
+
+            <div class="full-year-months-grid ${store.calendarFullYearOpen ? 'expanded' : ''}" style="margin-top:10px;">
+              ${miniMonthsHtml}
+            </div>
+          </article>
+
+          <!-- Bottom: Daily Reminder + Always Remember Quote -->
+          <section class="dm-reminders" aria-label="Daily reminders">
+            <article class="dm-quote-card is-daily">
+              <header class="dm-quote-hdr">
+                <span class="dm-quote-label dm-eyebrow">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  Daily reminder
+                </span>
+              </header>
+              <blockquote class="dm-quote-body" id="goal-why-text">“${escapeHtml(currentReasonText)}”</blockquote>
+              <p class="dm-quote-sub" id="goal-daily-quote-text">“${escapeHtml(getDailyQuote(daysLeft).text)}”</p>
+            </article>
+          </section>
         </div>
-
-        <!-- Row 4: Your Why Footer (Daily Reminder + Always Remember Stacked Vertically) -->
-        <div class="goal-why-footer-row">
-          <div class="goal-why-content">
-            <span class="goal-why-label">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-              <span>Daily reminder</span>
-            </span>
-            <span class="goal-why-quote-text" id="goal-why-text">“${escapeHtml(currentReasonText)}”</span>
-          </div>
-          <div class="goal-why-content goal-why-daily-quote">
-            <span class="goal-why-label">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span>Always remember</span>
-            </span>
-            <span class="goal-why-quote-text" id="goal-daily-quote-text">“${escapeHtml(getDailyQuote(daysLeft).text)}”</span>
-          </div>
-        </div>
-      </div>
+      </section>
     `;
 
     // Assembly of Home Dashboard
@@ -2139,63 +2402,10 @@
           ${paceForecastCardHtml}
         </div>
 
-        <!-- Section 4: Parallel Grid (Calendar + Revisions) -->
-        <div class="home-parallel-grid anim-fade-up anim-stagger-3">
-
-          <!-- Consistency Calendar Card -->
-          <div class="calendar-card">
-            <div class="calendar-header">
-              <div class="year-switcher">
-                <button class="year-arrow-btn" data-action="prev-calendar-year" title="Previous year" ${curYear <= 2026 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>
-                  ${ICONS.chevronLeft}
-                </button>
-                <button class="year-tab-btn ${curYear === 2026 ? 'active' : ''}" data-action="select-calendar-year" data-year="2026">2026</button>
-                <button class="year-tab-btn ${curYear === 2027 ? 'active' : ''}" data-action="select-calendar-year" data-year="2027">2027</button>
-                <button class="year-tab-btn ${curYear === 2028 ? 'active' : ''}" data-action="select-calendar-year" data-year="2028">2028</button>
-                <button class="year-arrow-btn" data-action="next-calendar-year" title="Next year" ${curYear >= 2028 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>
-                  ${ICONS.chevronRight}
-                </button>
-              </div>
-            </div>
-
-            <div class="month-calendar-view">
-              <div class="month-view-header">
-                <span class="month-view-title">${MONTH_NAMES[curMonth]} ${curYear}</span>
-                <div class="month-nav-btns">
-                  <button class="month-nav-btn" data-action="prev-calendar-month" aria-label="Previous month">${ICONS.chevronLeft}</button>
-                  <button class="month-nav-btn" data-action="next-calendar-month" aria-label="Next month">${ICONS.chevronRight}</button>
-                </div>
-              </div>
-
-              <table class="month-table">
-                <thead>
-                  <tr>${dayHeaders.map(dh => `<th>${dh}</th>`).join('')}</tr>
-                </thead>
-                <tbody>
-                  <tr>${monthTableCells}</tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="calendar-legend-row">
-              <span class="cal-legend-item"><span class="cal-legend-dot dot-exam"></span>Exam</span>
-            </div>
-
-            <div class="full-year-toggle-wrap">
-              <button class="btn-toggle-year" data-action="toggle-full-year-calendar">
-                <span>${store.calendarFullYearOpen ? 'Hide full year' : 'Show full year'}</span>
-                <span class="icon-toggle">${store.calendarFullYearOpen ? ICONS.chevronDown : ICONS.chevronRight}</span>
-              </button>
-            </div>
-
-            <div class="full-year-months-grid ${store.calendarFullYearOpen ? 'expanded' : ''}">
-              ${miniMonthsHtml}
-            </div>
-          </div>
-
+        <!-- Section 4: Revisions & PYQs -->
+        <div class="home-parallel-grid single-col anim-fade-up anim-stagger-3">
           <!-- Re-engineered Revisions & PYQs Card -->
           ${revCardHtml}
-
         </div>
 
         <!-- Section 5: Overall Syllabus Trajectory Card -->
@@ -2991,6 +3201,146 @@
         }
       }
     }
+  }
+
+  if (typeof document !== 'undefined' && !document.__prepBentoBound) {
+    document.__prepBentoBound = true;
+    document.addEventListener('click', (e) => {
+      const infoBtn = e.target.closest('[data-action="toggle-prep-info"]');
+      const pop = document.getElementById('prep-wf-popover');
+      if (infoBtn && pop) {
+        e.stopPropagation();
+        const next = !pop.hidden;
+        pop.hidden = next;
+        infoBtn.setAttribute('aria-expanded', String(!next));
+        return;
+      }
+      if (pop && !pop.hidden && !pop.contains(e.target)) {
+        pop.hidden = true;
+        const btn = document.querySelector('[data-action="toggle-prep-info"]');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+
+      const dmInfoBtn = e.target.closest('[data-action="toggle-dm-info"]');
+      const dmPop = document.getElementById('dm-live-info-pop');
+      if (dmInfoBtn && dmPop) {
+        e.stopPropagation();
+        const next = !dmPop.hidden;
+        dmPop.hidden = next;
+        dmInfoBtn.setAttribute('aria-expanded', String(!next));
+        return;
+      }
+      if (dmPop && !dmPop.hidden && !dmPop.contains(e.target)) {
+        dmPop.hidden = true;
+        const btn = document.querySelector('[data-action="toggle-dm-info"]');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+
+      const copyBtn = e.target.closest('[data-action="copy-dm-quote"]');
+      if (copyBtn && navigator.clipboard) {
+        navigator.clipboard.writeText(copyBtn.getAttribute('data-quote-text') || '').catch(() => { });
+      }
+
+      const npfInfoBtn = e.target.closest('[data-action="toggle-npf-info"]');
+      const npfPop = document.getElementById('npf-live-info-pop');
+      if (npfInfoBtn && npfPop) {
+        e.stopPropagation();
+        const next = !npfPop.hidden;
+        npfPop.hidden = next;
+        npfInfoBtn.setAttribute('aria-expanded', String(!next));
+        return;
+      }
+      if (npfPop && !npfPop.hidden && !npfPop.contains(e.target)) {
+        npfPop.hidden = true;
+        const btn = document.querySelector('[data-action="toggle-npf-info"]');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+
+      const resetBtn = e.target.closest('[data-action="reset-live-whatif"]');
+      if (resetBtn) {
+        const box = resetBtn.closest('.npf-scenario');
+        const slider = document.getElementById('npf-live-slider');
+        if (box && slider) {
+          slider.value = box.getAttribute('data-real-pace') || '1.3';
+          slider.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+    });
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'npf-live-slider') {
+        const slider = e.target;
+        const box = slider.closest('.npf-scenario');
+        if (!box) return;
+        const paceVal = Number(slider.value);
+        const realPace = Number(box.getAttribute('data-real-pace') || paceVal);
+        const startMs = Number(box.getAttribute('data-start'));
+        const examMs = Number(box.getAttribute('data-exam'));
+        const deadMs = Number(box.getAttribute('data-dead'));
+        const todayMs = Number(box.getAttribute('data-today'));
+        const done = Number(box.getAttribute('data-done'));
+        const rem = Number(box.getAttribute('data-rem'));
+        const ratio = Number(box.getAttribute('data-ratio'));
+        const projDays = paceVal > 0 ? rem / (paceVal * ratio) : 9999;
+        const projDate = new Date(todayMs + projDays * 864e5);
+        const gapDays = Math.round((projDate.getTime() - deadMs) / 864e5);
+        const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const projStr = `${projDate.getDate()} ${M[projDate.getMonth()]} ${projDate.getFullYear()}`;
+        const valEl = document.getElementById('npf-live-slider-val');
+        const outEl = document.getElementById('npf-live-whatif-out');
+        if (valEl) valEl.textContent = paceVal.toFixed(1);
+        if (outEl) {
+          outEl.textContent = gapDays <= 0
+            ? `Scenario: finish by ${projStr} · ${Math.abs(gapDays)} days early`
+            : `Scenario: finish by ${projStr} · ${gapDays} days after deadline`;
+        }
+        const fW = 600, fH = 190, fPadL = 40, fPadR = 16, fPadT = 20, fPadB = 34;
+        const total = Math.max(1, done + rem);
+        const fxScale = (ms) => fPadL + ((ms - startMs) / Math.max(1, examMs - startMs)) * (fW - fPadL - fPadR);
+        const fyScale = (v) => fH - fPadB - (v / total) * (fH - fPadT - fPadB);
+        const fxT = fxScale(todayMs), fyT = fyScale(done);
+        const fxE = fxScale(examMs), fxP = fxScale(projDate.getTime()), fyFull = fyScale(total);
+        const fyClip = projDate.getTime() > examMs ? fyT + (fyFull - fyT) * ((fxE - fxT) / Math.max(1, fxP - fxT)) : fyFull;
+        const fxDraw = Math.min(fxE, fxP);
+        const whatifLine = document.getElementById('npf-live-whatif-line');
+        if (whatifLine) {
+          if (Math.abs(paceVal - realPace) <= 0.05) {
+            whatifLine.setAttribute('hidden', '');
+          } else {
+            whatifLine.removeAttribute('hidden');
+            whatifLine.setAttribute('d', `M ${fxT.toFixed(1)} ${fyT.toFixed(1)} L ${fxDraw.toFixed(1)} ${fyClip.toFixed(1)}`);
+          }
+        }
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const pop = document.getElementById('prep-wf-popover');
+        if (pop && !pop.hidden) {
+          pop.hidden = true;
+          const btn = document.querySelector('[data-action="toggle-prep-info"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+        const dmPop = document.getElementById('dm-live-info-pop');
+        if (dmPop && !dmPop.hidden) {
+          dmPop.hidden = true;
+          const btn = document.querySelector('[data-action="toggle-dm-info"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+        const npfPop = document.getElementById('npf-live-info-pop');
+        if (npfPop && !npfPop.hidden) {
+          npfPop.hidden = true;
+          const btn = document.querySelector('[data-action="toggle-npf-info"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+    document.addEventListener('mousemove', (e) => {
+      const card = e.target.closest && e.target.closest('.prep-card, .dm-card, .npf-card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
   }
 
   return {
