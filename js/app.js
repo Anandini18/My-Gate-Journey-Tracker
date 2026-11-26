@@ -1478,9 +1478,23 @@
     }
   }
 
-  // Initial Run
-  renderAll();
-  checkAndCelebrateWins(true);
+  // Initial Run (Wait for Cloud Auth gate when running on http/https with Cloud Sync enabled)
+  if (window.AppCloudSync && typeof window.AppCloudSync.init === 'function') {
+    window.AppCloudSync.init({
+      store,
+      renderAll: () => {
+        renderAll();
+        checkAndCelebrateWins(true);
+      },
+      renderSidebar: () => Render.renderSidebar(store, sidebarContainer),
+      showToast,
+      renderModal: (html) => { modalContainer.innerHTML = html; },
+      closeModal
+    });
+  } else {
+    renderAll();
+    checkAndCelebrateWins(true);
+  }
 
   store.subscribe((ev) => {
     if (!ev || ev.type === 'PERSISTED' || ev.type === 'USER_NAME_CHANGED') {
@@ -1489,17 +1503,6 @@
       }
     }
   });
-
-  if (window.AppCloudSync && typeof window.AppCloudSync.init === 'function') {
-    window.AppCloudSync.init({
-      store,
-      renderAll,
-      renderSidebar: () => Render.renderSidebar(store, sidebarContainer),
-      showToast,
-      renderModal: (html) => { modalContainer.innerHTML = html; },
-      closeModal
-    });
-  }
 
   // Handle URL query parameters for modal and sample test previews
   if (typeof window !== 'undefined' && window.location && window.location.search) {

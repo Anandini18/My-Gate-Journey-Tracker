@@ -1,5 +1,6 @@
 /**
- * cloud_sync.js - Multi-user Supabase Auth + JSONB Progress & Focus Sync
+ * cloud_sync.js - Multi-user Supabase Auth Gate + JSONB Progress & Focus Sync
+ * Shows dedicated login page when auth is active and user is signed out.
  * Isolates per-user localStorage/IndexedDB caches and syncs cleanly with public.user_tracker_state.
  */
 (function (root, factory) {
@@ -15,10 +16,13 @@
   const LEGACY_GOAL_KEY = 'gate_goal_v1';
 
   let client = null;
+  let activeConfig = { url: '', anonKey: '' };
   let configReady = false;
   let currentUser = null;
   let syncStatus = 'local'; // 'unconfigured' | 'signed_out' | 'syncing' | 'synced' | 'offline' | 'error'
   let lastErrorMsg = '';
+  let authBanner = null; // { type: 'error' | 'info', message: string }
+  let googleEnabledCache = null;
   let saveTimer = null;
   let isApplyingRemote = false;
   let storeRef = null;
@@ -46,6 +50,121 @@
     if (typeof hooks.showToast === 'function') hooks.showToast(msg, ms || 3500);
   }
 
+  function getGateEl() {
+    return (typeof document !== 'undefined') ? document.getElementById('auth-gate-screen') : null;
+  }
+
+  function setBodyAuthState(mode) {
+    if (typeof document === 'undefined' || !document.body) return;
+    document.body.classList.remove('auth-checking', 'auth-locked');
+    const gateEl = getGateEl();
+    if (mode === 'checking') {
+      document.body.classList.add('auth-checking');
+      if (gateEl) {
+        gateEl.hidden = false;
+        gateEl.innerHTML = `
+          <div class="auth-gate-card">
+            <div class="auth-gate-brand">
+              <div class="auth-gate-logo" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2.75"></circle><path d="M16 8.5V16H23" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path></svg>
+              </div>
+              <div>
+                <h1 class="auth-gate-title">GATE CSE Tracker</h1>
+                <p class="auth-gate-sub">Restoring your session...</p>
+              </div>
+            </div>
+            <div class="auth-gate-loading">Checking authentication...</div>
+          </div>
+        `;
+      }
+      return;
+    }
+
+    if (mode === 'locked') {
+      document.body.classList.add('auth-locked');
+      renderAuthGateScreen();
+      return;
+    }
+
+    if (gateEl) {
+      gateEl.hidden = true;
+      gateEl.innerHTML = '';
+    }
+  }
+
+  function renderAuthGateScreen() {
+    const gateEl = getGateEl();
+    if (!gateEl) return;
+    gateEl.hidden = false;
+
+    const alertHtml = authBanner
+      ? `<div class="auth-gate-alert ${authBanner.type === 'info' ? 'is-info' : ''}" role="alert">${esc(authBanner.message)}</div>`
+      : '';
+
+    gateEl.innerHTML = `
+      <div class="auth-gate-card">
+        <div class="auth-gate-brand">
+          <div class="auth-gate-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2.75"></circle><path d="M16 8.5V16H23" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path></svg>
+          </div>
+          <div>
+            <h1 class="auth-gate-title">GATE CSE Tracker</h1>
+            <p class="auth-gate-sub">Sign in to open your personal syllabus progress, daily goals, and study timer.</p>
+          </div>
+        </div>
+
+        ${alertHtml}
+
+        <button type="button" class="auth-gate-google-btn" id="auth-gate-google-btn" data-action="auth-google">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3.1-4.3 3.1-7.3z"/>
+            <path fill="currentColor" fill-opacity="0.78" d="M12 22c2.7 0 5-.9 6.7-2.5l-3.2-2.5c-.9.6-2.1 1-3.5 1-2.7 0-4.9-1.8-5.7-4.2H3v2.6C4.7 19.8 8.1 22 12 22z"/>
+            <path fill="currentColor" fill-opacity="0.6" d="M6.3 13.8c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8V7.6H3C2.4 8.9 2 10.4 2 12s.4 3.1 1 4.4l3.3-2.6z"/>
+            <path fill="currentColor" fill-opacity="0.88" d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9C17 3 14.7 2 12 2 8.1 2 4.7 4.2 3 7.6l3.3 2.6C7.1 7.8 9.3 6 12 6z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="auth-gate-divider">or sign in with email link</div>
+
+        <form id="auth-gate-magic-form" class="auth-gate-magic-form">
+          <input type="email" id="auth-gate-magic-email" class="input" placeholder="you@gmail.com" required autocomplete="email">
+          <button type="submit" class="btn btn-primary">Send link</button>
+        </form>
+      </div>
+    `;
+
+    const googleBtn = document.getElementById('auth-gate-google-btn');
+    if (googleBtn) {
+      googleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        signInWithGoogle();
+      });
+    }
+
+    const magicForm = document.getElementById('auth-gate-magic-form');
+    if (magicForm) {
+      magicForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('auth-gate-magic-email');
+        if (inp) await sendMagicLink(inp.value);
+      });
+    }
+  }
+
+  function extractUrlAuthError() {
+    try {
+      const searchParams = new URLSearchParams(root.location.search || '');
+      const hashStr = (root.location.hash || '').replace(/^#/, '');
+      const hashParams = new URLSearchParams(hashStr);
+      const errDesc = searchParams.get('error_description') || hashParams.get('error_description') || searchParams.get('error') || hashParams.get('error');
+      if (errDesc) {
+        authBanner = { type: 'error', message: errDesc };
+      }
+    } catch (_) {}
+  }
+
   async function resolvePublicConfig() {
     const localCfg = (root.SUPABASE_CONFIG && typeof root.SUPABASE_CONFIG === 'object')
       ? { url: (root.SUPABASE_CONFIG.url || '').trim(), anonKey: (root.SUPABASE_CONFIG.anonKey || '').trim() }
@@ -53,7 +172,6 @@
 
     if (localCfg.url && localCfg.anonKey) return localCfg;
 
-    // In deployed Vercel environments, read public env config from /api/public-config
     if (typeof fetch === 'function' && root.location && /^https?:$/i.test(root.location.protocol)) {
       try {
         const res = await fetch('/api/public-config', { cache: 'no-store' });
@@ -68,6 +186,23 @@
     }
 
     return localCfg;
+  }
+
+  async function checkGoogleProviderEnabled() {
+    if (googleEnabledCache === true) return true;
+    if (!activeConfig.url || !activeConfig.anonKey || typeof fetch !== 'function') return null;
+    try {
+      const res = await fetch(`${activeConfig.url}/auth/v1/settings`, {
+        headers: { apikey: activeConfig.anonKey }
+      });
+      if (!res.ok) return null;
+      const settings = await res.json();
+      if (settings && settings.external && typeof settings.external.google === 'boolean') {
+        googleEnabledCache = settings.external.google;
+        return googleEnabledCache;
+      }
+    } catch (_) {}
+    return null;
   }
 
   function readLegacyGoal() {
@@ -117,7 +252,6 @@
     if (aCount === 0 && bCount > 0) return b;
     if (bCount === 0 && aCount > 0) return a;
 
-    // Union monotonic progress maps and take newer metadata
     const primary = bTime > aTime ? b : a;
     const secondary = bTime > aTime ? a : b;
 
@@ -173,8 +307,8 @@
       || (email === SEEDED_LEGACY_EMAIL ? 'Nandini :)' : (email ? email.split('@')[0] : 'Aspirant'));
 
     currentUser = user;
+    authBanner = null;
     syncStatus = 'syncing';
-    lastErrorMsg = '';
     refreshSidebar();
 
     isApplyingRemote = true;
@@ -192,7 +326,6 @@
       let cloudPrefs = (row && row.prefs_json && typeof row.prefs_json === 'object') ? row.prefs_json : null;
       let needsPush = !row;
 
-      // Preserve any newer un-scoped local progress exclusively for the original owner email
       if (email === SEEDED_LEGACY_EMAIL) {
         const legacyProg = (typeof storeRef.readLegacyLocalProgress === 'function') ? storeRef.readLegacyLocalProgress() : null;
         if (legacyProg && (countDoneLectures(legacyProg) > 0 || Object.keys(legacyProg.activity_log || {}).length > 0)) {
@@ -215,7 +348,7 @@
           }
         }
 
-        if ((!cloudPrefs || !cloudPrefs.goal)) {
+        if (!cloudPrefs || !cloudPrefs.goal) {
           const legacyGoal = readLegacyGoal();
           if (legacyGoal) {
             cloudPrefs = { ...(cloudPrefs || {}), goal: legacyGoal };
@@ -226,17 +359,14 @@
 
       const resolvedName = (row && row.display_name) || displayName;
 
-      // Apply scoped goal before UI render
       if (cloudPrefs && cloudPrefs.goal) {
         writeScopedGoal(uid, cloudPrefs.goal);
       }
 
-      // Reload progress store isolated to this user ID
       if (typeof storeRef.reloadForUser === 'function') {
         storeRef.reloadForUser(uid, cloudProgress, resolvedName);
       }
 
-      // Reload focus engine isolated to this user ID
       if (root.AppFocusEngine && typeof root.AppFocusEngine.switchUser === 'function') {
         root.AppFocusEngine.switchUser(uid, cloudFocus, () => refreshUI());
       }
@@ -249,18 +379,19 @@
       }
 
       syncStatus = 'synced';
+      setBodyAuthState('unlocked');
       refreshUI();
     } catch (err) {
       console.error('Cloud sync load failed:', err);
       syncStatus = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'error';
       lastErrorMsg = err && err.message ? err.message : 'Sync failed';
-      // Still switch local namespace so users stay isolated even offline
       if (typeof storeRef.reloadForUser === 'function') {
         storeRef.reloadForUser(uid, null, displayName);
       }
       if (root.AppFocusEngine && typeof root.AppFocusEngine.switchUser === 'function') {
         root.AppFocusEngine.switchUser(uid, null, () => refreshUI());
       }
+      setBodyAuthState('unlocked');
       refreshUI();
     } finally {
       isApplyingRemote = false;
@@ -326,12 +457,29 @@
       openAuthModal();
       return;
     }
+
+    const enabled = await checkGoogleProviderEnabled();
+    if (enabled === false) {
+      authBanner = {
+        type: 'error',
+        message: 'Google sign-in is not enabled yet in Supabase (Authentication → Providers → Google). Turn it on with your Google OAuth Client ID & Secret, or sign in with the email link below right now.'
+      };
+      if (document.body.classList.contains('auth-locked')) {
+        renderAuthGateScreen();
+      } else {
+        toast('Enable Google provider in Supabase Auth → Providers first (or use Email sign-in).', 5000);
+      }
+      return;
+    }
+
     const redirectTo = `${root.location.origin}${root.location.pathname}`;
     const { error } = await client.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo }
     });
     if (error) {
+      authBanner = { type: 'error', message: error.message || 'Google sign-in failed.' };
+      if (document.body.classList.contains('auth-locked')) renderAuthGateScreen();
       toast(`Google sign-in error: ${error.message}`);
     }
   }
@@ -352,9 +500,13 @@
       options: { emailRedirectTo }
     });
     if (error) {
+      authBanner = { type: 'error', message: error.message || 'Failed to send sign-in link.' };
+      if (document.body.classList.contains('auth-locked')) renderAuthGateScreen();
       toast(`Login email error: ${error.message}`);
       return false;
     }
+    authBanner = { type: 'info', message: `Sign-in link sent to ${clean}. Open it from your inbox to continue.` };
+    if (document.body.classList.contains('auth-locked')) renderAuthGateScreen();
     toast(`Sign-in link sent to ${clean}. Check your inbox.`);
     return true;
   }
@@ -366,6 +518,7 @@
       await client.auth.signOut().catch(() => {});
     }
     currentUser = null;
+    authBanner = null;
     syncStatus = configReady ? 'signed_out' : 'unconfigured';
     lastErrorMsg = '';
 
@@ -383,7 +536,12 @@
     } finally {
       isApplyingRemote = false;
     }
-    refreshUI();
+
+    if (configReady) {
+      setBodyAuthState('locked');
+    } else {
+      refreshUI();
+    }
     toast('Signed out.');
   }
 
@@ -509,13 +667,22 @@
     storeRef = opts.store || null;
     hooks = opts;
 
+    const isHttp = root.location && /^https?:$/i.test(root.location.protocol);
+    if (isHttp) {
+      setBodyAuthState('checking');
+    }
+
+    extractUrlAuthError();
+
     initPromise = (async () => {
       const cfg = await resolvePublicConfig();
+      activeConfig = cfg;
       const hasSdk = Boolean(root.supabase && typeof root.supabase.createClient === 'function');
       if (!cfg.url || !cfg.anonKey || !hasSdk) {
         configReady = false;
         syncStatus = 'unconfigured';
-        refreshSidebar();
+        setBodyAuthState('unlocked');
+        refreshUI();
         return;
       }
 
@@ -533,7 +700,7 @@
         await applyUserSession(sessionData.session.user);
       } else {
         syncStatus = 'signed_out';
-        refreshSidebar();
+        setBodyAuthState('locked');
       }
 
       client.auth.onAuthStateChange(async (event, session) => {
@@ -544,7 +711,7 @@
         } else if (event === 'SIGNED_OUT') {
           currentUser = null;
           syncStatus = 'signed_out';
-          refreshSidebar();
+          setBodyAuthState('locked');
         }
       });
 
