@@ -67,6 +67,7 @@
   function reloadUserPrefs() {
     const fresh = loadCdFromStorage();
     Object.assign(cd, fresh);
+    if (storeRef) backfill2026GreenDays(storeRef);
     syncToday();
     refreshBadge();
     renderIfActive();
@@ -2094,7 +2095,14 @@
   function backfill2026GreenDays(store) {
     if (!store || typeof store.getActivityMap !== 'function') return;
     const engine = E();
-    const flagKey = engine.isDemoMode() ? 'gate_focus_backfill_2026_demo_v1' : 'gate_focus_backfill_2026_v1';
+    const uid = (typeof root !== 'undefined' && root.GATE_ACTIVE_USER_ID) ? String(root.GATE_ACTIVE_USER_ID) : '';
+    const cloudUser = (root.AppCloudSync && typeof root.AppCloudSync.getUser === 'function') ? root.AppCloudSync.getUser() : null;
+    const cloudEmail = cloudUser && cloudUser.email ? String(cloudUser.email).toLowerCase() : '';
+    // Only backfill legacy 2026 study blocks in offline/demo mode or for the original owner account
+    if (uid && cloudEmail && cloudEmail !== 'anandini18git@gmail.com' && !engine.isDemoMode()) return;
+
+    const baseFlagKey = engine.isDemoMode() ? 'gate_focus_backfill_2026_demo_v1' : 'gate_focus_backfill_2026_v1';
+    const flagKey = (uid && !engine.isDemoMode()) ? `${baseFlagKey}::${uid}` : baseFlagKey;
     if (lsGet(flagKey) === '1') return;
 
     const actMap = store.getActivityMap() || {};

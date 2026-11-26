@@ -13,6 +13,10 @@
   if (window.COURSE_DATA) {
     store.initData(window.COURSE_DATA);
   }
+  if (window.AppFocusEngine && typeof window.AppFocusEngine.load === 'function') {
+    window.AppFocusEngine.setStoreRef(store);
+    window.AppFocusEngine.load();
+  }
 
   // URL Deep-linking for active course and calendar year
   if (typeof window !== 'undefined' && window.location && window.location.search) {
@@ -798,9 +802,15 @@
       return;
     }
 
-    // 11. Backup JSON
+    // 11. Backup JSON (exports progress + study timer + goal together)
     if (action === 'open-backup-modal') {
       const stateObj = store.exportState();
+      if (window.AppFocusEngine && typeof window.AppFocusEngine.exportCloudSnapshot === 'function') {
+        stateObj._focus = window.AppFocusEngine.exportCloudSnapshot();
+      }
+      if (Render && typeof Render.getStoredGoal === 'function') {
+        stateObj._goal = Render.getStoredGoal();
+      }
       const blob = new Blob([JSON.stringify(stateObj, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -810,7 +820,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Progress backup downloaded.');
+      showToast('Full backup downloaded (progress + study timer + goal).');
       return;
     }
 
@@ -1425,11 +1435,14 @@
           const text = await file.text();
           const parsed = JSON.parse(text);
           const preview = store.previewImport(parsed);
+          const focusCount = (parsed && parsed._focus && Array.isArray(parsed._focus.compactSessions))
+            ? parsed._focus.compactSessions.length
+            : ((parsed && parsed._focus && Array.isArray(parsed._focus.sessions)) ? parsed._focus.sessions.length : 0);
           pendingState = parsed;
           diffBox.style.display = 'block';
           diffBox.innerHTML = `
             <strong>File: ${file.name}</strong><br>
-            <span>${preview.summary}</span>
+            <span>${preview.summary}${focusCount > 0 ? ` Study timer: ${focusCount} sessions.` : ''}</span>
           `;
           applyBtn.disabled = false;
         } else if (file.name.endsWith('.xlsx')) {
@@ -1454,11 +1467,34 @@
       }
     });
 
-    applyBtn.addEventListener('click', () => {
+    applyBtn.addEventListener('click', async () => {
       if (!pendingState) return;
       store.importState(pendingState);
+
+      if (pendingState._goal && typeof pendingState._goal === 'object') {
+        try {
+          const uid = window.GATE_ACTIVE_USER_ID ? String(window.GATE_ACTIVE_USER_ID) : '';
+          const goalKey = uid ? `gate_goal_v1::${uid}` : 'gate_goal_v1';
+          window.localStorage.setItem(goalKey, JSON.stringify(pendingState._goal));
+        } catch (err) {}
+      }
+
+      if (pendingState._focus && window.AppFocusEngine && typeof window.AppFocusEngine.switchUser === 'function') {
+        const uid = window.GATE_ACTIVE_USER_ID ? String(window.GATE_ACTIVE_USER_ID) : null;
+        window.AppFocusEngine.switchUser(uid, pendingState._focus, () => renderAll());
+        if (window.AppFocus && typeof window.AppFocus.reloadUserPrefs === 'function') {
+          window.AppFocus.reloadUserPrefs();
+        }
+      }
+
       closeModal();
-      showToast('Progress imported successfully.');
+      renderAll();
+
+      if (window.AppCloudSync && typeof window.AppCloudSync.syncNow === 'function' && window.AppCloudSync.getUser()) {
+        await window.AppCloudSync.syncNow();
+      } else {
+        showToast('Progress imported successfully.');
+      }
     });
   }
 
