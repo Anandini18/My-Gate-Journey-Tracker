@@ -925,17 +925,17 @@
             <div class="mh-quote-actions">
               <div class="mh-quote-art" aria-hidden="true">
                 ${(() => {
-                  const hFocusSecs = (typeof window !== 'undefined' && window.AppFocusEngine && typeof window.AppFocusEngine.getTodaySecs === 'function')
-                    ? window.AppFocusEngine.getTodaySecs() : 0;
-                  const hMins = Math.round(hFocusSecs / 60);
-                  const hPct = Math.min(100, (hMins / 120) * 100);
-                  const hBubbleTxt = hMins === 0
-                    ? 'Your first step starts the streak.'
-                    : hPct >= 100
-                      ? 'Goal met! Great job!'
-                      : 'Keep going!';
-                  const hBubbleW = Math.max(76, hBubbleTxt.length * 5.2);
-                  return `<svg class="dm-walker-svg" viewBox="0 0 320 76" fill="none">
+          const hFocusSecs = (typeof window !== 'undefined' && window.AppFocusEngine && typeof window.AppFocusEngine.getTodaySecs === 'function')
+            ? window.AppFocusEngine.getTodaySecs() : 0;
+          const hMins = Math.round(hFocusSecs / 60);
+          const hPct = Math.min(100, (hMins / 120) * 100);
+          const hBubbleTxt = hMins === 0
+            ? 'Your first step starts the streak.'
+            : hPct >= 100
+              ? 'Goal met! Great job!'
+              : 'Keep going!';
+          const hBubbleW = Math.max(76, hBubbleTxt.length * 5.2);
+          return `<svg class="dm-walker-svg" viewBox="0 0 320 76" fill="none">
                     <line class="dm-trail-dash" x1="20" y1="62" x2="298" y2="62" stroke="var(--home-pri)" stroke-opacity="0.78" stroke-width="1.8" stroke-dasharray="5 6" stroke-linecap="round" />
                     <path class="dm-twinkle" style="animation-delay:0s" d="M84 16 L85.5 19.5 L89 21 L85.5 22.5 L84 26 L82.5 22.5 L79 21 L82.5 19.5 Z" stroke="var(--home-pri)" stroke-width="1.2" />
                     <path class="dm-twinkle" style="animation-delay:0.8s" d="M148 21 L149 23.5 L151.5 24.5 L149 25.5 L148 28 L147 25.5 L144.5 24.5 L147 23.5 Z" stroke="var(--home-pri)" stroke-width="1.1" />
@@ -963,7 +963,7 @@
                       </g>
                     </g>
                   </svg>`;
-                })()}
+        })()}
               </div>
             </div>
             <div class="mh-quote-hairline" aria-hidden="true"></div>
