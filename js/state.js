@@ -13,6 +13,39 @@
 
   const STORAGE_KEY = 'gate_cse_amit_khurana_progress_v3';
 
+  function getGlobalHost() {
+    if (typeof window !== 'undefined') return window;
+    if (typeof globalThis !== 'undefined') return globalThis;
+    return null;
+  }
+
+  function getActiveUserId() {
+    const g = getGlobalHost();
+    return (g && g.GATE_ACTIVE_USER_ID) ? String(g.GATE_ACTIVE_USER_ID) : '';
+  }
+
+  function getActiveUserDisplayName() {
+    const g = getGlobalHost();
+    return (g && g.GATE_ACTIVE_USER_NAME) ? String(g.GATE_ACTIVE_USER_NAME) : '';
+  }
+
+  function getScopedKey(baseKey) {
+    const uid = getActiveUserId();
+    return uid ? `${baseKey}::${uid}` : baseKey;
+  }
+
+  function setUserNamespace(uid, displayName) {
+    const g = getGlobalHost();
+    if (g) {
+      g.GATE_ACTIVE_USER_ID = uid ? String(uid) : null;
+      if (typeof displayName === 'string') {
+        g.GATE_ACTIVE_USER_NAME = displayName.trim();
+      } else if (!uid) {
+        g.GATE_ACTIVE_USER_NAME = '';
+      }
+    }
+  }
+
   // Deterministic Clock & Date Simulation Helper (?now=YYYY-MM-DDTHH:mm override)
   function getNowDate() {
     if (typeof window !== 'undefined') {
@@ -221,19 +254,21 @@
       this.load();
     }
 
-    // Load progress from localStorage or window.SAVED_PROGRESS
+    // Load progress from localStorage or window.SAVED_PROGRESS (legacy unauthenticated only)
     load() {
+      const uid = getActiveUserId();
+      const activeKey = getScopedKey(STORAGE_KEY);
       let loaded = null;
       if (typeof localStorage !== 'undefined') {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(activeKey);
           if (raw) loaded = JSON.parse(raw);
         } catch (e) {
           console.warn('Failed to parse localStorage progress:', e);
         }
       }
 
-      if (typeof window !== 'undefined' && window.SAVED_PROGRESS) {
+      if (!uid && typeof window !== 'undefined' && window.SAVED_PROGRESS) {
         if (!loaded) {
           loaded = JSON.parse(JSON.stringify(window.SAVED_PROGRESS));
         } else if (Object.keys(loaded.completed_ids || {}).length === 0 && Object.keys(window.SAVED_PROGRESS.completed_ids || {}).length > 0) {
@@ -251,6 +286,75 @@
       if (typeof localStorage !== 'undefined') {
         const savedTheme = localStorage.getItem('gate_theme');
         if (savedTheme) this.theme = savedTheme;
+      }
+    }
+
+    readLegacyLocalProgress() {
+      if (typeof localStorage === 'undefined') return null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    reloadForUser(uid, cloudData, displayName) {
+      setUserNamespace(uid, displayName);
+      clearTimeout(this.debounceTimer);
+
+      const defaultName = uid
+        ? (getActiveUserDisplayName() || 'Aspirant')
+        : 'Nandini :)';
+
+      this.state = {
+        completed_ids: {},
+        completed_keys: {},
+        chapter_progress: {},
+        lecture_dates: {},
+        activity_log: {},
+        prep_start_date: '2026-11-01',
+        userName: defaultName,
+        weeklyTarget: null,
+        celebrated_wins: [],
+        wins: {},
+        selectedTitle: 'Novice Aspirant',
+        winsSoundEnabled: false,
+        lecture_timestamps: {},
+        mocks: [],
+        targetMockScore: 70,
+        last_updated: new Date().toISOString()
+      };
+
+      const scopedKey = getScopedKey(STORAGE_KEY);
+      let localScoped = null;
+      if (typeof localStorage !== 'undefined') {
+        try {
+          const raw = localStorage.getItem(scopedKey);
+          if (raw) localScoped = JSON.parse(raw);
+        } catch (e) {}
+      }
+
+      const cloudHasData = cloudData && typeof cloudData === 'object' && Object.keys(cloudData).length > 0;
+      const cloudTime = cloudHasData ? (Date.parse(cloudData.last_updated || '') || 0) : 0;
+      const localTime = localScoped ? (Date.parse(localScoped.last_updated || '') || 0) : 0;
+
+      let chosen = null;
+      if (cloudHasData && (!localScoped || cloudTime >= localTime)) {
+        chosen = cloudData;
+      } else if (localScoped) {
+        chosen = localScoped;
+      }
+
+      if (chosen) {
+        this.migrateAndSetState(chosen, false);
+        if (typeof localStorage !== 'undefined' && cloudHasData && chosen === cloudData) {
+          try {
+            localStorage.setItem(scopedKey, JSON.stringify(this.state));
+          } catch (e) {}
+        }
+      } else {
+        this.notify({ type: 'LOAD' });
       }
     }
 
@@ -292,12 +396,19 @@
       const prep_start_date = data.prep_start_date || '2026-11-01';
 
       let userName = (typeof data.userName === 'string') ? data.userName.trim() : '';
+      const activeUid = getActiveUserId();
       if (!userName && typeof window !== 'undefined' && window.localStorage) {
         try {
-          userName = window.localStorage.getItem('gate_user_name_v1') || 'Nandini :)';
+          userName = window.localStorage.getItem(getScopedKey('gate_user_name_v1')) || '';
         } catch (e) {}
       }
-      if (!userName || userName === 'Nandini') userName = 'Nandini :)';
+      if (!userName) {
+        userName = activeUid
+          ? (getActiveUserDisplayName() || 'Aspirant')
+          : 'Nandini :)';
+      } else if (!activeUid && userName === 'Nandini') {
+        userName = 'Nandini :)';
+      }
 
       const weeklyTarget = (typeof data.weeklyTarget === 'number' && data.weeklyTarget > 0)
         ? Math.round(data.weeklyTarget)
@@ -354,9 +465,10 @@
       this.state.last_updated = new Date().toISOString();
       if (typeof localStorage !== 'undefined') {
         clearTimeout(this.debounceTimer);
+        const targetKey = getScopedKey(STORAGE_KEY);
         this.debounceTimer = setTimeout(() => {
           try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+            localStorage.setItem(targetKey, JSON.stringify(this.state));
             this.notify({ type: 'PERSISTED' });
           } catch (e) {
             console.error('Failed to save to localStorage:', e);
@@ -1186,7 +1298,7 @@
       this.state.userName = clean;
       try {
         if (typeof window !== 'undefined' && window.localStorage) {
-          window.localStorage.setItem('gate_user_name_v1', clean);
+          window.localStorage.setItem(getScopedKey('gate_user_name_v1'), clean);
         }
       } catch (e) {}
       this.save();
@@ -1195,7 +1307,9 @@
 
     getUserName() {
       const name = this.state.userName;
-      if (!name || name === 'Nandini') return 'Nandini :)';
+      const uid = getActiveUserId();
+      if (!name) return uid ? (getActiveUserDisplayName() || 'Aspirant') : 'Nandini :)';
+      if (!uid && name === 'Nandini') return 'Nandini :)';
       return name;
     }
 
@@ -2074,6 +2188,8 @@
     extractLectureNumber,
     getCleanSubjectName,
     getSubjectAbbreviation,
+    getScopedKey,
+    setUserNamespace,
     STORAGE_KEY,
     EXAM_DATE
   };

@@ -403,7 +403,9 @@
   function getStoredGoal() {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
-        const raw = window.localStorage.getItem('gate_goal_v1');
+        const uid = window.GATE_ACTIVE_USER_ID ? String(window.GATE_ACTIVE_USER_ID) : '';
+        const goalKey = uid ? `gate_goal_v1::${uid}` : 'gate_goal_v1';
+        const raw = window.localStorage.getItem(goalKey);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -547,6 +549,7 @@
       </nav>
 
       <div class="sidebar-footer">
+        ${(typeof window !== 'undefined' && window.AppCloudSync && typeof window.AppCloudSync.renderAccountCardHtml === 'function') ? window.AppCloudSync.renderAccountCardHtml() : ''}
         <div class="sidebar-footer-stack">
           <button class="btn btn-sm btn-sidebar-stacked" data-action="toggle-theme" title="Toggle light/dark theme" aria-label="Toggle theme">
             ${themeIcon}

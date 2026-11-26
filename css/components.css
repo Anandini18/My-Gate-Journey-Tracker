@@ -496,6 +496,75 @@ textarea.input-text {
   padding-top: var(--space-12);
 }
 
+/* Account & Cloud Sync Card */
+.sidebar-auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.sidebar-auth-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  min-width: 0;
+}
+
+.sidebar-auth-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  background-color: var(--home-pri, #23694D);
+}
+
+.sidebar-auth-dot.is-syncing {
+  opacity: 0.6;
+}
+
+.sidebar-auth-dot.is-error,
+.sidebar-auth-dot.is-offline {
+  background-color: #d97706;
+}
+
+.sidebar-auth-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar-auth-email {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-auth-state {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.sidebar-auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body.sidebar-collapsed .sidebar-auth-card {
+  padding: 2px;
+  background-color: transparent;
+  border-color: transparent;
+  align-items: center;
+}
+
 .sidebar-chips-row {
   display: flex;
   gap: 6px;

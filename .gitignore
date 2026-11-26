@@ -1,0 +1,9 @@
+# Environment variables & local secrets
+.env
+.env.*
+
+# Local personal backup snapshots
+progress.local.backup.json
+
+# Vercel local state
+.vercel

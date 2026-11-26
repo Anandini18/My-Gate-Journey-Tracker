@@ -890,10 +890,16 @@
 
       try {
         if (typeof window !== 'undefined' && window.localStorage) {
-          window.localStorage.setItem('gate_goal_v1', JSON.stringify({ air, campus, course, perks }));
+          const uid = window.GATE_ACTIVE_USER_ID ? String(window.GATE_ACTIVE_USER_ID) : '';
+          const goalKey = uid ? `gate_goal_v1::${uid}` : 'gate_goal_v1';
+          window.localStorage.setItem(goalKey, JSON.stringify({ air, campus, course, perks }));
         }
       } catch (err) {
         console.warn('Could not save goal to localStorage', err);
+      }
+
+      if (window.AppCloudSync && typeof window.AppCloudSync.scheduleSave === 'function') {
+        window.AppCloudSync.scheduleSave('goal');
       }
 
       closeModal();
@@ -1156,6 +1162,27 @@
           window.localStorage.setItem('gate_sidebar_collapsed_v1', isCollapsed ? '1' : '0');
         }
       } catch (e) {}
+      return;
+    }
+
+    // 17b. Multi-user Auth & Cloud Sync Actions
+    if (action === 'auth-google') {
+      if (window.AppCloudSync) window.AppCloudSync.signInWithGoogle();
+      return;
+    }
+
+    if (action === 'auth-open-modal') {
+      if (window.AppCloudSync) window.AppCloudSync.openAuthModal();
+      return;
+    }
+
+    if (action === 'auth-sync-now') {
+      if (window.AppCloudSync) window.AppCloudSync.syncNow();
+      return;
+    }
+
+    if (action === 'auth-signout') {
+      if (window.AppCloudSync) window.AppCloudSync.signOut();
       return;
     }
 
@@ -1454,6 +1481,25 @@
   // Initial Run
   renderAll();
   checkAndCelebrateWins(true);
+
+  store.subscribe((ev) => {
+    if (!ev || ev.type === 'PERSISTED' || ev.type === 'USER_NAME_CHANGED') {
+      if (window.AppCloudSync && typeof window.AppCloudSync.scheduleSave === 'function') {
+        window.AppCloudSync.scheduleSave('progress');
+      }
+    }
+  });
+
+  if (window.AppCloudSync && typeof window.AppCloudSync.init === 'function') {
+    window.AppCloudSync.init({
+      store,
+      renderAll,
+      renderSidebar: () => Render.renderSidebar(store, sidebarContainer),
+      showToast,
+      renderModal: (html) => { modalContainer.innerHTML = html; },
+      closeModal
+    });
+  }
 
   // Handle URL query parameters for modal and sample test previews
   if (typeof window !== 'undefined' && window.location && window.location.search) {

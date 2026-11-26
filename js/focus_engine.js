@@ -34,8 +34,36 @@
     return false;
   }
 
+  function getGlobalHost() {
+    if (typeof window !== 'undefined') return window;
+    if (typeof root !== 'undefined') return root;
+    return null;
+  }
+
+  function getUserNamespace() {
+    const g = getGlobalHost();
+    return (g && g.GATE_ACTIVE_USER_ID) ? String(g.GATE_ACTIVE_USER_ID) : '';
+  }
+
   function getActiveStorageKey() {
-    return isDemoMode() ? DEMO_STORAGE_KEY : STORAGE_KEY;
+    if (isDemoMode()) return DEMO_STORAGE_KEY;
+    const uid = getUserNamespace();
+    return uid ? `${STORAGE_KEY}::${uid}` : STORAGE_KEY;
+  }
+
+  function getBackupV1Key() {
+    const uid = getUserNamespace();
+    return uid ? `${BACKUP_V1_KEY}::${uid}` : BACKUP_V1_KEY;
+  }
+
+  function getSnapPrefix() {
+    const uid = getUserNamespace();
+    return uid ? `${SNAP_PREFIX}${uid}_` : SNAP_PREFIX;
+  }
+
+  function getIdbName() {
+    const uid = getUserNamespace();
+    return uid ? `${IDB_NAME}_${uid}` : IDB_NAME;
   }
 
   function defaultSettings() {
@@ -405,11 +433,11 @@
   }
 
   // IndexedDB Mirror (silent graceful no-op if unavailable)
-  function openIdb() {
+  function openIdb(overrideDbName) {
     return new Promise((resolve) => {
       try {
         if (isDemoMode() || typeof indexedDB === 'undefined') return resolve(null);
-        const req = indexedDB.open(IDB_NAME, 1);
+        const req = indexedDB.open(overrideDbName || getIdbName(), 1);
         req.onupgradeneeded = (ev) => {
           const db = ev.target.result;
           if (!db.objectStoreNames.contains(IDB_STORE)) {
@@ -436,9 +464,9 @@
     } catch (e) {}
   }
 
-  async function readFromIdb() {
+  async function readFromIdb(overrideDbName) {
     try {
-      const db = await openIdb();
+      const db = await openIdb(overrideDbName);
       if (!db) return [];
       return await new Promise((resolve) => {
         const tx = db.transaction(IDB_STORE, 'readonly');
@@ -473,11 +501,12 @@
 
   function listSnapshotKeys() {
     const keys = [];
+    const pref = getSnapPrefix();
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         for (let i = 0; i < window.localStorage.length; i++) {
           const k = window.localStorage.key(i);
-          if (k && k.startsWith(SNAP_PREFIX)) keys.push(k);
+          if (k && k.startsWith(pref)) keys.push(k);
         }
       }
     } catch (e) {}
@@ -486,12 +515,13 @@
 
   function pruneOldSnapshots() {
     const keys = listSnapshotKeys();
+    const pref = getSnapPrefix();
     if (keys.length <= 7) return;
     const keep = new Set(keys.slice(-7));
     const monthsKept = new Set();
     for (let i = keys.length - 1; i >= 0; i--) {
       const k = keys[i];
-      const mo = k.slice(SNAP_PREFIX.length, SNAP_PREFIX.length + 7); // YYYY-MM
+      const mo = k.slice(pref.length, pref.length + 7); // YYYY-MM
       if (!monthsKept.has(mo) && monthsKept.size < 24) {
         monthsKept.add(mo);
         keep.add(k);
@@ -504,10 +534,11 @@
 
   function writeDailySnapshot(serializedStr) {
     if (isDemoMode()) return;
+    const pref = getSnapPrefix();
     const today = studyDateKey(getNowMs());
-    if (lastSnapshotDate === today && lsGet(SNAP_PREFIX + today)) return;
+    if (lastSnapshotDate === today && lsGet(pref + today)) return;
     try {
-      lsSet(SNAP_PREFIX + today, serializedStr);
+      lsSet(pref + today, serializedStr);
       lastSnapshotDate = today;
       pruneOldSnapshots();
     } catch (e) {}
@@ -538,11 +569,12 @@
     if (!opts.skipCrossTabMerge) {
       try {
         const currentRaw = lsGet(key);
+        const backupKey = getBackupV1Key();
         if (currentRaw) {
           const parsedCur = JSON.parse(currentRaw);
           // Back up legacy v1 permanently if migrating for first time
-          if (!isDemoMode() && parsedCur && parsedCur.version === 1 && !lsGet(BACKUP_V1_KEY)) {
-            try { lsSet(BACKUP_V1_KEY, currentRaw); } catch (e) {}
+          if (!isDemoMode() && parsedCur && parsedCur.version === 1 && !lsGet(backupKey)) {
+            try { lsSet(backupKey, currentRaw); } catch (e) {}
           }
           const remote = expandDeserialize(parsedCur);
           ledger.sessions = mergeSessionLists(ledger.sessions, remote.sessions, opts.preferLocalIds);
@@ -576,6 +608,9 @@
 
     mirrorToIdb(ledger.sessions);
     if (fsFileHandle) autoWriteFsBackup();
+    if (!opts.skipCloudSync && root.AppCloudSync && typeof root.AppCloudSync.scheduleSave === 'function') {
+      root.AppCloudSync.scheduleSave('focus');
+    }
   }
 
   async function autoWriteFsBackup() {
@@ -599,13 +634,53 @@
       } catch (e) {}
     }
     try {
-      const v1 = lsGet(BACKUP_V1_KEY);
+      const backupKey = getBackupV1Key();
+      const v1 = lsGet(backupKey);
       if (v1) {
         const exp = expandDeserialize(JSON.parse(v1));
-        if (exp.sessions.length > 0) return { source: BACKUP_V1_KEY, ledger: exp };
+        if (exp.sessions.length > 0) return { source: backupKey, ledger: exp };
       }
     } catch (e) {}
     return null;
+  }
+
+  function exportCloudSnapshot() {
+    if (!hasLoaded) load();
+    return compactSerialize(ledger);
+  }
+
+  async function readLegacyLocalFocus() {
+    let out = defaultLedger();
+    try {
+      const raw = lsGet(STORAGE_KEY);
+      if (raw) out = expandDeserialize(JSON.parse(raw));
+    } catch (e) {}
+    try {
+      const idbSessions = await readFromIdb(IDB_NAME);
+      if (Array.isArray(idbSessions) && idbSessions.length > 0) {
+        out.sessions = mergeSessionLists(out.sessions, idbSessions);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function switchUser(uid, cloudFocusData, onAsyncMerge) {
+    const g = getGlobalHost();
+    if (g) {
+      g.GATE_ACTIVE_USER_ID = uid ? String(uid) : null;
+    }
+    lastSnapshotDate = null;
+    load(onAsyncMerge);
+
+    if (cloudFocusData && typeof cloudFocusData === 'object' && Object.keys(cloudFocusData).length > 0) {
+      const remote = expandDeserialize(cloudFocusData);
+      ledger.sessions = mergeSessionLists(remote.sessions || [], ledger.sessions || []);
+      if (remote.settings) ledger.settings = Object.assign(defaultSettings(), remote.settings, ledger.settings || {});
+      if (!ledger.running && remote.running) ledger.running = remote.running;
+      if (!ledger.lastSubjectId && remote.lastSubjectId) ledger.lastSubjectId = remote.lastSubjectId;
+      bumpVersion();
+      save({ skipCrossTabMerge: true, skipCloudSync: true });
+    }
   }
 
   function load(onAsyncMerge) {
@@ -621,11 +696,12 @@
     }
 
     const raw = lsGet(key);
+    const backupKey = getBackupV1Key();
     if (raw) {
       try {
         const parsed = JSON.parse(raw);
-        if (!isDemoMode() && parsed && parsed.version === 1 && !lsGet(BACKUP_V1_KEY)) {
-          try { lsSet(BACKUP_V1_KEY, raw); } catch (e) {}
+        if (!isDemoMode() && parsed && parsed.version === 1 && !lsGet(backupKey)) {
+          try { lsSet(backupKey, raw); } catch (e) {}
         }
         ledger = expandDeserialize(parsed);
         storageUnavailable = false;
@@ -1553,6 +1629,9 @@
     mergeSessionLists,
     load,
     save,
+    switchUser,
+    exportCloudSnapshot,
+    readLegacyLocalFocus,
     getLedger: () => ledger,
     getVersion: () => sessionsVersion,
     getNowMs,

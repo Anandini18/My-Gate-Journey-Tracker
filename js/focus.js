@@ -48,15 +48,29 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
 
   // Countdown state lives beside the engine ledger. Sessions themselves are saved by the engine.
-  const cd = (function () {
+  function getActiveCdKey() {
+    const uid = (typeof root !== 'undefined' && root.GATE_ACTIVE_USER_ID) ? String(root.GATE_ACTIVE_USER_ID) : '';
+    return uid ? `${CD_KEY}::${uid}` : CD_KEY;
+  }
+
+  function loadCdFromStorage() {
     const base = { mode: 'stopwatch', mins: 25, active: null, pausedRemaining: null, pausedTotal: null };
     try {
-      const raw = lsGet(CD_KEY);
+      const raw = lsGet(getActiveCdKey());
       if (raw) return Object.assign(base, JSON.parse(raw));
     } catch (e) { }
     return base;
-  }());
-  function saveCd() { lsSet(CD_KEY, JSON.stringify(cd)); }
+  }
+
+  const cd = loadCdFromStorage();
+  function saveCd() { lsSet(getActiveCdKey(), JSON.stringify(cd)); }
+  function reloadUserPrefs() {
+    const fresh = loadCdFromStorage();
+    Object.assign(cd, fresh);
+    syncToday();
+    refreshBadge();
+    renderIfActive();
+  }
 
   const uiState = {
     page: 'timer',
@@ -2195,7 +2209,7 @@
   }
 
   const api = {
-    init, renderPage, sidebarBadgeHtml,
+    init, renderPage, sidebarBadgeHtml, reloadUserPrefs,
     showTimerTab: () => { uiState.page = 'timer'; uiState.railSheetOpen = false; lsSet(PAGE_KEY, 'timer'); },
     isRunning: () => Boolean(E().getLedger().running),
     getTodaySecs: () => E().getTodaySecs(),
