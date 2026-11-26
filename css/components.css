@@ -528,7 +528,8 @@ textarea.input-text {
 }
 
 .sidebar-auth-dot.is-error,
-.sidebar-auth-dot.is-offline {
+.sidebar-auth-dot.is-offline,
+.sidebar-auth-dot.is-retrying {
   background-color: #d97706;
 }
 

@@ -510,7 +510,9 @@
       if (typeof window !== 'undefined' && window.localStorage) {
         for (let i = 0; i < window.localStorage.length; i++) {
           const k = window.localStorage.key(i);
-          if (k && k.startsWith(pref)) keys.push(k);
+          if (k && k.startsWith(pref) && /^\d{4}-\d{2}-\d{2}$/.test(k.slice(pref.length))) {
+            keys.push(k);
+          }
         }
       }
     } catch (e) {}

@@ -1186,11 +1186,6 @@
       return;
     }
 
-    if (action === 'auth-sync-now') {
-      if (window.AppCloudSync) window.AppCloudSync.syncNow();
-      return;
-    }
-
     if (action === 'auth-signout') {
       if (window.AppCloudSync) window.AppCloudSync.signOut();
       return;
