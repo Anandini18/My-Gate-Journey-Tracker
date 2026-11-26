@@ -83,6 +83,12 @@ create table if not exists public.account_seeds (
 
 alter table public.account_seeds enable row level security;
 
+-- Explicit PostgREST / Supabase API grants (needed when running DDL via postgres pooler)
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on table public.user_tracker_state to authenticated, service_role;
+grant select, insert, update, delete on table public.app_health to service_role;
+grant all on table public.account_seeds to service_role;
+
 -- Automatically create user_tracker_state row on signup/OAuth first login
 create or replace function public.handle_new_auth_user()
 returns trigger

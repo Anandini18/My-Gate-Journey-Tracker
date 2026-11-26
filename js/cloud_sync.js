@@ -21,6 +21,7 @@
   let currentUser = null;
   let syncStatus = 'local'; // 'unconfigured' | 'signed_out' | 'syncing' | 'synced' | 'offline' | 'error'
   let lastErrorMsg = '';
+  let cloudLoadFailed = false;
   let authBanner = null; // { type: 'error' | 'info', message: string }
   let googleEnabledCache = null;
   let saveTimer = null;
@@ -379,10 +380,12 @@
       }
 
       syncStatus = 'synced';
+      cloudLoadFailed = false;
       setBodyAuthState('unlocked');
       refreshUI();
     } catch (err) {
       console.error('Cloud sync load failed:', err);
+      cloudLoadFailed = true;
       syncStatus = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'error';
       lastErrorMsg = err && err.message ? err.message : 'Sync failed';
       if (typeof storeRef.reloadForUser === 'function') {
@@ -434,7 +437,7 @@
   }
 
   function scheduleSave() {
-    if (!client || !currentUser || isApplyingRemote) return;
+    if (!client || !currentUser || isApplyingRemote || cloudLoadFailed) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       pushToCloudInternal().catch(err => {
@@ -446,6 +449,11 @@
   async function syncNow() {
     if (!client || !currentUser) {
       openAuthModal();
+      return;
+    }
+    if (cloudLoadFailed) {
+      await applyUserSession(currentUser);
+      toast(cloudLoadFailed ? (`Sync failed: ${lastErrorMsg || 'offline'}`) : 'Loaded progress from cloud.');
       return;
     }
     const ok = await pushToCloudInternal();
