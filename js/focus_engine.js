@@ -255,8 +255,11 @@
     if (!s || typeof s !== 'object') return null;
     const start = Number(s.start);
     const end = Number(s.end);
+    // Reject impossible timestamps (before year 2000 or after year 2100) or >24h corrupt sessions
     if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) return null;
+    if (start < 946684800000 || start > 4102444800000 || end > 4102444800000) return null;
     const secs = Math.max(0, Math.round(typeof s.secs === 'number' ? s.secs : (end - start) / 1000));
+    if (secs > 86400) return null;
     const history = Array.isArray(s.history)
       ? s.history.map(h => ({
           at: Number(h.at) || 0,
@@ -344,7 +347,7 @@
             subjectId: (hSubjIdx >= 0 && hSubjIdx < subjects.length) ? String(subjects[hSubjIdx]) : null
           };
         });
-        return { id, start, end, secs, subjectId, manual, deletedAt, history };
+        return sanitizeSessionObj({ id, start, end, secs, subjectId, manual, deletedAt, history });
       }).filter(Boolean);
     } else if (Array.isArray(raw.sessions)) {
       // Legacy v1 or expanded array
@@ -452,12 +455,13 @@
     });
   }
 
-  async function mirrorToIdb(sessions) {
+  async function mirrorToIdb(sessions, clearFirst = false) {
     try {
       const db = await openIdb();
       if (!db) return;
       const tx = db.transaction(IDB_STORE, 'readwrite');
       const os = tx.objectStore(IDB_STORE);
+      if (clearFirst) os.clear();
       sessions.forEach(s => os.put(s));
       tx.oncomplete = () => db.close();
       tx.onerror = () => db.close();
@@ -606,7 +610,7 @@
       }
     }
 
-    mirrorToIdb(ledger.sessions);
+    mirrorToIdb(ledger.sessions, Boolean(opts.clearIdb));
     if (fsFileHandle) autoWriteFsBackup();
     if (!opts.skipCloudSync && root.AppCloudSync && typeof root.AppCloudSync.scheduleSave === 'function') {
       root.AppCloudSync.scheduleSave('focus');
@@ -675,11 +679,14 @@
     if (cloudFocusData && typeof cloudFocusData === 'object' && Object.keys(cloudFocusData).length > 0) {
       const remote = expandDeserialize(cloudFocusData);
       ledger.sessions = mergeSessionLists(remote.sessions || [], ledger.sessions || []);
-      if (remote.settings) ledger.settings = Object.assign(defaultSettings(), remote.settings, ledger.settings || {});
+      if (remote.settings) ledger.settings = Object.assign(defaultSettings(), ledger.settings || {}, remote.settings);
+      if (remote.legacyExtra && typeof remote.legacyExtra === 'object') {
+        ledger.legacyExtra = Object.assign({}, ledger.legacyExtra || {}, remote.legacyExtra);
+      }
       if (!ledger.running && remote.running) ledger.running = remote.running;
       if (!ledger.lastSubjectId && remote.lastSubjectId) ledger.lastSubjectId = remote.lastSubjectId;
       bumpVersion();
-      save({ skipCrossTabMerge: true, skipCloudSync: true });
+      save({ skipCrossTabMerge: true, skipCloudSync: true, clearIdb: true });
     }
   }
 
