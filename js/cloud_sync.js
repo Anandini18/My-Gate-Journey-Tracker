@@ -328,6 +328,23 @@
       if (m && m.id) mocksMap.set(m.id, m);
     });
 
+    const secApt = (secondary.aptitude_practice && typeof secondary.aptitude_practice === 'object') ? secondary.aptitude_practice : {};
+    const priApt = (primary.aptitude_practice && typeof primary.aptitude_practice === 'object') ? primary.aptitude_practice : {};
+    const mergedAptLogs = {};
+    for (const src of [secApt.logs || {}, priApt.logs || {}]) {
+      for (const [dKey, entry] of Object.entries(src)) {
+        if (!entry || typeof entry !== 'object') continue;
+        const prev = mergedAptLogs[dKey];
+        if (!prev || (entry.updatedAt && (!prev.updatedAt || entry.updatedAt >= prev.updatedAt))) {
+          mergedAptLogs[dKey] = { ...entry };
+        }
+      }
+    }
+    const mergedAptitude = {
+      dailyTarget: priApt.dailyTarget || secApt.dailyTarget || 15,
+      logs: mergedAptLogs
+    };
+
     return {
       ...secondary,
       ...primary,
@@ -339,6 +356,7 @@
       wins: mergedWins,
       celebrated_wins: Array.from(new Set([...(secondary.celebrated_wins || []), ...(primary.celebrated_wins || [])])),
       mocks: Array.from(mocksMap.values()),
+      aptitude_practice: mergedAptitude,
       last_updated: new Date(Math.max(aTime, bTime, Date.now())).toISOString()
     };
   }

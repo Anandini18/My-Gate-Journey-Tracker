@@ -354,17 +354,20 @@ textarea.input-text {
 }
 
 .nav-item[data-course-id="home"] .icon-svg,
-.nav-item[data-course-id="focus"] .icon-svg {
+.nav-item[data-course-id="focus"] .icon-svg,
+.nav-item[data-course-id="aptitude-practice"] .icon-svg {
   color: var(--home-pri, var(--accent));
 }
 
 .nav-item[data-course-id="home"]:hover,
-.nav-item[data-course-id="focus"]:hover {
+.nav-item[data-course-id="focus"]:hover,
+.nav-item[data-course-id="aptitude-practice"]:hover {
   background-color: var(--home-tint, var(--surface-soft));
 }
 
 .nav-item[data-course-id="home"].active,
-.nav-item[data-course-id="focus"].active {
+.nav-item[data-course-id="focus"].active,
+.nav-item[data-course-id="aptitude-practice"].active {
   background-color: var(--home-tint, var(--surface-soft));
   color: var(--home-ink, var(--text));
   border-left-color: var(--home-pri, var(--accent));
@@ -8280,56 +8283,90 @@ body.auth-locked .app-container {
 .prep-subj-art svg {
   width: 100%;
   max-width: 240px;
-  height: 68px;
+  height: 76px;
   display: block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .prep-cat-tail {
-    transform-origin: 134px 52px;
-    animation: prep-tail-wag 2.2s ease-in-out infinite;
+  .prep-crab-body {
+    transform-origin: 120px 50px;
+    animation: prep-crab-dance 1.9s ease-in-out infinite;
   }
 
-  .prep-cat-head {
-    transform-origin: 120px 30px;
-    animation: prep-head-tilt 3.8s ease-in-out infinite;
+  .prep-crab-claw-l {
+    transform-origin: 101px 42px;
+    animation: prep-claw-wave-l 0.95s ease-in-out infinite;
   }
 
-  .prep-cat-eye {
+  .prep-crab-claw-r {
+    transform-origin: 139px 42px;
+    animation: prep-claw-wave-r 0.95s ease-in-out infinite;
+  }
+
+  .prep-claw-pinch-l,
+  .prep-claw-pinch-r {
     transform-origin: center;
     transform-box: fill-box;
-    animation: prep-eye-blink 4.2s ease-in-out infinite;
+    animation: prep-claw-snap 0.95s ease-in-out infinite;
+  }
+
+  .prep-crab-legs-l {
+    transform-origin: 105px 52px;
+    animation: prep-legs-scuttle 0.48s ease-in-out infinite alternate;
+  }
+
+  .prep-crab-legs-r {
+    transform-origin: 135px 52px;
+    animation: prep-legs-scuttle 0.48s ease-in-out infinite alternate-reverse;
+  }
+
+  .prep-crab-eye {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: prep-eye-blink 4s ease-in-out infinite;
+  }
+
+  .prep-crab-note {
+    animation: prep-note-bounce 1.9s ease-in-out infinite;
   }
 
   .prep-subj-star {
     transform-origin: center;
     transform-box: fill-box;
-    animation: prep-subj-twinkle 2.8s ease-in-out infinite;
+    animation: prep-subj-twinkle 2.4s ease-in-out infinite;
   }
 }
 
-@keyframes prep-tail-wag {
-
-  0%,
-  100% {
-    transform: rotate(-8deg);
-  }
-
-  50% {
-    transform: rotate(12deg);
-  }
+@keyframes prep-crab-dance {
+  0%, 100% { transform: translate(-8px, 0) rotate(-4deg); }
+  25% { transform: translate(0, -5px) rotate(0deg); }
+  50% { transform: translate(8px, 0) rotate(4deg); }
+  75% { transform: translate(0, -5px) rotate(0deg); }
 }
 
-@keyframes prep-head-tilt {
+@keyframes prep-claw-wave-l {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(16deg); }
+}
 
-  0%,
-  100% {
-    transform: rotate(0deg) translateY(0);
-  }
+@keyframes prep-claw-wave-r {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-16deg); }
+}
 
-  50% {
-    transform: rotate(-3deg) translateY(-1px);
-  }
+@keyframes prep-claw-snap {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12, 0.9); }
+}
+
+@keyframes prep-legs-scuttle {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-2.5px) rotate(3deg); }
+}
+
+@keyframes prep-note-bounce {
+  0%, 100% { transform: translateY(2px) rotate(-6deg); opacity: 0.55; }
+  50% { transform: translateY(-4px) rotate(6deg); opacity: 1; }
 }
 
 @keyframes prep-eye-blink {
@@ -9172,13 +9209,14 @@ button.dm-pill {
 
 @media (prefers-reduced-motion: no-preference) {
   .dm-tick-person {
-    transform-box: fill-box;
-    transform-origin: center bottom;
+    transform-box: view-box;
+    transform-origin: 111px 68px;
     animation: dm-tick-nod 5.4s ease-in-out infinite;
   }
 
   .dm-tick-arm {
-    transform-origin: 0 -8px;
+    transform-box: view-box;
+    transform-origin: 111px 33px;
     animation: dm-tick-arm 5.4s ease-in-out infinite;
   }
 
@@ -9243,48 +9281,18 @@ button.dm-pill {
 }
 
 @keyframes dm-tick-nod {
-
-  0%,
-  100% {
-    transform: translate(88px, 42px) rotate(0deg);
-  }
-
-  15%,
-  45%,
-  75% {
-    transform: translate(90px, 42px) rotate(2deg);
-  }
-
-  86% {
-    transform: translate(88px, 39px) rotate(-2deg);
-  }
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  16%, 44%, 72% { transform: translate(1px, 0) rotate(1deg); }
+  88% { transform: translate(0, -1.5px) rotate(-1deg); }
 }
 
 @keyframes dm-tick-arm {
-
-  0%,
-  100% {
-    transform: rotate(-6deg);
-  }
-
-  12%,
-  22% {
-    transform: rotate(-6deg) translate(2px, -3px);
-  }
-
-  42%,
-  52% {
-    transform: rotate(14deg) translate(1px, 4px);
-  }
-
-  72%,
-  82% {
-    transform: rotate(32deg) translate(0px, 9px);
-  }
-
-  90% {
-    transform: rotate(-16deg) translate(2px, -4px);
-  }
+  0%, 8% { transform: rotate(-4deg); }
+  16%, 24% { transform: rotate(0deg); }
+  36%, 48% { transform: rotate(24deg); }
+  62%, 76% { transform: rotate(44deg); }
+  88% { transform: rotate(-8deg); }
+  100% { transform: rotate(-4deg); }
 }
 
 @keyframes dm-chk-1 {
@@ -13359,4 +13367,970 @@ button.dm-pill {
   .critter-title-btn .critter-eye {
     animation: critter-blink 5s ease-in-out infinite !important;
   }
+}
+
+/* ------------------------------------------------------------------------- */
+/* Creative Idle Subject Animation + Aptitude Practice Calendar Page         */
+/* ------------------------------------------------------------------------- */
+.prep-subj-art--idle {
+  padding: 10px 0 0;
+}
+
+.prep-subj-art--idle svg {
+  height: 86px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prep-beacon-ring {
+    transform-origin: 56px 56px;
+    animation: prep-beacon-pulse 2.6s ease-out infinite;
+  }
+  .prep-idle-hourglass {
+    transform-origin: 92px 46px;
+    animation: prep-hourglass-rock 4.6s ease-in-out infinite;
+  }
+  .prep-sand-drop {
+    animation: prep-sand-fall 1.8s linear infinite;
+  }
+  .prep-idle-plane {
+    animation: prep-plane-hover 3.2s ease-in-out infinite;
+  }
+  .prep-idle-breeze {
+    animation: prep-breeze-pulse 2.4s ease-in-out infinite;
+  }
+  .prep-idle-breeze.b2 {
+    animation-delay: 0.5s;
+  }
+  .prep-idle-spark1 {
+    animation: prep-subj-twinkle 2.4s ease-in-out infinite;
+  }
+  .prep-idle-spark2 {
+    animation: prep-subj-twinkle 3.1s ease-in-out 0.6s infinite;
+  }
+}
+
+@keyframes prep-beacon-pulse {
+  0% { transform: scale(0.7); opacity: 0.7; }
+  75%, 100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes prep-hourglass-rock {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes prep-sand-fall {
+  0% { transform: translateY(-2px); opacity: 0; }
+  30% { opacity: 0.95; }
+  100% { transform: translateY(10px); opacity: 0; }
+}
+
+@keyframes prep-plane-hover {
+  0%, 100% { transform: translate(0, 1px) rotate(-1deg); }
+  50% { transform: translate(4px, -5px) rotate(2deg); }
+}
+
+@keyframes prep-breeze-pulse {
+  0%, 100% { opacity: 0.25; transform: translateX(-2px); }
+  50% { opacity: 0.8; transform: translateX(3px); }
+}
+
+.apt-page-stack {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 32px;
+}
+
+.apt-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 26px 28px;
+  background: var(--home-grad, linear-gradient(135deg, var(--home-tint) 0%, var(--surface) 100%));
+  border: 1px solid var(--home-line, var(--border));
+  color: var(--text);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.apt-hero-bg-symbols {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.apt-sym {
+  position: absolute;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--home-pri, var(--accent));
+  opacity: 0.16;
+  user-select: none;
+}
+
+.apt-sym.s1 { top: 18px; right: 240px; }
+.apt-sym.s2 { bottom: 16px; right: 320px; font-size: 24px; }
+.apt-sym.s3 { top: 24px; left: 48%; font-size: 22px; }
+.apt-sym.s4 { bottom: 18px; left: 54%; font-size: 26px; }
+
+.apt-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(190px, 250px);
+  align-items: center;
+  gap: 20px;
+}
+
+.apt-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--home-pri, var(--accent));
+  margin-bottom: 8px;
+}
+
+.apt-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--home-pri, var(--accent));
+  box-shadow: 0 0 0 4px var(--home-tint, rgba(94, 234, 212, 0.18));
+}
+
+.apt-hero-title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--home-ink, var(--text));
+}
+
+.apt-hero-sub {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+.apt-hero-sub strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.apt-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.apt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--home-line, var(--border));
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.apt-btn-primary {
+  background: var(--home-pri, var(--accent));
+  color: var(--home-on, #ffffff);
+  border-color: transparent;
+  box-shadow: 0 4px 12px var(--home-tint, rgba(15, 23, 42, 0.16));
+}
+
+.apt-btn-ghost {
+  background: transparent;
+  color: var(--home-ink, var(--text));
+  border-color: var(--home-line, var(--border));
+}
+
+.apt-btn-ghost:hover {
+  background: var(--home-tint, var(--surface-soft));
+  border-color: var(--home-pri, var(--accent));
+}
+
+.apt-btn:hover {
+  transform: translateY(-1px);
+}
+
+.apt-hero-mascot {
+  color: var(--home-pri, var(--accent));
+}
+
+.apt-mascot-svg {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+}
+
+.apt-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.apt-kpi-card {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+[data-theme="dark"] .apt-kpi-card {
+  background: transparent;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.apt-kpi-card::after,
+.apt-cal-card::after,
+.apt-panel::after,
+.apt-cal-cell::after,
+.apt-log-row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--home-pri, #5eead4) 11%, transparent), transparent 70%);
+}
+
+.apt-kpi-card:hover::after,
+.apt-cal-card:hover::after,
+.apt-panel:hover::after,
+.apt-cal-cell:hover::after,
+.apt-log-row:hover::after {
+  opacity: 1;
+}
+
+.apt-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--home-line, color-mix(in srgb, var(--home-pri) 35%, transparent));
+}
+
+.apt-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.apt-kpi-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.apt-kpi-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--home-tint, rgba(94, 234, 212, 0.12));
+  color: var(--home-pri, var(--accent));
+}
+
+.apt-kpi-val {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.apt-kpi-val small {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.apt-kpi-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.apt-kpi-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle, rgba(148, 163, 184, 0.18));
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.apt-kpi-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--home-pri, var(--accent));
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apt-cal-card {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 18px;
+  padding: 20px 22px;
+  transition: border-color 180ms ease;
+}
+
+.apt-cal-card:hover {
+  border-color: var(--home-line, color-mix(in srgb, var(--home-pri) 35%, transparent));
+}
+
+[data-theme="dark"] .apt-cal-card {
+  background: transparent;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.apt-cal-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.apt-cal-deco {
+  flex-shrink: 0;
+}
+
+.apt-cal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.apt-cal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.apt-cal-icon-chip {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--home-tint, rgba(94, 234, 212, 0.14));
+  color: var(--home-pri, var(--accent));
+}
+
+.apt-cal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.apt-cal-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.apt-cal-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.apt-cal-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.apt-leg-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.apt-leg-dot.l1,
+.apt-cal-cell.l1 {
+  background: color-mix(in srgb, var(--home-pri, #14b8a6) 18%, transparent);
+  border-color: color-mix(in srgb, var(--home-pri, #14b8a6) 38%, transparent);
+}
+.apt-leg-dot.l2,
+.apt-cal-cell.l2 {
+  background: color-mix(in srgb, var(--home-pri, #14b8a6) 32%, transparent);
+  border-color: color-mix(in srgb, var(--home-pri, #14b8a6) 52%, transparent);
+}
+.apt-leg-dot.l3,
+.apt-cal-cell.l3 {
+  background: color-mix(in srgb, var(--home-pri, #14b8a6) 52%, transparent);
+  border-color: color-mix(in srgb, var(--home-pri, #14b8a6) 72%, transparent);
+}
+.apt-leg-dot.l4,
+.apt-cal-cell.l4 {
+  background: var(--home-pri, #14b8a6);
+  border-color: var(--home-pri, #14b8a6);
+  color: var(--home-on, #ffffff);
+}
+
+.apt-cal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.apt-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.apt-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.apt-cal-cell {
+  position: relative;
+  overflow: hidden;
+  min-height: 78px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: transparent;
+  background-color: transparent;
+  color: var(--text);
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, background-color 160ms ease, box-shadow 180ms ease;
+}
+
+[data-theme="dark"] .apt-cal-cell:not(.l1):not(.l2):not(.l3):not(.l4):not(.is-empty) {
+  background: transparent;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.apt-cal-cell-foot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.apt-day-anim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0.36;
+  pointer-events: none;
+  transition: opacity 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.apt-cal-cell:hover .apt-day-anim {
+  opacity: 0.72;
+}
+
+.apt-cal-cell.has-log .apt-day-anim {
+  color: var(--home-pri, var(--accent));
+  opacity: 0.95;
+}
+
+.apt-cal-cell.l4 .apt-day-anim,
+.apt-cal-cell.l4 .apt-cal-goal-star,
+.apt-cal-cell.l4 .apt-cal-day {
+  color: var(--home-on, #ffffff);
+}
+
+.apt-cal-cell.is-empty {
+  border-color: transparent;
+  background: transparent;
+  pointer-events: none;
+  cursor: default;
+}
+
+.apt-cal-cell:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.apt-cal-cell:not(.has-log):hover {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.apt-cal-cell.has-log:hover {
+  border-color: var(--home-pri, var(--accent));
+  box-shadow: 0 8px 18px var(--home-tint, rgba(15, 23, 42, 0.14));
+}
+
+.apt-cal-goal-star {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--home-pri, var(--accent));
+  pointer-events: none;
+}
+
+.apt-cal-cell:has(.apt-cal-goal-star) .apt-cal-topic-dot {
+  right: 22px;
+}
+
+.apt-cal-cell.is-today:not(.has-log) {
+  border: 1.5px dashed rgba(148, 163, 184, 0.45);
+  box-shadow: none;
+}
+
+.apt-cal-cell.is-today.has-log {
+  border: 2px solid var(--home-pri, var(--accent));
+  box-shadow: 0 0 0 3px var(--home-tint, rgba(20, 184, 166, 0.22));
+}
+
+.apt-cal-day {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.apt-cal-q-badge {
+  align-self: flex-end;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.12);
+  color: var(--text);
+}
+
+[data-theme="dark"] .apt-cal-q-badge {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.apt-cal-cell.l3 .apt-cal-q-badge,
+.apt-cal-cell.l4 .apt-cal-q-badge {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.apt-cal-topic-dot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--home-pri, var(--accent));
+}
+
+.apt-cal-add-hint {
+  align-self: flex-end;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  color: var(--home-pri, var(--accent));
+  transition: opacity 0.15s ease;
+}
+
+.apt-cal-cell:hover .apt-cal-add-hint {
+  opacity: 0.9;
+}
+
+.apt-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.apt-panel {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 16px;
+  padding: 18px 20px;
+  transition: border-color 180ms ease;
+}
+
+.apt-panel:hover {
+  border-color: var(--home-line, color-mix(in srgb, var(--home-pri) 35%, transparent));
+}
+
+[data-theme="dark"] .apt-panel {
+  background: transparent;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.apt-panel-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.apt-panel-hdr h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.apt-panel-hdr span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.apt-topic-list,
+.apt-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.apt-topic-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+
+.apt-topic-name {
+  font-weight: 600;
+}
+
+.apt-topic-val {
+  color: var(--text-muted);
+}
+
+.apt-topic-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle, rgba(148, 163, 184, 0.18));
+  overflow: hidden;
+}
+
+.apt-topic-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--home-pri, var(--accent));
+}
+
+.apt-log-row {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: transparent;
+  background-color: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+[data-theme="dark"] .apt-log-row {
+  background: transparent;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.apt-log-row:hover {
+  border-color: var(--home-pri, var(--accent));
+  background: var(--home-tint, rgba(255, 255, 255, 0.06));
+  transform: translateX(2px);
+}
+
+.apt-log-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.apt-log-date {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--home-pri, var(--accent));
+}
+
+.apt-log-topic {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apt-log-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--home-tint, rgba(20, 184, 166, 0.14));
+  color: var(--home-pri, var(--accent));
+}
+
+.apt-empty-box {
+  padding: 18px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.apt-topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.apt-topic-chip {
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.apt-topic-chip.is-selected,
+.apt-topic-chip:hover {
+  border-color: var(--home-pri, var(--accent));
+  background: var(--home-tint, rgba(20, 184, 166, 0.15));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .apt-hero {
+    animation: apt-fade-up 0.35s ease both;
+  }
+  .apt-kpi-card {
+    animation: apt-fade-up 0.38s ease calc(var(--apt-i, 0) * 60ms) both;
+  }
+  /* Outlined Cartoon Boxer vs Maths Punching Bag */
+  .apt-boxer {
+    transform-origin: 78px 132px;
+    animation: apt-boxer-bob 0.9s ease-in-out infinite;
+  }
+  .apt-boxer-head {
+    transform-origin: 79px 43px;
+    animation: apt-boxer-head 0.9s ease-in-out infinite;
+  }
+  .apt-band-tail {
+    transform-origin: 67px 39px;
+    animation: apt-tail-flutter 0.45s ease-in-out infinite;
+  }
+  .apt-arm-guard {
+    transform-origin: 70px 67px;
+    animation: apt-guard-bob 0.9s ease-in-out infinite;
+  }
+  .apt-arm-punch {
+    transform-origin: 87px 68px;
+    animation: apt-jab-throw 0.9s cubic-bezier(0.35, 0, 0.2, 1) infinite;
+  }
+  .apt-punchbag {
+    transform-origin: 190px 24px;
+    animation: apt-bag-recoil 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .apt-impact-sparks {
+    transform-origin: 160px 66px;
+    animation: apt-impact-pop 0.9s ease-out infinite;
+  }
+  /* Cute per-day calendar motif animations */
+  .apt-day-anim.m0 {
+    animation: prep-subj-twinkle 2.6s ease-in-out calc(var(--cell-i, 0) * 90ms) infinite;
+  }
+  .apt-day-anim.m1 {
+    animation: apt-bob 2.8s ease-in-out calc(var(--cell-i, 0) * 90ms) infinite;
+  }
+  .apt-day-anim.m2 {
+    animation: prep-subj-twinkle 3s ease-in-out calc(var(--cell-i, 0) * 90ms) infinite;
+  }
+  .apt-day-anim.m3 {
+    animation: apt-diamond-tilt 3.2s ease-in-out calc(var(--cell-i, 0) * 90ms) infinite;
+  }
+  .apt-day-anim.m4 {
+    animation: apt-bob 2.5s ease-in-out calc(var(--cell-i, 0) * 90ms) infinite;
+  }
+  .apt-sym {
+    animation: apt-float-sym 6s ease-in-out infinite;
+  }
+  .apt-sym.s2 { animation-delay: 1.1s; }
+  .apt-sym.s3 { animation-delay: 2.2s; }
+  .apt-sym.s4 { animation-delay: 3.1s; }
+  .apt-cal-cell:not(.is-empty) {
+    animation: apt-cell-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--cell-i, 0) * 12ms) both;
+  }
+  .apt-cal-cell.is-today.has-log {
+    animation: apt-cell-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--cell-i, 0) * 12ms) both, apt-today-pulse 2.6s ease-in-out 0.6s infinite;
+  }
+  .apt-cal-goal-star {
+    animation: prep-subj-twinkle 2.2s ease-in-out infinite;
+  }
+  .apt-cal-spark.s1 {
+    transform-origin: 8px 8px;
+    animation: prep-subj-twinkle 2.4s ease-in-out infinite;
+  }
+  .apt-cal-spark.s2 {
+    animation: apt-bob 2.8s ease-in-out 0.4s infinite;
+  }
+  .apt-cal-spark.s3 {
+    transform-origin: 34px 5.8px;
+    animation: prep-subj-twinkle 2.6s ease-in-out 0.9s infinite;
+  }
+  .apt-cal-cell.has-log:hover .apt-cal-q-badge {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes apt-boxer-bob {
+  0%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(6px, -2px) rotate(2deg); }
+  75% { transform: translate(-2px, 1px) rotate(-1deg); }
+}
+
+@keyframes apt-boxer-head {
+  0%, 100% { transform: rotate(-2deg); }
+  45% { transform: rotate(4deg); }
+}
+
+@keyframes apt-tail-flutter {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+@keyframes apt-guard-bob {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-3px, 2px); }
+}
+
+@keyframes apt-jab-throw {
+  0%, 100% { transform: translateX(-18px) scaleX(0.86); }
+  38%, 50% { transform: translateX(13px) scaleX(1.04); }
+  80% { transform: translateX(-16px) scaleX(0.88); }
+}
+
+@keyframes apt-bag-recoil {
+  0%, 36%, 100% { transform: rotate(0deg) scale(1, 1); }
+  48% { transform: rotate(-13deg) scale(0.95, 1.03); }
+  72% { transform: rotate(5deg) scale(1.02, 0.99); }
+}
+
+@keyframes apt-impact-pop {
+  0%, 34%, 72%, 100% { opacity: 0; transform: scale(0.5); }
+  44% { opacity: 1; transform: scale(1.18); }
+  62% { opacity: 0.7; transform: scale(0.95); }
+}
+
+@keyframes apt-diamond-tilt {
+  0%, 100% { transform: rotate(-10deg) scale(0.92); }
+  50% { transform: rotate(10deg) scale(1.08); }
+}
+
+.apt-cal-q-badge {
+  transition: transform 160ms ease;
+}
+
+@keyframes apt-cell-pop {
+  from { opacity: 0; transform: scale(0.92) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes apt-today-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--home-tint, rgba(20, 184, 166, 0.16)); }
+  50% { box-shadow: 0 0 0 5px var(--home-tint, rgba(20, 184, 166, 0.32)); }
+}
+
+@keyframes apt-orbit-spin {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -48; }
+}
+
+@keyframes apt-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes apt-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes apt-float-sym {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
+}
+
+@keyframes apt-float-up {
+  0%, 100% { opacity: 0.45; transform: translateY(2px) scale(0.95); }
+  50% { opacity: 1; transform: translateY(-5px) scale(1.1); }
+}
+
+@media (max-width: 960px) {
+  .apt-hero-grid { grid-template-columns: 1fr; }
+  .apt-hero-mascot { display: none; }
+  .apt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apt-bottom-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .apt-kpi-grid { grid-template-columns: 1fr; }
+  .apt-cal-cell { min-height: 58px; padding: 6px; }
 }

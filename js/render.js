@@ -439,6 +439,8 @@
       if (paneHome) targets.push(paneHome);
       const paneFocus = document.getElementById('pane-focus');
       if (paneFocus) targets.push(paneFocus);
+      const paneApt = document.getElementById('pane-aptitude');
+      if (paneApt) targets.push(paneApt);
     }
     if (Array.isArray(extraTargets)) {
       extraTargets.forEach(el => {
@@ -542,6 +544,19 @@
             <span class="course-title-text">Study timer</span>
           </span>
           ${(typeof window !== 'undefined' && window.AppFocus && typeof window.AppFocus.sidebarBadgeHtml === 'function') ? window.AppFocus.sidebarBadgeHtml(store) : ''}
+        </button>
+
+        <button class="nav-item ${store.activeCourseId === 'aptitude-practice' ? 'active' : ''}" data-action="select-course" data-course-id="aptitude-practice" aria-label="Aptitude Practice" title="Maths & Aptitude daily practice calendar">
+          <span class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"></rect><line x1="8" y1="2" x2="8" y2="6"></line><line x1="16" y1="2" x2="16" y2="6"></line><line x1="3" y1="9.5" x2="21" y2="9.5"></line><path d="M8.5 14h2.5m-1.25-1.25v2.5M14 14h2.5M14 17h2.5"></path></svg>
+            <span class="course-title-text">Aptitude Practice</span>
+          </span>
+          ${(() => {
+            const aptStats = (store && typeof store.getAptitudePracticeStats === 'function') ? store.getAptitudePracticeStats(getTodayDateStr()) : null;
+            return (aptStats && aptStats.totalSolved > 0)
+              ? `<span class="course-item-right"><span class="course-pct tabular" style="white-space:nowrap;">${aptStats.todaySolved > 0 ? `${aptStats.todaySolved} Q` : `${aptStats.totalSolved} Q`}</span></span>`
+              : '';
+          })()}
         </button>
 
         <span class="nav-section-title">Courses</span>
@@ -1040,6 +1055,49 @@
     return `<span class="home-hdr-anim" aria-hidden="true">${svgs[kind] || ''}</span>`;
   }
 
+  function renderDancingCrabSvg(isIdle = false) {
+    return `
+      <div class="prep-subj-art${isIdle ? ' prep-subj-art--idle' : ''}" aria-hidden="true">
+        <svg viewBox="0 0 240 76" fill="none" stroke="var(--home-pri, #5eead4)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="38" y1="64" x2="202" y2="64" stroke-dasharray="3 5" opacity="0.35"/>
+          <g class="prep-crab-body">
+            <g class="prep-crab-legs-l">
+              <path d="M103 48 L91 52 L87 60"/>
+              <path d="M106 51 L95 57 L93 63"/>
+              <path d="M111 53 L103 59 L102 64"/>
+            </g>
+            <g class="prep-crab-legs-r">
+              <path d="M137 48 L149 52 L153 60"/>
+              <path d="M134 51 L145 57 L147 63"/>
+              <path d="M129 53 L137 59 L138 64"/>
+            </g>
+            <g class="prep-crab-claw-l">
+              <path d="M101 42 L91 34 L88 26"/>
+              <path class="prep-claw-pinch-l" d="M88 26 C81 24, 80 15, 86 14 L88 20 L92 14 C97 16, 95 24, 88 26 Z" fill="var(--home-tint, rgba(94,234,212,0.14))"/>
+            </g>
+            <g class="prep-crab-claw-r">
+              <path d="M139 42 L149 34 L152 26"/>
+              <path class="prep-claw-pinch-r" d="M152 26 C145 24, 143 16, 148 14 L152 20 L154 14 C160 15, 159 24, 152 26 Z" fill="var(--home-tint, rgba(94,234,212,0.14))"/>
+            </g>
+            <line x1="112" y1="36" x2="110" y2="28"/>
+            <line x1="128" y1="36" x2="130" y2="28"/>
+            <circle cx="110" cy="25" r="3" fill="var(--surface, #0f172a)"/>
+            <circle cx="130" cy="25" r="3" fill="var(--surface, #0f172a)"/>
+            <circle class="prep-crab-eye" cx="110" cy="25" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
+            <circle class="prep-crab-eye" cx="130" cy="25" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
+            <path d="M99 47 C97 34, 143 34, 141 47 C140 56, 100 56, 99 47 Z" fill="var(--home-tint, rgba(94,234,212,0.16))"/>
+            <path d="M111 40 Q120 38 129 40" stroke-width="1.2" opacity="0.55"/>
+            <path d="M115 47 Q120 51 125 47" stroke-width="1.45"/>
+          </g>
+          ${isIdle
+            ? `<circle class="prep-beacon-ring" cx="62" cy="54" r="9" opacity="0.45"/><circle cx="62" cy="54" r="2.8" fill="var(--home-pri, #5eead4)" stroke="none"/>`
+            : `<path class="prep-crab-note n1" d="M68 29 V19 L74 17 V26 M68 29 A2.2 2.2 0 1 1 64 29 A2.2 2.2 0 1 1 68 29"/>`}
+          <path class="prep-subj-star" d="M174 20 L175.6 23.2 L179 24.8 L175.6 26.4 L174 29.6 L172.4 26.4 L169 24.8 L172.4 23.2 Z" fill="var(--home-pri, #5eead4)" stroke="none"/>
+        </svg>
+      </div>
+    `;
+  }
+
   function renderHomeView(store, container) {
     if (typeof window !== 'undefined' && window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
       window.PageCritters.destroyPageCritters();
@@ -1406,25 +1464,7 @@
             </div>
             <div class="prep-seg-bar" style="--n:${segCount};" role="progressbar" aria-valuenow="${cs.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(cleanSubName)}: ${cs.percent}%">${segBlocks}</div>
             <div class="prep-subj-stats tabular">${doneUnits}/${totalUnits} lectures · ${cs.completedChapters}/${cs.totalChapters} chapters · ${rateUsed.toFixed(1)}/day</div>
-            <div class="prep-subj-art" aria-hidden="true">
-              <svg viewBox="0 0 240 68" fill="none" stroke="var(--home-pri, #5eead4)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="40" y1="58" x2="200" y2="58" opacity="0.35"/>
-                <g class="prep-cat">
-                  <path class="prep-cat-tail" d="M134 52 C148 52 154 40 147 32"/>
-                  <path d="M106 58 C104 42 110 34 120 34 C130 34 136 42 134 58 Z"/>
-                  <line x1="114" y1="50" x2="114" y2="58"/>
-                  <line x1="126" y1="50" x2="126" y2="58"/>
-                  <g class="prep-cat-head">
-                    <path d="M108 26 L109 14 L117 20 Q120 19 123 20 L131 14 L132 26 C134 32 128 36 120 36 C112 36 106 32 108 26 Z"/>
-                    <circle class="prep-cat-eye" cx="115" cy="26" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
-                    <circle class="prep-cat-eye" cx="125" cy="26" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
-                    <path d="M119 29 L121 29 L120 30.5 Z"/>
-                    <path d="M104 28 L110 29 M104 31 L110 31 M136 28 L130 29 M136 31 L130 31" stroke-width="1.2" opacity="0.75"/>
-                  </g>
-                </g>
-                <path class="prep-subj-star" d="M158 18 L159 20.5 L161.5 21.5 L159 22.5 L158 25 L157 22.5 L154.5 21.5 L157 20.5 Z"/>
-              </svg>
-            </div>
+            ${renderDancingCrabSvg(false)}
           </div>
           <div class="prep-card__footer">
             <div class="prep-tl ${isLate ? 'is-amber' : ''}">
@@ -1472,6 +1512,7 @@
               <span class="prep-pill"><span>Not started</span></span>
             </div>
             <p class="prep-subj-stats">Start a subject to track live lectures, chapters, and completion ETA here.</p>
+            ${renderDancingCrabSvg(true)}
           </div>
           <div class="prep-card__footer">
             ${starterCta}
@@ -1868,12 +1909,13 @@
       `;
     }
 
-    // Card B: Study Pace & Forecast (Calendar everyday pace vs goal date pace)
-    const fStartMs = new Date(((store.state && store.state.prep_start_date) || '2026-09-01') + 'T00:00:00').getTime();
-    const fTodayMs = todayDate.getTime();
-    const fDaysSince = Math.max(1, Math.round((fTodayMs - fStartMs) / DAY_MS) + 1);
+    // Card B: Study Pace & Forecast (Rolling 7-day pace vs goal pace, with all-time avg in footer)
+    const rollingStats = getRollingPaceStats(store, 7);
+    const fDaysSince = rollingStats.daysSinceStart;
+    const fTodayMs = rollingStats.todayMs;
     const paceActiveDay = parseFloat(lecturesPerActiveDay) || 0;
-    const paceActual = completedLecturesCount > 0 ? (completedLecturesCount / fDaysSince) : 0;
+    const paceActual = rollingStats.rollingPace;
+    const allTimePace = rollingStats.allTimePace;
     const paceReq = parseFloat(requiredLecturesPerDay) || 0.01;
     const paceGapVal = paceActual - paceReq;
     const paceStatus = remainingLecturesCount === 0 || paceActual >= paceReq * 1.05 ? 'ahead'
@@ -1920,7 +1962,7 @@
         <div class="npf-card__body">
           <div class="npf-gauge-row">
             <div class="npf-gauge-col">
-              <svg class="npf-gauge-svg" viewBox="0 0 220 140" role="img" aria-label="Pace ${paceActual.toFixed(2)} lectures per day, target ${paceReq.toFixed(2)}, ${paceCfg.txt}">
+              <svg class="npf-gauge-svg" viewBox="0 0 220 140" role="img" aria-label="7-day pace ${paceActual.toFixed(2)} lectures per day, target ${paceReq.toFixed(2)}, ${paceCfg.txt}">
                 <path d="${gTrackD}" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10" stroke-linecap="round" />
                 <path d="${gFillD}" fill="none" stroke="${gCol}" stroke-width="10" stroke-linecap="round" />
                 <line x1="${rx1.toFixed(1)}" y1="${gry1.toFixed(1)}" x2="${grx2.toFixed(1)}" y2="${gry2.toFixed(1)}" stroke="var(--text)" stroke-width="2" />
@@ -1930,7 +1972,7 @@
               </svg>
               <div class="npf-gauge-readout tabular">
                 <div class="npf-gauge-val">${paceActual.toFixed(2)}</div>
-                <div class="npf-gauge-lbl">lectures / day avg</div>
+                <div class="npf-gauge-lbl">lectures / day (7d avg)</div>
               </div>
             </div>
 
@@ -1951,10 +1993,10 @@
 
         <div class="npf-card__footer">
           <div class="npf-footer-line tabular">
-            <span>${completedLecturesCount} lectures in ${fDaysSince} days (${paceActiveDay.toFixed(2)}/active day) · ${remainingLecturesCount} left</span>
+            <span>${rollingStats.recentCount} in last ${rollingStats.windowLen}d · All-time ${allTimePace.toFixed(2)}/d (${completedLecturesCount} in ${fDaysSince}d, ${paceActiveDay.toFixed(2)}/active) · ${remainingLecturesCount} left</span>
             <button type="button" class="npf-icon-btn" data-action="toggle-npf-info" aria-label="Deadline details" aria-expanded="false">${ICONS.help}</button>
             <div class="npf-popover" id="npf-live-info-pop" hidden>
-              At your <strong>${paceActual.toFixed(2)}/day</strong> avg (${activeRatioPct}% active days), finish is <strong>${escapeHtml(fProjStr)}</strong>. Watch <strong>${paceReq.toFixed(2)}/day</strong> everyday to finish by <strong>${escapeHtml(targetFinishStr)}</strong>.
+              Your rolling 7-day pace is <strong>${paceActual.toFixed(2)}/day</strong> (${rollingStats.recentCount} lectures in ${rollingStats.windowLen} days), projecting finish on <strong>${escapeHtml(fProjStr)}</strong>. All-time avg: <strong>${allTimePace.toFixed(2)}/day</strong> (${activeRatioPct}% active days). Watch <strong>${paceReq.toFixed(2)}/day</strong> everyday to hit <strong>${escapeHtml(targetFinishStr)}</strong>.
             </div>
           </div>
         </div>
@@ -2348,25 +2390,27 @@
                   <polyline points="6,10.2 8.8,13 14.5,7.2" stroke-width="1.8" />
                 </g>
 
-                <!-- Person standing on left & ticking tasks with a pen -->
-                <g class="dm-tick-person" transform="translate(88, 42)">
-                  <!-- Backpack -->
-                  <rect x="-11" y="-11" width="5.5" height="12" rx="2.2" fill="var(--home-tint)" stroke-width="1.4" />
-                  <!-- Head + hair + eyes + smile -->
-                  <circle cx="0" cy="-19" r="7" fill="var(--surface)" />
-                  <path d="M-4 -25 C-1 -29 4 -29 5.5 -24.5" stroke-width="1.5" />
-                  <circle class="dm-tick-eye" cx="2.2" cy="-19.5" r="1" fill="var(--home-pri)" stroke="none" />
-                  <path d="M0.5 -16 Q3 -14.5 5 -16" stroke-width="1.3" />
-                  <!-- Body & Legs -->
-                  <line x1="0" y1="-12" x2="0" y2="8" stroke-width="1.9" />
-                  <line x1="0" y1="8" x2="-5" y2="26" stroke-width="1.8" />
-                  <line x1="0" y1="8" x2="5" y2="26" stroke-width="1.8" />
-                  <!-- Left arm holding tiny note -->
-                  <line x1="0" y1="-7" x2="-7" y2="2" stroke-width="1.6" />
-                  <!-- Animated Ticking Arm + Pen reaching toward board -->
+                <!-- Person standing close to the board & ticking tasks with their hand -->
+                <g class="dm-tick-person">
+                  <!-- Neat backpack behind torso (completely clear of arms) -->
+                  <path d="M104 32 V30.5 Q105.5 29 107 30.5 V32" stroke-width="1.2" opacity="0.85" />
+                  <rect x="101" y="32" width="8" height="14.5" rx="2.8" fill="var(--home-tint)" stroke-width="1.4" />
+                  <path d="M101 37 Q105 38.8 109 37" stroke-width="1.15" opacity="0.8" />
+                  <!-- Head + hair + blinking eye + smile -->
+                  <circle cx="111" cy="22" r="7.2" fill="var(--surface)" />
+                  <path d="M106 16 C109 11.5 115 11.5 117 16.5" stroke-width="1.5" />
+                  <circle class="dm-tick-eye" cx="113.5" cy="21.5" r="1.1" fill="var(--home-pri)" stroke="none" />
+                  <path d="M112 25 Q114.5 26.5 116.5 25" stroke-width="1.3" />
+                  <!-- Torso & Legs -->
+                  <path d="M111 29.5 L111 49" stroke-width="2" />
+                  <path d="M111 49 L105 68 M111 49 L117 68" stroke-width="1.85" />
+                  <!-- Front-side resting arm (clear of backpack) -->
+                  <path d="M111 34 Q117 40 115 47" stroke-width="1.6" />
+                  <circle cx="115" cy="48" r="1.7" fill="var(--home-tint)" stroke-width="1.3" />
+                  <!-- Right Ticking Arm + Hand directly tapping checkboxes (no pen) -->
                   <g class="dm-tick-arm">
-                    <line x1="0" y1="-8" x2="26" y2="-13" stroke-width="1.7" />
-                    <path d="M25 -13 L35 -16 L32 -10 Z" fill="var(--home-tint)" stroke-width="1.3" />
+                    <path d="M111 33 Q127 32 144 26" stroke-width="1.8" />
+                    <circle cx="146" cy="25.5" r="2.5" fill="var(--home-tint)" stroke-width="1.5" />
                   </g>
                 </g>
               </svg>
@@ -3506,7 +3550,7 @@
         hero.style.setProperty('--px', `${px.toFixed(1)}px`);
         hero.style.setProperty('--py', `${py.toFixed(1)}px`);
       }
-      const card = e.target.closest && e.target.closest('.prep-card, .dm-card, .npf-card, .mh-stat-tile, .subject-progress-strip, .chapters-table-card');
+      const card = e.target.closest && e.target.closest('.prep-card, .dm-card, .npf-card, .mh-stat-tile, .subject-progress-strip, .chapters-table-card, .apt-kpi-card, .apt-cal-card, .apt-panel, .apt-cal-cell, .apt-log-row');
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -3590,30 +3634,75 @@
     });
   }
 
+  function getRollingPaceStats(store, windowDays = 7) {
+    const overall = store.overallStats();
+    const completedLectures = overall.completedLectures || 0;
+    const totalLectures = overall.totalLectures || 0;
+    const todayStr = getTodayDateStr();
+    const today = new Date(todayStr + 'T00:00:00');
+    const prepStart = new Date(((store.state && store.state.prep_start_date) || '2026-09-01') + 'T00:00:00');
+    const daysSinceStart = Math.max(1, Math.round((today - prepStart) / 86400000) + 1);
+    const windowLen = Math.min(Math.max(1, windowDays), daysSinceStart);
+    const winStartDate = new Date(today.getTime() - (windowLen - 1) * 86400000);
+    const winStartStr = getTodayDateStr(winStartDate);
+
+    const lectureDates = (store.state && store.state.lecture_dates) || {};
+    const completedIds = (store.state && store.state.completed_ids) || {};
+    const hasLectureDates = Object.keys(lectureDates).length > 0;
+
+    let recentCount = 0;
+    if (hasLectureDates) {
+      for (const vid in lectureDates) {
+        if (Object.keys(completedIds).length > 0 && !completedIds[vid]) continue;
+        const dStr = lectureDates[vid];
+        if (dStr && dStr >= winStartStr && dStr <= todayStr) {
+          recentCount++;
+        }
+      }
+    } else if (completedLectures > 0 && daysSinceStart === 1) {
+      recentCount = completedLectures;
+    }
+
+    const allTimePace = completedLectures > 0 ? (completedLectures / daysSinceStart) : 0;
+    const rollingPace = hasLectureDates || daysSinceStart === 1
+      ? (recentCount / windowLen)
+      : allTimePace;
+
+    return {
+      completedLectures,
+      totalLectures,
+      todayStr,
+      todayMs: today.getTime(),
+      daysSinceStart,
+      windowLen,
+      recentCount,
+      rollingPace,
+      allTimePace
+    };
+  }
+
   function projectFinishDate(store) {
     const overall = store.overallStats();
     const consistency = store.getOverallConsistencyStats();
-    const completedLectures = overall.completedLectures || 0;
-    const totalLectures = overall.totalLectures || 0;
+    const rolling = getRollingPaceStats(store, 7);
+    const completedLectures = rolling.completedLectures;
+    const totalLectures = rolling.totalLectures;
     const remainingLectures = Math.max(0, totalLectures - completedLectures);
     const completedHours = Number(overall.completedHours || 0);
     const totalHours = Number(overall.totalHours || 0);
     const remainingHours = Number(Math.max(0, totalHours - completedHours).toFixed(1));
     const activeDays = Math.max(1, consistency.totalActive || 1);
-    const prepStart = new Date(((store.state && store.state.prep_start_date) || '2026-09-01') + 'T00:00:00');
-    const todayStr = getTodayDateStr();
-    const today = new Date(todayStr + 'T00:00:00');
-    const daysSince = Math.max(1, Math.round((today - prepStart) / 86400000) + 1);
-    const avgPerCalendarDay = completedLectures > 0 ? (completedLectures / daysSince) : 0;
+    const today = new Date(rolling.todayMs);
+    const activePace = rolling.rollingPace;
     const avgPerActiveDay = completedLectures / activeDays;
-    const projDays = remainingLectures === 0 ? 0 : (avgPerCalendarDay > 0 ? Math.ceil(remainingLectures / avgPerCalendarDay) : 9999);
+    const projDays = remainingLectures === 0 ? 0 : (activePace > 0 ? Math.ceil(remainingLectures / activePace) : 9999);
     const projectedDate = new Date(today.getTime() + projDays * 86400000);
     const gate = new Date(GATE_DATE + 'T00:00:00');
     const onTrack = projectedDate <= gate;
     const daysDelta = Math.round((gate - projectedDate) / 86400000);
     const projectedDateStr = remainingLectures === 0
       ? `${today.getDate()} ${MONTH_SHORT[today.getMonth()]} ${today.getFullYear()}`
-      : (avgPerCalendarDay > 0
+      : (activePace > 0
         ? `${projectedDate.getDate()} ${MONTH_SHORT[projectedDate.getMonth()]} ${projectedDate.getFullYear()}`
         : '—');
 
@@ -3623,6 +3712,8 @@
       remainingLectures,
       completedHours,
       remainingHours,
+      rollingPace: Number(activePace.toFixed(2)),
+      allTimePace: Number(rolling.allTimePace.toFixed(2)),
       avgPerActiveDay: Number(avgPerActiveDay.toFixed(2)),
       projectedDate,
       projectedDateStr,
@@ -4390,6 +4481,411 @@
     document.addEventListener('focusout', handleTipLeave);
   }
 
+  // -------------------------------------------------------------------------
+  // Aptitude Practice Page (Maths Question Practice Calendar & Summary)
+  // -------------------------------------------------------------------------
+  const APTITUDE_TOPICS = [
+    'Quant',
+    'Probability',
+    'P&C',
+    'Number System',
+    'Data Interpretation',
+    'Time & Work',
+    'Speed & Distance',
+    'Logical Reasoning',
+    'Geometry',
+    'Verbal'
+  ];
+
+  const APT_DAY_MOTIFS = [
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 L9.3 6.2 L13.5 7.5 L9.3 8.8 L8 13 L6.7 8.8 L2.5 7.5 L6.7 6.2 Z"/></svg>',
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 9.5 Q5.2 5.5 8 9.5 T13.5 9.5"/></svg>',
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="4.2"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg>',
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="8,2.5 13,8 8,13.5 3,8"/></svg>',
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3.5" x2="8" y2="12.5"/><line x1="3.5" y1="8" x2="12.5" y2="8"/><circle cx="12" cy="4" r="1" fill="currentColor" stroke="none"/></svg>'
+  ];
+
+  function renderAptitudePracticeView(store, container) {
+    if (!container) return;
+    if (typeof window !== 'undefined' && window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
+      window.PageCritters.destroyPageCritters();
+    }
+
+    const todayStr = getTodayDateStr();
+    const gradInfo = getDailyGradientInfo(store);
+    if (typeof document !== 'undefined' && document.body) {
+      if (document.body.removeAttribute) document.body.removeAttribute('data-subject');
+      if (gradInfo) applyDailyThemeVars(gradInfo, [container, document.body]);
+    }
+    if (gradInfo) {
+      applyDailyThemeVars(gradInfo, [container]);
+    }
+
+    const apt = store.getAptitudePractice();
+    const stats = store.getAptitudePracticeStats(todayStr);
+    const logs = apt.logs || {};
+
+    const todayDt = new Date(todayStr + 'T00:00:00');
+    const viewYear = (typeof store.aptCalendarYear === 'number') ? store.aptCalendarYear : todayDt.getFullYear();
+    const viewMonth = (typeof store.aptCalendarMonth === 'number') ? store.aptCalendarMonth : todayDt.getMonth();
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+
+    const firstDayDt = new Date(viewYear, viewMonth, 1);
+    const totalDaysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const firstDayOffset = (firstDayDt.getDay() + 6) % 7; // Mon=0..Sun=6
+
+    let viewedMonthQuestions = 0;
+    let viewedMonthDays = 0;
+    const calCells = [];
+    for (let pad = 0; pad < firstDayOffset; pad++) {
+      calCells.push('<div class="apt-cal-cell is-empty" aria-hidden="true"></div>');
+    }
+    for (let d = 1; d <= totalDaysInMonth; d++) {
+      const dStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
+      const entry = logs[dStr] || null;
+      const cnt = entry && entry.count ? entry.count : 0;
+      const topic = entry && entry.topic ? entry.topic : '';
+      if (cnt > 0) {
+        viewedMonthQuestions += cnt;
+        viewedMonthDays++;
+      }
+
+      const isToday = dStr === todayStr;
+      const isFuture = dStr > todayStr;
+      const goalRatio = stats.dailyTarget > 0 ? (cnt / stats.dailyTarget) : 0;
+      const level = cnt === 0 ? 0 : goalRatio >= 1.5 ? 4 : goalRatio >= 1.0 ? 3 : goalRatio >= 0.45 ? 2 : 1;
+      const isGoalMet = cnt >= stats.dailyTarget;
+      const tipText = cnt > 0
+        ? `${formatShortDate(dStr)}: ${cnt} question${cnt === 1 ? '' : 's'}${topic ? ` (${topic})` : ''} — click to edit`
+        : `${formatShortDate(dStr)}: No questions logged yet — click to add`;
+
+      const motifSvg = APT_DAY_MOTIFS[d % APT_DAY_MOTIFS.length];
+      calCells.push(`
+        <button type="button"
+                class="apt-cal-cell l${level}${isToday ? ' is-today' : ''}${isFuture ? ' is-future' : ''}${isGoalMet ? ' is-goal' : ''}${cnt > 0 ? ' has-log' : ''}"
+                style="--cell-i:${d};"
+                data-action="apt-open-day-modal"
+                data-date="${dStr}"
+                title="${escapeHtml(tipText)}"
+                aria-label="${escapeHtml(tipText)}">
+          <span class="apt-cal-day tabular">${d}</span>
+          ${isGoalMet ? `<span class="apt-cal-goal-star" aria-hidden="true">✦</span>` : ''}
+          <div class="apt-cal-cell-foot">
+            <span class="apt-day-anim m${d % 5}" aria-hidden="true">${motifSvg}</span>
+            ${cnt > 0
+              ? `<span class="apt-cal-q-badge tabular">${cnt} Q</span>${topic ? `<span class="apt-cal-topic-dot" aria-hidden="true"></span>` : ''}`
+              : `<span class="apt-cal-add-hint" aria-hidden="true">+</span>`}
+          </div>
+        </button>
+      `);
+    }
+
+    const topicRowsHtml = stats.topicBreakdown.length > 0
+      ? stats.topicBreakdown.map((t, idx) => `
+          <div class="apt-topic-row" style="--apt-i:${idx};">
+            <div class="apt-topic-top">
+              <span class="apt-topic-name">${escapeHtml(t.topic)}</span>
+              <span class="apt-topic-val tabular">${t.count} Q (${t.percent}%)</span>
+            </div>
+            <div class="apt-topic-track">
+              <div class="apt-topic-fill" style="width:${t.percent}%;"></div>
+            </div>
+          </div>
+        `).join('')
+      : `<div class="apt-empty-box">Log a day on the calendar with a topic tag (e.g. Probability, Quant, P&amp;C) to see your breakdown.</div>`;
+
+    const recentRowsHtml = stats.recentLogs.length > 0
+      ? stats.recentLogs.map((item, idx) => `
+          <button type="button" class="apt-log-row" style="--apt-i:${idx};" data-action="apt-open-day-modal" data-date="${item.date}">
+            <div class="apt-log-left">
+              <span class="apt-log-date tabular">${escapeHtml(formatShortDate(item.date))}</span>
+              <span class="apt-log-topic">${escapeHtml(item.topic || 'General Maths Practice')}</span>
+            </div>
+            <span class="apt-log-pill tabular">${item.count} Q</span>
+          </button>
+        `).join('')
+      : `<div class="apt-empty-box">No practice logged yet. Click today or any calendar cell to add solved maths questions!</div>`;
+
+    const isViewingCurrentMonth = viewYear === todayDt.getFullYear() && viewMonth === todayDt.getMonth();
+
+    container.innerHTML = `
+      <div class="apt-page-stack">
+        <section class="apt-hero" aria-label="Aptitude Practice Hero">
+          <div class="apt-hero-bg-symbols" aria-hidden="true">
+            <span class="apt-sym s1">∑</span>
+            <span class="apt-sym s2">π</span>
+            <span class="apt-sym s3">%</span>
+            <span class="apt-sym s4">÷</span>
+          </div>
+
+          <div class="apt-hero-grid">
+            <div class="apt-hero-copy">
+              <div class="apt-eyebrow-row">
+                <span class="apt-eyebrow-dot" aria-hidden="true"></span>
+                <span>Aptitude &amp; Maths Practice · Daily Problem Log</span>
+              </div>
+              <h1 class="apt-hero-title">Quantitative &amp; Maths Arena</h1>
+              <p class="apt-hero-sub">
+                ${stats.todaySolved > 0
+                  ? `You have solved <strong>${stats.todaySolved} question${stats.todaySolved === 1 ? '' : 's'}</strong> today (${stats.todayPct}%).<br>Daily goal: <strong>${stats.dailyTarget} Q/day</strong>.`
+                  : `Click any day below to log how many maths questions you solved.<br>Daily goal: <strong>${stats.dailyTarget} Q/day</strong>.`}
+              </p>
+
+              <div class="apt-quick-bar">
+                <button type="button" class="apt-btn apt-btn-primary" data-action="apt-open-day-modal" data-date="${todayStr}">
+                  ${ICONS.pencil}
+                  <span>${stats.todaySolved > 0 ? `Edit today (${stats.todaySolved} Q)` : 'Log today'}</span>
+                </button>
+                <button type="button" class="apt-btn apt-btn-ghost tabular" data-action="apt-quick-add" data-date="${todayStr}" data-delta="5">+5 Q</button>
+                <button type="button" class="apt-btn apt-btn-ghost tabular" data-action="apt-quick-add" data-date="${todayStr}" data-delta="10">+10 Q</button>
+                <button type="button" class="apt-btn apt-btn-ghost tabular" data-action="apt-open-goal-modal" title="Set daily question target">
+                  ${ICONS.target}
+                  <span>Goal: ${stats.dailyTarget}/day</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="apt-hero-mascot" aria-hidden="true">
+              <svg class="apt-mascot-svg" viewBox="0 0 250 152" fill="none" stroke="var(--home-pri, currentColor)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Floor ring canvas line -->
+                <line x1="16" y1="134" x2="234" y2="134" stroke-dasharray="3 5" opacity="0.35"/>
+
+                <!-- Hanging Heavy Maths Punching Bag -->
+                <line x1="190" y1="8" x2="190" y2="24" opacity="0.7"/>
+                <circle cx="190" cy="24" r="2.2" fill="var(--home-pri, currentColor)" stroke="none"/>
+                <g class="apt-punchbag">
+                  <path d="M180 26 L190 22 L200 26" stroke-width="1.4" opacity="0.75"/>
+                  <rect x="167" y="28" width="46" height="80" rx="18" fill="var(--home-tint, rgba(94,234,212,0.14))"/>
+                  <line x1="167" y1="44" x2="213" y2="44" stroke-width="1.3" opacity="0.5"/>
+                  <line x1="167" y1="92" x2="213" y2="92" stroke-width="1.3" opacity="0.5"/>
+                  <text x="190" y="65" text-anchor="middle" fill="var(--home-ink, currentColor)" stroke="none" font-size="11" font-weight="700">∑x = ?</text>
+                  <text x="190" y="81" text-anchor="middle" fill="var(--home-ink, currentColor)" stroke="none" font-size="10.5" font-weight="700" opacity="0.85">πr² + dy</text>
+                </g>
+
+                <!-- Impact Shockwaves & Comic Burst -->
+                <g class="apt-impact-sparks">
+                  <line x1="154" y1="54" x2="146" y2="46"/>
+                  <line x1="158" y1="67" x2="147" y2="67"/>
+                  <line x1="154" y1="80" x2="146" y2="88"/>
+                  <path d="M161 44 L162.6 48.2 L166.8 49.8 L162.6 51.4 L161 55.6 L159.4 51.4 L155.2 49.8 L159.4 48.2 Z" fill="var(--home-pri, currentColor)" stroke="none"/>
+                </g>
+
+                <!-- Outlined Boxer Conquering Math -->
+                <g class="apt-boxer">
+                  <!-- Bouncing legs in boxing stance -->
+                  <g class="apt-boxer-legs">
+                    <path d="M68 96 L56 115 L52 133 L62 133"/>
+                    <path d="M84 96 L96 114 L102 133 L113 133"/>
+                  </g>
+                  <!-- Boxer torso & shorts -->
+                  <path d="M64 62 Q77 56 90 62 L87 96 L65 96 Z" fill="var(--home-tint, rgba(94,234,212,0.12))"/>
+                  <line x1="66" y1="83" x2="88" y2="83" stroke-width="1.3" opacity="0.7"/>
+                  <!-- Boxer head + headband -->
+                  <g class="apt-boxer-head">
+                    <circle cx="79" cy="43" r="13" fill="var(--surface, #0f172a)"/>
+                    <path d="M67 39 Q79 35 91 39" stroke-width="2.2"/>
+                    <path class="apt-band-tail" d="M67 39 L57 35 M67 41 L58 43" stroke-width="1.4"/>
+                    <circle cx="84" cy="43" r="1.4" fill="var(--home-pri, currentColor)" stroke="none"/>
+                    <path d="M81 49 Q85 51 89 48" stroke-width="1.4"/>
+                  </g>
+                  <!-- Rear guard glove -->
+                  <g class="apt-arm-guard">
+                    <path d="M70 67 L62 76 L72 74"/>
+                    <circle cx="77" cy="72" r="6.5" fill="var(--home-tint, rgba(94,234,212,0.22))"/>
+                  </g>
+                  <!-- Front fast punching arm + glove -->
+                  <g class="apt-arm-punch">
+                    <path d="M87 68 L138 67"/>
+                    <path d="M138 61 C146 59, 154 62, 154 67 C154 73, 146 75, 138 73 Z" fill="var(--home-tint, rgba(94,234,212,0.28))"/>
+                    <line x1="138" y1="62" x2="138" y2="72" stroke-width="1.4"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="apt-kpi-grid tabular" aria-label="Practice summary metrics">
+          <article class="apt-kpi-card" style="--apt-i:0;">
+            <div class="apt-kpi-top">
+              <span class="apt-kpi-lbl">Total solved</span>
+              <span class="apt-kpi-ico">${ICONS.checkCircle}</span>
+            </div>
+            <div class="apt-kpi-val">${stats.totalSolved}</div>
+            <div class="apt-kpi-sub">${stats.activeDays} active practice ${stats.activeDays === 1 ? 'day' : 'days'}</div>
+          </article>
+
+          <article class="apt-kpi-card" style="--apt-i:1;">
+            <div class="apt-kpi-top">
+              <span class="apt-kpi-lbl">Today's progress</span>
+              <span class="apt-kpi-ico">${ICONS.target}</span>
+            </div>
+            <div class="apt-kpi-val">${stats.todaySolved}<small>/${stats.dailyTarget}</small></div>
+            <div class="apt-kpi-bar"><span style="width:${stats.todayPct}%;"></span></div>
+          </article>
+
+          <article class="apt-kpi-card" style="--apt-i:2;">
+            <div class="apt-kpi-top">
+              <span class="apt-kpi-lbl">Practice streak</span>
+              <span class="apt-kpi-ico">${ICONS.flame}</span>
+            </div>
+            <div class="apt-kpi-val">${stats.currentStreak}<small>d</small></div>
+            <div class="apt-kpi-sub">Best ${stats.bestStreak}d${stats.bestDay ? ` · Peak ${stats.bestDay.count} Q (${formatShortDate(stats.bestDay.date)})` : ''}</div>
+          </article>
+
+          <article class="apt-kpi-card" style="--apt-i:3;">
+            <div class="apt-kpi-top">
+              <span class="apt-kpi-lbl">This week &amp; avg</span>
+              <span class="apt-kpi-ico">${ICONS.trending}</span>
+            </div>
+            <div class="apt-kpi-val">${stats.weekSolved}</div>
+            <div class="apt-kpi-sub">${stats.avgPerActiveDay} Q/active day · ${stats.monthSolved} this month</div>
+          </article>
+        </section>
+
+        <section class="apt-cal-card" aria-label="Aptitude Practice Calendar">
+          <div class="apt-cal-header">
+            <div class="apt-cal-title-group">
+              <span class="apt-cal-icon-chip">${ICONS.calendar}</span>
+              <div>
+                <div class="apt-cal-heading-row">
+                  <h2 class="apt-cal-title">${monthNames[viewMonth]} ${viewYear}</h2>
+                  <svg class="apt-cal-deco" viewBox="0 0 42 18" width="42" height="18" fill="none" aria-hidden="true">
+                    <path class="apt-cal-spark s1" d="M8 3 L9.4 6.6 L13 8 L9.4 9.4 L8 13 L6.6 9.4 L3 8 L6.6 6.6 Z" fill="var(--home-pri, #5eead4)"/>
+                    <circle class="apt-cal-spark s2" cx="22" cy="11" r="2.2" fill="var(--home-pri, #5eead4)" opacity="0.75"/>
+                    <path class="apt-cal-spark s3" d="M34 2 L35 4.8 L37.8 5.8 L35 6.8 L34 9.6 L33 6.8 L30.2 5.8 L33 4.8 Z" fill="var(--home-pri, #5eead4)" opacity="0.9"/>
+                  </svg>
+                </div>
+                <p class="apt-cal-sub tabular">${viewedMonthQuestions} question${viewedMonthQuestions === 1 ? '' : 's'} solved across ${viewedMonthDays} ${viewedMonthDays === 1 ? 'day' : 'days'} this month · Click any date to log</p>
+              </div>
+            </div>
+
+            <div class="apt-cal-controls">
+              <div class="apt-cal-legend" aria-hidden="true">
+                <span>Less</span>
+                <span class="apt-leg-dot l0"></span>
+                <span class="apt-leg-dot l1"></span>
+                <span class="apt-leg-dot l2"></span>
+                <span class="apt-leg-dot l3"></span>
+                <span class="apt-leg-dot l4"></span>
+                <span>More</span>
+              </div>
+              <div class="apt-cal-nav">
+                <button type="button" class="btn btn-sm" data-action="apt-prev-month" aria-label="Previous month">${ICONS.chevronLeft}</button>
+                <button type="button" class="btn btn-sm${isViewingCurrentMonth ? ' is-current' : ''}" data-action="apt-today-month">Today</button>
+                <button type="button" class="btn btn-sm" data-action="apt-next-month" aria-label="Next month">${ICONS.chevronRight}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="apt-cal-weekdays">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+
+          <div class="apt-cal-grid">
+            ${calCells.join('')}
+          </div>
+        </section>
+
+        <section class="apt-bottom-grid" aria-label="Practice breakdown and recent log">
+          <article class="apt-panel">
+            <div class="apt-panel-hdr">
+              <h3>Topics practiced</h3>
+              <span class="tabular">${stats.goalHitDays} goal day${stats.goalHitDays === 1 ? '' : 's'}</span>
+            </div>
+            <div class="apt-topic-list">${topicRowsHtml}</div>
+          </article>
+
+          <article class="apt-panel">
+            <div class="apt-panel-hdr">
+              <h3>Recent practice days</h3>
+              <span>Click to edit</span>
+            </div>
+            <div class="apt-log-list">${recentRowsHtml}</div>
+          </article>
+        </section>
+      </div>
+    `;
+  }
+
+  function renderAptitudeLogModalHtml(store, dateStr) {
+    const apt = store.getAptitudePractice();
+    const entry = (apt.logs && apt.logs[dateStr]) || { count: 0, topic: '' };
+    const topicChips = APTITUDE_TOPICS.map(t =>
+      `<button type="button" class="apt-topic-chip${entry.topic === t ? ' is-selected' : ''}" data-action="apt-pick-topic" data-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+    ).join('');
+
+    return `
+      <div class="modal-backdrop">
+        <div class="modal-card apt-modal-card">
+          <div class="modal-header">
+            <span class="modal-title">Log maths practice · ${escapeHtml(formatShortDate(dateStr))}</span>
+            <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">${ICONS.close}</button>
+          </div>
+          <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <label for="apt-q-count-input" class="text-sm font-semibold" style="display:block;margin-bottom:6px;">
+                Questions solved on ${escapeHtml(dateStr)}
+              </label>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input type="number" id="apt-q-count-input" min="0" max="500" value="${entry.count || 0}" class="input-text" style="font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;">
+                <button type="button" class="btn btn-sm" data-action="apt-bump-input" data-delta="5">+5</button>
+                <button type="button" class="btn btn-sm" data-action="apt-bump-input" data-delta="10">+10</button>
+                <button type="button" class="btn btn-sm" data-action="apt-bump-input" data-delta="20">+20</button>
+              </div>
+              <span class="text-xs text-muted" style="display:block;margin-top:6px;">Daily target: ${apt.dailyTarget} questions/day. Enter 0 to clear this day's entry.</span>
+            </div>
+
+            <div>
+              <label for="apt-q-topic-input" class="text-sm font-semibold" style="display:block;margin-bottom:6px;">
+                Topic (optional)
+              </label>
+              <input type="text" id="apt-q-topic-input" maxlength="80" placeholder="e.g., Probability, Number System, DI" value="${escapeHtml(entry.topic || '')}" class="input-text">
+              <div class="apt-topic-chips">${topicChips}</div>
+            </div>
+          </div>
+          <div class="modal-footer" style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px;">
+            <div>
+              ${entry.count > 0 ? `<button type="button" class="btn btn-sm btn-sub-outline" data-action="apt-clear-day" data-date="${escapeHtml(dateStr)}">Clear day</button>` : ''}
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn" data-action="close-modal">Cancel</button>
+              <button type="button" class="btn btn-primary" data-action="apt-save-day" data-date="${escapeHtml(dateStr)}">Save practice</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAptitudeGoalModalHtml(store) {
+    const apt = store.getAptitudePractice();
+    return `
+      <div class="modal-backdrop">
+        <div class="modal-card">
+          <div class="modal-header">
+            <span class="modal-title">Set daily question goal</span>
+            <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">${ICONS.close}</button>
+          </div>
+          <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <label for="apt-daily-goal-input" class="text-sm font-semibold" style="display:block;margin-bottom:6px;">
+                Daily maths questions target
+              </label>
+              <input type="number" id="apt-daily-goal-input" min="1" max="500" value="${apt.dailyTarget}" class="input-text" style="font-variant-numeric:tabular-nums;">
+              <span class="text-xs text-muted" style="display:block;margin-top:6px;">Used for calendar intensity highlights and your daily progress ring.</span>
+            </div>
+          </div>
+          <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--border);padding-top:12px;">
+            <button type="button" class="btn" data-action="close-modal">Cancel</button>
+            <button type="button" class="btn btn-primary" data-action="apt-save-goal">Save goal</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   return {
     ICONS,
     formatShortDate,
@@ -4422,6 +4918,10 @@
     renderUpNext,
     renderJourneyBar,
     renderSubjectView,
-    renderForecast
+    renderForecast,
+    getRollingPaceStats,
+    renderAptitudePracticeView,
+    renderAptitudeLogModalHtml,
+    renderAptitudeGoalModalHtml
   };
 }));

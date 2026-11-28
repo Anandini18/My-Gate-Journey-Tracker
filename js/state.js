@@ -435,6 +435,26 @@
         ? Math.round(data.targetMockScore)
         : (data.targetMockScore && parseInt(data.targetMockScore, 10) > 0 ? parseInt(data.targetMockScore, 10) : 70);
 
+      const rawApt = (data.aptitude_practice && typeof data.aptitude_practice === 'object') ? data.aptitude_practice : {};
+      const aptDailyTarget = (typeof rawApt.dailyTarget === 'number' && rawApt.dailyTarget > 0)
+        ? Math.round(rawApt.dailyTarget)
+        : (parseInt(rawApt.dailyTarget, 10) > 0 ? parseInt(rawApt.dailyTarget, 10) : 15);
+      const aptLogs = {};
+      if (rawApt.logs && typeof rawApt.logs === 'object') {
+        for (const [dKey, entry] of Object.entries(rawApt.logs)) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dKey) || !entry || typeof entry !== 'object') continue;
+          const cnt = Math.max(0, Math.round(Number(entry.count) || 0));
+          if (cnt > 0) {
+            aptLogs[dKey] = {
+              count: cnt,
+              topic: (typeof entry.topic === 'string') ? entry.topic.trim().slice(0, 80) : '',
+              updatedAt: (typeof entry.updatedAt === 'string' && entry.updatedAt) ? entry.updatedAt : new Date().toISOString()
+            };
+          }
+        }
+      }
+      const aptitude_practice = { dailyTarget: aptDailyTarget, logs: aptLogs };
+
       this.state = {
         completed_ids,
         completed_keys: {}, // Deprecated duplicate, kept empty for canonical new writes
@@ -451,6 +471,7 @@
         lecture_timestamps,
         mocks,
         targetMockScore,
+        aptitude_practice,
         last_updated: data.last_updated || new Date().toISOString()
       };
 
@@ -1535,6 +1556,157 @@
       this.notify({ type: 'CALENDAR_YEAR_CHANGED', year: this.calendarYear });
     }
 
+    getAptitudePractice() {
+      if (!this.state.aptitude_practice || typeof this.state.aptitude_practice !== 'object') {
+        this.state.aptitude_practice = { dailyTarget: 15, logs: {} };
+      }
+      if (!this.state.aptitude_practice.logs || typeof this.state.aptitude_practice.logs !== 'object') {
+        this.state.aptitude_practice.logs = {};
+      }
+      if (!this.state.aptitude_practice.dailyTarget || this.state.aptitude_practice.dailyTarget <= 0) {
+        this.state.aptitude_practice.dailyTarget = 15;
+      }
+      return this.state.aptitude_practice;
+    }
+
+    setAptitudeDayCount(dateStr, count, topic = '') {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
+      const apt = this.getAptitudePractice();
+      const parsedCount = Math.max(0, Math.round(Number(count) || 0));
+      const cleanTopic = (typeof topic === 'string') ? topic.trim().slice(0, 80) : '';
+      if (parsedCount > 0) {
+        apt.logs[dateStr] = {
+          count: parsedCount,
+          topic: cleanTopic,
+          updatedAt: new Date().toISOString()
+        };
+      } else {
+        delete apt.logs[dateStr];
+      }
+      this.save();
+      this.notify({ type: 'APTITUDE_PRACTICE_UPDATED', dateStr, count: parsedCount });
+    }
+
+    setAptitudeDailyTarget(target) {
+      const apt = this.getAptitudePractice();
+      const val = Math.max(1, Math.min(500, Math.round(Number(target) || 15)));
+      apt.dailyTarget = val;
+      this.save();
+      this.notify({ type: 'APTITUDE_TARGET_UPDATED', dailyTarget: val });
+    }
+
+    getAptitudePracticeStats(nowDateStr) {
+      const todayStr = nowDateStr || getLocalDateString();
+      const apt = this.getAptitudePractice();
+      const logs = apt.logs || {};
+      const dailyTarget = apt.dailyTarget || 15;
+
+      const todayObj = new Date(todayStr + 'T00:00:00');
+      const dayOfWeek = (todayObj.getDay() + 6) % 7;
+      const monObj = new Date(todayObj);
+      monObj.setDate(todayObj.getDate() - dayOfWeek);
+      const sunObj = new Date(todayObj);
+      sunObj.setDate(todayObj.getDate() + (6 - dayOfWeek));
+      const weekStartStr = getLocalDateString(monObj);
+      const weekEndStr = getLocalDateString(sunObj);
+      const monthPrefix = todayStr.slice(0, 7);
+
+      let totalSolved = 0;
+      let weekSolved = 0;
+      let monthSolved = 0;
+      let activeDays = 0;
+      let bestDay = null;
+      const topicMap = new Map();
+      const sortedDates = [];
+
+      for (const [dKey, entry] of Object.entries(logs)) {
+        const cnt = Math.max(0, Math.round(Number(entry && entry.count) || 0));
+        if (cnt <= 0) continue;
+        totalSolved += cnt;
+        activeDays++;
+        sortedDates.push(dKey);
+        if (dKey >= weekStartStr && dKey <= weekEndStr) weekSolved += cnt;
+        if (dKey.slice(0, 7) === monthPrefix) monthSolved += cnt;
+        if (!bestDay || cnt > bestDay.count || (cnt === bestDay.count && dKey > bestDay.date)) {
+          bestDay = { date: dKey, count: cnt, topic: (entry && entry.topic) || '' };
+        }
+        const tName = (entry && entry.topic && entry.topic.trim()) ? entry.topic.trim() : 'General Maths';
+        topicMap.set(tName, (topicMap.get(tName) || 0) + cnt);
+      }
+
+      sortedDates.sort();
+      let currentStreak = 0;
+      let bestStreak = 0;
+      let run = 0;
+      let prevDate = null;
+
+      for (const dKey of sortedDates) {
+        if (prevDate && addDays(prevDate, 1) === dKey) {
+          run++;
+        } else {
+          run = 1;
+        }
+        if (run > bestStreak) bestStreak = run;
+        prevDate = dKey;
+      }
+
+      const yestStr = addDays(todayStr, -1);
+      if (logs[todayStr] && logs[todayStr].count > 0) {
+        let cur = todayStr;
+        while (logs[cur] && logs[cur].count > 0) {
+          currentStreak++;
+          cur = addDays(cur, -1);
+        }
+      } else if (logs[yestStr] && logs[yestStr].count > 0) {
+        let cur = yestStr;
+        while (logs[cur] && logs[cur].count > 0) {
+          currentStreak++;
+          cur = addDays(cur, -1);
+        }
+      }
+
+      const todaySolved = (logs[todayStr] && logs[todayStr].count) ? logs[todayStr].count : 0;
+      const todayPct = Math.min(100, Math.round((todaySolved / dailyTarget) * 100));
+      const avgPerActiveDay = activeDays > 0 ? +(totalSolved / activeDays).toFixed(1) : 0;
+      const goalHitDays = sortedDates.filter(dKey => (logs[dKey]?.count || 0) >= dailyTarget).length;
+
+      const topicBreakdown = Array.from(topicMap.entries())
+        .map(([topic, count]) => ({
+          topic,
+          count,
+          percent: totalSolved > 0 ? Math.round((count / totalSolved) * 100) : 0
+        }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 6);
+
+      const recentLogs = sortedDates
+        .slice()
+        .reverse()
+        .slice(0, 8)
+        .map(dKey => ({
+          date: dKey,
+          count: logs[dKey].count,
+          topic: logs[dKey].topic || ''
+        }));
+
+      return {
+        dailyTarget,
+        totalSolved,
+        todaySolved,
+        todayPct,
+        weekSolved,
+        monthSolved,
+        activeDays,
+        goalHitDays,
+        avgPerActiveDay,
+        bestDay,
+        currentStreak,
+        bestStreak,
+        topicBreakdown,
+        recentLogs
+      };
+    }
+
     // Export progress as clean JSON
     exportState() {
       return {
@@ -1553,6 +1725,7 @@
         lecture_timestamps: { ...(this.state.lecture_timestamps || {}) },
         mocks: JSON.parse(JSON.stringify(this.state.mocks || [])),
         targetMockScore: this.state.targetMockScore || 70,
+        aptitude_practice: JSON.parse(JSON.stringify(this.getAptitudePractice())),
         last_updated: new Date().toISOString()
       };
     }

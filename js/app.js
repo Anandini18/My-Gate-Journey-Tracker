@@ -51,6 +51,7 @@
   const headerContainer = document.getElementById('page-header');
   const paneHome = document.getElementById('pane-home');
   const paneChapters = document.getElementById('pane-chapters');
+  const paneAptitude = document.getElementById('pane-aptitude');
   const modalContainer = document.getElementById('modal-container');
   const toastContainer = document.getElementById('toast-container');
 
@@ -75,7 +76,8 @@
 
   function renderActiveTab() {
     const paneFocus = document.getElementById('pane-focus');
-    [paneHome, paneChapters, paneFocus].forEach(pane => pane && pane.classList.remove('active'));
+    const aptPane = paneAptitude || document.getElementById('pane-aptitude');
+    [paneHome, paneChapters, paneFocus, aptPane].forEach(pane => pane && pane.classList.remove('active'));
 
     if (store.activeCourseId === 'focus') {
       if (window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
@@ -86,6 +88,20 @@
         paneFocus.classList.add('active');
         if (window.AppFocus && typeof window.AppFocus.renderPage === 'function') {
           window.AppFocus.renderPage(store, paneFocus);
+        }
+      }
+      return;
+    }
+
+    if (store.activeCourseId === 'aptitude-practice') {
+      if (window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
+        window.PageCritters.destroyPageCritters();
+      }
+      if (headerContainer) headerContainer.style.display = 'none';
+      if (aptPane) {
+        aptPane.classList.add('active');
+        if (typeof Render.renderAptitudePracticeView === 'function') {
+          Render.renderAptitudePracticeView(store, aptPane);
         }
       }
       return;
@@ -1160,6 +1176,112 @@
       closeModal();
       showToast('Weekly target reset to automatic pace calculation.');
       if (paneHome) Render.renderHomeView(store, paneHome);
+      return;
+    }
+
+    // 16b. Aptitude Practice Calendar & Question Logging
+    if (action === 'apt-prev-month' || action === 'apt-next-month' || action === 'apt-today-month') {
+      const todayParts = getLocalDateString().split('-').map(Number);
+      let y = (typeof store.aptCalendarYear === 'number') ? store.aptCalendarYear : todayParts[0];
+      let m = (typeof store.aptCalendarMonth === 'number') ? store.aptCalendarMonth : (todayParts[1] - 1);
+      if (action === 'apt-today-month') {
+        y = todayParts[0];
+        m = todayParts[1] - 1;
+      } else if (action === 'apt-prev-month') {
+        m -= 1;
+        if (m < 0) { m = 11; y = Math.max(2025, y - 1); }
+      } else {
+        m += 1;
+        if (m > 11) { m = 0; y = Math.min(2029, y + 1); }
+      }
+      store.aptCalendarYear = y;
+      store.aptCalendarMonth = m;
+      const aptPane = paneAptitude || document.getElementById('pane-aptitude');
+      if (aptPane && Render.renderAptitudePracticeView) Render.renderAptitudePracticeView(store, aptPane);
+      return;
+    }
+
+    if (action === 'apt-open-day-modal') {
+      const dateStr = actionEl.getAttribute('data-date');
+      if (!dateStr || !modalContainer || typeof Render.renderAptitudeLogModalHtml !== 'function') return;
+      modalContainer.innerHTML = Render.renderAptitudeLogModalHtml(store, dateStr);
+      const inp = document.getElementById('apt-q-count-input');
+      if (inp) { inp.focus(); inp.select(); }
+      return;
+    }
+
+    if (action === 'apt-bump-input') {
+      const delta = parseInt(actionEl.getAttribute('data-delta'), 10) || 0;
+      const inp = document.getElementById('apt-q-count-input');
+      if (inp) {
+        const cur = Math.max(0, parseInt(inp.value, 10) || 0);
+        inp.value = String(Math.min(500, cur + delta));
+      }
+      return;
+    }
+
+    if (action === 'apt-pick-topic') {
+      const topic = actionEl.getAttribute('data-topic') || '';
+      const inp = document.getElementById('apt-q-topic-input');
+      if (inp) inp.value = topic;
+      document.querySelectorAll('.apt-topic-chip').forEach(ch => ch.classList.toggle('is-selected', ch === actionEl));
+      return;
+    }
+
+    if (action === 'apt-save-day' || action === 'apt-clear-day') {
+      const dateStr = actionEl.getAttribute('data-date');
+      if (!dateStr) return;
+      let count = 0;
+      let topic = '';
+      if (action === 'apt-save-day') {
+        const inp = document.getElementById('apt-q-count-input');
+        const tInp = document.getElementById('apt-q-topic-input');
+        count = inp ? Math.max(0, Math.min(500, parseInt(inp.value, 10) || 0)) : 0;
+        topic = tInp ? tInp.value : '';
+      }
+      store.setAptitudeDayCount(dateStr, count, topic);
+      closeModal();
+      const aptPane = paneAptitude || document.getElementById('pane-aptitude');
+      if (aptPane && Render.renderAptitudePracticeView) Render.renderAptitudePracticeView(store, aptPane);
+      if (sidebarContainer) Render.renderSidebar(store, sidebarContainer);
+      showToast(count > 0 ? `Saved ${count} question${count === 1 ? '' : 's'} for ${Render.formatShortDate(dateStr)}.` : `Cleared entry for ${Render.formatShortDate(dateStr)}.`);
+      return;
+    }
+
+    if (action === 'apt-quick-add') {
+      const dateStr = actionEl.getAttribute('data-date') || getLocalDateString();
+      const delta = parseInt(actionEl.getAttribute('data-delta'), 10) || 5;
+      const apt = store.getAptitudePractice();
+      const prev = (apt.logs && apt.logs[dateStr]) || { count: 0, topic: '' };
+      const nextCount = Math.min(500, (prev.count || 0) + delta);
+      store.setAptitudeDayCount(dateStr, nextCount, prev.topic || '');
+      const aptPane = paneAptitude || document.getElementById('pane-aptitude');
+      if (aptPane && Render.renderAptitudePracticeView) Render.renderAptitudePracticeView(store, aptPane);
+      if (sidebarContainer) Render.renderSidebar(store, sidebarContainer);
+      showToast(`Added +${delta} questions (${nextCount} today).`);
+      return;
+    }
+
+    if (action === 'apt-open-goal-modal') {
+      if (!modalContainer || typeof Render.renderAptitudeGoalModalHtml !== 'function') return;
+      modalContainer.innerHTML = Render.renderAptitudeGoalModalHtml(store);
+      const inp = document.getElementById('apt-daily-goal-input');
+      if (inp) { inp.focus(); inp.select(); }
+      return;
+    }
+
+    if (action === 'apt-save-goal') {
+      const inp = document.getElementById('apt-daily-goal-input');
+      const val = inp ? parseInt(inp.value, 10) : null;
+      if (!val || val < 1 || val > 500) {
+        showToast('Enter a daily goal between 1 and 500 questions.');
+        return;
+      }
+      store.setAptitudeDailyTarget(val);
+      closeModal();
+      const aptPane = paneAptitude || document.getElementById('pane-aptitude');
+      if (aptPane && Render.renderAptitudePracticeView) Render.renderAptitudePracticeView(store, aptPane);
+      showToast(`Daily question goal set to ${val}/day.`);
       return;
     }
 
