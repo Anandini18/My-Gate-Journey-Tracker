@@ -121,11 +121,11 @@
     return `${year}-${month}-${day}`;
   }
 
-  function getTodayDateStr() {
+  function getTodayDateStr(dateInput) {
     if (typeof root !== 'undefined' && root.AppState && typeof root.AppState.getLocalDateString === 'function') {
-      return root.AppState.getLocalDateString();
+      return root.AppState.getLocalDateString(dateInput);
     }
-    const d = new Date();
+    const d = dateInput ? new Date(dateInput) : new Date();
     const year = d.getFullYear();
     const month = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
@@ -1345,62 +1345,82 @@
     else if (weekProgress.status === 'behind') statusChipIcon = `<span class="prep-alert-pulse">${ICONS.alert}</span>`;
     else if (weekProgress.status === 'target_reached') statusChipIcon = ICONS.checkCircle;
 
-    const nextMilestone = (typeof store.getNextMilestone === 'function')
-      ? store.getNextMilestone()
-      : (root.AppState && root.AppState.getNextMilestone ? root.AppState.getNextMilestone(store) : null);
+    // Subject Progress Card (Active In-Progress Subject)
+    const prepStartDateForPace = new Date(((store.state && store.state.prep_start_date) || '2026-09-01') + 'T00:00:00');
+    const calendarDaysElapsed = Math.max(1, Math.round((todayDate.getTime() - prepStartDateForPace.getTime()) / DAY_MS) + 1);
+    const overallEverydayPace = overall.completedLectures > 0 ? (overall.completedLectures / calendarDaysElapsed) : 0;
 
-    // Subject Progress Card (Next Milestone)
+    const inProgressSubjects = (store.courses || [])
+      .map(c => ({ c, cStats: store.courseStats(c.id) }))
+      .filter(item => item.cStats && item.cStats.completedLectures > 0 && item.cStats.percent < 100);
+
+    inProgressSubjects.sort((a, b) => {
+      const da = a.cStats.latestDate || '';
+      const db = b.cStats.latestDate || '';
+      if (db !== da) return db.localeCompare(da);
+      return b.cStats.percent - a.cStats.percent;
+    });
+
+    const activeSubjectItem = inProgressSubjects[0] || null;
+    const allSubjectsDone = (store.courses || []).length > 0 && (store.courses || []).every(c => {
+      const cs = store.courseStats(c.id);
+      return cs && cs.percent >= 100;
+    });
+    const firstUnstartedCourse = (store.courses || []).find(c => {
+      const cs = store.courseStats(c.id);
+      return cs && cs.completedLectures === 0 && cs.percent < 100;
+    }) || null;
+
     let subjectBentoHtml = '';
-    if (nextMilestone) {
-      const totalUnits = Math.max(1, Number(nextMilestone.total || (nextMilestone.remaining ? Math.round(nextMilestone.remaining / Math.max(0.01, (100 - nextMilestone.percent) / 100)) : 42)));
+    if (activeSubjectItem) {
+      const activeCourse = activeSubjectItem.c;
+      const cs = activeSubjectItem.cStats;
+      const cleanSubName = activeCourse.cleanName || activeCourse.displayName || activeCourse.name;
+      const totalUnits = Math.max(1, cs.totalLectures || 1);
+      const doneUnits = cs.completedLectures || 0;
+      const remUnits = Math.max(0, totalUnits - doneUnits);
       const segCount = Math.min(48, totalUnits);
-      const doneUnits = Math.max(0, totalUnits - Number(nextMilestone.remaining || 0));
-      const filledSegs = Math.round((nextMilestone.percent / 100) * segCount);
+      const filledSegs = Math.round((cs.percent / 100) * segCount);
       const segBlocks = Array.from({ length: segCount }, (_, i) =>
         `<span class="prep-seg-block ${i < filledSegs ? 'is-filled' : ''}"></span>`
       ).join('');
-      const isLate = /2028.*(mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|2029/i.test(nextMilestone.etaText || '');
-      const projShort = String(nextMilestone.etaText || 'TBD').replace(/^Projected:\s*/i, '');
+      const rateUsed = overallEverydayPace > 0 ? overallEverydayPace : 2.5;
+      const projSubjDays = remUnits > 0 ? Math.max(1, Math.ceil(remUnits / rateUsed)) : 0;
+      const projSubjDt = new Date(todayDate.getTime() + projSubjDays * DAY_MS);
+      const projShort = overallEverydayPace > 0 ? formatShortDate(getTodayDateStr(projSubjDt)) : 'TBD';
+      const isLate = projSubjDt > targetDt;
+
       subjectBentoHtml = `
-        <div class="prep-card">
+        <div class="prep-card" data-subject="${activeCourse.id}">
           <div class="prep-card__header">
             <div>
-              <div class="prep-card__label">Subject progress</div>
-              <h3 class="prep-card__title">${escapeHtml(nextMilestone.title)}</h3>
+              <div class="prep-card__label">Subject progress · In progress</div>
+              <h3 class="prep-card__title">${escapeHtml(cleanSubName)}</h3>
             </div>
           </div>
           <div class="prep-card__body">
             <div class="prep-subj-pct-row">
-              <div class="prep-subj-pct tabular">${nextMilestone.percent}%</div>
-              <span class="prep-pill tabular"><span>${nextMilestone.remaining} ${escapeHtml(nextMilestone.unit)} to go</span></span>
+              <div class="prep-subj-pct tabular">${cs.percent}%</div>
+              <span class="prep-pill tabular"><span>${remUnits} ${remUnits === 1 ? 'lecture' : 'lectures'} to go</span></span>
             </div>
-            <div class="prep-seg-bar" style="--n:${segCount};" role="progressbar" aria-valuenow="${nextMilestone.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(nextMilestone.title)}: ${nextMilestone.percent}%">${segBlocks}</div>
-            <div class="prep-subj-stats tabular">${doneUnits} done · ${nextMilestone.remaining} to go · ${escapeHtml(nextMilestone.rateText || '1.3/day')}</div>
+            <div class="prep-seg-bar" style="--n:${segCount};" role="progressbar" aria-valuenow="${cs.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(cleanSubName)}: ${cs.percent}%">${segBlocks}</div>
+            <div class="prep-subj-stats tabular">${doneUnits}/${totalUnits} lectures · ${cs.completedChapters}/${cs.totalChapters} chapters · ${rateUsed.toFixed(1)}/day</div>
             <div class="prep-subj-art" aria-hidden="true">
               <svg viewBox="0 0 240 68" fill="none" stroke="var(--home-pri, #5eead4)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Ground line -->
                 <line x1="40" y1="58" x2="200" y2="58" opacity="0.35"/>
-                <!-- Cute sitting cat -->
                 <g class="prep-cat">
-                  <!-- Gently wagging tail -->
                   <path class="prep-cat-tail" d="M134 52 C148 52 154 40 147 32"/>
-                  <!-- Body -->
                   <path d="M106 58 C104 42 110 34 120 34 C130 34 136 42 134 58 Z"/>
-                  <!-- Paws -->
                   <line x1="114" y1="50" x2="114" y2="58"/>
                   <line x1="126" y1="50" x2="126" y2="58"/>
-                  <!-- Head & ears -->
                   <g class="prep-cat-head">
                     <path d="M108 26 L109 14 L117 20 Q120 19 123 20 L131 14 L132 26 C134 32 128 36 120 36 C112 36 106 32 108 26 Z"/>
-                    <!-- Blinking eyes -->
                     <circle class="prep-cat-eye" cx="115" cy="26" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
                     <circle class="prep-cat-eye" cx="125" cy="26" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
-                    <!-- Nose & whiskers -->
                     <path d="M119 29 L121 29 L120 30.5 Z"/>
                     <path d="M104 28 L110 29 M104 31 L110 31 M136 28 L130 29 M136 31 L130 31" stroke-width="1.2" opacity="0.75"/>
                   </g>
                 </g>
-                <!-- Floating little heart / zzz / sparkle -->
                 <path class="prep-subj-star" d="M158 18 L159 20.5 L161.5 21.5 L159 22.5 L158 25 L157 22.5 L154.5 21.5 L157 20.5 Z"/>
               </svg>
             </div>
@@ -1409,24 +1429,51 @@
             <div class="prep-tl ${isLate ? 'is-amber' : ''}">
               <div class="prep-tl__pt"><i class="dot"></i><small>Today</small><b>${formatShortDate(todayStr)}</b></div>
               <div class="prep-tl__line"><span class="tabular">ETA</span></div>
-              <div class="prep-tl__pt prep-tl__pt--end">${isLate ? ICONS.alert : ICONS.checkCircle}<small>Projected</small><b>${escapeHtml(projShort)}</b></div>
+              <div class="prep-tl__pt prep-tl__pt--end">${isLate ? ICONS.alert : ICONS.checkCircle}<small>Est. subject end</small><b>${escapeHtml(projShort)}</b></div>
             </div>
-            <p class="prep-tl__caption">Based on active study rate</p>
+            <p class="prep-tl__caption">${inProgressSubjects.length > 1 ? `Active subject (${inProgressSubjects.length} in progress)` : 'Based on your daily study rate'}</p>
           </div>
         </div>
       `;
-    } else {
+    } else if (allSubjectsDone) {
       subjectBentoHtml = `
         <div class="prep-card">
           <div class="prep-card__header">
             <div>
               <div class="prep-card__label">Subject progress</div>
-              <h3 class="prep-card__title">All milestones complete</h3>
+              <h3 class="prep-card__title">All subjects complete</h3>
             </div>
           </div>
           <div class="prep-card__body"><div class="prep-subj-pct tabular">100%</div></div>
           <div class="prep-card__footer">
             <div class="prep-tl"><div class="prep-tl__pt"><b>${ICONS.checkCircle} Ready for GATE 2028</b></div></div>
+          </div>
+        </div>
+      `;
+    } else {
+      const starterName = firstUnstartedCourse
+        ? (firstUnstartedCourse.cleanName || firstUnstartedCourse.displayName || firstUnstartedCourse.name)
+        : 'a subject';
+      const starterCta = firstUnstartedCourse
+        ? `<button type="button" class="btn btn-sm btn-primary" data-action="select-course" data-course-id="${firstUnstartedCourse.id}" style="width:100%;justify-content:center;">Start ${escapeHtml(starterName)}</button>`
+        : '<p class="prep-tl__caption">Open any course from the sidebar to begin.</p>';
+      subjectBentoHtml = `
+        <div class="prep-card">
+          <div class="prep-card__header">
+            <div>
+              <div class="prep-card__label">Subject progress</div>
+              <h3 class="prep-card__title">No subject in progress</h3>
+            </div>
+          </div>
+          <div class="prep-card__body">
+            <div class="prep-subj-pct-row">
+              <div class="prep-subj-pct tabular">0%</div>
+              <span class="prep-pill"><span>Not started</span></span>
+            </div>
+            <p class="prep-subj-stats">Start a subject to track live lectures, chapters, and completion ETA here.</p>
+          </div>
+          <div class="prep-card__footer">
+            ${starterCta}
           </div>
         </div>
       `;
@@ -1817,11 +1864,15 @@
       `;
     }
 
-    // Card B: Study Pace & Forecast (Gauge + Tiles + 4-Line Chart + Scenario)
-    const paceActual = parseFloat(lecturesPerActiveDay) || 0;
+    // Card B: Study Pace & Forecast (Calendar everyday pace vs 2.5/day everyday goal)
+    const fStartMs = new Date(((store.state && store.state.prep_start_date) || '2026-09-01') + 'T00:00:00').getTime();
+    const fTodayMs = todayDate.getTime();
+    const fDaysSince = Math.max(1, Math.round((fTodayMs - fStartMs) / DAY_MS) + 1);
+    const paceActiveDay = parseFloat(lecturesPerActiveDay) || 0;
+    const paceActual = completedLecturesCount > 0 ? (completedLecturesCount / fDaysSince) : 0;
     const paceReq = parseFloat(requiredLecturesPerDay) || 0.01;
     const paceGapVal = paceActual - paceReq;
-    const paceStatus = paceActual >= paceReq * 1.05 ? 'ahead'
+    const paceStatus = remainingLecturesCount === 0 || paceActual >= paceReq * 1.05 ? 'ahead'
       : paceActual >= paceReq * 0.95 ? 'onTrack'
         : paceActual >= paceReq * 0.60 ? 'behind'
           : 'critical';
@@ -1841,40 +1892,16 @@
     const gTrackD = `M ${gsx.toFixed(1)} ${gsy.toFixed(1)} A ${gR} ${gR} 0 0 1 ${gex.toFixed(1)} ${gey.toFixed(1)}`;
     const gFillD = `M ${gsx.toFixed(1)} ${gsy.toFixed(1)} A ${gR} ${gR} 0 0 1 ${gpx.toFixed(1)} ${gpy.toFixed(1)}`;
     const [gnx, gny] = gPt(paceActual, gR - 16);
-    const [grx1, gry1] = gPt(paceReq, gR - 5), [grx2, gry2] = gPt(paceReq, gR + 5), [grlx, grly] = gPt(paceReq, gR + 14);
+    const [rx1, gry1] = gPt(paceReq, gR - 5), [grx2, gry2] = gPt(paceReq, gR + 5), [grlx, grly] = gPt(paceReq, gR + 14);
     const gReqAnchor = grlx < gCx - 12 ? 'end' : grlx > gCx + 12 ? 'start' : 'middle';
     const gCol = (paceStatus === 'ahead' || paceStatus === 'onTrack') ? '#4ade80' : paceStatus === 'behind' ? 'var(--home-pri, #5eead4)' : '#f87171';
 
-    const totalAllLecs = Math.max(1, completedLecturesCount + remainingLecturesCount);
-    const fStartMs = new Date(((store.state && store.state.prep_start_date) || '2026-08-31') + 'T00:00:00').getTime();
-    const fExamMs = new Date('2028-02-02T00:00:00').getTime();
-    const fTodayMs = todayDate.getTime();
     const fDeadDate = new Date(fTodayMs + lectureDaysLeft * DAY_MS);
-    const fDeadMs = fDeadDate.getTime();
     const targetFinishStr = fmtNpfDate(fDeadDate);
-    const fDaysSince = Math.max(1, Math.round((fTodayMs - fStartMs) / DAY_MS));
-    const fActRatio = Math.min(1, Math.max(0.1, activeDaysCount / fDaysSince));
-    const fProjDays = paceActual > 0 ? remainingLecturesCount / (paceActual * fActRatio) : 9999;
+    const fProjDays = remainingLecturesCount === 0 ? 0 : (paceActual > 0 ? Math.ceil(remainingLecturesCount / paceActual) : 9999);
     const fProjDate = new Date(fTodayMs + fProjDays * DAY_MS);
-    const fGapDays = Math.round((fProjDate.getTime() - fDeadMs) / DAY_MS);
-    const fProjStr = fmtNpfDate(fProjDate);
-
-    const fW = 600, fH = 190, fPad = { l: 40, r: 16, t: 20, b: 34 };
-    const fxScale = (ms) => fPad.l + ((ms - fStartMs) / Math.max(1, fExamMs - fStartMs)) * (fW - fPad.l - fPad.r);
-    const fyScale = (v) => fH - fPad.b - (v / totalAllLecs) * (fH - fPad.t - fPad.b);
-    const fx0 = fxScale(fStartMs), fy0 = fyScale(0);
-    const fxT = fxScale(fTodayMs), fyT = fyScale(completedLecturesCount);
-    const fxD = fxScale(fDeadMs), fyFull = fyScale(totalAllLecs);
-    const fxE = fxScale(fExamMs);
-    const fxRealEnd = fxScale(fProjDate.getTime());
-    const realAfterExam = fProjDate.getTime() > fExamMs;
-    const fyRealClip = realAfterExam ? fyT + (fyFull - fyT) * ((fxE - fxT) / Math.max(1, fxRealEnd - fxT)) : fyFull;
-    const fxRealDraw = Math.min(fxE, fxRealEnd);
-    const deadLblY = Math.abs(fxE - fxD) < 64 ? fyFull - 24 : fyFull - 10;
-
-    const minS = 0.5, maxS = 4.0;
-    const nowNotchPct = Math.min(100, Math.max(0, ((paceActual - minS) / (maxS - minS)) * 100));
-    const reqNotchPct = Math.min(100, Math.max(0, ((paceReq - minS) / (maxS - minS)) * 100));
+    const fProjStr = remainingLecturesCount === 0 ? 'Done' : (paceActual > 0 ? fmtNpfDate(fProjDate) : '—');
+    const activeRatioPct = Math.min(100, Math.round((activeDaysCount / fDaysSince) * 100));
 
     const paceForecastCardHtml = `
       <article class="npf-card">
@@ -1889,17 +1916,17 @@
         <div class="npf-card__body">
           <div class="npf-gauge-row">
             <div class="npf-gauge-col">
-              <svg class="npf-gauge-svg" viewBox="0 0 220 140" role="img" aria-label="Pace ${paceActual.toFixed(2)} lectures per active day, required ${paceReq.toFixed(2)}, ${paceCfg.txt}">
+              <svg class="npf-gauge-svg" viewBox="0 0 220 140" role="img" aria-label="Pace ${paceActual.toFixed(2)} lectures per day, target ${paceReq.toFixed(2)}, ${paceCfg.txt}">
                 <path d="${gTrackD}" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10" stroke-linecap="round" />
                 <path d="${gFillD}" fill="none" stroke="${gCol}" stroke-width="10" stroke-linecap="round" />
-                <line x1="${grx1.toFixed(1)}" y1="${gry1.toFixed(1)}" x2="${grx2.toFixed(1)}" y2="${gry2.toFixed(1)}" stroke="var(--text)" stroke-width="2" />
+                <line x1="${rx1.toFixed(1)}" y1="${gry1.toFixed(1)}" x2="${grx2.toFixed(1)}" y2="${gry2.toFixed(1)}" stroke="var(--text)" stroke-width="2" />
                 <text class="npf-need-lbl" x="${grlx.toFixed(1)}" y="${grly.toFixed(1)}" text-anchor="${gReqAnchor}" fill="var(--text-muted)" font-size="11" font-weight="600">need ${paceReq.toFixed(2)}</text>
                 <line x1="${gCx}" y1="${gCy}" x2="${gnx.toFixed(1)}" y2="${gny.toFixed(1)}" stroke="var(--text)" stroke-width="3" stroke-linecap="round" />
                 <circle cx="${gCx}" cy="${gCy}" r="6" fill="var(--text)" />
               </svg>
               <div class="npf-gauge-readout tabular">
                 <div class="npf-gauge-val">${paceActual.toFixed(2)}</div>
-                <div class="npf-gauge-lbl">lectures / active day</div>
+                <div class="npf-gauge-lbl">lectures / day avg</div>
               </div>
             </div>
 
@@ -1907,12 +1934,12 @@
               <div class="npf-stat-tile">
                 <small>Target / day</small>
                 <b>${paceReq.toFixed(2)}</b>
-                <span>est. ${escapeHtml(targetFinishStr)}</span>
+                <span>goal ${escapeHtml(targetFinishStr)}</span>
               </div>
               <div class="npf-stat-tile ${paceGapVal >= 0 ? 'is-pos' : 'is-neg'}">
-                <small>Gap</small>
-                <b>${paceGapVal >= 0 ? '+' : '−'}${Math.abs(paceGapVal).toFixed(2)}</b>
-                <span>per day</span>
+                <small>Gap · Forecast</small>
+                <b>${paceGapVal >= 0 ? '+' : '−'}${Math.abs(paceGapVal).toFixed(2)}/d</b>
+                <span>est. ${escapeHtml(fProjStr)}</span>
               </div>
             </div>
           </div>
@@ -1920,10 +1947,10 @@
 
         <div class="npf-card__footer">
           <div class="npf-footer-line tabular">
-            <span>Based on ${completedLecturesCount} lectures across ${activeDaysCount} active days · ${remainingLecturesCount} left</span>
+            <span>${completedLecturesCount} lectures in ${fDaysSince} days (${paceActiveDay.toFixed(2)}/active day) · ${remainingLecturesCount} left</span>
             <button type="button" class="npf-icon-btn" data-action="toggle-npf-info" aria-label="Deadline details" aria-expanded="false">${ICONS.help}</button>
             <div class="npf-popover" id="npf-live-info-pop" hidden>
-              Everyday goal: <strong>2.50 lectures/day</strong> · Est. completion <strong>${escapeHtml(targetFinishStr)}</strong> (${Math.round(fActRatio * 100)}% active-day ratio).
+              At your <strong>${paceActual.toFixed(2)}/day</strong> avg (${activeRatioPct}% active days), finish is <strong>${escapeHtml(fProjStr)}</strong>. At <strong>2.50/day</strong> everyday: <strong>${escapeHtml(targetFinishStr)}</strong>.
             </div>
           </div>
         </div>
@@ -3569,20 +3596,22 @@
     const totalHours = Number(overall.totalHours || 0);
     const remainingHours = Number(Math.max(0, totalHours - completedHours).toFixed(1));
     const activeDays = Math.max(1, consistency.totalActive || 1);
+    const prepStart = new Date(((store.state && store.state.prep_start_date) || '2026-09-01') + 'T00:00:00');
+    const todayStr = getTodayDateStr();
+    const today = new Date(todayStr + 'T00:00:00');
+    const daysSince = Math.max(1, Math.round((today - prepStart) / 86400000) + 1);
+    const avgPerCalendarDay = completedLectures > 0 ? (completedLectures / daysSince) : 0;
     const avgPerActiveDay = completedLectures / activeDays;
-
-    const prepStart = new Date(((store.state && store.state.prep_start_date) || '2026-08-31') + 'T00:00:00');
-    const today = new Date();
-    const daysSince = Math.max(1, Math.round((today - prepStart) / 86400000));
-    const activeRatio = Math.min(1, Math.max(0.15, activeDays / daysSince));
-    const projDays = avgPerActiveDay > 0 ? Math.ceil(remainingLectures / (avgPerActiveDay * activeRatio)) : 9999;
+    const projDays = remainingLectures === 0 ? 0 : (avgPerCalendarDay > 0 ? Math.ceil(remainingLectures / avgPerCalendarDay) : 9999);
     const projectedDate = new Date(today.getTime() + projDays * 86400000);
     const gate = new Date(GATE_DATE + 'T00:00:00');
     const onTrack = projectedDate <= gate;
     const daysDelta = Math.round((gate - projectedDate) / 86400000);
-    const projectedDateStr = avgPerActiveDay > 0
-      ? `${projectedDate.getDate()} ${MONTH_SHORT[projectedDate.getMonth()]} ${projectedDate.getFullYear()}`
-      : '—';
+    const projectedDateStr = remainingLectures === 0
+      ? `${today.getDate()} ${MONTH_SHORT[today.getMonth()]} ${today.getFullYear()}`
+      : (avgPerCalendarDay > 0
+        ? `${projectedDate.getDate()} ${MONTH_SHORT[projectedDate.getMonth()]} ${projectedDate.getFullYear()}`
+        : '—');
 
     return {
       completedLectures,

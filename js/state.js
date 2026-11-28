@@ -457,7 +457,40 @@
       if (triggerSave) {
         this.save();
       }
+      this.syncAllChapterCompletionDates();
       this.notify({ type: 'LOAD' });
+    }
+
+    syncAllChapterCompletionDates() {
+      const todayStr = getLocalDateString();
+      const lecDates = (this.state && this.state.lecture_dates) || {};
+      if (!this.state.chapter_progress) this.state.chapter_progress = {};
+
+      (this.courses || []).forEach(c => {
+        (c.chapters || []).forEach(ch => {
+          if (ch.isSyllabus) return;
+          const chName = ch.originalName || ch.name;
+          const st = this.chapterStats(c.id, chName);
+          if (!st || st.totalVideos === 0) return;
+          const chKey = `${c.id}:::${chName}`;
+          const existing = this.state.chapter_progress[chKey];
+          if (st.isLecturesDone) {
+            if (!this.state.chapter_progress[chKey]) this.state.chapter_progress[chKey] = {};
+            this.state.chapter_progress[chKey].isLecturesDone = true;
+            if (!this.state.chapter_progress[chKey].completed_date) {
+              let latestLecDate = '';
+              (ch.videos || []).forEach(v => {
+                const d = lecDates[v.id];
+                if (d && (!latestLecDate || d > latestLecDate)) latestLecDate = d;
+              });
+              this.state.chapter_progress[chKey].completed_date = latestLecDate || todayStr;
+            }
+          } else if (existing && (existing.isLecturesDone || existing.completed_date)) {
+            existing.isLecturesDone = false;
+            existing.completed_date = null;
+          }
+        });
+      });
     }
 
     // Debounced persist to localStorage
@@ -529,12 +562,14 @@
         }
 
         if (st && st.isLecturesDone) {
-          // The last lecture was completed: automatically set today's local date
+          // The last lecture was completed: automatically log completion & today's local date
+          this.state.chapter_progress[chKey].isLecturesDone = true;
           if (!this.state.chapter_progress[chKey].completed_date) {
-            this.state.chapter_progress[chKey].completed_date = getLocalDateString();
+            this.state.chapter_progress[chKey].completed_date = todayStr;
           }
         } else if (st && !st.isLecturesDone) {
-          // Chapter is no longer 100% complete: clear completion date
+          // Chapter is no longer 100% complete: clear completion flag and date
+          this.state.chapter_progress[chKey].isLecturesDone = false;
           this.state.chapter_progress[chKey].completed_date = null;
         }
       }
@@ -550,21 +585,39 @@
       const chapter = course.chapters.find(ch => ch.name === chapterName || ch.originalName === chapterName);
       if (!chapter) return;
 
+      const todayStr = getLocalDateString();
+      if (!this.state.lecture_dates) this.state.lecture_dates = {};
+      if (!this.state.activity_log) this.state.activity_log = {};
+
       (chapter.video_ids || []).forEach(id => {
         if (markAllDone) {
           this.state.completed_ids[id] = true;
+          if (!this.state.lecture_dates[id]) {
+            this.state.lecture_dates[id] = todayStr;
+          }
         } else {
           delete this.state.completed_ids[id];
+          delete this.state.lecture_dates[id];
         }
       });
 
-      // If marking all done, and no completed_date exists, record today's local date
+      if (markAllDone && !chapter.isSyllabus) {
+        this.state.activity_log[todayStr] = true;
+      }
+
+      // Automatically record or clear chapter completion date & flag
       const chKey = `${courseId}:::${chapter.originalName || chapter.name}`;
       if (!this.state.chapter_progress[chKey]) {
         this.state.chapter_progress[chKey] = {};
       }
-      if (markAllDone && !this.state.chapter_progress[chKey].completed_date) {
-        this.state.chapter_progress[chKey].completed_date = getLocalDateString();
+      if (markAllDone) {
+        this.state.chapter_progress[chKey].isLecturesDone = true;
+        if (!this.state.chapter_progress[chKey].completed_date) {
+          this.state.chapter_progress[chKey].completed_date = todayStr;
+        }
+      } else {
+        this.state.chapter_progress[chKey].isLecturesDone = false;
+        this.state.chapter_progress[chKey].completed_date = null;
       }
 
       this.save();

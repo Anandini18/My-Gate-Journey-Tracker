@@ -1569,8 +1569,9 @@
       if (d && d >= startStr && d <= endStr) {
         lecturesWatched++;
         const vObj = storeRef.videoMap ? storeRef.videoMap.get(String(vid)) : null;
-        if (vObj && vObj.courseId) {
-          lecturesByCourse[vObj.courseId] = (lecturesByCourse[vObj.courseId] || 0) + 1;
+        const cId = vObj && (vObj.course_id || vObj.courseId);
+        if (cId) {
+          lecturesByCourse[cId] = (lecturesByCourse[cId] || 0) + 1;
         }
       }
     }
@@ -1580,13 +1581,27 @@
     courses.forEach(c => {
       const chs = Array.isArray(c.chapters) ? c.chapters : [];
       chs.forEach(ch => {
-        const key = `${c.id}::${ch.id}`;
-        const p = chProg[key];
-        if (p && p.completed_date && p.completed_date >= startStr && p.completed_date <= endStr) {
-          chaptersCompleted.push({ courseId: c.id, abbr: subjAbbr(c.id), title: ch.name || ch.title || 'Chapter', date: p.completed_date });
+        if (ch.isSyllabus) return;
+        const chKeyName = ch.originalName || ch.name;
+        const p = (storeRef && typeof storeRef.getChapterData === 'function')
+          ? storeRef.getChapterData(c.id, chKeyName)
+          : (chProg[`${c.id}:::${chKeyName}`] || chProg[`${c.id}:::${ch.name}`]);
+        let compDate = p && p.completed_date ? String(p.completed_date) : '';
+        if (!compDate && storeRef && typeof storeRef.chapterStats === 'function') {
+          const chSt = storeRef.chapterStats(c.id, chKeyName);
+          if (chSt && chSt.isLecturesDone) {
+            (ch.video_ids || []).forEach(vid => {
+              const ld = lecDates[vid];
+              if (ld && (!compDate || ld > compDate)) compDate = ld;
+            });
+          }
+        }
+        if (compDate && compDate >= startStr && compDate <= endStr) {
+          chaptersCompleted.push({ courseId: c.id, abbr: subjAbbr(c.id), title: ch.name || ch.title || 'Chapter', date: compDate });
         }
       });
     });
+    chaptersCompleted.sort((a, b) => a.date.localeCompare(b.date));
 
     // Pace target for this period (everyday 2.5 lectures/day default, or custom weekly target)
     const wp = (storeRef && typeof storeRef.getWeekProgress === 'function') ? storeRef.getWeekProgress() : null;
