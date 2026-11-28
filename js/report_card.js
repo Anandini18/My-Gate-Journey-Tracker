@@ -618,7 +618,7 @@
             <span class="rc2-eyebrow">${isWeek ? 'Sprint Desk Diary · Weekly' : 'Expedition Summit · Monthly'}</span>
           </div>
           <h2 class="rc2-hero-title">${esc(periodName)}</h2>
-          <p class="rc2-hero-sub">${esc(userName)} · GATE CSE 2028 · 2.5 lectures/day target</p>
+          <p class="rc2-hero-sub">${esc(userName)} · GATE CSE 2028 · ${Number((r && r.dailyLecTarget) || 1.8).toFixed(2)} lectures/day target</p>
           <p class="rc2-hero-headline">${esc(gradeInfo.funLine)}</p>
           <div class="rc2-hero-badges">
             ${deltaHtml}

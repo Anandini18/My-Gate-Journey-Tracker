@@ -1384,7 +1384,8 @@
       const segBlocks = Array.from({ length: segCount }, (_, i) =>
         `<span class="prep-seg-block ${i < filledSegs ? 'is-filled' : ''}"></span>`
       ).join('');
-      const rateUsed = overallEverydayPace > 0 ? overallEverydayPace : 2.5;
+      const defaultGoalPace = (store && typeof store.getDailyLectureTarget === 'function') ? store.getDailyLectureTarget() : 1.8;
+      const rateUsed = overallEverydayPace > 0 ? overallEverydayPace : defaultGoalPace;
       const projSubjDays = remUnits > 0 ? Math.max(1, Math.ceil(remUnits / rateUsed)) : 0;
       const projSubjDt = new Date(todayDate.getTime() + projSubjDays * DAY_MS);
       const projShort = overallEverydayPace > 0 ? formatShortDate(getTodayDateStr(projSubjDt)) : 'TBD';
@@ -1758,8 +1759,11 @@
     const completedLecturesCount = overall.completedLectures || 0;
     const remainingLecturesCount = Math.max(0, overall.totalLectures - completedLecturesCount);
     const lecturesPerActiveDay = (completedLecturesCount / activeDaysCount).toFixed(2);
-    const dailyLecGoal = (store && typeof store.getDailyLectureTarget === 'function') ? store.getDailyLectureTarget() : 2.5;
-    const lectureDaysLeft = remainingLecturesCount > 0 ? Math.ceil(remainingLecturesCount / dailyLecGoal) : 0;
+    const dailyLecGoal = (store && typeof store.getDailyLectureTarget === 'function') ? store.getDailyLectureTarget() : 1.8;
+    const lectureTargetIso = (store && typeof store.getLectureTargetDateStr === 'function') ? store.getLectureTargetDateStr() : '2027-09-30';
+    const lectureDaysLeft = (store && typeof store.getDaysRemainingToLectureTarget === 'function')
+      ? store.getDaysRemainingToLectureTarget()
+      : (remainingLecturesCount > 0 && dailyLecGoal > 0 ? Math.ceil(remainingLecturesCount / dailyLecGoal) : 0);
     const requiredLecturesPerDay = remainingLecturesCount > 0 ? dailyLecGoal.toFixed(2) : '0.00';
 
     const NPF_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1864,7 +1868,7 @@
       `;
     }
 
-    // Card B: Study Pace & Forecast (Calendar everyday pace vs 2.5/day everyday goal)
+    // Card B: Study Pace & Forecast (Calendar everyday pace vs goal date pace)
     const fStartMs = new Date(((store.state && store.state.prep_start_date) || '2026-09-01') + 'T00:00:00').getTime();
     const fTodayMs = todayDate.getTime();
     const fDaysSince = Math.max(1, Math.round((fTodayMs - fStartMs) / DAY_MS) + 1);
@@ -1896,8 +1900,8 @@
     const gReqAnchor = grlx < gCx - 12 ? 'end' : grlx > gCx + 12 ? 'start' : 'middle';
     const gCol = (paceStatus === 'ahead' || paceStatus === 'onTrack') ? '#4ade80' : paceStatus === 'behind' ? 'var(--home-pri, #5eead4)' : '#f87171';
 
-    const fDeadDate = new Date(fTodayMs + lectureDaysLeft * DAY_MS);
-    const targetFinishStr = fmtNpfDate(fDeadDate);
+    const fDeadDate = remainingLecturesCount > 0 ? new Date(lectureTargetIso + 'T00:00:00') : new Date(fTodayMs);
+    const targetFinishStr = remainingLecturesCount > 0 ? fmtNpfDate(fDeadDate) : 'Done';
     const fProjDays = remainingLecturesCount === 0 ? 0 : (paceActual > 0 ? Math.ceil(remainingLecturesCount / paceActual) : 9999);
     const fProjDate = new Date(fTodayMs + fProjDays * DAY_MS);
     const fProjStr = remainingLecturesCount === 0 ? 'Done' : (paceActual > 0 ? fmtNpfDate(fProjDate) : '—');
@@ -1950,7 +1954,7 @@
             <span>${completedLecturesCount} lectures in ${fDaysSince} days (${paceActiveDay.toFixed(2)}/active day) · ${remainingLecturesCount} left</span>
             <button type="button" class="npf-icon-btn" data-action="toggle-npf-info" aria-label="Deadline details" aria-expanded="false">${ICONS.help}</button>
             <div class="npf-popover" id="npf-live-info-pop" hidden>
-              At your <strong>${paceActual.toFixed(2)}/day</strong> avg (${activeRatioPct}% active days), finish is <strong>${escapeHtml(fProjStr)}</strong>. At <strong>2.50/day</strong> everyday: <strong>${escapeHtml(targetFinishStr)}</strong>.
+              At your <strong>${paceActual.toFixed(2)}/day</strong> avg (${activeRatioPct}% active days), finish is <strong>${escapeHtml(fProjStr)}</strong>. Watch <strong>${paceReq.toFixed(2)}/day</strong> everyday to finish by <strong>${escapeHtml(targetFinishStr)}</strong>.
             </div>
           </div>
         </div>
@@ -2209,7 +2213,7 @@
     const dmTiles = [
       { label: 'Studied', val: studyTimerLabel, isZero: focusMinsToday === 0, pct: dailyGoalPct, highlight: true, ico: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
       { label: 'Lecture hrs', val: lectureHoursLabel, isZero: (todayActivity.totalDurationSecs || 0) < 60, pct: Math.min(100, ((todayActivity.totalDurationSecs || 0) / 14400) * 100), highlight: false, ico: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>' },
-      { label: 'Lectures', val: String(todayActivity.lectures.length), isZero: todayActivity.lectures.length === 0, pct: Math.min(100, (todayActivity.lectures.length / 2.5) * 100), highlight: false, ico: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' },
+      { label: 'Lectures', val: String(todayActivity.lectures.length), isZero: todayActivity.lectures.length === 0, pct: Math.min(100, (todayActivity.lectures.length / Math.max(0.5, store.getDailyLectureTarget ? store.getDailyLectureTarget() : 1.8)) * 100), highlight: false, ico: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' },
       { label: 'PYQ / Rev', val: `${todayActivity.pyqs.length} / ${todayActivity.revisions.length}`, isZero: (todayActivity.pyqs.length + todayActivity.revisions.length) === 0, pct: Math.min(100, ((todayActivity.pyqs.length + todayActivity.revisions.length) / 4) * 100), highlight: false, ico: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>' }
     ];
 
@@ -2967,7 +2971,7 @@
               </label>
               <input type="number" id="weekly-target-input" min="1" max="500" value="${currentVal}" class="input-text" style="font-variant-numeric: tabular-nums;">
               <span class="text-xs text-muted" style="display: block; margin-top: 6px;">
-                Default pace at <strong>2.5 lectures/day</strong> everyday is <strong>${defaultVal} lectures/week</strong> (${weekProgress.daysRemaining} days left in this Mon–Sun cycle).
+                Default pace at <strong>${(store.getDailyLectureTarget ? store.getDailyLectureTarget() : 1.8).toFixed(2)} lectures/day</strong> everyday is <strong>${defaultVal} lectures/week</strong> (${weekProgress.daysRemaining} days left in this Mon–Sun cycle).
               </span>
             </div>
           </div>

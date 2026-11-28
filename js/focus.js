@@ -1603,9 +1603,9 @@
     });
     chaptersCompleted.sort((a, b) => a.date.localeCompare(b.date));
 
-    // Pace target for this period (everyday 2.5 lectures/day default, or custom weekly target)
+    // Pace target for this period (derived from lecture finish goal date or custom weekly target)
     const wp = (storeRef && typeof storeRef.getWeekProgress === 'function') ? storeRef.getWeekProgress() : null;
-    const dailyLecTarget = (storeRef && typeof storeRef.getDailyLectureTarget === 'function') ? storeRef.getDailyLectureTarget() : 2.5;
+    const dailyLecTarget = (storeRef && typeof storeRef.getDailyLectureTarget === 'function') ? storeRef.getDailyLectureTarget() : 1.8;
     const weeklyTarget = wp ? wp.target : Math.ceil(dailyLecTarget * 7);
     const paceTarget = (wp && wp.isCustomTarget)
       ? (viewKind === 'week' ? weeklyTarget : Math.max(1, Math.round((weeklyTarget / 7) * dates.length)))
@@ -1644,6 +1644,7 @@
       lecturesWatched,
       lecturesByCourse,
       paceTarget,
+      dailyLecTarget: Number(dailyLecTarget.toFixed(2)),
       mostStudied,
       neglected,
       chaptersCompleted,

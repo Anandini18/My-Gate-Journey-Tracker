@@ -86,7 +86,7 @@
   // Single source of truth for exam & daily lecture target
   const EXAM_DATE = '2028-02-02';
   const DAILY_LECTURE_TARGET = 2.5;
-  const LECTURE_TARGET_DATE = '2027-07-15';
+  const LECTURE_TARGET_DATE = '2027-09-30';
 
   // Extract numerical lecture index from title
   function extractLectureNumber(title) {
@@ -1040,14 +1040,13 @@
       return Math.max(0, Math.round((examDate - todayDate) / (1000 * 60 * 60 * 24)));
     }
 
+    getLectureGoalDateIso() {
+      return (this.state && this.state.lecture_target_date) || LECTURE_TARGET_DATE;
+    }
+
     getDaysRemainingToLectureTarget() {
       const today = getLocalDateString();
-      const overall = this.overallStats ? this.overallStats() : { totalLectures: 0, completedLectures: 0 };
-      const remaining = Math.max(0, (overall.totalLectures || 0) - (overall.completedLectures || 0));
-      if (remaining > 0) {
-        return Math.max(1, Math.ceil(remaining / DAILY_LECTURE_TARGET));
-      }
-      const targetDate = new Date(LECTURE_TARGET_DATE + 'T00:00:00');
+      const targetDate = new Date(this.getLectureGoalDateIso() + 'T00:00:00');
       const todayDate = new Date(today + 'T00:00:00');
       return Math.max(0, Math.round((targetDate - todayDate) / (1000 * 60 * 60 * 24)));
     }
@@ -1057,14 +1056,18 @@
     }
 
     getDailyLectureTarget() {
-      return DAILY_LECTURE_TARGET;
+      const overall = this.overallStats ? this.overallStats() : { totalLectures: 0, completedLectures: 0 };
+      const remaining = Math.max(0, (overall.totalLectures || 0) - (overall.completedLectures || 0));
+      if (remaining === 0) return 0;
+      const daysLeft = this.getDaysRemainingToLectureTarget();
+      if (daysLeft <= 0) return remaining;
+      return remaining / daysLeft;
     }
 
     getLectureTargetDateStr() {
-      const today = getLocalDateString();
       const overall = this.overallStats ? this.overallStats() : { totalLectures: 0, completedLectures: 0 };
       const remaining = Math.max(0, (overall.totalLectures || 0) - (overall.completedLectures || 0));
-      return remaining > 0 ? addDays(today, Math.ceil(remaining / DAILY_LECTURE_TARGET)) : today;
+      return remaining > 0 ? this.getLectureGoalDateIso() : getLocalDateString();
     }
 
     getChaptersRemaining() {
@@ -1660,10 +1663,13 @@
       }
     }
 
-    // Default target = 2.5 lectures/day * 7 days = 18 lectures/week (everyday pace)
+    // Default target derived from lecture completion goal date (30 Sep 2027)
     const overall = store.overallStats();
     const remainingLectures = Math.max(0, overall.totalLectures - overall.completedLectures);
-    const baseWeekly = Math.ceil(DAILY_LECTURE_TARGET * 7);
+    const dailyTarget = (store && typeof store.getDailyLectureTarget === 'function')
+      ? store.getDailyLectureTarget()
+      : DAILY_LECTURE_TARGET;
+    const baseWeekly = remainingLectures > 0 ? Math.max(1, Math.ceil(dailyTarget * 7)) : Math.ceil(DAILY_LECTURE_TARGET * 7);
     const defaultTarget = remainingLectures > 0 ? Math.max(1, Math.min(remainingLectures, baseWeekly)) : baseWeekly;
 
     // Custom user target override
@@ -1689,7 +1695,7 @@
       status = 'target_reached';
       statusLabel = surplus > 0 ? `Target reached (+${surplus})` : 'Target reached';
     } else {
-      const expectedSoFar = isCustomTarget ? ((target / 7) * daysElapsed) : (DAILY_LECTURE_TARGET * daysElapsed);
+      const expectedSoFar = isCustomTarget ? ((target / 7) * daysElapsed) : (dailyTarget * daysElapsed);
       if (completedThisWeek > Math.ceil(expectedSoFar)) {
         status = 'ahead';
         statusLabel = 'Ahead';
@@ -1704,9 +1710,10 @@
 
     const targetFinishIso = store.getLectureTargetDateStr ? store.getLectureTargetDateStr() : LECTURE_TARGET_DATE;
     const targetFinishPretty = formatShortDate(targetFinishIso);
+    const dailyTargetStr = Number(dailyTarget || 0).toFixed(2);
     const mathTooltip = isCustomTarget
-      ? `User target: ${target} lectures/week (${daysRemaining} days left in cycle: ${monStr} to ${sunStr}). Completed: ${completedThisWeek}. Everyday 2.5/day default is ${defaultTarget}/wk.`
-      : `Everyday pace target: 2.5 lectures/day × 7 days = ${defaultTarget} lectures/week (est. syllabus finish ${targetFinishPretty}). Week runs ${monStr} to ${sunStr} (6 AM day rollover).`;
+      ? `User target: ${target} lectures/week (${daysRemaining} days left in cycle: ${monStr} to ${sunStr}). Completed: ${completedThisWeek}. Goal pace for ${targetFinishPretty} is ${defaultTarget}/wk (${dailyTargetStr}/day).`
+      : `Everyday pace target: ${dailyTargetStr} lectures/day × 7 days = ${defaultTarget} lectures/week (goal finish ${targetFinishPretty}). Week runs ${monStr} to ${sunStr} (6 AM day rollover).`;
 
     return {
       monStr,
