@@ -13436,8 +13436,9 @@ button.dm-pill {
 }
 
 .apt-page-stack {
-  max-width: 1120px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -13840,7 +13841,7 @@ button.dm-pill {
   overflow: hidden;
   min-height: 78px;
   border-radius: 12px;
-  border: 1px solid rgba(15, 23, 42, 0.10);
+  border: 1px solid var(--home-line, color-mix(in srgb, var(--home-pri, var(--accent)) 42%, transparent));
   background: transparent;
   background-color: transparent;
   color: var(--text);
@@ -13856,7 +13857,7 @@ button.dm-pill {
 [data-theme="dark"] .apt-cal-cell:not(.l1):not(.l2):not(.l3):not(.l4):not(.is-empty) {
   background: transparent;
   background-color: transparent;
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--home-line, color-mix(in srgb, var(--home-pri, var(--accent)) 42%, transparent));
 }
 
 .apt-cal-cell-foot {
@@ -14333,4 +14334,79 @@ button.dm-pill {
 @media (max-width: 600px) {
   .apt-kpi-grid { grid-template-columns: 1fr; }
   .apt-cal-cell { min-height: 58px; padding: 6px; }
+}
+
+/* ==========================================================================
+   Muted Accent Boundaries at Rest (Bright on Hover preserved)
+   ========================================================================== */
+[data-theme="light"] #pane-home .prep-card,
+[data-theme="dark"] #pane-home .prep-card,
+[data-theme="light"] #pane-home .dm-card,
+[data-theme="dark"] #pane-home .dm-card,
+[data-theme="light"] #pane-home .mh-stat-tile,
+[data-theme="dark"] #pane-home .mh-stat-tile,
+[data-theme="light"] #pane-home .jm-card,
+[data-theme="dark"] #pane-home .jm-card,
+[data-theme="light"] #pane-aptitude .apt-stat,
+[data-theme="dark"] #pane-aptitude .apt-stat,
+[data-theme="light"] #pane-aptitude .apt-kpi-card,
+[data-theme="dark"] #pane-aptitude .apt-kpi-card,
+[data-theme="light"] #pane-aptitude .apt-cal-card,
+[data-theme="dark"] #pane-aptitude .apt-cal-card,
+[data-theme="light"] #pane-aptitude .apt-panel,
+[data-theme="dark"] #pane-aptitude .apt-panel,
+[data-theme="light"] #pane-aptitude .apt-log-row,
+[data-theme="dark"] #pane-aptitude .apt-log-row,
+[data-theme="light"] #pane-aptitude .apt-empty-box,
+[data-theme="dark"] #pane-aptitude .apt-empty-box {
+  border-color: color-mix(in srgb, var(--home-pri, var(--accent)) 28%, var(--border));
+}
+
+[data-theme="light"] #pane-home .prep-card[data-subject],
+[data-theme="dark"] #pane-home .prep-card[data-subject] {
+  border-color: color-mix(in srgb, var(--sub-pri, var(--home-pri, var(--accent))) 28%, var(--border));
+}
+
+[data-theme="light"] #pane-home .prep-card:hover,
+[data-theme="dark"] #pane-home .prep-card:hover,
+[data-theme="light"] #pane-home .dm-card:hover,
+[data-theme="dark"] #pane-home .dm-card:hover,
+[data-theme="light"] #pane-home .jm-card:hover,
+[data-theme="dark"] #pane-home .jm-card:hover,
+[data-theme="light"] #pane-aptitude .apt-stat:hover,
+[data-theme="dark"] #pane-aptitude .apt-stat:hover,
+[data-theme="light"] #pane-aptitude .apt-kpi-card:hover,
+[data-theme="dark"] #pane-aptitude .apt-kpi-card:hover,
+[data-theme="light"] #pane-aptitude .apt-cal-card:hover,
+[data-theme="dark"] #pane-aptitude .apt-cal-card:hover,
+[data-theme="light"] #pane-aptitude .apt-panel:hover,
+[data-theme="dark"] #pane-aptitude .apt-panel:hover,
+[data-theme="light"] #pane-aptitude .apt-log-row:hover,
+[data-theme="dark"] #pane-aptitude .apt-log-row:hover {
+  border-color: var(--home-line, color-mix(in srgb, var(--home-pri, var(--accent)) 55%, transparent));
+}
+
+[data-theme="light"] #pane-home .prep-card[data-subject]:hover,
+[data-theme="dark"] #pane-home .prep-card[data-subject]:hover {
+  border-color: var(--sub-line, var(--home-line, var(--accent)));
+}
+
+/* Subject Pages (#pane-chapters): Progress Strip & Lecture/Chapter Panel Box */
+[data-theme="light"] #pane-chapters .subject-progress-strip,
+[data-theme="dark"] #pane-chapters .subject-progress-strip,
+[data-theme="light"] #pane-chapters .chapters-table-card,
+[data-theme="dark"] #pane-chapters .chapters-table-card {
+  border-color: color-mix(in srgb, var(--sub-pri, var(--accent)) 28%, var(--border));
+  transition: border-color 180ms ease;
+}
+
+#pane-chapters .subject-progress-strip .progress-strip-cell + .progress-strip-cell {
+  border-left-color: color-mix(in srgb, var(--sub-pri, var(--accent)) 24%, var(--border));
+}
+
+[data-theme="light"] #pane-chapters .subject-progress-strip:hover,
+[data-theme="dark"] #pane-chapters .subject-progress-strip:hover,
+[data-theme="light"] #pane-chapters .chapters-table-card:hover,
+[data-theme="dark"] #pane-chapters .chapters-table-card:hover {
+  border-color: var(--sub-line, color-mix(in srgb, var(--sub-pri, var(--accent)) 55%, transparent));
 }

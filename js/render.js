@@ -441,6 +441,8 @@
       if (paneFocus) targets.push(paneFocus);
       const paneApt = document.getElementById('pane-aptitude');
       if (paneApt) targets.push(paneApt);
+      const paneDaily = document.getElementById('pane-daily');
+      if (paneDaily) targets.push(paneDaily);
     }
     if (Array.isArray(extraTargets)) {
       extraTargets.forEach(el => {
@@ -557,6 +559,13 @@
               ? `<span class="course-item-right"><span class="course-pct tabular" style="white-space:nowrap;">${aptStats.todaySolved > 0 ? `${aptStats.todaySolved} Q` : `${aptStats.totalSolved} Q`}</span></span>`
               : '';
           })()}
+        </button>
+
+        <button class="nav-item dg-nav-daily ${store.activeCourseId === 'daily' ? 'active' : ''}" data-action="select-course" data-course-id="daily" aria-label="Daily Log" title="Daily study calendar &amp; tasks">
+          <span class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="m8.5 12.5 2.5 2.5 5-5"></path></svg>
+            <span class="course-title-text">Daily Log</span>
+          </span>
         </button>
 
         <span class="nav-section-title">Courses</span>
@@ -1037,6 +1046,10 @@
       if (typeof window.PageCritters.initPageCritters === 'function') {
         window.PageCritters.initPageCritters(cStats.course.id);
       }
+    }
+
+    if (typeof window !== 'undefined' && window.DailyGoals && typeof window.DailyGoals.mountSubjectButton === 'function') {
+      window.DailyGoals.mountSubjectButton(container, cStats.course);
     }
   }
 
@@ -4786,24 +4799,6 @@
           <div class="apt-cal-grid">
             ${calCells.join('')}
           </div>
-        </section>
-
-        <section class="apt-bottom-grid" aria-label="Practice breakdown and recent log">
-          <article class="apt-panel">
-            <div class="apt-panel-hdr">
-              <h3>Topics practiced</h3>
-              <span class="tabular">${stats.goalHitDays} goal day${stats.goalHitDays === 1 ? '' : 's'}</span>
-            </div>
-            <div class="apt-topic-list">${topicRowsHtml}</div>
-          </article>
-
-          <article class="apt-panel">
-            <div class="apt-panel-hdr">
-              <h3>Recent practice days</h3>
-              <span>Click to edit</span>
-            </div>
-            <div class="apt-log-list">${recentRowsHtml}</div>
-          </article>
         </section>
       </div>
     `;

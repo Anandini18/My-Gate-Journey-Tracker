@@ -209,16 +209,21 @@
             displayName = 'Logical Reasoning';
           }
 
-          // Get videos belonging to this chapter
-          let chapterVideos = course.videos.filter(v => (ch.video_ids || []).includes(v.id));
-          
-          // Sort videos by lecture number
-          chapterVideos.sort((a, b) => {
-            const numA = extractLectureNumber(a.title);
-            const numB = extractLectureNumber(b.title);
-            if (numA !== numB) return numA - numB;
-            return a.title.localeCompare(b.title);
-          });
+          // Get videos belonging to this chapter in their canonical video_ids order
+          const videoById = new Map(course.videos.map(v => [v.id, v]));
+          let chapterVideos = (ch.video_ids || []).map(id => videoById.get(id)).filter(Boolean);
+
+          // Sort by explicit "lecture N" only if any video uses numbered lecture titles;
+          // otherwise preserve canonical ch.video_ids chronological order (e.g. C Programming).
+          const hasExplicitLectureNums = chapterVideos.some(v => /lecture\s*\d+/i.test(v.title || ''));
+          if (hasExplicitLectureNums) {
+            chapterVideos.sort((a, b) => {
+              const numA = extractLectureNumber(a.title);
+              const numB = extractLectureNumber(b.title);
+              if (numA !== numB) return numA - numB;
+              return a.title.localeCompare(b.title);
+            });
+          }
 
           // Tag videos
           chapterVideos.forEach(v => {

@@ -98,6 +98,7 @@
       dirtySections.add('progress');
       dirtySections.add('focus');
       dirtySections.add('goal');
+      dirtySections.add('dailyGoals');
     } else {
       dirtySections.add(String(section));
     }
@@ -368,10 +369,97 @@
     return root.AppFocusEngine.exportCloudSnapshot() || {};
   }
 
+  const DAILY_KEYS = {
+    store: 'gt_daily_v1',
+    settings: 'gt_daily_settings',
+    notes: 'gt_daily_notes_v1',
+    badges: 'gt_daily_badges'
+  };
+
+  function readJsonLS(key) {
+    try {
+      if (typeof localStorage === 'undefined') return null;
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeJsonLS(key, val) {
+    try {
+      if (typeof localStorage === 'undefined' || val === null || val === undefined) return;
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {}
+  }
+
+  function readDailyGoalsPayload() {
+    const store = readJsonLS(DAILY_KEYS.store);
+    const settings = readJsonLS(DAILY_KEYS.settings);
+    const notes = readJsonLS(DAILY_KEYS.notes);
+    const badges = readJsonLS(DAILY_KEYS.badges);
+    if (!store && !settings && !notes && !badges) return null;
+    return { store, settings, notes, badges };
+  }
+
+  function hasDailyData(st) {
+    if (!st || typeof st !== 'object') return false;
+    return (Array.isArray(st.plans) && st.plans.length > 0)
+      || (Array.isArray(st.items) && st.items.length > 0)
+      || (Array.isArray(st.tasks) && st.tasks.length > 0);
+  }
+
+  function applyDailyGoalsFromCloud(cloudDG) {
+    if (!cloudDG || typeof cloudDG !== 'object') {
+      if (readDailyGoalsPayload()) markDirty('dailyGoals');
+      return;
+    }
+
+    const localStore = readJsonLS(DAILY_KEYS.store);
+    const cloudStore = cloudDG.store;
+    if (cloudStore && typeof cloudStore === 'object') {
+      if (!hasDailyData(localStore)) {
+        writeJsonLS(DAILY_KEYS.store, cloudStore);
+      } else if (hasDailyData(cloudStore)) {
+        const cTs = String(cloudStore.updatedAt || '');
+        const lTs = String(localStore.updatedAt || '');
+        if (cTs >= lTs) {
+          writeJsonLS(DAILY_KEYS.store, cloudStore);
+        } else {
+          markDirty('dailyGoals');
+        }
+      } else {
+        markDirty('dailyGoals');
+      }
+    } else if (hasDailyData(localStore)) {
+      markDirty('dailyGoals');
+    }
+
+    if (cloudDG.settings && typeof cloudDG.settings === 'object') {
+      const localSet = readJsonLS(DAILY_KEYS.settings) || {};
+      writeJsonLS(DAILY_KEYS.settings, { ...localSet, ...cloudDG.settings });
+    }
+    if (cloudDG.notes && typeof cloudDG.notes === 'object') {
+      const localNotes = readJsonLS(DAILY_KEYS.notes) || {};
+      writeJsonLS(DAILY_KEYS.notes, { ...localNotes, ...cloudDG.notes });
+    }
+    if (cloudDG.badges && typeof cloudDG.badges === 'object') {
+      const localBadges = readJsonLS(DAILY_KEYS.badges) || {};
+      writeJsonLS(DAILY_KEYS.badges, { ...localBadges, ...cloudDG.badges });
+    }
+
+    try {
+      if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+        document.dispatchEvent(new CustomEvent('dailygoals:changed', { detail: { action: 'cloudSync' } }));
+      }
+    } catch (_) {}
+  }
+
   function buildPrefsPayload(uid) {
     const goal = readScopedGoal(uid);
     return {
-      goal: goal || null
+      goal: goal || null,
+      dailyGoals: readDailyGoalsPayload()
     };
   }
 
@@ -379,7 +467,7 @@
     const uid = currentUser.id;
     const email = (currentUser.email || '').trim().toLowerCase();
     const displayName = (typeof storeRef.getUserName === 'function') ? storeRef.getUserName() : '';
-    const sent = new Set(sectionsSet && sectionsSet.size ? sectionsSet : ['progress', 'focus', 'goal']);
+    const sent = new Set(sectionsSet && sectionsSet.size ? sectionsSet : ['progress', 'focus', 'goal', 'dailyGoals']);
 
     const payload = {
       user_id: uid,
@@ -388,7 +476,7 @@
     };
     if (sent.has('progress') || sent.has('all')) payload.progress_json = storeRef.exportState();
     if (sent.has('focus') || sent.has('all')) payload.focus_json = buildFocusPayload();
-    if (sent.has('goal') || sent.has('all')) payload.prefs_json = buildPrefsPayload(uid);
+    if (sent.has('goal') || sent.has('dailyGoals') || sent.has('all')) payload.prefs_json = buildPrefsPayload(uid);
     return { payload, sent: Array.from(sent) };
   }
 
@@ -475,6 +563,10 @@
 
       if (!dirtySections.has('goal') && cloudPrefs && cloudPrefs.goal) {
         writeScopedGoal(uid, cloudPrefs.goal);
+      }
+
+      if (!dirtySections.has('dailyGoals')) {
+        applyDailyGoalsFromCloud(cloudPrefs && cloudPrefs.dailyGoals ? cloudPrefs.dailyGoals : null);
       }
 
       if (typeof storeRef.reloadForUser === 'function') {

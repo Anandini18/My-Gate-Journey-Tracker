@@ -77,7 +77,22 @@
   function renderActiveTab() {
     const paneFocus = document.getElementById('pane-focus');
     const aptPane = paneAptitude || document.getElementById('pane-aptitude');
-    [paneHome, paneChapters, paneFocus, aptPane].forEach(pane => pane && pane.classList.remove('active'));
+    const paneDaily = document.getElementById('pane-daily');
+    [paneHome, paneChapters, paneFocus, aptPane, paneDaily].forEach(pane => pane && pane.classList.remove('active'));
+
+    if (store.activeCourseId === 'daily') {
+      if (window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
+        window.PageCritters.destroyPageCritters();
+      }
+      if (headerContainer) headerContainer.style.display = 'none';
+      if (paneDaily) {
+        paneDaily.classList.add('active');
+        if (window.DailyGoals && typeof window.DailyGoals.render === 'function') {
+          window.DailyGoals.render(store, paneDaily);
+        }
+      }
+      return;
+    }
 
     if (store.activeCourseId === 'focus') {
       if (window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {

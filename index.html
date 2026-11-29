@@ -19,9 +19,10 @@
   <!-- Design Tokens, Base Styles & Components -->
   <link rel="stylesheet" href="css/tokens.css?v=20261126c">
   <link rel="stylesheet" href="css/base.css?v=20261126f">
-  <link rel="stylesheet" href="css/components.css?v=20261128m">
+  <link rel="stylesheet" href="css/components.css?v=20261129s">
   <link rel="stylesheet" href="css/focus.css?v=20261126c">
   <link rel="stylesheet" href="css/focus_v2.css?v=20261126q">
+  <link rel="stylesheet" href="css/daily.css?v=20261130j">
 
   <!-- Core Data Files & ExcelJS -->
   <script src="exceljs.min.js"></script>
@@ -29,7 +30,17 @@
   <script src="progress.js?v=20261126v"></script>
 
   <!-- Modular Application Architecture -->
-  <script src="js/state.js?v=20261128c"></script>
+  <script src="js/state.js?v=20261129l"></script>
+  <script src="js/daily_store.js?v=20261130k"></script>
+  <script src="js/daily_engine.js?v=20261129t"></script>
+  <script src="js/daily_icons.js?v=20261129s"></script>
+  <script src="js/daily_charts.js?v=20261129n"></script>
+  <script src="js/daily_garden.js?v=20261130k"></script>
+  <script src="js/daily_week.js?v=20261129d"></script>
+  <script src="js/daily_dnd.js?v=20261129d"></script>
+  <script src="js/daily_insights.js?v=20261130a"></script>
+  <script src="js/daily_view.js?v=20261130h"></script>
+  <script src="js/daily_critters.js?v=20261130i"></script>
   <script src="js/focus_engine.js?v=20261126z"></script>
   <script src="js/focus_charts.js"></script>
   <script src="js/focus_nudges.js"></script>
@@ -42,10 +53,10 @@
   <script src="js/wins.js"></script>
   <script src="js/excel.js"></script>
   <script src="js/critters.js?v=20261126k"></script>
-  <script src="js/render.js?v=20261128n"></script>
+  <script src="js/render.js?v=20261129y"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/supabase_config.js?v=20261126w"></script>
-  <script src="js/cloud_sync.js?v=20261128c"></script>
+  <script src="js/cloud_sync.js?v=20261130k"></script>
 </head>
 
 <body>
@@ -77,6 +88,8 @@
       <section class="tab-pane" id="pane-focus" role="region" aria-label="Study timer"></section>
 
       <section class="tab-pane" id="pane-aptitude" role="region" aria-label="Aptitude Practice"></section>
+
+      <section class="tab-pane" id="pane-daily" role="region" aria-label="Daily goals"></section>
     </main>
   </div>
 
