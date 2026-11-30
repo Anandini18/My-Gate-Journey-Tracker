@@ -709,13 +709,13 @@
 
     const parts = [];
     if (lectures.length > 0) {
-      parts.push('<div class="dg-caption">lectures</div>');
+      parts.push('<div class="dg-caption">Lectures</div>');
       lectures.forEach(it => {
         parts.push(buildLectureRowHtml(it, dateStr, subjectNames, insertingId && insertingId === it.id));
       });
     }
     if (tasks.length > 0) {
-      parts.push('<div class="dg-caption">tasks</div>');
+      parts.push('<div class="dg-caption">Tasks</div>');
       tasks.forEach(t => {
         parts.push(buildTaskRowHtml(t, dateStr, insertingId && insertingId === t.id));
       });
