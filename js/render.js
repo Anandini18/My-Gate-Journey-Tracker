@@ -2624,6 +2624,7 @@
     const lectureOffset = +(circ80 * (1 - (cStats.percent / 100))).toFixed(2);
 
     let rowsHtml = '';
+    let subjectLectureOffset = 0;
 
     course.chapters.forEach(ch => {
       const st = store.chapterStats(course.id, ch.originalName || ch.name);
@@ -2724,8 +2725,12 @@
       `;
 
       // Accordion expanded row
+      const chLectures = ch.videos || ch.lectures || [];
+      const chStartOffset = subjectLectureOffset;
+      subjectLectureOffset += chLectures.length;
       if (isExpanded) {
-        let lecturesListHtml = (ch.videos || ch.lectures || []).map(lec => {
+        let lecturesListHtml = chLectures.map((lec, lecIdx) => {
+          const serialNum = chStartOffset + lecIdx + 1;
           const isDone = store.isLectureCompleted(lec.id);
           const watchedDate = store.state.lecture_dates ? store.state.lecture_dates[lec.id] : null;
 
@@ -2733,6 +2738,7 @@
             <div class="lecture-row-item ${isDone ? 'completed' : ''}">
               <div class="lecture-row-left">
                 <input type="checkbox" class="lecture-check-input" data-action="toggle-lecture" data-video-id="${lec.id}" ${isDone ? 'checked' : ''} aria-label="Mark ${escapeHtml(lec.title || `Lecture ${lec.id}`)} as completed">
+                <span class="lecture-serial-badge tabular" aria-label="Lecture ${serialNum}">${serialNum}</span>
                 <span class="lecture-num-title" title="${escapeHtml(lec.title || `Lecture ${lec.id}`)}">${escapeHtml(lec.title || `Lecture ${lec.id}`)}</span>
               </div>
 

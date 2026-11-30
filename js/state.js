@@ -1012,12 +1012,13 @@
         out += `${cIdx + 1}. ${(c.cleanName || c.name).toUpperCase()} (${c.videos.length} lectures, ${formatCompactDuration(cSecs)})\n`;
         out += '-'.repeat(60) + '\n';
 
+        let subjLecSerial = 1;
         c.chapters.forEach(ch => {
           let chSecs = 0;
           ch.videos.forEach(v => chSecs += (v.duration_in_secs || 0));
           out += `  [${ch.name}] (${ch.videos.length} lec, ${formatCompactDuration(chSecs)})\n`;
-          ch.videos.forEach((v, vIdx) => {
-            out += `    ${vIdx + 1}. ${v.title} (${formatCompactDuration(v.duration_in_secs || 0)})\n`;
+          ch.videos.forEach(v => {
+            out += `    ${subjLecSerial++}. ${v.title} (${formatCompactDuration(v.duration_in_secs || 0)})\n`;
           });
           out += '\n';
         });
