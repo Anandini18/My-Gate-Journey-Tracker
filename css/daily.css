@@ -8036,6 +8036,15 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   50% { opacity: 0.34; }
 }
 
+.dg-dance-stage.is-animating .dg-dance-ground {
+  animation: dgGroundScroll 0.9s linear infinite;
+}
+
+@keyframes dgGroundScroll {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -18; }
+}
+
 .dg-burst-shape {
   transform-box: fill-box;
   transform-origin: center;
@@ -8053,6 +8062,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   }
   .dg-dance-bubble.is-popping,
   .dg-dance-stage.is-animating .dg-doodle,
+  .dg-dance-stage.is-animating .dg-dance-ground,
   .dg-burst-shape {
     animation: none !important;
   }

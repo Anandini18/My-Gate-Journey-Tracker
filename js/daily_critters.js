@@ -1358,7 +1358,7 @@
     return `
       <div class="dg-hero-art-inner dg-dance-stage ${stateCls}${loopCls}" title="Click for cheer">
         <svg class="dg-hero-svg dg-dance-svg" viewBox="0 0 260 138" fill="none" stroke="var(--dg-accent, currentColor)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="8" y1="118" x2="252" y2="118" stroke-width="0.7" stroke-dasharray="4 5" opacity="0.32" vector-effect="non-scaling-stroke"/>
+          <line class="dg-dance-ground" x1="8" y1="118" x2="252" y2="118" stroke-width="0.7" stroke-dasharray="4 5" opacity="0.32" vector-effect="non-scaling-stroke"/>
           <ellipse id="dg-dance-shadow" cx="122" cy="119" rx="15" ry="2.6" fill="none" stroke="var(--dg-accent, currentColor)" stroke-width="0.7" opacity="0.26" vector-effect="non-scaling-stroke"/>
 
           ${buildDoodles(pct)}
