@@ -14410,3 +14410,27 @@ button.dm-pill {
 [data-theme="dark"] #pane-chapters .chapters-table-card:hover {
   border-color: var(--sub-line, color-mix(in srgb, var(--sub-pri, var(--accent)) 55%, transparent));
 }
+
+/* Home Page Boxes: Current Theme Accent Boundaries (always synced with --home-pri) */
+[data-theme="light"] #pane-home .prep-card,
+[data-theme="dark"] #pane-home .prep-card,
+[data-theme="light"] #pane-home .rcc-card,
+[data-theme="dark"] #pane-home .rcc-card,
+[data-theme="light"] #pane-home .npf-card,
+[data-theme="dark"] #pane-home .npf-card,
+[data-theme="light"] #pane-home .jm-card,
+[data-theme="dark"] #pane-home .jm-card {
+  border-color: color-mix(in srgb, var(--home-pri, var(--accent)) 28%, var(--border)) !important;
+  transition: border-color 180ms ease;
+}
+
+[data-theme="light"] #pane-home .prep-card:hover,
+[data-theme="dark"] #pane-home .prep-card:hover,
+[data-theme="light"] #pane-home .rcc-card:hover,
+[data-theme="dark"] #pane-home .rcc-card:hover,
+[data-theme="light"] #pane-home .npf-card:hover,
+[data-theme="dark"] #pane-home .npf-card:hover,
+[data-theme="light"] #pane-home .jm-card:hover,
+[data-theme="dark"] #pane-home .jm-card:hover {
+  border-color: var(--home-line, color-mix(in srgb, var(--home-pri, var(--accent)) 55%, transparent)) !important;
+}
