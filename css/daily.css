@@ -8022,13 +8022,23 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   100% { transform: scale(1, 1) translateY(0); opacity: 1; }
 }
 
-.dg-dance-stage.is-animating .dg-doodle.d-book,
-.dg-dance-stage.is-animating .dg-doodle.d-bulb {
-  animation: dgDoodleFloat 3.2s ease-in-out infinite;
+.dg-dance-stage.is-animating .dg-doodle.d-dumbbell,
+.dg-dance-stage.is-animating .dg-doodle.d-kettle,
+.dg-dance-stage.is-animating .dg-doodle.d-barbell,
+.dg-dance-stage.is-animating .dg-doodle.d-bottle {
+  animation: dgDoodleFloat 3.0s ease-in-out infinite;
 }
 
-.dg-dance-stage.is-animating .dg-doodle.d-bulb {
+.dg-dance-stage.is-animating .dg-doodle.d-kettle {
   animation-delay: 0.6s;
+}
+
+.dg-dance-stage.is-animating .dg-doodle.d-barbell {
+  animation-delay: 1.1s;
+}
+
+.dg-dance-stage.is-animating .dg-doodle.d-bottle {
+  animation-delay: 1.5s;
 }
 
 @keyframes dgDoodleFloat {
@@ -8043,6 +8053,43 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 @keyframes dgGroundScroll {
   from { stroke-dashoffset: 0; }
   to { stroke-dashoffset: -18; }
+}
+
+.dg-dance-stage.is-animating .dg-disco-beam {
+  transform-box: view-box;
+  transform-origin: 74px 20px;
+  animation: dgDiscoSweep 2.6s ease-in-out infinite alternate;
+}
+
+.dg-dance-stage.is-animating .dg-disco-beam.b2 {
+  animation-duration: 2.0s;
+  animation-delay: -0.7s;
+}
+
+.dg-dance-stage.is-animating .dg-disco-beam.b3 {
+  animation-duration: 2.9s;
+  animation-delay: -1.3s;
+}
+
+@keyframes dgDiscoSweep {
+  0% { transform: rotate(-10deg); opacity: 0.45; }
+  50% { opacity: 0.95; }
+  100% { transform: rotate(10deg); opacity: 0.55; }
+}
+
+.dg-dance-stage.is-animating .dg-disco-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dgDiscoTwinkle 1.4s ease-in-out infinite;
+}
+
+.dg-dance-stage.is-animating .dg-disco-glint.g2 { animation-delay: 0.35s; }
+.dg-dance-stage.is-animating .dg-disco-glint.g3 { animation-delay: 0.7s; }
+.dg-dance-stage.is-animating .dg-disco-glint.g4 { animation-delay: 1.05s; }
+
+@keyframes dgDiscoTwinkle {
+  0%, 100% { transform: scale(0.4); opacity: 0.15; }
+  50% { transform: scale(1.25); opacity: 0.95; }
 }
 
 .dg-burst-shape {
@@ -8063,6 +8110,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   .dg-dance-bubble.is-popping,
   .dg-dance-stage.is-animating .dg-doodle,
   .dg-dance-stage.is-animating .dg-dance-ground,
+  .dg-dance-stage.is-animating .dg-disco-beam,
+  .dg-dance-stage.is-animating .dg-disco-glint,
   .dg-burst-shape {
     animation: none !important;
   }
