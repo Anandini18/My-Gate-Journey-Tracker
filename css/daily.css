@@ -7996,3 +7996,64 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   background: color-mix(in srgb, var(--danger, #e11d48) 10%, transparent);
   border-color: var(--danger, #e11d48);
 }
+
+/* ==========================================================================
+   Dancing Stickman Hero Stage, Doodles, Cross-fade & Speech Bubble
+   ========================================================================== */
+.dg-dance-stage {
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.dg-acc-fade {
+  transition: opacity 200ms ease;
+}
+
+.dg-dance-bubble.is-popping {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dgDanceBubblePop 380ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@keyframes dgDanceBubblePop {
+  0% { transform: scale(0.84, 1.12) translateY(4px); opacity: 0.4; }
+  55% { transform: scale(1.07, 0.94) translateY(-1px); opacity: 1; }
+  100% { transform: scale(1, 1) translateY(0); opacity: 1; }
+}
+
+.dg-dance-stage.is-animating .dg-doodle.d-book,
+.dg-dance-stage.is-animating .dg-doodle.d-bulb {
+  animation: dgDoodleFloat 3.2s ease-in-out infinite;
+}
+
+.dg-dance-stage.is-animating .dg-doodle.d-bulb {
+  animation-delay: 0.6s;
+}
+
+@keyframes dgDoodleFloat {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.34; }
+}
+
+.dg-burst-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dgBurstPop 460ms ease-out forwards;
+}
+
+@keyframes dgBurstPop {
+  0% { transform: scale(0.35); opacity: 0.85; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-acc-fade {
+    transition: none !important;
+  }
+  .dg-dance-bubble.is-popping,
+  .dg-dance-stage.is-animating .dg-doodle,
+  .dg-burst-shape {
+    animation: none !important;
+  }
+}

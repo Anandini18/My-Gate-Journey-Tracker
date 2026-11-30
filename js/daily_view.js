@@ -3137,7 +3137,18 @@
       }
 
       const artSlot = existingCard.querySelector('[data-dg-hero-art]');
-      if (artSlot) artSlot.innerHTML = artHtml;
+      if (artSlot) {
+        if (artSlot.querySelector('.dg-dance-stage')) {
+          if (DailyGoals.critters && typeof DailyGoals.critters.onDanceTick === 'function') {
+            DailyGoals.critters.onDanceTick(artSlot, justTickedOrHit);
+          }
+        } else {
+          artSlot.innerHTML = artHtml;
+          if (DailyGoals.critters && typeof DailyGoals.critters.mountHeroDance === 'function') {
+            DailyGoals.critters.mountHeroDance(artSlot);
+          }
+        }
+      }
       if (hitGoalNow) {
         if (DailyGoals.critters && typeof DailyGoals.critters.celebrateSummaryMilestone === 'function') {
           DailyGoals.critters.celebrateSummaryMilestone(existingCard);
@@ -3197,6 +3208,10 @@
         </div>
       </section>
     `;
+    const newArtSlot = container.querySelector('[data-dg-hero-art]');
+    if (newArtSlot && DailyGoals.critters && typeof DailyGoals.critters.mountHeroDance === 'function') {
+      DailyGoals.critters.mountHeroDance(newArtSlot);
+    }
     if (hitGoalNow) {
       const cardEl = container.querySelector('.dg-hero-card');
       if (cardEl && DailyGoals.critters && typeof DailyGoals.critters.celebrateSummaryMilestone === 'function') {
