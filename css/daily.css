@@ -7946,3 +7946,53 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   padding: 2px 8px;
   border-radius: 999px;
 }
+
+/* ==========================================================================
+   Merged Calendar Box (Toolbar + Month/Week/Agenda) & Task Edit Actions
+   ========================================================================== */
+#pane-daily .dg-calendar-box {
+  border: 1px solid color-mix(in srgb, var(--dg-accent) 22%, var(--border, rgba(128, 128, 128, 0.24)));
+  border-radius: 18px;
+  padding: 14px 16px 16px;
+  background: color-mix(in srgb, var(--dg-accent) 2.5%, var(--surface, transparent));
+}
+
+#pane-daily .dg-calendar-box .dg-toolbar {
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--dg-accent) 16%, transparent);
+  border-radius: 0;
+  padding: 0 0 12px;
+  margin-bottom: 12px;
+  background: transparent;
+}
+
+#pane-daily .dg-calendar-box .dg-calendar-card {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dg-edit-extra-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.dg-pill-btn.is-active {
+  background: var(--dg-accent-soft);
+  border-color: color-mix(in srgb, var(--dg-accent) 42%, transparent);
+  color: var(--dg-accent);
+}
+
+.dg-pill-btn.is-danger {
+  color: var(--danger, #e11d48);
+  border-color: color-mix(in srgb, var(--danger, #e11d48) 28%, var(--border, rgba(128, 128, 128, 0.25)));
+}
+
+.dg-pill-btn.is-danger:hover {
+  background: color-mix(in srgb, var(--danger, #e11d48) 10%, transparent);
+  border-color: var(--danger, #e11d48);
+}

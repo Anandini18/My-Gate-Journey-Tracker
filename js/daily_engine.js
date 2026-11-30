@@ -478,6 +478,7 @@
 
     if (startDate && dateStr < startDate) return false;
     if (endDate && dateStr > endDate) return false;
+    if (task.skipSundays && dt.getDay() === 0) return false;
 
     if (repeat === 'weekdays') {
       const dow = dt.getDay();

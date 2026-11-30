@@ -182,6 +182,7 @@
         ? String(t.subjectId)
         : null,
       minutes: minutes,
+      skipSundays: Boolean(t.skipSundays),
       startDate: startDate,
       endDate: endDate,
       repeat: repeat,
@@ -448,6 +449,7 @@
       startDate: startDate,
       endDate: endDate,
       repeat: repeat,
+      skipSundays: Boolean(input.skipSundays),
       target: input.target !== undefined ? input.target : null,
       progressByDate: input.progressByDate || {},
       skippedDates: input.skippedDates,

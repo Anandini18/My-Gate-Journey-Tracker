@@ -141,6 +141,7 @@
     composerIcon: 'check-circle',
     composerRange: 'day',
     composerRepeatMode: 'daily',
+    composerIncludeSundays: true,
     composerCustomStart: null,
     composerCustomEnd: null,
     composerGoalMode: 'tick',
@@ -960,6 +961,13 @@
               <button type="button" class="dg-seg-btn${uiState.composerRepeatMode === 'daily' ? ' is-active' : ''}" data-dg-action="compose-repeat" data-dg-val="daily">Every day</button>
               <button type="button" class="dg-seg-btn${uiState.composerRepeatMode === 'weekdays' ? ' is-active' : ''}" data-dg-action="compose-repeat" data-dg-val="weekdays">Weekdays</button>
             </div>
+            <button
+              type="button"
+              class="dg-pill-btn${uiState.composerIncludeSundays ? ' is-active' : ''}"
+              data-dg-action="compose-toggle-sundays"
+              aria-pressed="${uiState.composerIncludeSundays ? 'true' : 'false'}"
+              title="Include or skip Sundays"
+            >${iconHtml(uiState.composerIncludeSundays ? 'check' : 'moon', 12)}<span>Add for Sundays</span></button>
           </div>
         ` : ''}
 
@@ -1011,6 +1019,18 @@
 
         ${showLoadHint ? `<div class="dg-load-hint">Pretty full day, maybe move it?</div>` : ''}
         ${uiState.composeError ? `<div class="dg-inline-err" role="alert">${escapeHtml(uiState.composeError)}</div>` : ''}
+
+        ${uiState.editingTaskId ? (() => {
+          const edTask = (state.tasks || []).find(t => t && t.id === uiState.editingTaskId);
+          if (!edTask) return '';
+          const multi = (edTask.repeat && edTask.repeat !== 'once') || (edTask.startDate && edTask.endDate && edTask.startDate !== edTask.endDate);
+          return `
+            <div class="dg-edit-extra-actions">
+              ${multi ? `<button type="button" class="dg-pill-btn" data-dg-action="skip-task-day" data-dg-task-id="${escapeHtml(edTask.id)}" data-dg-date="${escapeHtml(dateStr)}">Skip this day</button>` : ''}
+              <button type="button" class="dg-pill-btn is-danger" data-dg-action="remove-task-all" data-dg-task-id="${escapeHtml(edTask.id)}" data-dg-date="${escapeHtml(dateStr)}">${multi ? 'Remove from all days' : 'Delete task'}</button>
+            </div>
+          `;
+        })() : ''}
 
         <div class="dg-compose-summary-row">
           <span class="dg-compose-summary-text">${escapeHtml(buildComposerSummaryText(dateStr))}</span>
@@ -2072,6 +2092,7 @@
     uiState.composerIcon = 'check-circle';
     uiState.composerRange = 'day';
     uiState.composerRepeatMode = 'daily';
+    uiState.composerIncludeSundays = true;
     uiState.composerCustomStart = baseDate || getTodayISO();
     uiState.composerCustomEnd = baseDate || getTodayISO();
     uiState.composerGoalMode = 'tick';
@@ -2168,9 +2189,11 @@
     uiState.composerCustomEnd = task.endDate || task.startDate || dateStr;
     if (task.repeat === 'once' || (!task.endDate && task.repeat !== 'daily' && task.repeat !== 'weekdays')) {
       uiState.composerRange = 'day';
+      uiState.composerIncludeSundays = true;
     } else {
       uiState.composerRange = 'custom';
       uiState.composerRepeatMode = task.repeat === 'weekdays' ? 'weekdays' : 'daily';
+      uiState.composerIncludeSundays = !task.skipSundays;
     }
     uiState.iconPickerOpen = false;
     uiState.subjectMenuOpen = false;
@@ -2318,7 +2341,7 @@
       return;
     }
 
-    const { startDate, endDate, repeat } = getComposerDatesAndRepeat(dateStr);
+    const { startDate, endDate, repeat, isMultiDay } = getComposerDatesAndRepeat(dateStr);
     if (uiState.composerRange === 'custom' && endDate < startDate) {
       uiState.composeError = 'End date must be on or after start date.';
       patchComposerMount(dateStr);
@@ -2343,6 +2366,7 @@
       startDate: startDate,
       endDate: repeat === 'once' ? startDate : endDate,
       minutes: uiState.composerMinutes != null ? Number(uiState.composerMinutes) : null,
+      skipSundays: isMultiDay ? !uiState.composerIncludeSundays : false,
       subjectId: uiState.composerSubjectId || null
     };
 
@@ -3737,9 +3761,44 @@
           return;
         }
 
-        if (action === 'remove-task') {
+        if (action === 'compose-toggle-sundays') {
+          uiState.composerIncludeSundays = !uiState.composerIncludeSundays;
+          patchComposerMount(curDate);
+          return;
+        }
+
+        if (action === 'skip-task-day' || action === 'remove-task') {
           const taskId = actionEl.getAttribute('data-dg-task-id');
           const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
+          const allTasks = (DailyGoals.getAll().tasks || []);
+          const targetTask = allTasks.find(t => t && t.id === taskId);
+          const isMulti = Boolean(
+            targetTask &&
+            ((targetTask.repeat && targetTask.repeat !== 'once') ||
+              (targetTask.startDate && targetTask.endDate && targetTask.startDate !== targetTask.endDate))
+          );
+
+          if (action === 'skip-task-day' || isMulti) {
+            if (!targetTask) return;
+            const prevSkipped = Array.isArray(targetTask.skippedDates) ? targetTask.skippedDates.slice() : [];
+            const nextSkipped = prevSkipped.includes(dateStr) ? prevSkipped : prevSkipped.concat([dateStr]);
+            uiState.suppressChangedRender = true;
+            DailyGoals.updateTask(taskId, { skippedDates: nextSkipped });
+            uiState.suppressChangedRender = false;
+            if (uiState.editingTaskId === taskId) {
+              resetComposerState(dateStr);
+              patchComposerMount(dateStr);
+            }
+            patchDayCell(dateStr);
+            patchSummaryMount();
+            const state = DailyGoals.getAll();
+            const body = document.getElementById('dg-dialog-body');
+            if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, state), state, null);
+            patchDialogHeaderInPlace(dateStr);
+            showToastMessage(`Skipped for ${formatShortDayMonth(dateStr)}.`);
+            return;
+          }
+
           if (typeof root.confirm === 'function' && !root.confirm('Delete this task from your daily goals?')) {
             return;
           }
@@ -3758,6 +3817,30 @@
             if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, state), state, null);
             patchDialogHeaderInPlace(dateStr);
             showToastMessage('Task deleted.');
+          }
+          return;
+        }
+
+        if (action === 'remove-task-all') {
+          const taskId = actionEl.getAttribute('data-dg-task-id');
+          const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
+          if (typeof root.confirm === 'function' && !root.confirm('Remove this task from all days?')) {
+            return;
+          }
+          uiState.suppressChangedRender = true;
+          const removed = DailyGoals.removeTask(taskId);
+          uiState.suppressChangedRender = false;
+          if (removed) {
+            resetComposerState(dateStr);
+            patchComposerMount(dateStr);
+            const pane = uiState.lastContainer || document.getElementById('pane-daily');
+            const state = DailyGoals.getAll();
+            if (pane) renderActiveViewMount(pane, state, getTodayISO());
+            patchSummaryMount();
+            const body = document.getElementById('dg-dialog-body');
+            if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, state), state, null);
+            patchDialogHeaderInPlace(dateStr);
+            showToastMessage('Task removed from all days.');
           }
           return;
         }
@@ -4895,31 +4978,33 @@
       <div class="dg-shell">
         <div id="dg-summary" class="dg-summary-mount"></div>
 
-        <div class="dg-toolbar">
-          <div class="dg-toolbar-left">
-            <div class="dg-month-nav">
-              <button type="button" class="dg-btn dg-btn-icon" data-dg-action="prev-month" aria-label="Previous month">${SVG_CHEVRON_LEFT}</button>
-              <button type="button" class="dg-month-title dg-month-title-btn" data-dg-action="toggle-month-picker" title="Jump to month/year">${MONTH_NAMES[month]} ${year}</button>
-              <button type="button" class="dg-btn dg-btn-icon" data-dg-action="next-month" aria-label="Next month">${SVG_CHEVRON_RIGHT}</button>
+        <div class="dg-calendar-box">
+          <div class="dg-toolbar">
+            <div class="dg-toolbar-left">
+              <div class="dg-month-nav">
+                <button type="button" class="dg-btn dg-btn-icon" data-dg-action="prev-month" aria-label="Previous month">${SVG_CHEVRON_LEFT}</button>
+                <button type="button" class="dg-month-title dg-month-title-btn" data-dg-action="toggle-month-picker" title="Jump to month/year">${MONTH_NAMES[month]} ${year}</button>
+                <button type="button" class="dg-btn dg-btn-icon" data-dg-action="next-month" aria-label="Next month">${SVG_CHEVRON_RIGHT}</button>
+              </div>
+              <button type="button" class="dg-btn" data-dg-action="go-today">Today</button>
+              <button type="button" class="dg-btn dg-btn-primary" data-dg-action="open-add-task" data-dg-date="${todayStr}">
+                ${SVG_PLUS}<span>Add Task</span>
+              </button>
             </div>
-            <button type="button" class="dg-btn" data-dg-action="go-today">Today</button>
-            <button type="button" class="dg-btn dg-btn-primary" data-dg-action="open-add-task" data-dg-date="${todayStr}">
-              ${SVG_PLUS}<span>Add Task</span>
-            </button>
+
+            <div class="dg-toolbar-right">
+              <div class="dg-seg" role="tablist" aria-label="Calendar view">
+                <button type="button" role="tab" class="dg-seg-btn${activeView === 'month' ? ' is-active' : ''}" data-dg-action="set-view" data-dg-view="month" aria-selected="${activeView === 'month' ? 'true' : 'false'}">Month</button>
+                <button type="button" role="tab" class="dg-seg-btn${activeView === 'week' ? ' is-active' : ''}" data-dg-action="set-view" data-dg-view="week" aria-selected="${activeView === 'week' ? 'true' : 'false'}">Week</button>
+                <button type="button" role="tab" class="dg-seg-btn${activeView === 'agenda' ? ' is-active' : ''}" data-dg-action="set-view" data-dg-view="agenda" aria-selected="${activeView === 'agenda' ? 'true' : 'false'}">Agenda</button>
+              </div>
+              <input type="file" id="dg-import-file" accept=".json,application/json" hidden>
+            </div>
+            <div id="dg-toolbar-popovers" class="dg-toolbar-popovers"></div>
           </div>
 
-          <div class="dg-toolbar-right">
-            <div class="dg-seg" role="tablist" aria-label="Calendar view">
-              <button type="button" role="tab" class="dg-seg-btn${activeView === 'month' ? ' is-active' : ''}" data-dg-action="set-view" data-dg-view="month" aria-selected="${activeView === 'month' ? 'true' : 'false'}">Month</button>
-              <button type="button" role="tab" class="dg-seg-btn${activeView === 'week' ? ' is-active' : ''}" data-dg-action="set-view" data-dg-view="week" aria-selected="${activeView === 'week' ? 'true' : 'false'}">Week</button>
-              <button type="button" role="tab" class="dg-seg-btn${activeView === 'agenda' ? ' is-active' : ''}" data-dg-action="set-view" data-dg-view="agenda" aria-selected="${activeView === 'agenda' ? 'true' : 'false'}">Agenda</button>
-            </div>
-            <input type="file" id="dg-import-file" accept=".json,application/json" hidden>
-          </div>
-          <div id="dg-toolbar-popovers" class="dg-toolbar-popovers"></div>
+          <div id="dg-view-mount"></div>
         </div>
-
-        <div id="dg-view-mount"></div>
         <div id="dg-catchup-mount"></div>
       </div>
     `;
