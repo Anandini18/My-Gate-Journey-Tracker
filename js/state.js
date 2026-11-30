@@ -2410,8 +2410,109 @@
 
   Store.EXAM_DATE = EXAM_DATE;
 
+  // =========================================================================
+  // Themed Dialog Helper (replaces native browser alert / confirm)
+  // =========================================================================
+  const GateDialog = {
+    _open({ mode = 'alert', title, message, confirmText = 'OK', cancelText = 'Cancel', danger = false, subjectId = null }) {
+      return new Promise((resolve) => {
+        if (typeof document === 'undefined') {
+          resolve(mode === 'confirm' ? false : undefined);
+          return;
+        }
+        const existing = document.getElementById('gate-dialog-backdrop');
+        if (existing) existing.remove();
+
+        const backdrop = document.createElement('div');
+        backdrop.id = 'gate-dialog-backdrop';
+        backdrop.className = 'gate-dialog-backdrop';
+        backdrop.setAttribute('role', 'dialog');
+        backdrop.setAttribute('aria-modal', 'true');
+        if (subjectId) {
+          backdrop.setAttribute('data-subject', subjectId);
+        }
+
+        const heading = title || (mode === 'confirm' ? 'Confirm Action' : 'Notice');
+        const card = document.createElement('div');
+        card.className = 'gate-dialog-card' + (danger ? ' is-danger' : '');
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'gate-dialog-title';
+        titleEl.textContent = heading;
+
+        const msgEl = document.createElement('div');
+        msgEl.className = 'gate-dialog-message';
+        msgEl.textContent = String(message || '');
+
+        const actionsEl = document.createElement('div');
+        actionsEl.className = 'gate-dialog-actions';
+
+        let done = false;
+        const finish = (val) => {
+          if (done) return;
+          done = true;
+          document.removeEventListener('keydown', onKey);
+          backdrop.classList.add('is-closing');
+          setTimeout(() => {
+            if (backdrop.parentNode) backdrop.remove();
+          }, 140);
+          resolve(val);
+        };
+
+        const onKey = (ev) => {
+          if (ev.key === 'Escape') {
+            ev.preventDefault();
+            finish(mode === 'confirm' ? false : undefined);
+          } else if (ev.key === 'Enter') {
+            ev.preventDefault();
+            finish(mode === 'confirm' ? true : undefined);
+          }
+        };
+
+        if (mode === 'confirm') {
+          const cancelBtn = document.createElement('button');
+          cancelBtn.type = 'button';
+          cancelBtn.className = 'gate-dialog-btn gate-dialog-btn-cancel';
+          cancelBtn.textContent = cancelText;
+          cancelBtn.addEventListener('click', () => finish(false));
+          actionsEl.appendChild(cancelBtn);
+        }
+
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'gate-dialog-btn gate-dialog-btn-confirm' + (danger ? ' is-danger' : '');
+        okBtn.textContent = confirmText;
+        okBtn.addEventListener('click', () => finish(mode === 'confirm' ? true : undefined));
+        actionsEl.appendChild(okBtn);
+
+        card.appendChild(titleEl);
+        card.appendChild(msgEl);
+        card.appendChild(actionsEl);
+        backdrop.appendChild(card);
+
+        backdrop.addEventListener('click', (ev) => {
+          if (ev.target === backdrop) finish(mode === 'confirm' ? false : undefined);
+        });
+        document.addEventListener('keydown', onKey);
+        document.body.appendChild(backdrop);
+        setTimeout(() => okBtn.focus(), 10);
+      });
+    },
+    alert(message, opts = {}) {
+      return this._open({ ...opts, mode: 'alert', message });
+    },
+    confirm(message, opts = {}) {
+      return this._open({ ...opts, mode: 'confirm', confirmText: opts.confirmText || 'Confirm', message });
+    }
+  };
+
+  if (typeof window !== 'undefined') {
+    window.GateDialog = GateDialog;
+  }
+
   return {
     Store,
+    GateDialog,
     getLocalDateString,
     getNowDate,
     getWeekProgress,

@@ -3534,12 +3534,16 @@
           if (!planId) return;
           const subj = uiState.planningSubject;
           const subjName = resolveSubjectCleanName(subj);
-          if (typeof root.confirm === 'function' && !root.confirm(`Remove study calendar for ${subjName}? Main tracker progress will not be changed.`)) {
-            return;
+          const doRemovePlan = () => {
+            DailyGoals.removePlan(planId);
+            closeDailyModal();
+            showToastMessage(`Calendar removed for ${subjName}.`, subj?.id);
+          };
+          if (root.GateDialog && typeof root.GateDialog.confirm === 'function') {
+            root.GateDialog.confirm(`Remove study calendar for ${subjName}? Main tracker progress will not be changed.`, { title: 'Remove Study Calendar', confirmText: 'Remove', danger: true, subjectId: subj?.id }).then((ok) => { if (ok) doRemovePlan(); });
+          } else {
+            doRemovePlan();
           }
-          DailyGoals.removePlan(planId);
-          closeDailyModal();
-          showToastMessage(`Calendar removed for ${subjName}.`, subj?.id);
           return;
         }
 
@@ -3814,24 +3818,28 @@
             return;
           }
 
-          if (typeof root.confirm === 'function' && !root.confirm('Delete this task from your daily goals?')) {
-            return;
-          }
-          uiState.suppressChangedRender = true;
-          const removed = DailyGoals.removeTask(taskId);
-          uiState.suppressChangedRender = false;
-          if (removed) {
-            if (uiState.editingTaskId === taskId) {
-              resetComposerState(dateStr);
-              patchComposerMount(dateStr);
+          const doDeleteTask = () => {
+            uiState.suppressChangedRender = true;
+            const removed = DailyGoals.removeTask(taskId);
+            uiState.suppressChangedRender = false;
+            if (removed) {
+              if (uiState.editingTaskId === taskId) {
+                resetComposerState(dateStr);
+                patchComposerMount(dateStr);
+              }
+              patchDayCell(dateStr);
+              patchSummaryMount();
+              const state = DailyGoals.getAll();
+              const body = document.getElementById('dg-dialog-body');
+              if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, state), state, null);
+              patchDialogHeaderInPlace(dateStr);
+              showToastMessage('Task deleted.');
             }
-            patchDayCell(dateStr);
-            patchSummaryMount();
-            const state = DailyGoals.getAll();
-            const body = document.getElementById('dg-dialog-body');
-            if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, state), state, null);
-            patchDialogHeaderInPlace(dateStr);
-            showToastMessage('Task deleted.');
+          };
+          if (root.GateDialog && typeof root.GateDialog.confirm === 'function') {
+            root.GateDialog.confirm('Delete this task from your daily goals?', { title: 'Delete Task', confirmText: 'Delete', danger: true }).then((ok) => { if (ok) doDeleteTask(); });
+          } else {
+            doDeleteTask();
           }
           return;
         }
@@ -3839,23 +3847,27 @@
         if (action === 'remove-task-all') {
           const taskId = actionEl.getAttribute('data-dg-task-id');
           const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
-          if (typeof root.confirm === 'function' && !root.confirm('Remove this task from all days?')) {
-            return;
-          }
-          uiState.suppressChangedRender = true;
-          const removed = DailyGoals.removeTask(taskId);
-          uiState.suppressChangedRender = false;
-          if (removed) {
-            resetComposerState(dateStr);
-            patchComposerMount(dateStr);
-            const pane = uiState.lastContainer || document.getElementById('pane-daily');
-            const state = DailyGoals.getAll();
-            if (pane) renderActiveViewMount(pane, state, getTodayISO());
-            patchSummaryMount();
-            const body = document.getElementById('dg-dialog-body');
-            if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, state), state, null);
-            patchDialogHeaderInPlace(dateStr);
-            showToastMessage('Task removed from all days.');
+          const doRemoveAll = () => {
+            uiState.suppressChangedRender = true;
+            const removed = DailyGoals.removeTask(taskId);
+            uiState.suppressChangedRender = false;
+            if (removed) {
+              resetComposerState(dateStr);
+              patchComposerMount(dateStr);
+              const pane = uiState.lastContainer || document.getElementById('pane-daily');
+              const state = DailyGoals.getAll();
+              if (pane) renderActiveViewMount(pane, state, getTodayISO());
+              patchSummaryMount();
+              const body = document.getElementById('dg-dialog-body');
+              if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, state), state, null);
+              patchDialogHeaderInPlace(dateStr);
+              showToastMessage('Task removed from all days.');
+            }
+          };
+          if (root.GateDialog && typeof root.GateDialog.confirm === 'function') {
+            root.GateDialog.confirm('Remove this task from all days?', { title: 'Remove From All Days', confirmText: 'Remove All', danger: true }).then((ok) => { if (ok) doRemoveAll(); });
+          } else {
+            doRemoveAll();
           }
           return;
         }
@@ -4261,9 +4273,15 @@
       if (act === 'summary-rebalance-plan') {
         const pid = el.getAttribute('data-dg-plan-id');
         if (pid) {
-          if (typeof root.confirm === 'function' && !root.confirm('Rebalance remaining lectures across your remaining study days?')) return;
-          DailyGoals.rebalancePlan(pid, todayStr);
-          showToastMessage('Plan rebalanced.');
+          const doRebalance = () => {
+            DailyGoals.rebalancePlan(pid, todayStr);
+            showToastMessage('Plan rebalanced.');
+          };
+          if (root.GateDialog && typeof root.GateDialog.confirm === 'function') {
+            root.GateDialog.confirm('Rebalance remaining lectures across your remaining study days?', { title: 'Rebalance Plan', confirmText: 'Rebalance' }).then((ok) => { if (ok) doRebalance(); });
+          } else {
+            doRebalance();
+          }
         }
         return;
       }
@@ -4416,14 +4434,18 @@
       }
 
       if (act === 'reset-daily-data') {
-        if (typeof root.confirm === 'function' && !root.confirm('Reset ALL Daily Goals data (plans, tasks, notes, settings, garden, badges)? Main tracker progress is untouched.')) {
-          return;
-        }
-        if (typeof DailyGoals.resetAllDailyData === 'function') {
-          DailyGoals.resetAllDailyData();
-          uiState.settingsOpen = false;
-          if (pane) renderPreservingScroll(uiState.lastStore, pane);
-          showToastMessage('All daily data reset.');
+        const doResetDaily = () => {
+          if (typeof DailyGoals.resetAllDailyData === 'function') {
+            DailyGoals.resetAllDailyData();
+            uiState.settingsOpen = false;
+            if (pane) renderPreservingScroll(uiState.lastStore, pane);
+            showToastMessage('All daily data reset.');
+          }
+        };
+        if (root.GateDialog && typeof root.GateDialog.confirm === 'function') {
+          root.GateDialog.confirm('Reset ALL Daily Goals data (plans, tasks, notes, settings, garden, badges)? Main tracker progress is untouched.', { title: 'Reset Daily Goals Data', confirmText: 'Reset All', danger: true }).then((ok) => { if (ok) doResetDaily(); });
+        } else {
+          doResetDaily();
         }
         return;
       }

@@ -4464,7 +4464,7 @@
       if (resetBtn) {
         const activeIdx = Math.max(0, Math.min(RCC_PASSES.length - 1, store.activeRevIdx || 0));
         const cfg = RCC_PASSES[activeIdx];
-        if (window.confirm(`Reset all completed chapters in ${cfg.title}?`)) {
+        const doResetPass = () => {
           (store.courses || []).forEach(c => {
             (c.chapters || []).filter(ch => !ch.isSyllabus).forEach(ch => {
               const chOrig = ch.originalName || ch.name;
@@ -4475,6 +4475,11 @@
           });
           mountRevisionCommandCenter(store);
           updateTargetedState(store);
+        };
+        if (window.GateDialog && typeof window.GateDialog.confirm === 'function') {
+          window.GateDialog.confirm(`Reset all completed chapters in ${cfg.title}?`, { title: 'Reset Revision Pass', confirmText: 'Reset', danger: true }).then((ok) => { if (ok) doResetPass(); });
+        } else {
+          doResetPass();
         }
         return;
       }

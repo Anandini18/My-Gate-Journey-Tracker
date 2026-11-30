@@ -749,7 +749,7 @@
         ? `Mark all ${st.totalVideos} lectures in "${chapterName}" as completed?`
         : `Unmark all lectures in "${chapterName}"?`;
 
-      if (confirm(msg)) {
+      if (await window.GateDialog.confirm(msg, { title: willMarkDone ? 'Mark Chapter Complete' : 'Unmark Chapter', subjectId: courseId })) {
         store.setChapterLectures(courseId, chapterName, willMarkDone);
         Render.renderChaptersView(store, paneChapters);
         Render.updateTargetedState(store);
@@ -783,7 +783,7 @@
         showToast(`Downloaded lecture list for ${cleanSubject}.`);
       } catch (err) {
         console.error('Failed to download lecture list:', err);
-        alert('Failed to download lecture list: ' + err.message);
+        window.GateDialog.alert('Failed to download lecture list: ' + err.message, { title: 'Download Failed', danger: true, subjectId: courseId });
       }
       return;
     }
@@ -805,7 +805,7 @@
         showToast('Full syllabus downloaded (.txt).');
       } catch (err) {
         console.error('Failed to download syllabus:', err);
-        alert('Failed to download syllabus: ' + err.message);
+        window.GateDialog.alert('Failed to download syllabus: ' + err.message, { title: 'Download Failed', danger: true });
       }
       return;
     }
@@ -828,7 +828,7 @@
         showToast('Overall progress exported with separate sheets for each subject.');
       } catch (err) {
         console.error('Export failed:', err);
-        alert('Export failed: ' + err.message);
+        window.GateDialog.alert('Export failed: ' + err.message, { title: 'Export Failed', danger: true });
       }
       return;
     }
@@ -1018,7 +1018,7 @@
     if (action === 'delete-mock') {
       const mockId = actionEl.getAttribute('data-mock-id');
       if (!mockId) return;
-      if (confirm('Delete this mock test record?')) {
+      if (await window.GateDialog.confirm('Delete this mock test record?', { title: 'Delete Mock Test', confirmText: 'Delete', danger: true })) {
         store.deleteMock(mockId);
         showToast('Mock test record deleted.');
         if (paneHome) Render.renderHomeView(store, paneHome);
@@ -1589,7 +1589,7 @@
           `;
           applyBtn.disabled = false;
         } else {
-          alert('Unsupported file format. Please upload a .json or .xlsx file.');
+          window.GateDialog.alert('Unsupported file format. Please upload a .json or .xlsx file.', { title: 'Unsupported File', danger: true });
         }
       } catch (err) {
         console.error('Failed to parse file:', err);

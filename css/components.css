@@ -6131,13 +6131,15 @@ body.auth-locked .app-container {
 }
 
 .toast {
-  background-color: var(--text);
-  color: var(--bg);
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent, var(--primary));
   padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-control);
   font-size: var(--font-14);
   font-weight: 500;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   animation: toastFade 2500ms ease forwards;
   pointer-events: auto;
 }
@@ -6209,6 +6211,110 @@ body.auth-locked .app-container {
 .toast.fade-out {
   opacity: 0;
   transition: opacity 160ms ease-out;
+}
+
+/* Themed GateDialog (replaces native browser alert / confirm) */
+.gate-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: gateDialogIn 160ms ease-out;
+}
+
+.gate-dialog-backdrop.is-closing {
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+@keyframes gateDialogIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gate-dialog-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface, var(--bg-card, #14171c));
+  color: var(--text, #eef2f7);
+  border: 1px solid var(--accent-soft, var(--border));
+  border-radius: 16px;
+  padding: 20px 22px 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--accent-soft, transparent);
+}
+
+.gate-dialog-backdrop[data-subject] .gate-dialog-card {
+  border-color: var(--sub-line, var(--accent-soft, var(--border)));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--sub-line, transparent);
+}
+
+.gate-dialog-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent, var(--primary, var(--text)));
+  margin-bottom: 8px;
+}
+
+.gate-dialog-backdrop[data-subject] .gate-dialog-title {
+  color: var(--sub-pri, var(--accent, var(--text)));
+}
+
+.gate-dialog-card.is-danger .gate-dialog-title {
+  color: var(--rose, #ef4444);
+}
+
+.gate-dialog-message {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.gate-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.gate-dialog-btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: transform 120ms ease, opacity 120ms ease, background 120ms ease;
+}
+
+.gate-dialog-btn:active {
+  transform: scale(0.97);
+}
+
+.gate-dialog-btn-cancel {
+  background: var(--bg, transparent);
+  color: var(--text);
+}
+
+.gate-dialog-btn-confirm {
+  background: var(--accent, var(--primary));
+  color: #0b0d10;
+  border-color: transparent;
+}
+
+.gate-dialog-backdrop[data-subject] .gate-dialog-btn-confirm {
+  background: var(--sub-pri, var(--accent, var(--primary)));
+}
+
+.gate-dialog-btn-confirm.is-danger {
+  background: var(--rose, #ef4444);
+  color: #ffffff;
 }
 
 @keyframes toastFade {
