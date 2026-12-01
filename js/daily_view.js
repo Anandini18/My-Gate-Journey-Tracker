@@ -325,7 +325,8 @@
       if (p.endDate && dateStr > p.endDate) return false;
       return true;
     });
-    if (hasSkippingPlanInRange && (!dayView || dayView.lectureItems.length === 0)) {
+    const hasAnyItems = Boolean(dayView && ((dayView.lectureItems && dayView.lectureItems.length > 0) || (dayView.taskItems && dayView.taskItems.length > 0)));
+    if (hasSkippingPlanInRange && !hasAnyItems) {
       return true;
     }
     return false;
@@ -399,7 +400,23 @@
       `
       : '';
 
-    const restHtml = isRest ? `<span class="dg-rest-badge">${iconHtml('moon', 12)}<span>rest day</span></span>` : '';
+    const restHtml = isRest ? `
+      <div class="dg-rest-frog-wrap" aria-label="Rest day">
+        <svg class="dg-rest-frog-svg" viewBox="0 0 30 28" width="34" height="32" fill="none" stroke="var(--day-c1, var(--dg-accent))" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse class="dg-frog-pad" cx="15" cy="25" rx="10" ry="2" opacity="0.35"/>
+          <g class="dg-frog-body">
+            <path d="M7 18 Q4 21 7 23 M23 18 Q26 21 23 23"/>
+            <ellipse cx="15" cy="14" rx="8.5" ry="6.2"/>
+            <circle cx="10.5" cy="7.5" r="2.6"/>
+            <circle cx="19.5" cy="7.5" r="2.6"/>
+            <circle cx="10.5" cy="7.5" r="0.8" fill="var(--day-c1, var(--dg-accent))" stroke="none"/>
+            <circle cx="19.5" cy="7.5" r="0.8" fill="var(--day-c1, var(--dg-accent))" stroke="none"/>
+            <path d="M11.8 14 Q15 16.5 18.2 14"/>
+          </g>
+        </svg>
+        <span class="dg-rest-label">rest day</span>
+      </div>
+    ` : '';
     const countHtml = dayView.assigned > 0
       ? `<div class="dg-cell-count">${dayView.done}/${dayView.assigned} done</div>`
       : '';
