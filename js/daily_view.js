@@ -372,16 +372,7 @@
       `
       : '';
 
-    const dotsHtml = (subjDots.length > 0 || isFullDay || note.mood != null || note.text)
-      ? `
-        <div class="dg-cell-meta-dots">
-          ${subjDots.map(sid => `<span class="dg-dot" data-subject="${escapeHtml(sid)}"></span>`).join('')}
-          ${isFullDay ? '<span class="dg-full-dot" title="Full day workload"></span>' : ''}
-          ${note.mood != null ? `<span class="dg-mood-dot" data-mood="${note.mood}" title="Mood logged"></span>` : ''}
-          ${note.text ? `<span class="dg-note-mini-icon" title="Has day note">${iconHtml('sticky-note', 11)}</span>` : ''}
-        </div>
-      `
-      : '';
+    const dotsHtml = '';
 
     const itemsHtml = visibleItems.length > 0
       ? `
@@ -405,14 +396,28 @@
       ? `<div class="dg-cell-foot">${countHtml}</div>`
       : '';
 
+    const isPast = dateStr < todayStr;
+    const isToday = dateStr === todayStr;
+    const dayTagHtml = isPast
+      ? '<span class="dg-cell-tag is-past" title="Past day (frozen)">Past</span>'
+      : (isToday
+        ? '<span class="dg-cell-tag is-today">Today</span>'
+        : '<span class="dg-cell-tag is-future">Upcoming</span>');
+    const quickAddHtml = !isPast
+      ? `<span class="dg-cell-quick-add" data-dg-action="open-add-task" data-dg-date="${escapeHtml(dateStr)}" role="button" tabindex="-1" aria-label="Quick add task for ${escapeHtml(dateStr)}" title="Add task">${iconHtml('plus', 12)}</span>`
+      : '';
+
     return `
-      <span class="dg-cell-quick-add" data-dg-action="open-add-task" data-dg-date="${escapeHtml(dateStr)}" role="button" tabindex="-1" aria-label="Quick add task for ${escapeHtml(dateStr)}" title="Add task">${iconHtml('plus', 12)}</span>
       <div class="dg-cell-top">
         <div class="dg-cell-date-wrap">
           <span class="dg-cell-day">${dayNum}</span>
           <span class="dg-cell-dow">${WEEKDAY_SHORT[dow]}</span>
+          ${dayTagHtml}
         </div>
-        ${statusHtml}
+        <div class="dg-cell-top-right">
+          ${quickAddHtml}
+          ${statusHtml}
+        </div>
       </div>
       ${dotsHtml}
       ${restHtml}
@@ -424,9 +429,12 @@
   function buildCellClasses(dateStr, dayView, todayStr) {
     const classes = ['dg-cell'];
     const isToday = dateStr === todayStr;
+    const isPast = dateStr < todayStr;
     const isComplete = dayView.assigned > 0 && dayView.remaining === 0;
-    const isMissed = dateStr < todayStr && dayView.remaining > 0;
+    const isMissed = isPast && dayView.remaining > 0;
     if (isToday) classes.push('is-today');
+    else if (isPast) classes.push('is-past');
+    else classes.push('is-future');
     if (isComplete) classes.push('is-complete');
     else if (isMissed) classes.push('is-missed');
     if (dayView.assigned === 0) classes.push('is-empty-day');
@@ -512,10 +520,16 @@
   function buildDialogHeaderHtml(dateStr, dayView) {
     const todayStr = getTodayISO();
     const isToday = dateStr === todayStr;
+    const isPast = dateStr < todayStr;
     const pct = dayView.assigned > 0 ? Math.round((dayView.done / dayView.assigned) * 100) : 0;
     const minsStr = formatDurationMinutes(computeDayTotalMinutes(dayView));
     const subParts = [`${dayView.done} of ${dayView.assigned} done`];
     if (minsStr) subParts.push(minsStr);
+    const dayTagHtml = isPast
+      ? '<span class="dg-dialog-tag is-past">Past · Frozen</span>'
+      : (isToday
+        ? '<span class="dg-dialog-tag is-today">Today</span>'
+        : '<span class="dg-dialog-tag is-future">Upcoming</span>');
 
     return `
       <div class="dg-dialog-ring-wrap">
@@ -523,7 +537,10 @@
         <span class="dg-dialog-ring-pct">${pct}%</span>
       </div>
       <div class="dg-dialog-title-wrap">
-        <div class="dg-dialog-title" id="dg-dialog-title">${escapeHtml(formatReadableDate(dateStr))}</div>
+        <div class="dg-dialog-title-row">
+          <div class="dg-dialog-title" id="dg-dialog-title">${escapeHtml(formatReadableDate(dateStr))}</div>
+          ${dayTagHtml}
+        </div>
         <div class="dg-dialog-sub">${escapeHtml(subParts.join(' · '))}</div>
       </div>
       <div class="dg-dialog-nav">
@@ -866,6 +883,14 @@
   }
 
   function buildComposerHtml(dateStr, state) {
+    if (dateStr && dateStr < getTodayISO()) {
+      return `
+        <div class="dg-past-frozen-bar">
+          ${iconHtml('lock', 14)}
+          <span>Past day logs are frozen and cannot be edited.</span>
+        </div>
+      `;
+    }
     const showSuggestions = !uiState.editingTaskId && !(uiState.composerInputText || '').trim();
     const presetTitlesLower = new Set(QUICK_TASK_PRESETS.map(p => p.title.toLowerCase()));
     const recentTitles = getRecentTitles().filter(t => !presetTitlesLower.has(t.toLowerCase()));
@@ -1072,9 +1097,10 @@
     const dayView = DailyGoals.getDayView(dateStr, state);
     const styleAttr = `--dg-accent:${themeVars.accent};--dg-accent-soft:${themeVars.soft};--dg-accent-line:${themeVars.line};--dg-accent-ink:${themeVars.ink};--dg-accent-on:${themeVars.on};`;
 
+    const isPastDialog = dateStr < getTodayISO();
     return `
       <div class="modal-backdrop dg-modal-backdrop" style="${styleAttr}">
-        <div class="dg-modal-card dg-unified-dialog" role="dialog" aria-modal="true" aria-labelledby="dg-dialog-title">
+        <div class="dg-modal-card dg-unified-dialog${isPastDialog ? ' is-past-dialog' : ''}" role="dialog" aria-modal="true" aria-labelledby="dg-dialog-title">
           <div class="dg-dialog-header" id="dg-dialog-header">
             ${buildDialogHeaderHtml(dateStr, dayView)}
           </div>
@@ -2233,6 +2259,8 @@
     if (!header) return;
     const dayView = DailyGoals.getDayView(dateStr, DailyGoals.getAll());
     header.innerHTML = buildDialogHeaderHtml(dateStr, dayView);
+    const dlg = document.querySelector('#modal-container .dg-unified-dialog');
+    if (dlg) dlg.classList.toggle('is-past-dialog', dateStr < getTodayISO());
   }
 
   function navigateDialogToDate(nextDate, dir) {
@@ -3797,7 +3825,7 @@
               (targetTask.startDate && targetTask.endDate && targetTask.startDate !== targetTask.endDate))
           );
 
-          if (action === 'skip-task-day' || isMulti) {
+          if (action === 'skip-task-day') {
             if (!targetTask) return;
             const prevSkipped = Array.isArray(targetTask.skippedDates) ? targetTask.skippedDates.slice() : [];
             const nextSkipped = prevSkipped.includes(dateStr) ? prevSkipped : prevSkipped.concat([dateStr]);
@@ -3818,28 +3846,128 @@
             return;
           }
 
-          const doDeleteTask = () => {
+          const taskTitle = targetTask ? targetTask.title : 'this task';
+          const isRepeating = Boolean(targetTask && ((targetTask.repeat || 'once') !== 'once' || isMulti));
+
+          const applyDeleteRange = (fromDateVal, toDateVal, deleteAll) => {
             uiState.suppressChangedRender = true;
-            const removed = DailyGoals.removeTask(taskId);
+            const removed = deleteAll
+              ? DailyGoals.removeTask(taskId)
+              : (typeof DailyGoals.removeTaskForDateRange === 'function'
+                ? DailyGoals.removeTaskForDateRange(taskId, fromDateVal, toDateVal)
+                : DailyGoals.removeTask(taskId));
             uiState.suppressChangedRender = false;
             if (removed) {
               if (uiState.editingTaskId === taskId) {
                 resetComposerState(dateStr);
                 patchComposerMount(dateStr);
               }
-              patchDayCell(dateStr);
+              const pane = uiState.lastContainer || document.getElementById('pane-daily');
+              const nextState = DailyGoals.getAll();
+              if (pane) renderActiveViewMount(pane, nextState, getTodayISO());
               patchSummaryMount();
-              const state = DailyGoals.getAll();
               const body = document.getElementById('dg-dialog-body');
-              if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, state), state, null);
+              if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, nextState), nextState, null);
               patchDialogHeaderInPlace(dateStr);
-              showToastMessage('Task deleted.');
+              showToastMessage(deleteAll ? 'Task deleted for all days.' : `Deleted "${taskTitle}" for selected dates.`);
             }
           };
-          if (root.GateDialog && typeof root.GateDialog.confirm === 'function') {
-            root.GateDialog.confirm('Delete this task from your daily goals?', { title: 'Delete Task', confirmText: 'Delete', danger: true }).then((ok) => { if (ok) doDeleteTask(); });
+
+          if (typeof document !== 'undefined') {
+            const existingDlg = document.getElementById('gate-dialog-backdrop');
+            if (existingDlg) existingDlg.remove();
+
+            const backdrop = document.createElement('div');
+            backdrop.id = 'gate-dialog-backdrop';
+            backdrop.className = 'gate-dialog-backdrop';
+            backdrop.setAttribute('role', 'dialog');
+            backdrop.setAttribute('aria-modal', 'true');
+
+            const card = document.createElement('div');
+            card.className = 'gate-dialog-card is-danger';
+
+            let mode = 'range'; // 'range' | 'all'
+            const baseDt = parseLocalDate(dateStr) || new Date();
+            const next7Dt = new Date(baseDt.getFullYear(), baseDt.getMonth(), baseDt.getDate() + 6);
+            const next7End = formatLocalDate(next7Dt);
+            card.innerHTML = `
+              <div class="gate-dialog-title">Delete Task</div>
+              <div class="gate-dialog-message">Select the date range to delete <strong>${escapeHtml(taskTitle)}</strong> for:</div>
+              ${isRepeating ? `
+                <div class="gate-dialog-presets">
+                  <button type="button" class="gate-dialog-preset-btn is-active" data-preset="day">This day</button>
+                  <button type="button" class="gate-dialog-preset-btn" data-preset="week">Next 7 days</button>
+                  <button type="button" class="gate-dialog-preset-btn" data-preset="all">All days</button>
+                </div>
+              ` : ''}
+              <div class="gate-dialog-range-row" id="dg-del-range-row">
+                <label class="gate-dialog-field">
+                  <span>From</span>
+                  <input type="date" id="dg-del-from" class="gate-dialog-date-input" value="${escapeHtml(dateStr)}">
+                </label>
+                <label class="gate-dialog-field">
+                  <span>To</span>
+                  <input type="date" id="dg-del-to" class="gate-dialog-date-input" value="${escapeHtml(dateStr)}">
+                </label>
+              </div>
+              <div class="gate-dialog-actions">
+                <button type="button" class="gate-dialog-btn gate-dialog-btn-cancel" id="dg-del-cancel">Cancel</button>
+                <button type="button" class="gate-dialog-btn gate-dialog-btn-confirm is-danger" id="dg-del-confirm">Delete</button>
+              </div>
+            `;
+            backdrop.appendChild(card);
+
+            const fromInp = card.querySelector('#dg-del-from');
+            const toInp = card.querySelector('#dg-del-to');
+            const rangeRow = card.querySelector('#dg-del-range-row');
+            const presetBtns = Array.from(card.querySelectorAll('.gate-dialog-preset-btn'));
+
+            presetBtns.forEach(btn => {
+              btn.addEventListener('click', () => {
+                presetBtns.forEach(b => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                const p = btn.getAttribute('data-preset');
+                if (p === 'all') {
+                  mode = 'all';
+                  if (rangeRow) rangeRow.style.opacity = '0.45';
+                  if (fromInp) fromInp.disabled = true;
+                  if (toInp) toInp.disabled = true;
+                } else {
+                  mode = 'range';
+                  if (rangeRow) rangeRow.style.opacity = '1';
+                  if (fromInp) fromInp.disabled = false;
+                  if (toInp) toInp.disabled = false;
+                  if (p === 'day') {
+                    if (fromInp) fromInp.value = dateStr;
+                    if (toInp) toInp.value = dateStr;
+                  } else if (p === 'week') {
+                    if (fromInp) fromInp.value = dateStr;
+                    if (toInp) toInp.value = next7End;
+                  }
+                }
+              });
+            });
+
+            const closeDlg = () => {
+              document.removeEventListener('keydown', onKey);
+              backdrop.classList.add('is-closing');
+              setTimeout(() => { if (backdrop.parentNode) backdrop.remove(); }, 140);
+            };
+            const onKey = (ev) => {
+              if (ev.key === 'Escape') { ev.preventDefault(); closeDlg(); }
+            };
+            card.querySelector('#dg-del-cancel').addEventListener('click', closeDlg);
+            card.querySelector('#dg-del-confirm').addEventListener('click', () => {
+              const fVal = fromInp && fromInp.value ? fromInp.value : dateStr;
+              const tVal = toInp && toInp.value ? toInp.value : fVal;
+              closeDlg();
+              applyDeleteRange(fVal, tVal, mode === 'all');
+            });
+            backdrop.addEventListener('click', (ev) => { if (ev.target === backdrop) closeDlg(); });
+            document.addEventListener('keydown', onKey);
+            document.body.appendChild(backdrop);
           } else {
-            doDeleteTask();
+            applyDeleteRange(dateStr, dateStr, false);
           }
           return;
         }
@@ -3990,21 +4118,55 @@
 
       const existingPlan = pm.existingPlan || getPlanForSubject(subject.id);
       const subjectName = resolveSubjectCleanName(subject);
+      const todayStr = getTodayISO();
       let itemsToSave = preview.items;
+      let effectivePlanStartDate = preview.startDate;
       if (existingPlan) {
         const allPrevItems = DailyGoals.getAll().items || [];
-        const prevDoneByLec = new Map();
-        allPrevItems.forEach(it => {
-          if (it && it.planId === existingPlan.id && it.done) {
-            prevDoneByLec.set(String(it.lectureId), it.doneAt || true);
+        const prevPlanItems = allPrevItems.filter(it => it && it.planId === existingPlan.id);
+
+        // Preserve all past days' daily logs (< todayStr) completely untouched
+        const pastItems = prevPlanItems
+          .filter(it => it.date && it.date < todayStr)
+          .map(it => Object.assign({}, it));
+        const pastLectureIds = new Set(pastItems.map(it => String(it.lectureId)));
+
+        const prevFutureDoneByLec = new Map();
+        prevPlanItems.forEach(it => {
+          if (it.date && it.date >= todayStr && it.done) {
+            prevFutureDoneByLec.set(String(it.lectureId), it.doneAt || true);
           }
         });
-        itemsToSave = preview.items.map(it => {
-          const doneAt = prevDoneByLec.get(String(it.lectureId));
-          return doneAt
-            ? Object.assign({}, it, { done: true, doneAt: typeof doneAt === 'string' ? doneAt : null })
-            : it;
-        });
+
+        // Only schedule lectures not already logged in past days, and only onto dates >= todayStr
+        const unscheduledCandidates = preview.items
+          .filter(it => !pastLectureIds.has(String(it.lectureId)))
+          .map(it => {
+            const doneAt = prevFutureDoneByLec.get(String(it.lectureId));
+            return doneAt
+              ? Object.assign({}, it, { done: true, doneAt: typeof doneAt === 'string' ? doneAt : null })
+              : it;
+          });
+
+        const futureStart = preview.startDate >= todayStr ? preview.startDate : todayStr;
+        const futureDays = typeof DailyGoals.listStudyDays === 'function'
+          ? DailyGoals.listStudyDays(futureStart, preview.endDate, Array.from(pm.skipWeekdays), Array.from(pm.skipDates))
+          : [];
+        let futureItems = unscheduledCandidates;
+        if (futureDays.length > 0 && typeof DailyGoals.distributeLectures === 'function') {
+          const weights = typeof DailyGoals.buildDayWeights === 'function'
+            ? DailyGoals.buildDayWeights(futureDays, Boolean(pm.lighterWeekends))
+            : null;
+          const distributed = DailyGoals.distributeLectures(unscheduledCandidates, futureDays, weights);
+          futureItems = distributed.map(pair => Object.assign({}, pair.lecture, { date: pair.date }));
+        } else {
+          futureItems = unscheduledCandidates.map(it => (it.date < todayStr ? Object.assign({}, it, { date: todayStr }) : it));
+        }
+
+        itemsToSave = pastItems.concat(futureItems);
+        if (existingPlan.startDate && existingPlan.startDate < todayStr && pastItems.length > 0) {
+          effectivePlanStartDate = existingPlan.startDate;
+        }
         DailyGoals.removePlan(existingPlan.id);
       }
 
@@ -4012,7 +4174,7 @@
         id: existingPlan ? existingPlan.id : undefined,
         subjectId: String(subject.id),
         subjectName: subjectName,
-        startDate: preview.startDate,
+        startDate: effectivePlanStartDate,
         endDate: preview.endDate,
         skipWeekdays: Array.from(pm.skipWeekdays),
         skipDates: Array.from(pm.skipDates),

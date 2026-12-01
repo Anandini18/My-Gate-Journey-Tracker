@@ -494,6 +494,59 @@
     return true;
   }
 
+  function removeTaskForDateRange(taskId, fromDate, toDate) {
+    const idStr = String(taskId || '');
+    if (!idStr) return false;
+    let fromStr = String(fromDate || '');
+    let toStr = String(toDate || fromStr);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fromStr) || !/^\d{4}-\d{2}-\d{2}$/.test(toStr)) return false;
+    if (fromStr > toStr) {
+      const tmp = fromStr;
+      fromStr = toStr;
+      toStr = tmp;
+    }
+
+    const state = readState();
+    const idx = state.tasks.findIndex(t => t && t.id === idStr);
+    if (idx === -1) return false;
+
+    const task = state.tasks[idx];
+    if ((task.repeat || 'once') === 'once') {
+      const targetDate = task.startDate || task.endDate || '';
+      if (targetDate && targetDate >= fromStr && targetDate <= toStr) {
+        state.tasks.splice(idx, 1);
+        writeState(state, { action: 'removeTask', taskId: idStr });
+        return true;
+      }
+      return false;
+    }
+
+    // Clamp to task's active endDate if present so we don't enumerate unnecessarily
+    const effectiveFrom = (task.startDate && task.startDate > fromStr) ? task.startDate : fromStr;
+    const effectiveTo = (task.endDate && task.endDate < toStr) ? task.endDate : toStr;
+    if (effectiveFrom > effectiveTo) return false;
+
+    const skippedSet = new Set(Array.isArray(task.skippedDates) ? task.skippedDates : []);
+    const parts = effectiveFrom.split('-').map(Number);
+    const cur = new Date(parts[0], parts[1] - 1, parts[2]);
+    const endParts = effectiveTo.split('-').map(Number);
+    const endDt = new Date(endParts[0], endParts[1] - 1, endParts[2]);
+    let guard = 0;
+    while (cur <= endDt && guard < 731) {
+      const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
+      skippedSet.add(iso);
+      cur.setDate(cur.getDate() + 1);
+      guard++;
+    }
+
+    const updated = normalizeTask(Object.assign({}, task, {
+      skippedDates: Array.from(skippedSet)
+    }));
+    state.tasks[idx] = updated;
+    writeState(state, { action: 'removeTaskForDateRange', taskId: idStr, fromDate: fromStr, toDate: toStr });
+    return true;
+  }
+
   function setTaskProgress(taskId, date, value) {
     const idStr = String(taskId || '');
     if (!idStr) return null;
@@ -715,6 +768,7 @@
     addTask,
     updateTask,
     removeTask,
+    removeTaskForDateRange,
     setTaskProgress,
     getSettings,
     saveSettings,

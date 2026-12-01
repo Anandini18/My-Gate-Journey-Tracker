@@ -3626,10 +3626,121 @@
   transform: translateY(-2px);
 }
 
+.dg-cell-tag {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 999px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.dg-cell-tag.is-past {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+.dg-cell-tag.is-today {
+  background: var(--dg-accent);
+  color: var(--dg-accent-on, #0b0d10);
+}
+
+.dg-cell-tag.is-future {
+  background: transparent;
+  color: var(--dg-accent);
+  border: 1px solid var(--dg-accent-line);
+}
+
+.dg-cell.is-past {
+  opacity: 0.72;
+  filter: saturate(0.65);
+  border-style: solid;
+}
+
+.dg-cell.is-future {
+  border-style: dotted;
+  border-width: 1.5px;
+}
+
+.dg-cell.is-past:hover {
+  transform: none;
+  opacity: 0.86;
+}
+
+.dg-cell.is-today {
+  border-color: var(--dg-accent);
+  box-shadow: 0 0 0 1px var(--dg-accent-soft), 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.dg-dialog-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dg-dialog-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.dg-dialog-tag.is-past {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.dg-dialog-tag.is-today {
+  background: var(--dg-accent);
+  color: var(--dg-accent-on, #0b0d10);
+}
+
+.dg-dialog-tag.is-future {
+  background: var(--dg-accent-soft);
+  color: var(--dg-accent);
+  border: 1px solid var(--dg-accent-line);
+}
+
+.dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-check-btn,
+.dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-count-btn,
+.dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-row-edit-btn,
+.dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-row-skip-btn,
+.dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-row-del-btn,
+.dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-mood-btn,
+.dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-note-textarea {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.dg-past-frozen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.dg-cell-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
 .dg-cell-quick-add {
-  position: absolute;
-  top: 5px;
-  right: 5px;
   width: 20px;
   height: 20px;
   border-radius: 6px;
@@ -3641,6 +3752,7 @@
   opacity: 0;
   transition: opacity 140ms ease;
   z-index: 2;
+  flex-shrink: 0;
 }
 
 .dg-cell:hover .dg-cell-quick-add,

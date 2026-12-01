@@ -6317,6 +6317,63 @@ body.auth-locked .app-container {
   color: #ffffff;
 }
 
+.gate-dialog-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.gate-dialog-preset-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--bg, transparent);
+  color: var(--text-muted, var(--text));
+  border: 1px solid var(--border);
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.gate-dialog-preset-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent, var(--primary));
+  border-color: var(--accent, var(--primary));
+}
+
+.gate-dialog-range-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.gate-dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted, var(--text));
+}
+
+.gate-dialog-date-input {
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg, transparent);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  color-scheme: dark light;
+}
+
+.gate-dialog-date-input:focus {
+  outline: none;
+  border-color: var(--accent, var(--primary));
+}
+
 @keyframes toastFade {
   0% {
     opacity: 0;
