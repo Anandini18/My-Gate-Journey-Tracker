@@ -218,6 +218,17 @@
     return formatLocalDate(new Date());
   }
 
+  function getDayState(date, todayOverride) {
+    const dateStr = typeof date === 'string'
+      ? date.slice(0, 10)
+      : (date instanceof Date ? formatLocalDate(date) : '');
+    const todayStr = todayOverride || getTodayISO();
+    if (!dateStr) return 'future';
+    if (dateStr < todayStr) return 'past';
+    if (dateStr === todayStr) return 'today';
+    return 'future';
+  }
+
   function isDarkTheme(store) {
     if (store && store.theme === 'dark') return true;
     if (typeof document !== 'undefined' && document.documentElement) {
@@ -378,7 +389,7 @@
       ? `
         <div class="dg-cell-list">
           ${visibleItems.map(item => `
-            <div class="dg-cell-item${item.done ? ' is-done' : ''}" data-dg-dnd-kind="${item.kind}" data-dg-dnd-id="${escapeHtml(item.id)}" data-dg-date="${escapeHtml(dateStr)}">
+            <div class="dg-cell-item${item.done ? ' is-done' : ''}" data-dg-dnd-kind="${item.kind}" data-dg-dnd-id="${escapeHtml(item.id)}" data-dg-date="${escapeHtml(dateStr)}" title="${escapeHtml(item.title)}">
               <span class="dg-cell-item-icon">${iconHtml(item.icon, 12)}</span>
               <span class="dg-cell-item-title">${escapeHtml(item.title)}</span>
             </div>
@@ -396,18 +407,22 @@
       ? `<div class="dg-cell-foot">${countHtml}</div>`
       : '';
 
-    const isPast = dateStr < todayStr;
-    const isToday = dateStr === todayStr;
-    const dayTagHtml = isPast
-      ? '<span class="dg-cell-tag is-past" title="Past day (frozen)">Past</span>'
-      : (isToday
-        ? '<span class="dg-cell-tag is-today">Today</span>'
-        : '<span class="dg-cell-tag is-future">Upcoming</span>');
+    const dayState = getDayState(dateStr, todayStr);
+    const isPast = dayState === 'past';
+    const isToday = dayState === 'today';
+    const dayTagHtml = isToday
+      ? '<span class="dg-cell-tag is-today">TODAY</span>'
+      : '';
+    const todayGradId = `dg-today-grad-${escapeHtml(dateStr)}`;
+    const dashRingHtml = isToday
+      ? `<svg class="dg-cell-dash-ring" aria-hidden="true"><defs><linearGradient id="${todayGradId}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color: var(--day-c1)"/><stop offset="100%" style="stop-color: var(--day-c2)"/></linearGradient></defs><rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="15" ry="15" stroke="url(#${todayGradId})"/></svg>`
+      : '';
     const quickAddHtml = !isPast
       ? `<span class="dg-cell-quick-add" data-dg-action="open-add-task" data-dg-date="${escapeHtml(dateStr)}" role="button" tabindex="-1" aria-label="Quick add task for ${escapeHtml(dateStr)}" title="Add task">${iconHtml('plus', 12)}</span>`
       : '';
 
     return `
+      ${dashRingHtml}
       <div class="dg-cell-top">
         <div class="dg-cell-date-wrap">
           <span class="dg-cell-day">${dayNum}</span>
@@ -2545,9 +2560,10 @@
     }
   }
 
-  function formatCellAriaLabel(dt, dayView) {
+  function formatCellAriaLabel(dt, dayView, dayState) {
     const shortDate = `${MONTH_SHORT[dt.getMonth()]} ${dt.getDate()}`;
-    return `${shortDate}, ${dayView.done} of ${dayView.assigned} done`;
+    const statePart = dayState ? `, ${dayState}` : '';
+    return `${shortDate}${statePart}, ${dayView.done} of ${dayView.assigned} tasks done`;
   }
 
   function patchDayCell(dateStr) {
@@ -2559,10 +2575,12 @@
     if (!dt) return;
     const state = DailyGoals.getAll();
     const todayStr = getTodayISO();
+    const dayState = getDayState(dateStr, todayStr);
     const dayView = DailyGoals.getDayView(dateStr, state);
 
     cell.className = buildCellClasses(dateStr, dayView, todayStr);
-    cell.setAttribute('aria-label', formatCellAriaLabel(dt, dayView));
+    cell.setAttribute('data-state', dayState);
+    cell.setAttribute('aria-label', formatCellAriaLabel(dt, dayView, dayState));
     cell.innerHTML = renderCellInnerHtml(dateStr, dt, dayView, state, todayStr);
   }
 
@@ -3756,15 +3774,34 @@
         if (action === 'toggle-item') {
           const itemId = actionEl.getAttribute('data-dg-item-id');
           const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
+          const todayStr = getTodayISO();
+          if (dateStr < todayStr) return;
           uiState.suppressChangedRender = true;
           const updated = DailyGoals.toggleItem(itemId);
+          let copiedToday = false;
+          if (updated && updated.done && dateStr !== todayStr && typeof DailyGoals.addTask === 'function') {
+            const lecLabel = updated.lectureNumber != null ? `Lecture ${updated.lectureNumber}` : 'Lecture';
+            DailyGoals.addTask({
+              title: `${lecLabel} — ${updated.title}`,
+              icon: 'play-circle',
+              subjectId: updated.subjectId || null,
+              minutes: updated.minutes || null,
+              repeat: 'once',
+              startDate: todayStr,
+              endDate: todayStr,
+              progressByDate: { [todayStr]: true }
+            });
+            copiedToday = true;
+          }
           uiState.suppressChangedRender = false;
           if (updated && updated.done) uiState.summaryJustTicked = true;
           patchDayCell(dateStr);
+          if (copiedToday) patchDayCell(todayStr);
           patchSummaryMount();
           patchDialogRowInPlace('lecture', itemId, dateStr);
           if (updated && updated.done) {
             triggerTickHook(actionEl, { type: 'lecture', item: updated, done: true, date: dateStr });
+            if (copiedToday) showToastMessage('Marked done & copied to today.');
           }
           return;
         }
@@ -3772,17 +3809,35 @@
         if (action === 'toggle-task') {
           const taskId = actionEl.getAttribute('data-dg-task-id');
           const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
+          const todayStr = getTodayISO();
+          if (dateStr < todayStr) return;
           const isChecked = actionEl.classList.contains('is-checked');
           const nextDone = !isChecked;
           uiState.suppressChangedRender = true;
           const updated = DailyGoals.setTaskProgress(taskId, dateStr, nextDone);
+          let copiedToday = false;
+          if (updated && nextDone && dateStr !== todayStr && typeof DailyGoals.addTask === 'function') {
+            DailyGoals.addTask({
+              title: updated.title,
+              icon: updated.icon || 'check-circle',
+              subjectId: updated.subjectId || null,
+              minutes: updated.minutes || null,
+              repeat: 'once',
+              startDate: todayStr,
+              endDate: todayStr,
+              progressByDate: { [todayStr]: true }
+            });
+            copiedToday = true;
+          }
           uiState.suppressChangedRender = false;
           if (nextDone) uiState.summaryJustTicked = true;
           patchDayCell(dateStr);
+          if (copiedToday) patchDayCell(todayStr);
           patchSummaryMount();
           patchDialogRowInPlace('task', taskId, dateStr);
           if (nextDone) {
             triggerTickHook(actionEl, { type: 'task', item: updated, done: true, date: dateStr });
+            if (copiedToday) showToastMessage('Marked done & copied to today.');
           }
           return;
         }
@@ -5067,6 +5122,11 @@
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const leadingSpacers = (firstOfMonth.getDay() + 6) % 7; // Mon=0 .. Sun=6
 
+    const todayDt = parseLocalDate(todayStr) || new Date();
+    const todayDow = todayDt.getDay();
+    const themeA = getWeekdayTheme(todayDow, dark);
+    const themeB = getWeekdayTheme((todayDow + 2) % 7, dark);
+
     let cellsHtml = '';
     for (let s = 0; s < leadingSpacers; s++) {
       cellsHtml += '<div class="dg-cell-spacer" aria-hidden="true"></div>';
@@ -5075,19 +5135,25 @@
       const dt = new Date(year, month, d);
       const dateStr = formatLocalDate(dt);
       const dow = dt.getDay();
-      const cellTheme = getWeekdayTheme(dow, dark);
+      const isEvenDay = d % 2 === 0;
+      const cellTheme = isEvenDay ? themeA : themeB;
+      const altTheme = isEvenDay ? themeB : themeA;
+      const dayState = getDayState(dateStr, todayStr);
       const dayView = DailyGoals.getDayView(dateStr, state);
       const cellClass = buildCellClasses(dateStr, dayView, todayStr);
       const pct = dayView.assigned > 0 ? Math.round((dayView.done / dayView.assigned) * 100) : 0;
-      const styleStr = `--dg-accent:${cellTheme.accent};--dg-accent-soft:${cellTheme.soft};--dg-accent-line:${cellTheme.line};--dg-accent-ink:${cellTheme.ink};--dg-accent-on:${cellTheme.on};--dg-cell-pct:${pct}%;`;
+      const c1 = isEvenDay ? 'var(--accent, ' + cellTheme.accent + ')' : cellTheme.accent;
+      const c2 = altTheme.accent;
+      const styleStr = `--day-c1:${c1};--day-c2:${c2};--day-grad:${cellTheme.grad};--dg-accent:${c1};--dg-accent-soft:color-mix(in srgb, ${c1} 14%, transparent);--dg-accent-line:color-mix(in srgb, ${c1} 42%, transparent);--dg-accent-ink:${c1};--dg-accent-on:${cellTheme.on};--dg-cell-pct:${pct}%;`;
       cellsHtml += `
         <button
           type="button"
           class="${cellClass}"
           data-dg-date="${dateStr}"
           data-dg-weekday="${dow}"
+          data-state="${dayState}"
           style="${styleStr}"
-          aria-label="${escapeHtml(formatCellAriaLabel(dt, dayView))}"
+          aria-label="${escapeHtml(formatCellAriaLabel(dt, dayView, dayState))}"
         >
           ${renderCellInnerHtml(dateStr, dt, dayView, state, todayStr)}
         </button>
@@ -5209,6 +5275,8 @@
     `;
 
     renderActiveViewMount(container, state, todayStr);
+    lastRenderedTodayISO = todayStr;
+    scheduleMidnightRollover();
     patchAllCockpitMounts(state, todayStr);
     patchToolbarPopovers();
     if (typeof DailyGoals.initDnd === 'function') {
@@ -5216,9 +5284,40 @@
     }
   }
 
+  let lastRenderedTodayISO = null;
+  let midnightTimerId = null;
+
+  function checkMidnightRollover() {
+    const nowIso = getTodayISO();
+    if (lastRenderedTodayISO && lastRenderedTodayISO !== nowIso) {
+      lastRenderedTodayISO = nowIso;
+      if (uiState.lastContainer && uiState.lastContainer.isConnected) {
+        patchCalendarGridInPlace(uiState.lastStore, uiState.lastContainer);
+        patchSummaryMount();
+      }
+    }
+    scheduleMidnightRollover();
+  }
+
+  function scheduleMidnightRollover() {
+    if (midnightTimerId) clearTimeout(midnightTimerId);
+    if (typeof setTimeout !== 'function') return;
+    const now = new Date();
+    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+    const ms = Math.max(1000, nextMidnight.getTime() - now.getTime());
+    midnightTimerId = setTimeout(checkMidnightRollover, Math.min(ms, 86400000));
+  }
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkMidnightRollover();
+    });
+  }
+
   Object.assign(DailyGoals, {
     render,
     renderSummary,
+    getDayState,
     openDayDetail,
     openAddTaskModal,
     openEditTaskModal,

@@ -2048,7 +2048,6 @@
 .dg-cell.is-today,
 .dg-cell.is-complete,
 .dg-cell.is-missed,
-.dg-cell-item,
 .dg-streak-chip,
 .dg-seg,
 .dg-insights-card,
@@ -3129,8 +3128,14 @@
   padding: 10px 14px;
   margin-bottom: 12px;
   border-radius: 14px;
-  border: 1px solid color-mix(in srgb, #f59e0b 35%, transparent);
-  background: color-mix(in srgb, #f59e0b 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent, var(--primary)) 35%, transparent);
+  background: color-mix(in srgb, var(--accent, var(--primary)) 10%, transparent);
+}
+
+.dg-catchup-actions .dg-btn {
+  border: 1px solid color-mix(in srgb, var(--accent, var(--primary)) 45%, transparent);
+  color: var(--accent, var(--primary));
+  background: transparent;
 }
 
 .dg-catchup-left {
@@ -3654,25 +3659,61 @@
   border: 1px solid var(--dg-accent-line);
 }
 
-.dg-cell.is-past {
-  opacity: 0.72;
-  filter: saturate(0.65);
-  border-style: solid;
+.dg-cell-dash-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.dg-cell.is-future {
-  border-style: dotted;
-  border-width: 1.5px;
+.dg-cell-dash-ring rect {
+  fill: none;
+  stroke-dasharray: 7 5;
+  stroke-linecap: round;
+}
+
+.dg-cell.is-past {
+  opacity: 0.62;
+  filter: saturate(0.55);
+  border: 1px solid var(--dg-accent-line);
 }
 
 .dg-cell.is-past:hover {
   transform: none;
-  opacity: 0.86;
+  opacity: 0.8;
+}
+
+.dg-cell.is-future {
+  border-color: transparent;
+}
+
+.dg-cell.is-future .dg-cell-dash-ring rect {
+  stroke: var(--dg-accent-line);
+  stroke-width: 1.4;
 }
 
 .dg-cell.is-today {
-  border-color: var(--dg-accent);
+  border-color: transparent;
   box-shadow: 0 0 0 1px var(--dg-accent-soft), 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.dg-cell.is-today .dg-cell-dash-ring rect {
+  stroke: var(--dg-accent);
+  stroke-width: 1.8;
+  animation: dgCellDashMove 1.4s linear infinite;
+}
+
+@keyframes dgCellDashMove {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -20; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-cell.is-today .dg-cell-dash-ring rect {
+    animation: none !important;
+  }
 }
 
 .dg-dialog-title-row {
@@ -7912,25 +7953,19 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 /* Month Calendar Grid & Cells */
 #pane-daily .dg-cell {
-  border-color: color-mix(in srgb, var(--dg-accent) 24%, var(--border, rgba(128, 128, 128, 0.22))) !important;
-  background: color-mix(in srgb, var(--dg-accent) 5%, var(--surface, transparent)) !important;
+  border-color: color-mix(in srgb, var(--dg-accent) 24%, var(--border));
+  background: transparent !important;
 }
 
 #pane-daily .dg-cell.is-outside {
-  background: color-mix(in srgb, var(--dg-accent) 1.5%, transparent) !important;
-  border-color: color-mix(in srgb, var(--dg-accent) 10%, var(--border, rgba(128, 128, 128, 0.14))) !important;
+  background: transparent !important;
+  border-color: transparent !important;
 }
 
 #pane-daily .dg-cell:hover,
 #pane-daily .dg-cell:focus-visible {
-  border-color: var(--dg-accent) !important;
-  background: color-mix(in srgb, var(--dg-accent) 10%, var(--surface, transparent)) !important;
-}
-
-#pane-daily .dg-cell.is-today {
-  border-color: var(--dg-accent) !important;
-  background: color-mix(in srgb, var(--dg-accent) 13%, var(--surface, transparent)) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dg-accent) 50%, transparent) !important;
+  border-color: var(--dg-accent);
+  background: color-mix(in srgb, var(--dg-accent) 6%, transparent) !important;
 }
 
 .dg-hero-art-inner.is-animating .dg-scene-hit-bubble {
@@ -8063,10 +8098,12 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
    Merged Calendar Box (Toolbar + Month/Week/Agenda) & Task Edit Actions
    ========================================================================== */
 #pane-daily .dg-calendar-box {
-  border: 1px solid color-mix(in srgb, var(--dg-accent) 22%, var(--border, rgba(128, 128, 128, 0.24)));
+  border: 1px solid color-mix(in srgb, var(--dg-accent) 22%, var(--border));
   border-radius: 18px;
   padding: 14px 16px 16px;
-  background: color-mix(in srgb, var(--dg-accent) 2.5%, var(--surface, transparent));
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 #pane-daily .dg-calendar-box .dg-toolbar {
@@ -8107,6 +8144,133 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .dg-pill-btn.is-danger:hover {
   background: color-mix(in srgb, var(--danger, #e11d48) 10%, transparent);
   border-color: var(--danger, #e11d48);
+}
+
+#pane-daily .dg-calendar-box,
+#pane-daily .dg-calendar-card,
+#pane-daily .dg-grid,
+#pane-daily .dg-week-col,
+#pane-daily .dg-agenda-group,
+#pane-daily .dg-cell[data-state="today"],
+#pane-daily .dg-cell[data-state="future"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#pane-daily .dg-cell[data-state="past"] {
+  opacity: 0.78;
+  border: 1px solid color-mix(in srgb, var(--day-c1, var(--dg-accent)) 35%, transparent);
+  background-color: transparent !important;
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--day-c1, var(--dg-accent)) 14%, transparent) 0%, color-mix(in srgb, var(--surface) 38%, transparent) 100%) !important;
+}
+
+#pane-daily .dg-cell[data-state="past"] .dg-cell-day,
+#pane-daily .dg-cell[data-state="past"] .dg-cell-dow,
+#pane-daily .dg-cell[data-state="past"] .dg-cell-item-title,
+#pane-daily .dg-cell[data-state="past"] .dg-cell-count {
+  color: var(--text-muted);
+}
+
+#pane-daily .dg-cell[data-state="past"] .dg-cell-item {
+  border: 1px solid color-mix(in srgb, var(--day-c1, var(--dg-accent)) 28%, transparent);
+  background: transparent !important;
+}
+
+#pane-daily .dg-cell[data-state="past"] .dg-cell-item.is-done {
+  opacity: 0.5;
+}
+
+#pane-daily .dg-cell[data-state="past"] .dg-cell-item.is-done .dg-cell-item-title {
+  text-decoration: line-through;
+}
+
+#pane-daily .dg-cell[data-state="past"] .dg-cell-item:not(.is-done)::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--day-c1, var(--dg-accent));
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+#pane-daily .dg-cell[data-state="today"] {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#pane-daily .dg-cell[data-state="today"]::after {
+  display: none !important;
+}
+
+#pane-daily .dg-cell[data-state="today"] .dg-cell-dash-ring rect {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 12 8;
+  stroke-linecap: round;
+  animation: dgCellDashMove 1.2s linear infinite;
+}
+
+#pane-daily .dg-cell[data-state="today"] .dg-cell-tag.is-today {
+  background: var(--day-c1, var(--dg-accent)) !important;
+  color: var(--dg-accent-on) !important;
+  border: none;
+  padding: 2px 7px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+}
+
+#pane-daily .dg-cell[data-state="today"] .dg-cell-item {
+  background: transparent !important;
+  border: 1px solid color-mix(in srgb, var(--day-c1, var(--dg-accent)) 36%, transparent);
+}
+
+#pane-daily .dg-cell[data-state="today"] .dg-cell-day,
+#pane-daily .dg-cell[data-state="today"] .dg-cell-item-title {
+  color: var(--text);
+}
+
+#pane-daily .dg-cell[data-state="future"] {
+  border: 1.5px dashed color-mix(in srgb, var(--day-c1, var(--dg-accent)) 55%, transparent);
+}
+
+#pane-daily .dg-cell[data-state="future"]::after {
+  display: none !important;
+}
+
+#pane-daily .dg-cell[data-state="future"] .dg-cell-item {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid color-mix(in srgb, var(--day-c1, var(--dg-accent)) 36%, transparent);
+}
+
+#pane-daily .dg-cell[data-state="future"]:hover {
+  border-color: var(--day-c1, var(--dg-accent));
+}
+
+#pane-daily .dg-cell-foot,
+#pane-daily .dg-cell-count {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+#pane-daily .dg-ring-track {
+  stroke: var(--border);
+}
+
+#pane-daily .dg-ring-prog {
+  stroke: var(--day-c1, var(--dg-accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pane-daily .dg-cell[data-state="today"] .dg-cell-dash-ring rect {
+    animation: none !important;
+  }
 }
 
 /* ==========================================================================
