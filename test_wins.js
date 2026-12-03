@@ -1,14 +1,14 @@
 const winsModule = require('./js/wins.js');
 const wins = winsModule.GATE_WINS;
 
-console.log("--- VALIDATING 100 WINS SUITE ---");
+console.log("--- VALIDATING 455 WINS SUITE ---");
 
-// 1. Length === 100
+// 1. Length === 455
 console.log("Checking total wins length...");
-if (wins.length !== 100) {
-  throw new Error(`FAIL: Expected 100 wins, got ${wins.length}`);
+if (wins.length !== 455) {
+  throw new Error(`FAIL: Expected 455 wins, got ${wins.length}`);
 }
-console.log("PASS: Exactly 100 wins defined.");
+console.log("PASS: Exactly 455 wins defined.");
 
 // 2. Unique IDs
 console.log("Checking unique IDs...");
@@ -48,17 +48,19 @@ wins.forEach(w => {
 console.log("PASS: All 100 hints are under 60 characters and contain zero digits.");
 
 // 6. Tier counts match distribution
-console.log("Checking tier distribution (35 common, 30 uncommon, 20 rare, 10 epic, 5 legendary)...");
+console.log("Checking tier distribution (157 common, 126 uncommon, 91 rare, 56 epic, 25 legendary)...");
 const tierCounts = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 };
 wins.forEach(w => {
   if (tierCounts[w.tier] === undefined) throw new Error(`Invalid tier: ${w.tier} in win ${w.id}`);
   tierCounts[w.tier]++;
 });
 console.log("Tier counts:", tierCounts);
-if (tierCounts.common !== 35 || tierCounts.uncommon !== 30 || tierCounts.rare !== 20 || tierCounts.epic !== 10 || tierCounts.legendary !== 5) {
+if (tierCounts.common !== 157 || tierCounts.uncommon !== 126 || tierCounts.rare !== 91 || tierCounts.epic !== 56 || tierCounts.legendary !== 25) {
   throw new Error("FAIL: Tier counts distribution mismatch!");
 }
-console.log("PASS: Tier counts match expected distribution perfectly (35/30/20/10/5).");
+console.log("PASS: Tier counts match expected distribution perfectly (157/126/91/56/25).");
+winsModule.validateCatalogue();
+console.log("PASS: validateCatalogue() passed.");
 
 // 7. Check never throws on empty state object (brand-new user)
 console.log("Testing brand-new empty state safety...");
@@ -95,13 +97,13 @@ console.log("PASS: evaluateWins correctly evaluated simulated state.");
 // 9. Test level calculation
 const lvl0 = winsModule.getLevel(0);
 const lvl400 = winsModule.getLevel(400);
-const lvl4000 = winsModule.getLevel(4000);
+const lvl19500 = winsModule.getLevel(19500);
 console.log("Level 0 XP:", lvl0.level, lvl0.name);
 console.log("Level 400 XP:", lvl400.level, lvl400.name, lvl400.percent + "%");
-console.log("Level 4000 XP:", lvl4000.level, lvl4000.name);
-if (lvl0.level !== 1 || lvl400.level !== 4 || lvl4000.level !== 10) {
+console.log("Level 19500 XP:", lvl19500.level, lvl19500.name);
+if (lvl0.level !== 1 || lvl400.level !== 4 || lvl19500.level !== 25) {
   throw new Error("FAIL: Level calculation mismatch");
 }
-console.log("PASS: Level progression curves verified.");
+console.log("PASS: Level progression curves verified (25 levels).");
 
-console.log("=== ALL 100 WINS VERIFICATION CHECKS PASSED (100%) ===");
+console.log("=== ALL 400 WINS VERIFICATION CHECKS PASSED (100%) ===");

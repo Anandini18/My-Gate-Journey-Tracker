@@ -348,12 +348,24 @@
     };
   }
 
+  function getEffectiveLevelInfo(store) {
+    const winsEngine = (typeof window !== 'undefined' && (window.GATE_WINS_ENGINE || window.WinsEngine)) || null;
+    if (winsEngine && store) {
+      const winsMap = (store.getWins ? store.getWins() : (store.state && store.state.wins)) || {};
+      const xp = winsEngine.computeTotalXp(winsMap);
+      const lvl = winsEngine.getLevel(xp);
+      if (lvl) return lvl;
+    }
+    return { level: 1, title: 'Novice Aspirant' };
+  }
+
   function updateGreetingOnly(store, container) {
     if (!container) return;
     const greetingData = getGreetingData();
     const userName = (store && typeof store.getUserName === 'function') ? store.getUserName() : '';
     const displayName = (userName && userName !== 'Nandini') ? escapeHtml(userName) : 'Nandini :)';
-    const selectedTitle = (store && typeof store.getSelectedTitle === 'function') ? store.getSelectedTitle() : 'Novice Aspirant';
+    const heroLvl = getEffectiveLevelInfo(store);
+    const heroLevelLabel = `Lv ${heroLvl.level} · ${heroLvl.title}`;
 
     const todIconMap = {
       morning: ICONS.sunrise || ICONS.sun,
@@ -367,10 +379,10 @@
       <div class="hero-greeting-line1">
         <span class="greeting-tod-icon-wrap" aria-hidden="true">${todIcon}</span>
         <span class="hero-greeting-word">${greetingData.title}, <span class="hero-greeting-name">${displayName}</span></span>
-        <button class="greeting-title-badge" data-action="open-title-selector" title="Earned Rank: ${escapeHtml(selectedTitle)}" aria-label="Change title: ${escapeHtml(selectedTitle)}">
+        <span class="greeting-title-badge" title="Level ${heroLvl.level}: ${escapeHtml(heroLvl.title)}">
           <span class="title-glyph" aria-hidden="true">★</span>
-          <span>${escapeHtml(selectedTitle)}</span>
-        </button>
+          <span>${escapeHtml(heroLevelLabel)}</span>
+        </span>
         <button class="btn-icon-ghost btn-edit-name" data-action="open-name-modal" title="Edit your name" aria-label="Edit name">
           ${ICONS.pencil}
         </button>
@@ -482,7 +494,14 @@
       if (w && !w.seen) unseenCount++;
     });
 
-    const coursesHtml = store.courses.map(c => {
+    const SIDEBAR_SUBJECT_ORDER = ['5', '35', '36', '37', '38', '45', '67', '74', '86', '118', '141'];
+    const orderedCourses = [...store.courses].sort((a, b) => {
+      const ia = SIDEBAR_SUBJECT_ORDER.indexOf(String(a.id));
+      const ib = SIDEBAR_SUBJECT_ORDER.indexOf(String(b.id));
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
+
+    const coursesHtml = orderedCourses.map(c => {
       const cStats = store.courseStats(c.id);
       const isActive = (store.activeCourseId === c.id);
       const cleanName = c.cleanName || c.displayName || c.name.split('(')[0].trim();
@@ -670,7 +689,8 @@
         night: ICONS.moon
       };
       const todIcon = todIconMap[greetingData.bucketId] || ICONS.sun;
-      const selectedTitle = (store && typeof store.getSelectedTitle === 'function') ? store.getSelectedTitle() : 'Novice Aspirant';
+      const heroLvl = getEffectiveLevelInfo(store);
+      const heroLevelLabel = `Lv ${heroLvl.level} · ${heroLvl.title}`;
 
       // Derived syllabus, pace gap, phases, and resume lecture for Mission Briefing Hero
       const watchedLecs = overall.completedLectures || 0;
@@ -820,10 +840,10 @@
                 <div class="mh-greet-row">
                   <span class="mh-greet-ico" aria-hidden="true">${todIcon}</span>
                   <h2 class="mh-greet-text">${greetingData.title}, <span class="mh-name-grad">${displayName}</span></h2>
-                  <button type="button" class="mh-lvl-chip" data-action="open-title-selector" title="Earned Rank: ${escapeHtml(selectedTitle)}" aria-label="Change title: ${escapeHtml(selectedTitle)}">
+                  <span class="mh-lvl-chip" title="Level ${heroLvl.level}: ${escapeHtml(heroLvl.title)}">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 7 1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.3 3.3-.5z"/></svg>
-                    <span>${escapeHtml(selectedTitle)}</span>
-                  </button>
+                    <span>${escapeHtml(heroLevelLabel)}</span>
+                  </span>
                 </div>
                 <p class="mh-focus-line">${greetingData.phrase}</p>
               </div>
@@ -1565,18 +1585,40 @@
     unlockedWinsObjects.sort((a, b) => new Date(b.unlockedAt) - new Date(a.unlockedAt));
     const recentThreeWins = unlockedWinsObjects.slice(0, 2);
 
+    const totalWinsCount = winsList.length || 455;
+    const batchSize = 50;
+    const batchCount = Math.ceil(totalWinsCount / batchSize);
+    const batchPagesHtml = Array.from({ length: batchCount }, (_, bIdx) => {
+      const start = bIdx * batchSize;
+      const countInBatch = Math.min(batchSize, totalWinsCount - start);
+      return `
+        <div class="prep-wins-batch-page" data-batch-idx="${bIdx}">
+          <div class="prep-wins-10x5">
+            ${Array.from({ length: countInBatch }, (__, j) => {
+              const globalIdx = start + j;
+              const on = globalIdx < unlockedCount;
+              return `<span class="prep-win-dot ${on ? 'is-on' : ''}" title="${on ? `Win #${globalIdx + 1} unlocked` : `Win #${globalIdx + 1} locked`}">${on ? '★' : '•'}</span>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const defaultBatchIdx = Math.min(Math.max(0, batchCount - 1), Math.floor(unlockedCount / batchSize));
     const winsMiniGridHtml = `
       <div>
         <div class="prep-wins-grid-wrap">
-          <div class="prep-wins-10x5">
-            ${Array.from({ length: 50 }, (_, i) => {
-      const on = i < unlockedCount;
-      return `<span class="prep-win-dot ${on ? 'is-on' : ''}" title="${on ? `Win #${i + 1} unlocked` : 'Hidden win. Keep going.'}">${on ? '★' : '?'}</span>`;
-    }).join('')}
+          <div class="prep-wins-batches-scroll" id="home-wins-batches-scroll" data-default-batch="${defaultBatchIdx}">
+            ${batchPagesHtml}
           </div>
-          <div class="prep-wins-fog"></div>
         </div>
-        <p class="prep-wins-caption tabular">Showing 50 of 100 · open to see all</p>
+        <div class="prep-wins-batch-footer">
+          <p class="prep-wins-caption tabular">Scroll batches (${totalWinsCount} wins · ${batchCount} pages)</p>
+          <div class="prep-wins-batch-nav">
+            <button type="button" class="prep-wins-batch-btn" data-action="scroll-home-wins-batch" data-dir="-1" aria-label="Previous wins batch">‹</button>
+            <button type="button" class="prep-wins-batch-btn" data-action="scroll-home-wins-batch" data-dir="1" aria-label="Next wins batch">›</button>
+          </div>
+        </div>
       </div>
     `;
 
@@ -1608,7 +1650,7 @@
           ${unlockedCount === 0 ? `
             <div class="prep-wins-empty">
               <span class="prep-float-trophy">${ICONS.trophy}</span>
-              <span>100 hidden wins are waiting ✨</span>
+              <span>${winsList.length || 400} achievements ready to unlock ✨</span>
             </div>
           ` : ''}
 
@@ -1629,9 +1671,9 @@
 
         <div class="prep-card__footer">
           <div class="prep-btn-wins">
-            <button class="btn btn-sm btn-sub-outline btn-open-wins" data-action="open-wins-gallery" title="Open 100 Secret Achievements Gallery">
+            <button class="btn btn-sm btn-sub-outline btn-open-wins" data-action="open-wins-gallery" title="Open Achievements & Wins Gallery">
               ${ICONS.trophy}
-              <span>View all wins (${unlockedCount}/100)</span>
+              <span>View all wins (${unlockedCount}/${winsList.length || 400})</span>
             </button>
           </div>
         </div>
@@ -2608,6 +2650,16 @@
 
     mountRevisionCommandCenter(store);
     mountJourneyMap(store);
+
+    requestAnimationFrame(() => {
+      const scroller = document.getElementById('home-wins-batches-scroll');
+      if (scroller) {
+        const defIdx = parseInt(scroller.getAttribute('data-default-batch'), 10) || 0;
+        if (defIdx > 0 && scroller.clientWidth > 0) {
+          scroller.scrollLeft = defIdx * scroller.clientWidth;
+        }
+      }
+    });
   }
 
   /**
@@ -3194,176 +3246,478 @@
   }
 
   /**
-   * Render 100 Wins Gallery Modal Dialog
+   * Render 400 Wins Gallery Modal Dialog (Outlined Game HUD)
    */
-  function renderWinsGalleryModal(store, container, activeTab = 'all', categoryFilter = 'all') {
+  function renderWinsGalleryModal(store, container, activeTab = 'all', categoryFilter = 'all', sortBy = 'default', searchQuery = '') {
     if (!container) return;
 
     const winsMap = (store && store.getWins ? store.getWins() : {}) || {};
     const winsList = (typeof window !== 'undefined' && Array.isArray(window.GATE_WINS)) ? window.GATE_WINS : [];
-    const winsEngine = (typeof window !== 'undefined' && window.GATE_WINS_ENGINE) ? window.GATE_WINS_ENGINE : null;
+    const winsEngine = (typeof window !== 'undefined' && (window.GATE_WINS_ENGINE || window.WinsEngine))
+      ? (window.GATE_WINS_ENGINE || window.WinsEngine)
+      : null;
 
     const unlockedIds = Object.keys(winsMap);
     const unlockedCount = unlockedIds.length;
-    const totalCount = winsList.length || 100;
-    const lockedCount = totalCount - unlockedCount;
+    const totalCount = winsList.length || 400;
+    const lockedCount = Math.max(0, totalCount - unlockedCount);
+    const overallPct = totalCount > 0 ? Math.round((unlockedCount / totalCount) * 100) : 0;
 
     const totalXp = winsEngine ? winsEngine.computeTotalXp(winsMap) : 0;
-    const levelInfo = winsEngine ? winsEngine.getLevel(totalXp) : { level: 1, name: 'Starter', title: 'Novice Aspirant', percent: 0, xpToNext: 100 };
+    const levelInfo = winsEngine
+      ? winsEngine.getLevel(totalXp)
+      : { level: 1, name: 'Starter', title: 'Novice Aspirant', percent: 0, xpIntoLevel: 0, xpNeededForLevel: 75, xpToNext: 75 };
 
-    // Mark warm categories
-    const warmCategories = new Set();
-    unlockedIds.forEach(id => {
-      const w = winsList.find(x => x.id === id);
-      if (w && w.category) warmCategories.add(w.category);
-    });
-
-    // Check stats for close wins progress
     const stats = (winsEngine && store) ? winsEngine.getStats(store, store.getNow ? store.getNow() : new Date()) : null;
 
-    // Categories list with counts
+    const theme = (typeof window !== 'undefined' && window.GateCelebrations && typeof window.GateCelebrations.getTodayTheme === 'function')
+      ? window.GateCelebrations.getTodayTheme(store && store.getNow ? store.getNow() : new Date())
+      : { emoji: '🏆', name: 'Today', accent: '#14B8A6', accent2: '#38BDF8', dayPri: '#14B8A6' };
+
+    const svgIcon = (key, cls = 'ach-svg-icon') => {
+      if (typeof window !== 'undefined' && typeof window.getWinIconSvg === 'function') {
+        return window.getWinIconSvg(key, cls);
+      }
+      return ICONS.trophy;
+    };
+    const iconKeyFor = (w) => {
+      if (typeof window !== 'undefined' && typeof window.getWinIconKey === 'function') {
+        return window.getWinIconKey(w);
+      }
+      return 'star';
+    };
+
+    const CAT_META = {
+      lectures: { label: 'Lectures', icon: 'play-circle', unit: 'lectures' },
+      hours: { label: 'Hours', icon: 'clock', unit: 'hrs' },
+      chapters: { label: 'Chapters', icon: 'book-open', unit: 'chapters' },
+      subjects: { label: 'Subjects', icon: 'brain', unit: '%' },
+      streaks: { label: 'Streaks', icon: 'flame', unit: 'days' },
+      active_days: { label: 'Active days', icon: 'calendar-check', unit: 'days' },
+      single_day: { label: 'Single-day', icon: 'bolt', unit: '' },
+      weekly_monthly: { label: 'Weekly & Monthly', icon: 'chart-up', unit: '' },
+      pace: { label: 'Pace & Target', icon: 'gauge', unit: '' },
+      revisions: { label: 'Revision & PYQ', icon: 'repeat', unit: 'chapters' },
+      mocks: { label: 'Mocks', icon: 'target', unit: '' },
+      aptitude: { label: 'Aptitude', icon: 'sigma', unit: '' },
+      habits: { label: 'Habits', icon: 'checklist', unit: '' },
+      meta: { label: 'Meta', icon: 'gem', unit: '' },
+      journey: { label: 'Journey', icon: 'compass', unit: 'days' }
+    };
+
+    const catStats = {};
+    const rarityStats = {
+      common: { unlocked: 0, total: 0 },
+      uncommon: { unlocked: 0, total: 0 },
+      rare: { unlocked: 0, total: 0 },
+      epic: { unlocked: 0, total: 0 },
+      legendary: { unlocked: 0, total: 0 }
+    };
+
+    winsList.forEach(w => {
+      const unl = Boolean(winsMap[w.id]);
+      if (!catStats[w.category]) catStats[w.category] = { unlocked: 0, total: 0 };
+      catStats[w.category].total++;
+      if (unl) catStats[w.category].unlocked++;
+      if (rarityStats[w.tier]) {
+        rarityStats[w.tier].total++;
+        if (unl) rarityStats[w.tier].unlocked++;
+      }
+    });
+
     const CATEGORIES = [
-      { id: 'all', label: 'All', count: totalCount },
-      { id: 'Lectures', label: 'Lectures', count: 15 },
-      { id: 'Hours covered', label: 'Hours', count: 12 },
-      { id: 'Streaks', label: 'Streaks', count: 10 },
-      { id: 'Active days', label: 'Active days', count: 10 },
-      { id: 'Subjects', label: 'Subjects', count: 12 },
-      { id: 'Chapters', label: 'Chapters', count: 8 },
-      { id: 'Revision & PYQs', label: 'Revision & PYQ', count: 10 },
-      { id: 'Mocks', label: 'Mocks', count: 8 },
-      { id: 'Habits & timing', label: 'Habits', count: 8 },
-      { id: 'Journey & date', label: 'Journey', count: 7 }
+      { id: 'all', label: 'All', icon: 'trophy', unlocked: unlockedCount, total: totalCount },
+      ...Object.keys(CAT_META)
+        .filter(id => catStats[id] && catStats[id].total > 0)
+        .map(id => ({
+          id,
+          label: CAT_META[id].label,
+          icon: CAT_META[id].icon,
+          unlocked: catStats[id].unlocked,
+          total: catStats[id].total
+        }))
     ];
 
-    // Filter wins by category and tab
-    const filteredWins = winsList.filter(w => {
+    const getProgInfo = (w) => {
+      if (winsMap[w.id]) return { value: 1, target: 1, pct: 100, ratio: 1 };
+      if (!stats || typeof w.progress !== 'function') return { value: 0, target: 0, pct: 0, ratio: 0 };
+      try {
+        const p = w.progress(stats);
+        if (p && p.target > 0) {
+          const val = Math.min(p.target, Math.max(0, Number(p.value) || 0));
+          const ratio = Math.min(1, val / p.target);
+          return { value: val, target: p.target, pct: Math.round(ratio * 100), ratio };
+        }
+      } catch (e) {}
+      return { value: 0, target: 0, pct: 0, ratio: 0 };
+    };
+
+    // Next Up strip: top 6 closest-to-unlocking locked wins
+    const nextUpWins = winsList
+      .filter(w => !winsMap[w.id] && w.category !== 'meta')
+      .map(w => ({ w, prog: getProgInfo(w) }))
+      .filter(x => x.prog.target > 0 && x.prog.ratio > 0 && x.prog.ratio < 1)
+      .sort((a, b) => b.prog.ratio - a.prog.ratio || (a.prog.target - a.prog.value) - (b.prog.target - b.prog.value))
+      .slice(0, 6);
+
+    const q = (searchQuery || '').trim().toLowerCase();
+    const TIER_RANK = { legendary: 5, epic: 4, rare: 3, uncommon: 2, common: 1 };
+
+    let filteredWins = winsList.filter(w => {
       const isUnlocked = Boolean(winsMap[w.id]);
       if (categoryFilter !== 'all' && w.category !== categoryFilter) return false;
       if (activeTab === 'unlocked' && !isUnlocked) return false;
       if (activeTab === 'locked' && isUnlocked) return false;
+      if (q) {
+        const hay = `${w.title || ''} ${w.desc || ''} ${w.category || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
 
+    if (sortBy === 'closest') {
+      filteredWins = [...filteredWins].sort((a, b) => {
+        const aUnl = Boolean(winsMap[a.id]);
+        const bUnl = Boolean(winsMap[b.id]);
+        if (aUnl !== bUnl) return aUnl ? 1 : -1;
+        return getProgInfo(b).ratio - getProgInfo(a).ratio;
+      });
+    } else if (sortBy === 'rarity') {
+      filteredWins = [...filteredWins].sort((a, b) => (TIER_RANK[b.tier] || 0) - (TIER_RANK[a.tier] || 0));
+    } else if (sortBy === 'xp') {
+      filteredWins = [...filteredWins].sort((a, b) => (b.xp || 0) - (a.xp || 0));
+    } else if (sortBy === 'recent') {
+      filteredWins = [...filteredWins].sort((a, b) => {
+        const ta = winsMap[a.id] && winsMap[a.id].unlockedAt && winsMap[a.id].unlockedAt !== 'retroactive'
+          ? new Date(winsMap[a.id].unlockedAt).getTime() : 0;
+        const tb = winsMap[b.id] && winsMap[b.id].unlockedAt && winsMap[b.id].unlockedAt !== 'retroactive'
+          ? new Date(winsMap[b.id].unlockedAt).getTime() : 0;
+        return tb - ta;
+      });
+    }
+
     const isSoundOn = store && store.isWinsSoundEnabled ? store.isWinsSoundEnabled() : false;
+    const activeTabIdx = activeTab === 'unlocked' ? 1 : (activeTab === 'locked' ? 2 : 0);
+    const ringCirc = 2 * Math.PI * 16; // r=16
+    const cardRingCirc = 2 * Math.PI * 19; // r=19
 
-    container.innerHTML = `
-      <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wins-gallery-title">
-        <div class="modal-card modal-card-gallery">
-          <div class="modal-header gallery-modal-header">
-            <div class="gallery-header-left">
-              <div class="gallery-trophy-wrap">${ICONS.trophy}</div>
-              <div>
-                <span class="modal-title" id="wins-gallery-title">Achievements & Secret Wins</span>
-                <span class="gallery-subtitle">Level ${levelInfo.level} · ${escapeHtml(levelInfo.title)} · ${totalXp} XP (${unlockedCount} of ${totalCount} discovered)</span>
-              </div>
-            </div>
-            <div class="gallery-header-controls">
-              <button class="btn btn-sm ${isSoundOn ? 'btn-sub-primary' : 'btn-sub-outline'}" data-action="toggle-wins-sound" title="${isSoundOn ? 'Chime sound is active on unlock' : 'Muted'}">
-                ${isSoundOn ? ICONS.bell : ICONS.bellOff}
-                <span>Sound ${isSoundOn ? 'On' : 'Off'}</span>
-              </button>
-              <button class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">
-                ${ICONS.close}
-              </button>
-            </div>
-          </div>
-
-          <div class="gallery-modal-body">
-            <!-- Tabs & Filter Bar -->
-            <div class="gallery-filter-toolbar">
-              <div class="gallery-tab-group" role="tablist">
-                <button class="gallery-tab-btn ${activeTab === 'all' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="all" role="tab" aria-selected="${activeTab === 'all'}">
-                  All (${totalCount})
-                </button>
-                <button class="gallery-tab-btn ${activeTab === 'unlocked' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="unlocked" role="tab" aria-selected="${activeTab === 'unlocked'}">
-                  Unlocked (${unlockedCount})
-                </button>
-                <button class="gallery-tab-btn ${activeTab === 'locked' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="locked" role="tab" aria-selected="${activeTab === 'locked'}">
-                  Hidden (${lockedCount})
-                </button>
-              </div>
-
-              <div class="gallery-cat-pills-row" role="radiogroup" aria-label="Filter by category">
-                ${CATEGORIES.map(cat => `
-                  <button class="cat-pill-btn ${categoryFilter === cat.id ? 'active' : ''}" data-action="filter-wins-category" data-cat="${cat.id}">
-                    ${escapeHtml(cat.label)} (${cat.count})
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <!-- Wins 3-Column Grid -->
-            <div class="gallery-wins-grid">
-              ${filteredWins.length > 0 ? filteredWins.map(w => {
+    const renderCard = (w, idx) => {
       const isUnlocked = Boolean(winsMap[w.id]);
       const wData = winsMap[w.id];
-      const isWarm = warmCategories.has(w.category);
+      const meta = CAT_META[w.category] || { label: w.category, icon: 'award', unit: '' };
+      const prog = getProgInfo(w);
+      const isAlmost = !isUnlocked && prog.target > 0 && prog.ratio >= 0.8;
+      const staggerMs = Math.min(480, idx * 14);
+      const dashOff = isUnlocked ? 0 : (cardRingCirc * (1 - prog.ratio));
 
-      let isClose = false;
-      if (!isUnlocked && stats && typeof w.progress === 'function') {
-        const prog = w.progress(stats);
-        if (prog && prog.target > 0 && (prog.value / prog.target) >= 0.9) {
-          isClose = true;
+      let dateLabel = '';
+      if (isUnlocked) {
+        if (!wData.unlockedAt || wData.isRetroactive || wData.unlockedAt === 'retroactive') {
+          dateLabel = 'Already earned';
+        } else {
+          dateLabel = `Unlocked ${formatShortDate(wData.unlockedAt)}`;
         }
       }
 
-      if (isUnlocked) {
-        const celebrationBonus = winsEngine ? winsEngine.getCelebrationLine(w.id) : '';
-        return `
-                    <div class="gallery-win-card unlocked tier-${w.tier}" data-action="${w.tier === 'legendary' ? 'open-legendary-win' : 'none'}" data-win-id="${w.id}">
-                      <div class="win-card-top">
-                        <div class="win-card-badges">
-                          <span class="win-tier-tag tier-tag-${w.tier}">${w.tier.toUpperCase()}</span>
-                          <span class="win-xp-tag">+${w.xp} XP</span>
-                        </div>
-                        <span class="win-cat-tag">${escapeHtml(w.category)}</span>
-                      </div>
-                      <h3 class="win-card-title">${escapeHtml(w.title)}</h3>
-                      <p class="win-card-desc">${escapeHtml(w.desc)}</p>
-                      ${celebrationBonus ? `<div class="win-card-quote">“${escapeHtml(celebrationBonus)}”</div>` : ''}
-                      <div class="win-card-footer">
-                        <span class="win-unlocked-date">Unlocked ${formatShortDate(wData.unlockedAt)}</span>
-                        ${w.tier === 'legendary' ? `<button class="btn-sm btn-sub-outline" data-action="open-legendary-win" data-win-id="${w.id}">Brag</button>` : ''}
-                      </div>
-                    </div>
-                  `;
-      } else {
-        return `
-                    <div class="gallery-win-card locked tier-${w.tier} ${isClose ? 'is-close' : ''}" aria-label="Hidden win, ${escapeHtml(w.category)}, ${escapeHtml(w.tier)}">
-                      <div class="win-card-top">
-                        <div class="win-card-badges">
-                          <span class="win-tier-tag tier-tag-${w.tier}">${w.tier.toUpperCase()}</span>
-                          <span class="win-xp-tag">+${w.xp} XP</span>
-                          ${isClose ? `<span class="win-close-tag">Close</span>` : ''}
-                        </div>
-                        <span class="win-cat-tag">${escapeHtml(w.category)}</span>
-                      </div>
-                      <div class="win-locked-mystery-title">???</div>
-                      <div class="win-card-locked-body">
-                        ${isWarm
-            ? `<p class="win-hint-text"><em>Hint:</em> ${escapeHtml(w.hint)}</p>`
-            : `<p class="win-cold-text">Hint locked until you make progress in this category.</p>`
-          }
-                      </div>
-                      <div class="win-card-footer">
-                        <span class="win-locked-status">Secret Achievement</span>
-                      </div>
-                    </div>
-                  `;
-      }
-    }).join('') : `
-                <div class="gallery-empty-state">
-                  <span class="text-sm text-muted">No wins match the selected tab and category filters.</span>
-                </div>
-              `}
+      const valFmt = Number.isInteger(prog.value) ? prog.value : prog.value.toFixed(1);
+      const unitStr = meta.unit ? ` ${meta.unit}` : '';
+      const progText = (!isUnlocked && prog.target > 0)
+        ? `${valFmt} / ${prog.target}${unitStr} · ${prog.pct}%`
+        : '';
+
+      return `
+        <article id="ach-card-${escapeHtml(w.id)}" class="ach-card ${isUnlocked ? 'is-unlocked' : 'is-locked'} ${isAlmost ? 'is-almost' : ''} tier-${escapeHtml(w.tier)}" style="animation-delay:${staggerMs}ms" aria-label="${escapeHtml(w.title)}, ${isUnlocked ? 'unlocked' : 'locked'}, ${escapeHtml(w.tier)}, ${w.xp} XP">
+          <div>
+            <div class="ach-card-top">
+              <div class="ach-icon-ring-box">
+                ${isUnlocked && w.tier === 'legendary' ? `<span class="ach-crown-above">${svgIcon('crown', 'ach-svg-icon')}</span>` : ''}
+                <svg class="ach-icon-ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                  <circle class="ach-ring-track" cx="22" cy="22" r="19"></circle>
+                  <circle class="ach-ring-prog" cx="22" cy="22" r="19" stroke-dasharray="${cardRingCirc.toFixed(1)}" stroke-dashoffset="${dashOff.toFixed(1)}" style="stroke:${isUnlocked ? 'var(--rc)' : 'var(--theme-accent)'};"></circle>
+                </svg>
+                ${svgIcon(iconKeyFor(w))}
+                ${!isUnlocked ? `<span class="ach-lock-mini">${svgIcon('lock', 'ach-svg-icon')}</span>` : ''}
+              </div>
+              <div class="ach-badges-col">
+                <span class="ach-pill">${escapeHtml(w.tier.toUpperCase())}</span>
+                <span class="ach-pill ach-pill-xp">+${w.xp} XP</span>
+                ${isAlmost ? `<span class="ach-pill ach-pill-almost">Almost there!</span>` : ''}
+              </div>
             </div>
+            <h3 class="ach-card-title" style="margin-top:10px;">${escapeHtml(w.title)}</h3>
+            <p class="ach-card-desc">${escapeHtml(w.desc)}</p>
+            ${progText ? `<div class="ach-prog-line">${escapeHtml(progText)}</div>` : ''}
+          </div>
+          <div class="ach-card-footer">
+            <span class="ach-cat-pill">${svgIcon(meta.icon)}<span>${escapeHtml(meta.label)}</span></span>
+            ${isUnlocked
+              ? `<span class="ach-unlocked-date" title="${escapeHtml(dateLabel)}">${svgIcon('check', 'ach-svg-icon')}<span>${escapeHtml(dateLabel)}</span></span>
+                 <button type="button" class="ach-preview-icon-btn" data-action="preview-win-celebration" data-win-id="${escapeHtml(w.id)}" title="Preview celebration" aria-label="Preview celebration for ${escapeHtml(w.title)}">${svgIcon('sparkles')}</button>`
+              : `<span>+${w.xp} XP</span>`
+            }
+          </div>
+        </article>
+      `;
+    };
+
+    // Group by category for collapsible sections when viewing All categories & default sort
+    const useGroupedSections = (categoryFilter === 'all' && sortBy === 'default' && !q);
+    let cardsAreaHtml = '';
+    if (filteredWins.length === 0) {
+      cardsAreaHtml = `<div style="text-align:center; padding:32px; color:#94A3B8;">No achievements match your current filters.</div>`;
+    } else if (useGroupedSections) {
+      const grouped = {};
+      filteredWins.forEach(w => {
+        if (!grouped[w.category]) grouped[w.category] = [];
+        grouped[w.category].push(w);
+      });
+      cardsAreaHtml = `<div class="ach-sections-list">` + Object.keys(grouped).map(catKey => {
+        const list = grouped[catKey];
+        const meta = CAT_META[catKey] || { label: catKey, icon: 'award' };
+        const cs = catStats[catKey] || { unlocked: 0, total: list.length };
+        return `
+          <section class="ach-cat-section" data-cat-section="${escapeHtml(catKey)}">
+            <button type="button" class="ach-cat-section-head" data-action="toggle-ach-section" aria-expanded="true">
+              <span class="ach-cat-section-left">
+                ${svgIcon(meta.icon)}
+                <span>${escapeHtml(meta.label)}</span>
+              </span>
+              <span class="ach-cat-section-right">
+                <span>${cs.unlocked} / ${cs.total} unlocked</span>
+                <span class="ach-cat-chevron">▾</span>
+              </span>
+            </button>
+            <div class="ach-grid">
+              ${list.map((w, i) => renderCard(w, i)).join('')}
+            </div>
+          </section>
+        `;
+      }).join('') + `</div>`;
+    } else {
+      cardsAreaHtml = `<div class="ach-grid">${filteredWins.map((w, i) => renderCard(w, i)).join('')}</div>`;
+    }
+
+    const modalAccent = (theme && theme.dayPri) ? theme.dayPri : (theme.accent || '#14B8A6');
+    const modalAccent2 = (theme && theme.accent2) ? theme.accent2 : modalAccent;
+
+    container.innerHTML = `
+      <div class="ach-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wins-gallery-title" style="--theme-accent:${escapeHtml(modalAccent)};--theme-accent-2:${escapeHtml(modalAccent2)};--theme-glow:${escapeHtml(modalAccent)};">
+        <div class="ach-modal-card">
+          <div class="ach-modal-header">
+            <div class="ach-header-top">
+              <div class="ach-header-left">
+                <div class="ach-trophy-ring" aria-hidden="true">${svgIcon('trophy')}</div>
+                <div class="ach-header-title-block">
+                  <div class="ach-title-row">
+                    <h2 class="ach-modal-title" id="wins-gallery-title">Achievements &amp; Wins</h2>
+                    <span class="ach-frog-runway" aria-hidden="true">
+                      <svg class="ach-frog-svg" viewBox="0 0 30 28" width="42" height="36" fill="none" stroke="var(--theme-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse class="ach-frog-pad" cx="15" cy="25" rx="10" ry="2" opacity="0.35"/>
+                        <g class="ach-frog-body">
+                          <path d="M7 18 Q4 21 7 23 M23 18 Q26 21 23 23"/>
+                          <ellipse cx="15" cy="14" rx="8.5" ry="6.2"/>
+                          <circle cx="10.5" cy="7.5" r="2.6"/>
+                          <circle cx="19.5" cy="7.5" r="2.6"/>
+                          <circle cx="10.5" cy="7.5" r="0.8" fill="var(--theme-accent)" stroke="none"/>
+                          <circle cx="19.5" cy="7.5" r="0.8" fill="var(--theme-accent)" stroke="none"/>
+                          <path d="M11.8 14 Q15 16.5 18.2 14"/>
+                        </g>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="ach-badges-subrow">
+                    <span class="ach-theme-ribbon">${escapeHtml(theme.emoji)} ${escapeHtml(theme.name)}</span>
+                    <span class="ach-level-pill">Lv ${levelInfo.level} · ${escapeHtml(levelInfo.title)}</span>
+                    <span class="ach-xp-meta-inline">${totalXp} XP · ${levelInfo.xpToNext > 0 ? `${levelInfo.xpIntoLevel} / ${levelInfo.xpNeededForLevel} XP to Lv ${levelInfo.level + 1}` : 'Max Level'} · ${unlockedCount}/${totalCount} unlocked</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ach-header-actions">
+                <button type="button" class="win-sound-switch ${isSoundOn ? 'is-on' : ''}" data-action="toggle-wins-sound" role="switch" aria-checked="${isSoundOn}" aria-label="Toggle celebration sound">
+                  <span>${isSoundOn ? '🔊' : '🔇'}</span>
+                  <span>Sound ${isSoundOn ? 'On' : 'Off'}</span>
+                  <span class="win-switch-track" aria-hidden="true"><span class="win-switch-thumb"></span></span>
+                </button>
+                <button type="button" class="win-close-btn" data-action="close-modal" aria-label="Close achievements dialog">
+                  ${ICONS.close}
+                </button>
+              </div>
+            </div>
+
+            <div class="ach-xp-bar-track" role="progressbar" aria-valuenow="${levelInfo.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="XP progress toward next level">
+              <div class="ach-xp-bar-fill" style="width:${levelInfo.percent}%"></div>
+            </div>
+
+            <div class="ach-stats-strip">
+              <div class="ach-stat-tile">
+                <span class="ach-stat-icon">${svgIcon('unlock')}</span>
+                <div><div class="ach-stat-val">${unlockedCount} / ${totalCount}</div><div class="ach-stat-lbl">Unlocked</div></div>
+              </div>
+              <div class="ach-stat-tile">
+                <span class="ach-stat-icon">${svgIcon('lock')}</span>
+                <div><div class="ach-stat-val">${lockedCount}</div><div class="ach-stat-lbl">Locked</div></div>
+              </div>
+              <div class="ach-stat-tile">
+                <span class="ach-stat-icon">${svgIcon('sparkles')}</span>
+                <div><div class="ach-stat-val">${totalXp} XP</div><div class="ach-stat-lbl">Total XP</div></div>
+              </div>
+              <div class="ach-stat-tile">
+                <span class="ach-stat-icon">${svgIcon('trending-up')}</span>
+                <div><div class="ach-stat-val">${levelInfo.xpToNext > 0 ? `${levelInfo.xpToNext} XP` : 'Max'}</div><div class="ach-stat-lbl">${levelInfo.xpToNext > 0 ? `To Level ${levelInfo.level + 1}` : 'Level Cap'}</div></div>
+              </div>
+              <div class="ach-completion-ring-tile" title="${overallPct}% of all achievements unlocked">
+                <div class="ach-ring-wrap">
+                  <svg class="ach-ring-svg" viewBox="0 0 42 42" aria-hidden="true">
+                    <circle class="ach-ring-track" cx="21" cy="21" r="16"></circle>
+                    <circle class="ach-ring-prog" cx="21" cy="21" r="16" stroke-dasharray="${ringCirc.toFixed(1)}" stroke-dashoffset="${(ringCirc * (1 - overallPct / 100)).toFixed(1)}"></circle>
+                  </svg>
+                  <span class="ach-ring-label">${overallPct}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ach-modal-body">
+            <!-- Rarity Collection Row -->
+            <div class="ach-rarity-strip" aria-label="Rarity collection">
+              ${['common', 'uncommon', 'rare', 'epic', 'legendary'].map(r => `
+                <span class="ach-rarity-gem tier-${r}">
+                  ${svgIcon('gem')}
+                  <span>${r.charAt(0).toUpperCase() + r.slice(1)} ${rarityStats[r].unlocked}/${rarityStats[r].total}</span>
+                </span>
+              `).join('')}
+            </div>
+
+            <!-- All Levels & Titles Strip -->
+            ${winsEngine && Array.isArray(winsEngine.LEVEL_CONFIG) ? `
+              <div class="ach-levels-section">
+                <span class="ach-section-kicker">All Levels &amp; Titles (1–${winsEngine.LEVEL_CONFIG.length})</span>
+                <div class="ach-levels-scroll" role="list" aria-label="All levels and titles">
+                  ${winsEngine.LEVEL_CONFIG.map(lvl => {
+                    const isCurrent = lvl.level === levelInfo.level;
+                    const isReached = lvl.level < levelInfo.level;
+                    const cls = isCurrent ? 'is-current' : (isReached ? 'is-reached' : 'is-locked');
+                    return `
+                      <div class="ach-level-node ${cls}" role="listitem" title="Level ${lvl.level}: ${escapeHtml(lvl.title)} (${lvl.minXp} XP)">
+                        <div class="ach-level-node-top">
+                          <span class="ach-level-num">Lv ${lvl.level}</span>
+                          <span class="ach-level-xp">${lvl.minXp} XP</span>
+                        </div>
+                        <div class="ach-level-node-title">${escapeHtml(lvl.title)}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Toolbar -->
+            <div class="ach-toolbar">
+              <div class="ach-toolbar-top">
+                <div class="ach-tabs" role="tablist" data-active-idx="${activeTabIdx}">
+                  <button type="button" class="ach-tab-btn ${activeTab === 'all' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="all" role="tab" aria-selected="${activeTab === 'all'}">All (${totalCount})</button>
+                  <button type="button" class="ach-tab-btn ${activeTab === 'unlocked' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="unlocked" role="tab" aria-selected="${activeTab === 'unlocked'}">Unlocked (${unlockedCount})</button>
+                  <button type="button" class="ach-tab-btn ${activeTab === 'locked' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="locked" role="tab" aria-selected="${activeTab === 'locked'}">Locked (${lockedCount})</button>
+                  <div class="ach-tab-underline" aria-hidden="true"></div>
+                </div>
+
+                <div class="ach-controls-right">
+                  <input type="search" id="wins-search-input" class="ach-search-input" placeholder="Search achievements..." value="${escapeHtml(searchQuery)}" aria-label="Search achievements">
+                  <select id="wins-sort-select" class="ach-sort-select" aria-label="Sort achievements">
+                    <option value="default" ${sortBy === 'default' ? 'selected' : ''}>Default (Grouped)</option>
+                    <option value="closest" ${sortBy === 'closest' ? 'selected' : ''}>Closest to unlocking</option>
+                    <option value="rarity" ${sortBy === 'rarity' ? 'selected' : ''}>Rarity (High → Low)</option>
+                    <option value="xp" ${sortBy === 'xp' ? 'selected' : ''}>XP Reward</option>
+                    <option value="recent" ${sortBy === 'recent' ? 'selected' : ''}>Recently unlocked</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ach-cat-bar">
+                <button type="button" class="ach-cat-arrow" data-action="scroll-ach-cats" data-dir="-1" aria-label="Scroll categories left">‹</button>
+                <div class="ach-cat-scroll" role="radiogroup" aria-label="Filter by category">
+                  ${CATEGORIES.map(cat => `
+                    <button type="button" class="ach-cat-chip ${categoryFilter === cat.id ? 'active' : ''}" data-action="filter-wins-category" data-cat="${escapeHtml(cat.id)}">
+                      ${svgIcon(cat.icon)}
+                      <span>${escapeHtml(cat.label)}</span>
+                      <span class="ach-chip-ratio">${cat.unlocked}/${cat.total}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" class="ach-cat-arrow" data-action="scroll-ach-cats" data-dir="1" aria-label="Scroll categories right">›</button>
+              </div>
+            </div>
+
+            <!-- Next Up Closest Wins Strip (shown below tabs, only in All tab) -->
+            ${activeTab === 'all' && nextUpWins.length > 0 ? `
+              <div class="ach-next-section">
+                <span class="ach-section-kicker">Next Up · Closest to Unlocking</span>
+                <div class="ach-next-scroll">
+                  ${nextUpWins.map(({ w, prog }) => {
+                    const rem = Math.max(0, prog.target - prog.value);
+                    const remFmt = Number.isInteger(rem) ? rem : rem.toFixed(1);
+                    return `
+                      <button type="button" class="ach-next-card" data-action="scroll-to-win" data-win-id="${escapeHtml(w.id)}">
+                        ${svgIcon(iconKeyFor(w))}
+                        <div class="ach-next-info">
+                          <div class="ach-next-title">${escapeHtml(w.title)}</div>
+                          <div class="ach-next-sub">${remFmt} more to go · ${prog.pct}%</div>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${cardsAreaHtml}
           </div>
         </div>
       </div>
     `;
 
-    // Automatically mark all unlocked wins as seen when opening the gallery
+    document.body.style.overflow = 'hidden';
+
+    // IntersectionObserver for draw-on icon animation & pausing offscreen infinite animations
+    const modalBackdrop = container.querySelector('.ach-modal-backdrop');
+    if (modalBackdrop) {
+      const closeBtn = modalBackdrop.querySelector('.win-close-btn');
+      if (closeBtn) setTimeout(() => closeBtn.focus(), 40);
+
+      modalBackdrop.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusables = modalBackdrop.querySelectorAll('button, select, input, [href], [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
+      const scrollRoot = modalBackdrop.querySelector('.ach-modal-body');
+      const cards = modalBackdrop.querySelectorAll('.ach-card');
+      if (typeof IntersectionObserver === 'function' && scrollRoot) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-drawn');
+              entry.target.classList.remove('is-paused');
+            } else {
+              entry.target.classList.add('is-paused');
+            }
+          });
+        }, { root: scrollRoot, rootMargin: '80px 0px' });
+        cards.forEach(c => io.observe(c));
+      } else {
+        cards.forEach(c => c.classList.add('is-drawn'));
+      }
+    }
+
     if (store && store.markAllWinsSeen) {
       store.markAllWinsSeen();
     }

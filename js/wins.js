@@ -12,6 +12,7 @@
     const winsModule = factory();
     root.GATE_WINS = winsModule.GATE_WINS;
     root.WinsEngine = winsModule;
+    root.GATE_WINS_ENGINE = winsModule;
   }
 }(typeof self !== 'undefined' ? self : this, function () {
 
@@ -28,12 +29,27 @@
     { level: 2, name: 'Committed', minXp: 75, title: 'Committed Scholar' },
     { level: 3, name: 'Consistent', minXp: 200, title: 'Consistent Learner' },
     { level: 4, name: 'Focused', minXp: 400, title: 'Focused Mind' },
-    { level: 5, name: 'Disciplined', minXp: 700, title: 'Disciplined Engineer' },
-    { level: 6, name: 'Relentless', minXp: 1100, title: 'Relentless' },
-    { level: 7, name: 'Unstoppable', minXp: 1600, title: 'Unstoppable Force' },
-    { level: 8, name: 'Scholar', minXp: 2200, title: 'Systems Scholar' },
-    { level: 9, name: 'Grandmaster', minXp: 3000, title: 'Grandmaster' },
-    { level: 10, name: 'Top Ranker', minXp: 4000, title: 'Top Ranker' }
+    { level: 5, name: 'Disciplined', minXp: 650, title: 'Disciplined Engineer' },
+    { level: 6, name: 'Relentless', minXp: 950, title: 'Relentless' },
+    { level: 7, name: 'Unstoppable', minXp: 1300, title: 'Unstoppable Force' },
+    { level: 8, name: 'Scholar', minXp: 1750, title: 'Systems Scholar' },
+    { level: 9, name: 'Architect', minXp: 2300, title: 'Algorithm Architect' },
+    { level: 10, name: 'Specialist', minXp: 2950, title: 'Kernel Specialist' },
+    { level: 11, name: 'Mastermind', minXp: 3700, title: 'Compiler Mastermind' },
+    { level: 12, name: 'Virtuoso', minXp: 4550, title: 'Automata Virtuoso' },
+    { level: 13, name: 'Sage', minXp: 5500, title: 'Logic Sage' },
+    { level: 14, name: 'Sentinel', minXp: 6550, title: 'Syllabus Sentinel' },
+    { level: 15, name: 'Vanguard', minXp: 7700, title: 'IIT Vanguard' },
+    { level: 16, name: 'Champion', minXp: 8950, title: 'Mock Champion' },
+    { level: 17, name: 'Grandmaster', minXp: 10300, title: 'Grandmaster' },
+    { level: 18, name: 'Titan', minXp: 11750, title: 'GATE Titan' },
+    { level: 19, name: 'Top Ranker', minXp: 13300, title: 'Top Ranker' },
+    { level: 20, name: 'Architect', minXp: 14500, title: 'Grand Architect' },
+    { level: 21, name: 'Conqueror', minXp: 15500, title: 'Syllabus Conqueror' },
+    { level: 22, name: 'Maestro', minXp: 16500, title: 'GATE Maestro' },
+    { level: 23, name: 'Supreme', minXp: 17500, title: 'Ranker Supreme' },
+    { level: 24, name: 'Contender', minXp: 18500, title: 'AIR 1 Contender' },
+    { level: 25, name: 'Legend', minXp: 19500, title: 'AIR 1 Legend' }
   ];
 
   const CELEBRATION_LINES = [
@@ -1178,15 +1194,29 @@
   /**
    * Derive all needed stats from state and current time
    */
-  function getStats(state, nowDateInput) {
-    state = state || {};
-    const completed = Array.isArray(state.completed) ? state.completed : [];
+  function getStats(stateOrStore, nowDateInput) {
+    const isStore = !!(stateOrStore && stateOrStore.state && typeof stateOrStore.state === 'object');
+    const store = isStore ? stateOrStore : (typeof window !== 'undefined' && window.__appStore ? window.__appStore : null);
+    const state = isStore ? stateOrStore.state : (stateOrStore || {});
+
+    const completed = Array.isArray(state.completed)
+      ? state.completed
+      : Object.keys(state.completed_ids || {}).filter(id => state.completed_ids[id]);
+    const completedSet = new Set(completed);
     const chapterProgress = state.chapter_progress || {};
-    const calendarActivity = state.calendar_activity || {};
     const lectureDates = state.lecture_dates || {};
     const lectureTimestamps = state.lecture_timestamps || {};
     const mocks = Array.isArray(state.mocks) ? state.mocks : [];
     const targetMockScore = state.targetMockScore || 70;
+
+    let calendarActivity = {};
+    if (state.calendar_activity && Object.keys(state.calendar_activity).length > 0) {
+      calendarActivity = state.calendar_activity;
+    } else if (store && typeof store.getCalendarActivityMap === 'function') {
+      calendarActivity = store.getCalendarActivityMap() || {};
+    } else if (state.activity_log) {
+      calendarActivity = state.activity_log;
+    }
 
     // Dates and Day math
     const now = nowDateInput instanceof Date ? nowDateInput : new Date(nowDateInput || (typeof window !== 'undefined' && window.AppState && window.AppState.getNowDate ? window.AppState.getNowDate() : new Date()));
@@ -1212,14 +1242,19 @@
     const chapterCompletedCounts = {};
 
     // If courses_data available
-    const courses = (typeof window !== 'undefined' && window.COURSES_DATA) || [];
+    const courses = (store && Array.isArray(store.courses) && store.courses.length > 0)
+      ? store.courses
+      : ((typeof window !== 'undefined' && ((window.COURSE_DATA && window.COURSE_DATA.courses) || window.COURSES_DATA)) || []);
     courses.forEach(c => {
-      subjectVideoCounts[c.id] = (c.videos || []).length;
+      const vids = c.videos || [];
+      subjectVideoCounts[c.id] = vids.length;
       let doneInC = 0;
-      (c.videos || []).forEach(v => {
-        if (completed.includes(v.id)) {
+      vids.forEach(v => {
+        if (completedSet.has(v.id)) {
           doneInC++;
-          if (v.duration) {
+          if (typeof v.duration_in_secs === 'number' && v.duration_in_secs > 0) {
+            completedHours += v.duration_in_secs / 3600;
+          } else if (v.duration) {
             const parts = v.duration.match(/(\d+)\s*hrs?\s*(\d+)?\s*mins?/i);
             if (parts) {
               const h = parseInt(parts[1], 10) || 0;
@@ -1251,11 +1286,27 @@
       if (p.pyq2) pyq2Count++;
     });
 
-    // If courses loaded, compute chapters with all videos completed
+    // If courses loaded, compute chapters with all videos completed + per-subject chapter progress
+    const subjectFirstChapPct = {};
+    const subjectChapterPct = {};
     courses.forEach(c => {
+      const nonSyl = (c.chapters || []).filter(ch => !ch.isSyllabus && !(ch.name || '').toLowerCase().includes('syllabus'));
+      let chDoneInSub = 0;
+      nonSyl.forEach((ch, idx) => {
+        const vList = ch.videos || ch.lectures || (Array.isArray(ch.video_ids) ? ch.video_ids.map(id => ({ id })) : []);
+        const doneInCh = vList.filter(v => completedSet.has(v.id)).length;
+        if (idx === 0) {
+          subjectFirstChapPct[c.id] = vList.length > 0 ? Math.round((doneInCh / vList.length) * 100) : 0;
+        }
+        if (vList.length > 0 && doneInCh >= vList.length) {
+          chDoneInSub++;
+        }
+      });
+      subjectChapterPct[c.id] = nonSyl.length > 0 ? Math.round((chDoneInSub / nonSyl.length) * 100) : 0;
+
       (c.chapters || []).forEach(ch => {
-        const vList = ch.videos || ch.lectures || [];
-        if (vList.length > 0 && vList.every(v => completed.includes(v.id))) {
+        const vList = ch.videos || ch.lectures || (Array.isArray(ch.video_ids) ? ch.video_ids.map(id => ({ id })) : []);
+        if (vList.length > 0 && vList.every(v => completedSet.has(v.id))) {
           completedChaptersCount++;
         }
       });
@@ -1317,8 +1368,23 @@
       currentStreak = count;
     }
 
-    // Daily lecture counts
-    const dailyCounts = Object.values(calendarActivity);
+    // Daily lecture counts (combine lectureDates counts with numeric calendarActivity counts)
+    const dailyLectureMap = {};
+    Object.keys(lectureDates).forEach(vid => {
+      const d = lectureDates[vid];
+      if (d && completedSet.has(vid)) {
+        dailyLectureMap[d] = (dailyLectureMap[d] || 0) + 1;
+      }
+    });
+    Object.keys(calendarActivity).forEach(d => {
+      const v = calendarActivity[d];
+      if (typeof v === 'number' && v > (dailyLectureMap[d] || 0)) {
+        dailyLectureMap[d] = v;
+      } else if (v && !dailyLectureMap[d]) {
+        dailyLectureMap[d] = 1;
+      }
+    });
+    const dailyCounts = Object.values(dailyLectureMap);
     const maxLecturesInOneDay = dailyCounts.length > 0 ? Math.max(...dailyCounts) : 0;
     const maxHoursInOneDay = +(maxLecturesInOneDay * 1.3).toFixed(1);
 
@@ -1342,7 +1408,7 @@
       const d1 = new Date(activeDates[i] + 'T12:00:00');
       const d2 = new Date(activeDates[i + 1] + 'T12:00:00');
       if (d1.getDay() === 6 && d2.getDay() === 0 && Math.round((d2 - d1) / 86400000) === 1) {
-        if ((calendarActivity[activeDates[i]] || 0) >= 2 && (calendarActivity[activeDates[i + 1]] || 0) >= 2) {
+        if ((dailyLectureMap[activeDates[i]] || 0) >= 2 && (dailyLectureMap[activeDates[i + 1]] || 0) >= 2) {
           hasWeekendDoubleDay = true;
           break;
         }
@@ -1390,6 +1456,127 @@
       prevScore = m.score;
     });
 
+    // Weekly & Monthly aggregates
+    const todayIso = effectiveNow.toISOString().slice(0, 10);
+    const dowMon = (effectiveNow.getDay() + 6) % 7;
+    const weekStartD = new Date(effectiveNow.getTime() - dowMon * 86400000);
+    const weekStartStr = weekStartD.toISOString().slice(0, 10);
+    const monthPrefix = todayIso.slice(0, 7);
+
+    let weeklyLectures = 0;
+    let weeklyHours = 0;
+    let weeklyActiveDays = 0;
+    let monthlyLectures = 0;
+
+    activeDates.forEach(dStr => {
+      if (dStr >= weekStartStr && dStr <= todayIso) weeklyActiveDays++;
+    });
+
+    const vidSecsMap = {};
+    courses.forEach(c => {
+      (c.videos || []).forEach(v => {
+        vidSecsMap[v.id] = Number(v.duration_in_secs) || 0;
+      });
+    });
+
+    Object.keys(lectureDates).forEach(vid => {
+      if (!completedSet.has(vid)) return;
+      const dStr = lectureDates[vid];
+      if (!dStr) return;
+      if (dStr >= weekStartStr && dStr <= todayIso) {
+        weeklyLectures++;
+        weeklyHours += (vidSecsMap[vid] || 4800) / 3600;
+      }
+      if (dStr.slice(0, 7) === monthPrefix) {
+        monthlyLectures++;
+      }
+    });
+
+    // Max chapters completed in one day (from chapter_progress dates if available)
+    const chapDayCounts = {};
+    Object.values(chapterProgress).forEach(p => {
+      if (p && p.r1 && typeof p.r1 === 'string') {
+        chapDayCounts[p.r1] = (chapDayCounts[p.r1] || 0) + 1;
+      }
+    });
+    const maxChaptersInOneDay = Object.values(chapDayCounts).length > 0
+      ? Math.max(...Object.values(chapDayCounts))
+      : (completedChaptersCount > 0 ? 1 : 0);
+
+    // Pace gap (expected lectures by today vs completedLectures)
+    let paceGap = 0;
+    if (store && typeof store.overallStats === 'function' && typeof store.getPaceForecast === 'function') {
+      try {
+        const pf = store.getPaceForecast();
+        if (pf && typeof pf.paceGap === 'number') paceGap = pf.paceGap;
+      } catch (e) {}
+    } else {
+      const totalLecs = courses.reduce((a, c) => a + (c.videos || []).length, 0) || 641;
+      const prepStart = new Date((state.prep_start_date || '2026-11-01') + 'T00:00:00');
+      const targetEnd = new Date('2027-09-30T00:00:00');
+      const totalSpan = Math.max(1, (targetEnd - prepStart) / 86400000);
+      const elapsed = Math.max(0, (effectiveNow - prepStart) / 86400000);
+      const expected = Math.min(totalLecs, Math.round((elapsed / totalSpan) * totalLecs));
+      paceGap = expected - completedLectures;
+    }
+
+    // Aptitude Practice stats
+    let aptitudeSolved = 0;
+    let aptitudeDays = 0;
+    let aptitudeStreak = 0;
+    if (store && typeof store.getAptitudePracticeStats === 'function') {
+      try {
+        const aptStats = store.getAptitudePracticeStats(todayIso);
+        if (aptStats) {
+          aptitudeSolved = aptStats.totalSolved || 0;
+          aptitudeDays = aptStats.activeDays || 0;
+          aptitudeStreak = aptStats.bestStreak || 0;
+        }
+      } catch (e) {}
+    } else if (state.aptitude_practice && state.aptitude_practice.logs) {
+      Object.values(state.aptitude_practice.logs).forEach(entry => {
+        const cnt = Number(entry && entry.count) || 0;
+        if (cnt > 0) {
+          aptitudeSolved += cnt;
+          aptitudeDays++;
+        }
+      });
+    }
+
+    // Study timer sessions (AppFocusEngine)
+    let timerSessions = 0;
+    let timerMinutes = 0;
+    try {
+      if (typeof window !== 'undefined' && window.AppFocusEngine && typeof window.AppFocusEngine.getLedger === 'function') {
+        const ledger = window.AppFocusEngine.getLedger();
+        const sessions = (ledger && Array.isArray(ledger.sessions)) ? ledger.sessions : [];
+        timerSessions = sessions.length;
+        timerMinutes = Math.round(sessions.reduce((acc, s) => acc + (Number(s.durationMin || s.minutes) || 0), 0));
+      }
+    } catch (e) {}
+
+    // Daily log active days (DailyGoals)
+    let dailyLogDays = 0;
+    try {
+      if (typeof window !== 'undefined' && window.DailyGoals && typeof window.DailyGoals.loadState === 'function') {
+        const dgState = window.DailyGoals.loadState();
+        const completions = (dgState && dgState.completions) ? dgState.completions : {};
+        const dgDates = new Set();
+        Object.keys(completions).forEach(k => {
+          if (completions[k]) {
+            const m = k.match(/(\d{4}-\d{2}-\d{2})/);
+            if (m) dgDates.add(m[1]);
+          }
+        });
+        dailyLogDays = dgDates.size;
+      }
+    } catch (e) {}
+
+    const existingWinsMap = state.wins || {};
+    const unlockedCount = Object.keys(existingWinsMap).length;
+    const currentXp = computeTotalXp(existingWinsMap);
+    const currentLevel = getLevel(currentXp).level;
+
     return {
       completedLectures,
       completedHours: +completedHours.toFixed(1),
@@ -1406,6 +1593,8 @@
       pyq1Count,
       pyq2Count,
       subjectPercents,
+      subjectFirstChapPct,
+      subjectChapterPct,
       maxSubjectPercent,
       minSubjectPercent,
       completedSubjectsCount,
@@ -1421,21 +1610,62 @@
       highestMockScorePct,
       hasMockAboveTarget,
       mockConsecutiveAboveTarget,
-      mockConsecutiveImprovements
+      mockConsecutiveImprovements,
+      weeklyLectures,
+      weeklyHours: +weeklyHours.toFixed(1),
+      weeklyActiveDays,
+      monthlyLectures,
+      maxChaptersInOneDay,
+      paceGap,
+      aptitudeSolved,
+      aptitudeDays,
+      aptitudeStreak,
+      timerSessions,
+      timerMinutes,
+      dailyLogDays,
+      unlockedCount,
+      currentLevel
     };
   }
 
+  // Merge extra 300 wins (from window.GATE_WINS_EXTRA or ./wins-data-extra.js in Node)
+  (function mergeExtraWins() {
+    let extra = null;
+    if (typeof window !== 'undefined' && Array.isArray(window.GATE_WINS_EXTRA)) {
+      extra = window.GATE_WINS_EXTRA;
+    } else if (typeof module === 'object' && module.exports && typeof require === 'function') {
+      try {
+        const mod = require('./wins-data-extra.js');
+        if (mod && Array.isArray(mod.EXTRA_WINS)) extra = mod.EXTRA_WINS;
+      } catch (e) {}
+    }
+    if (Array.isArray(extra)) {
+      const existingIds = new Set(GATE_WINS.map(w => w.id));
+      extra.forEach(w => {
+        if (w && !existingIds.has(w.id)) {
+          GATE_WINS.push(w);
+          existingIds.add(w.id);
+        }
+      });
+    }
+  })();
+
   /**
-   * Pure evaluation function: checks all 100 wins and returns newly unlocked IDs
+   * Pure evaluation function: checks all wins (non-meta first, then meta) and returns newly unlocked IDs
    */
-  function evaluateWins(state, nowDateInput) {
-    state = state || {};
+  function evaluateWins(stateOrStore, nowDateInput) {
+    const state = (stateOrStore && stateOrStore.state && typeof stateOrStore.state === 'object') ? stateOrStore.state : (stateOrStore || {});
     const existingWins = state.wins || {};
-    const stats = getStats(state, nowDateInput);
+    const stats = getStats(stateOrStore, nowDateInput);
     const newWins = [];
+    const metaWins = [];
 
     for (let i = 0; i < GATE_WINS.length; i++) {
       const w = GATE_WINS[i];
+      if (w.category === 'meta') {
+        metaWins.push(w);
+        continue;
+      }
       if (!existingWins[w.id]) {
         try {
           if (w.check(stats)) {
@@ -1446,6 +1676,31 @@
         }
       }
     }
+
+    // Pass 2: update unlockedCount & currentLevel including newly unlocked non-meta wins, then evaluate meta wins
+    if (newWins.length > 0 || metaWins.length > 0) {
+      const simulatedWins = { ...existingWins };
+      newWins.forEach(id => { simulatedWins[id] = { unlockedAt: 'pending' }; });
+      stats.unlockedCount = Object.keys(simulatedWins).length;
+      stats.currentLevel = getLevel(computeTotalXp(simulatedWins)).level;
+
+      for (let j = 0; j < metaWins.length; j++) {
+        const mw = metaWins[j];
+        if (!existingWins[mw.id]) {
+          try {
+            if (mw.check(stats)) {
+              newWins.push(mw.id);
+              simulatedWins[mw.id] = { unlockedAt: 'pending' };
+              stats.unlockedCount = Object.keys(simulatedWins).length;
+              stats.currentLevel = getLevel(computeTotalXp(simulatedWins)).level;
+            }
+          } catch (err) {
+            console.error('Error evaluating meta win ' + mw.id, err);
+          }
+        }
+      }
+    }
+
     return newWins;
   }
 
@@ -1538,6 +1793,29 @@
     return CELEBRATION_LINES[idx];
   }
 
+  /**
+   * Self-check validator for all 400 wins
+   */
+  function validateCatalogue() {
+    const idSet = new Set();
+    const extraMetricTargetSet = new Set();
+    const tierCounts = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 };
+    const catCounts = {};
+    GATE_WINS.forEach(w => {
+      if (!w.id || idSet.has(w.id)) throw new Error('Duplicate/invalid ID: ' + w.id);
+      idSet.add(w.id);
+      if (tierCounts[w.tier] === undefined) throw new Error('Invalid tier: ' + w.tier);
+      tierCounts[w.tier]++;
+      catCounts[w.category] = (catCounts[w.category] || 0) + 1;
+      if (w.metric !== undefined && w.target !== undefined) {
+        const mt = `${w.metric}::${w.target}`;
+        if (extraMetricTargetSet.has(mt)) throw new Error('Duplicate metric+target: ' + mt);
+        extraMetricTargetSet.add(mt);
+      }
+    });
+    return { total: GATE_WINS.length, tierCounts, catCounts };
+  }
+
   return {
     GATE_WINS,
     XP_MAP,
@@ -1548,6 +1826,7 @@
     getLevel,
     computeTotalXp,
     getTitleOptions,
-    getCelebrationLine
+    getCelebrationLine,
+    validateCatalogue
   };
 }));

@@ -10,6 +10,11 @@
 
   // Initialize Store with COURSE_DATA
   const store = new Store();
+  if (typeof window !== 'undefined') window.__appStore = store;
+  let currentWinsTab = 'all';
+  let currentWinsCat = 'all';
+  let currentWinsSort = 'default';
+  let currentWinsSearch = '';
   if (window.COURSE_DATA) {
     store.initData(window.COURSE_DATA);
   }
@@ -197,23 +202,61 @@
     }
   }
 
-  // Check and celebrate secret wins (100 Wins System)
+  // Check and celebrate wins (100 Wins System)
   function checkAndCelebrateWins(isInitialLoad = false) {
     if (typeof window === 'undefined' || !window.GATE_WINS_ENGINE || !window.GATE_WINS) return;
+    const winsEngine = window.GATE_WINS_ENGINE;
     const now = store.getNow ? store.getNow() : new Date();
-    const evaluation = window.GATE_WINS_ENGINE.evaluateWins(store, now);
-    const newlyUnlocked = evaluation ? evaluation.newlyUnlocked : [];
+    const evalResult = winsEngine.evaluateWins(store, now);
+    const newlyUnlockedIds = Array.isArray(evalResult)
+      ? evalResult
+      : (evalResult && Array.isArray(evalResult.newlyUnlocked) ? evalResult.newlyUnlocked : []);
 
-    if (!newlyUnlocked || newlyUnlocked.length === 0) return;
+    if (!newlyUnlockedIds || newlyUnlockedIds.length === 0) return;
 
+    const newlyUnlocked = newlyUnlockedIds
+      .map(item => (typeof item === 'string' ? window.GATE_WINS.find(w => w.id === item) : item))
+      .filter(Boolean);
+
+    if (newlyUnlocked.length === 0) return;
+
+    const oldTotalXp = winsEngine.computeTotalXp(store.getWins());
     const nowIso = new Date().toISOString();
 
-    // If initial load backfill and more than 1 win unlocked: record silently with a single summary toast
-    if (isInitialLoad && newlyUnlocked.length > 1) {
+    const syncTitleWithLevel = (xpVal) => {
+      const lvl = winsEngine.getLevel(xpVal);
+      if (lvl && lvl.title && store.setSelectedTitle && store.getSelectedTitle && store.getSelectedTitle() !== lvl.title) {
+        store.setSelectedTitle(lvl.title);
+      }
+    };
+
+    // If initial load backfill (or bulk unlock > 3) : record with 'retroactive' and show ONE combined Catch-Up summary
+    if ((isInitialLoad && newlyUnlocked.length > 1) || newlyUnlocked.length > 3) {
       newlyUnlocked.forEach(w => {
-        store.unlockWin(w.id, nowIso);
+        store.unlockWin(w.id, isInitialLoad ? 'retroactive' : nowIso);
+        if (store.addCelebratedWin) store.addCelebratedWin(w.id);
       });
-      showToast(`🏆 ${newlyUnlocked.length} secret wins unlocked from your progress so far!`, 4000);
+      const newTotalXp = winsEngine.computeTotalXp(store.getWins());
+      syncTitleWithLevel(newTotalXp);
+      if (paneHome && paneHome.classList.contains('active')) {
+        Render.renderHomeView(store, paneHome);
+      }
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        Render.renderSidebar(store, sidebar);
+      }
+      if (window.GateCelebrations && typeof window.GateCelebrations.showCatchUpSummaryOverlay === 'function') {
+        const theme = window.GateCelebrations.getTodayTheme(now);
+        window.GateCelebrations.showCatchUpSummaryOverlay({
+          newWins: newlyUnlocked,
+          oldXp: oldTotalXp,
+          newXp: newTotalXp,
+          theme,
+          store
+        });
+      } else {
+        showToast(`🏆 ${newlyUnlocked.length} achievements unlocked from your progress so far!`, 4000);
+      }
       return;
     }
 
@@ -221,35 +264,22 @@
     newlyUnlocked.forEach(w => {
       store.unlockWin(w.id, nowIso);
     });
+    const newTotalXp = winsEngine.computeTotalXp(store.getWins());
+    syncTitleWithLevel(newTotalXp);
 
-    playWinChime();
-
-    if (newlyUnlocked.length <= 2) {
-      newlyUnlocked.forEach((w, idx) => {
-        setTimeout(() => {
-          const bonus = window.GATE_WINS_ENGINE.getCelebrationLine(w.id);
-          showToast(`🎉 Win Unlocked: ${w.title} (+${w.xp} XP)`, 3800, {
-            tier: w.tier,
-            html: `<div class="toast-win-content"><strong>🎉 ${escapeHtml(w.title)}</strong><span class="toast-win-sub">+${w.xp} XP · ${escapeHtml(w.tier.toUpperCase())}</span>${bonus ? `<div class="toast-win-bonus">“${escapeHtml(bonus)}”</div>` : ''}</div>`
-          });
-          if (w.tier === 'legendary') {
-            if (modalContainer) {
-              Render.renderLegendaryWinModal(w, store, modalContainer);
-            }
-          }
-        }, idx * 600);
+    if (window.GateCelebrations && typeof window.GateCelebrations.queueCelebrations === 'function') {
+      window.GateCelebrations.queueCelebrations(newlyUnlocked, {
+        store,
+        oldXp: oldTotalXp,
+        newXp: newTotalXp
       });
     } else {
-      const firstTwo = newlyUnlocked.slice(0, 2);
-      const restCount = newlyUnlocked.length - 2;
-      firstTwo.forEach((w, idx) => {
+      playWinChime();
+      newlyUnlocked.forEach((w, idx) => {
         setTimeout(() => {
-          showToast(`🎉 Win Unlocked: ${w.title} (+${w.xp} XP)`, 3200, { tier: w.tier });
+          showToast(`🎉 Win Unlocked: ${w.title} (+${w.xp} XP)`, 3800, { tier: w.tier });
         }, idx * 500);
       });
-      setTimeout(() => {
-        showToast(`✨ +${restCount} more secret wins unlocked! Check the Wins gallery.`, 4000);
-      }, 1100);
     }
 
     // Refresh views if open
@@ -1027,11 +1057,13 @@
       return;
     }
 
-    // 13d. Wins & Achievements Handlers (100 Secret Achievements)
+    // 13d. Wins & Achievements Handlers
     if (action === 'open-wins-gallery') {
       currentWinsTab = 'all';
       currentWinsCat = 'all';
-      Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat);
+      currentWinsSort = 'default';
+      currentWinsSearch = '';
+      Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat, currentWinsSort, currentWinsSearch);
       return;
     }
 
@@ -1039,7 +1071,7 @@
       const tab = actionEl.getAttribute('data-tab');
       if (tab) {
         currentWinsTab = tab;
-        Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat);
+        Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat, currentWinsSort, currentWinsSearch);
       }
       return;
     }
@@ -1048,7 +1080,51 @@
       const cat = actionEl.getAttribute('data-cat');
       if (cat) {
         currentWinsCat = cat;
-        Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat);
+        Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat, currentWinsSort, currentWinsSearch);
+      }
+      return;
+    }
+
+    if (action === 'toggle-ach-section') {
+      const sec = actionEl.closest('.ach-cat-section');
+      if (sec) {
+        const collapsed = sec.classList.toggle('is-collapsed');
+        actionEl.setAttribute('aria-expanded', String(!collapsed));
+      }
+      return;
+    }
+
+    if (action === 'scroll-ach-cats') {
+      const dir = Number(actionEl.getAttribute('data-dir')) || 1;
+      const scroller = modalContainer.querySelector('.ach-cat-scroll');
+      if (scroller) scroller.scrollBy({ left: dir * 180, behavior: 'smooth' });
+      return;
+    }
+
+    if (action === 'scroll-home-wins-batch') {
+      const dir = Number(actionEl.getAttribute('data-dir')) || 1;
+      const scroller = document.getElementById('home-wins-batches-scroll');
+      if (scroller) scroller.scrollBy({ left: dir * scroller.clientWidth, behavior: 'smooth' });
+      return;
+    }
+
+    if (action === 'scroll-to-win') {
+      const winId = actionEl.getAttribute('data-win-id');
+      const target = winId ? document.getElementById('ach-card-' + winId) : null;
+      if (target) {
+        const sec = target.closest('.ach-cat-section');
+        if (sec && sec.classList.contains('is-collapsed')) {
+          sec.classList.remove('is-collapsed');
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+
+    if (action === 'preview-win-celebration') {
+      const winId = actionEl.getAttribute('data-win-id');
+      if (winId && window.GateCelebrations && typeof window.GateCelebrations.previewWin === 'function') {
+        window.GateCelebrations.previewWin(winId, store);
       }
       return;
     }
@@ -1064,7 +1140,7 @@
       }
       const galleryTitle = document.getElementById('wins-gallery-title');
       if (galleryTitle) {
-        Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat);
+        Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat, currentWinsSort, currentWinsSearch);
       }
       return;
     }
@@ -1377,6 +1453,35 @@
   // ----------------------------------------------------
   function closeModal() {
     modalContainer.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'wins-sort-select') {
+      currentWinsSort = e.target.value || 'default';
+      Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat, currentWinsSort, currentWinsSearch);
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'wins-search-input') {
+      currentWinsSearch = e.target.value || '';
+      const pos = e.target.selectionStart || currentWinsSearch.length;
+      Render.renderWinsGalleryModal(store, modalContainer, currentWinsTab, currentWinsCat, currentWinsSort, currentWinsSearch);
+      const nextInp = document.getElementById('wins-search-input');
+      if (nextInp) {
+        nextInp.focus();
+        try { nextInp.setSelectionRange(pos, pos); } catch (err) {}
+      }
+    }
+  });
+
+  if (modalContainer) {
+    modalContainer.addEventListener('click', (e) => {
+      if (e.target && e.target.classList && (e.target.classList.contains('win-modal-backdrop') || e.target.classList.contains('ach-modal-backdrop'))) {
+        closeModal();
+      }
+    });
   }
 
   function openDatePickerModal({ title, currentDate, courseId, onSelect }) {
