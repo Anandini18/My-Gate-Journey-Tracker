@@ -1419,7 +1419,8 @@
     // Subject Progress Card (Active In-Progress Subject)
     const prepStartDateForPace = new Date(((store.state && store.state.prep_start_date) || '2026-09-01') + 'T00:00:00');
     const calendarDaysElapsed = Math.max(1, Math.round((todayDate.getTime() - prepStartDateForPace.getTime()) / DAY_MS) + 1);
-    const overallEverydayPace = overall.completedLectures > 0 ? (overall.completedLectures / calendarDaysElapsed) : 0;
+    const overallCompletedHours = parseFloat(overall.completedHours) || 0;
+    const overallEverydayHoursPace = overallCompletedHours > 0 ? (overallCompletedHours / calendarDaysElapsed) : 0;
 
     const inProgressSubjects = (store.courses || [])
       .map(c => ({ c, cStats: store.courseStats(c.id) }))
@@ -1450,16 +1451,20 @@
       const totalUnits = Math.max(1, cs.totalLectures || 1);
       const doneUnits = cs.completedLectures || 0;
       const remUnits = Math.max(0, totalUnits - doneUnits);
+      const subjTotalHours = parseFloat(cs.totalHours) || 0;
+      const subjDoneHours = parseFloat(cs.completedHours) || 0;
+      const subjRemHours = Math.max(0, subjTotalHours - subjDoneHours);
       const segCount = Math.min(48, totalUnits);
       const filledSegs = Math.round((cs.percent / 100) * segCount);
       const segBlocks = Array.from({ length: segCount }, (_, i) =>
         `<span class="prep-seg-block ${i < filledSegs ? 'is-filled' : ''}"></span>`
       ).join('');
-      const defaultGoalPace = (store && typeof store.getDailyLectureTarget === 'function') ? store.getDailyLectureTarget() : 1.8;
-      const rateUsed = overallEverydayPace > 0 ? overallEverydayPace : defaultGoalPace;
-      const projSubjDays = remUnits > 0 ? Math.max(1, Math.ceil(remUnits / rateUsed)) : 0;
+      const hoursRateUsed = overallEverydayHoursPace > 0 ? overallEverydayHoursPace : 2.5;
+      const projSubjDays = subjRemHours > 0
+        ? Math.max(1, Math.ceil(subjRemHours / hoursRateUsed))
+        : (remUnits > 0 ? 1 : 0);
       const projSubjDt = new Date(todayDate.getTime() + projSubjDays * DAY_MS);
-      const projShort = overallEverydayPace > 0 ? formatShortDate(getTodayDateStr(projSubjDt)) : 'TBD';
+      const projShort = overallEverydayHoursPace > 0 ? formatShortDate(getTodayDateStr(projSubjDt)) : 'TBD';
       const isLate = projSubjDt > targetDt;
 
       subjectBentoHtml = `
@@ -1473,10 +1478,10 @@
           <div class="prep-card__body">
             <div class="prep-subj-pct-row">
               <div class="prep-subj-pct tabular">${cs.percent}%</div>
-              <span class="prep-pill tabular"><span>${remUnits} ${remUnits === 1 ? 'lecture' : 'lectures'} to go</span></span>
+              <span class="prep-pill tabular"><span>${remUnits} ${remUnits === 1 ? 'lecture' : 'lectures'} (${subjRemHours.toFixed(1)}h) to go</span></span>
             </div>
             <div class="prep-seg-bar" style="--n:${segCount};" role="progressbar" aria-valuenow="${cs.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(cleanSubName)}: ${cs.percent}%">${segBlocks}</div>
-            <div class="prep-subj-stats tabular">${doneUnits}/${totalUnits} lectures · ${cs.completedChapters}/${cs.totalChapters} chapters · ${rateUsed.toFixed(1)}/day</div>
+            <div class="prep-subj-stats tabular">${doneUnits}/${totalUnits} lectures · ${subjDoneHours.toFixed(1)}/${subjTotalHours.toFixed(1)}h · ${hoursRateUsed.toFixed(1)}h/day</div>
             ${renderDancingCrabSvg(false)}
           </div>
           <div class="prep-card__footer">
@@ -1485,7 +1490,7 @@
               <div class="prep-tl__line"><span class="tabular">ETA</span></div>
               <div class="prep-tl__pt prep-tl__pt--end">${isLate ? ICONS.alert : ICONS.checkCircle}<small>Est. subject end</small><b>${escapeHtml(projShort)}</b></div>
             </div>
-            <p class="prep-tl__caption">${inProgressSubjects.length > 1 ? `Active subject (${inProgressSubjects.length} in progress)` : 'Based on your daily study rate'}</p>
+            <p class="prep-tl__caption">${inProgressSubjects.length > 1 ? `Active subject (${inProgressSubjects.length} in progress)` : 'Based on your daily study hours rate'}</p>
           </div>
         </div>
       `;
@@ -1922,18 +1927,19 @@
       `;
     }
 
-    // Card B: Study Pace & Forecast (Rolling 7-day pace vs goal pace, with all-time avg in footer)
+    // Card B: Study Pace & Forecast (Rolling 7-day lecture hours pace vs goal hours pace)
     const rollingStats = getRollingPaceStats(store, 7);
     const fDaysSince = rollingStats.daysSinceStart;
     const fTodayMs = rollingStats.todayMs;
-    const paceActiveDay = parseFloat(lecturesPerActiveDay) || 0;
-    const paceActual = rollingStats.rollingPace;
-    const allTimePace = rollingStats.allTimePace;
-    const paceReq = parseFloat(requiredLecturesPerDay) || 0.01;
+    const remainingHours = rollingStats.remainingHours || 0;
+    const paceActual = rollingStats.rollingHoursPace || 0;
+    const allTimePace = rollingStats.allTimeHoursPace || 0;
+    const paceReq = remainingHours > 0 ? (remainingHours / Math.max(1, lectureDaysLeft)) : 0;
+    const paceReqGauge = Math.max(0.01, paceReq);
     const paceGapVal = paceActual - paceReq;
-    const paceStatus = remainingLecturesCount === 0 || paceActual >= paceReq * 1.05 ? 'ahead'
-      : paceActual >= paceReq * 0.95 ? 'onTrack'
-        : paceActual >= paceReq * 0.60 ? 'behind'
+    const paceStatus = remainingHours <= 0 || paceActual >= paceReqGauge * 1.05 ? 'ahead'
+      : paceActual >= paceReqGauge * 0.95 ? 'onTrack'
+        : paceActual >= paceReqGauge * 0.60 ? 'behind'
           : 'critical';
     const paceStatusMap = {
       ahead: { cls: 'npf-pill-green', txt: 'Ahead', ico: ICONS.trending },
@@ -1944,22 +1950,22 @@
     const paceCfg = paceStatusMap[paceStatus];
 
     const gCx = 110, gCy = 112, gR = 88;
-    const gMax = Math.max(2 * paceReq, 3);
+    const gMax = Math.max(2 * paceReqGauge, 4);
     const gAng = (v) => Math.PI * (1 - Math.min(v, gMax) / gMax);
     const gPt = (v, rad = gR) => [gCx + rad * Math.cos(gAng(v)), gCy - rad * Math.sin(gAng(v))];
     const [gsx, gsy] = gPt(0), [gex, gey] = gPt(gMax), [gpx, gpy] = gPt(paceActual);
     const gTrackD = `M ${gsx.toFixed(1)} ${gsy.toFixed(1)} A ${gR} ${gR} 0 0 1 ${gex.toFixed(1)} ${gey.toFixed(1)}`;
     const gFillD = `M ${gsx.toFixed(1)} ${gsy.toFixed(1)} A ${gR} ${gR} 0 0 1 ${gpx.toFixed(1)} ${gpy.toFixed(1)}`;
     const [gnx, gny] = gPt(paceActual, gR - 16);
-    const [rx1, gry1] = gPt(paceReq, gR - 5), [grx2, gry2] = gPt(paceReq, gR + 5), [grlx, grly] = gPt(paceReq, gR + 14);
+    const [rx1, gry1] = gPt(paceReqGauge, gR - 5), [grx2, gry2] = gPt(paceReqGauge, gR + 5), [grlx, grly] = gPt(paceReqGauge, gR + 14);
     const gReqAnchor = grlx < gCx - 12 ? 'end' : grlx > gCx + 12 ? 'start' : 'middle';
     const gCol = (paceStatus === 'ahead' || paceStatus === 'onTrack') ? '#4ade80' : paceStatus === 'behind' ? 'var(--home-pri, #5eead4)' : '#f87171';
 
-    const fDeadDate = remainingLecturesCount > 0 ? new Date(lectureTargetIso + 'T00:00:00') : new Date(fTodayMs);
-    const targetFinishStr = remainingLecturesCount > 0 ? fmtNpfDate(fDeadDate) : 'Done';
-    const fProjDays = remainingLecturesCount === 0 ? 0 : (paceActual > 0 ? Math.ceil(remainingLecturesCount / paceActual) : 9999);
+    const fDeadDate = remainingHours > 0 ? new Date(lectureTargetIso + 'T00:00:00') : new Date(fTodayMs);
+    const targetFinishStr = remainingHours > 0 ? fmtNpfDate(fDeadDate) : 'Done';
+    const fProjDays = remainingHours <= 0 ? 0 : (paceActual > 0 ? Math.ceil(remainingHours / paceActual) : 9999);
     const fProjDate = new Date(fTodayMs + fProjDays * DAY_MS);
-    const fProjStr = remainingLecturesCount === 0 ? 'Done' : (paceActual > 0 ? fmtNpfDate(fProjDate) : '—');
+    const fProjStr = remainingHours <= 0 ? 'Done' : (paceActual > 0 ? fmtNpfDate(fProjDate) : '—');
     const activeRatioPct = Math.min(100, Math.round((activeDaysCount / fDaysSince) * 100));
 
     const paceForecastCardHtml = `
@@ -1975,29 +1981,29 @@
         <div class="npf-card__body">
           <div class="npf-gauge-row">
             <div class="npf-gauge-col">
-              <svg class="npf-gauge-svg" viewBox="0 0 220 140" role="img" aria-label="7-day pace ${paceActual.toFixed(2)} lectures per day, target ${paceReq.toFixed(2)}, ${paceCfg.txt}">
+              <svg class="npf-gauge-svg" viewBox="0 0 220 140" role="img" aria-label="7-day pace ${paceActual.toFixed(2)} hours per day, target ${paceReq.toFixed(2)}, ${paceCfg.txt}">
                 <path d="${gTrackD}" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10" stroke-linecap="round" />
                 <path d="${gFillD}" fill="none" stroke="${gCol}" stroke-width="10" stroke-linecap="round" />
                 <line x1="${rx1.toFixed(1)}" y1="${gry1.toFixed(1)}" x2="${grx2.toFixed(1)}" y2="${gry2.toFixed(1)}" stroke="var(--text)" stroke-width="2" />
-                <text class="npf-need-lbl" x="${grlx.toFixed(1)}" y="${grly.toFixed(1)}" text-anchor="${gReqAnchor}" fill="var(--text-muted)" font-size="11" font-weight="600">need ${paceReq.toFixed(2)}</text>
+                <text class="npf-need-lbl" x="${grlx.toFixed(1)}" y="${grly.toFixed(1)}" text-anchor="${gReqAnchor}" fill="var(--text-muted)" font-size="11" font-weight="600">need ${paceReq.toFixed(2)}h</text>
                 <line x1="${gCx}" y1="${gCy}" x2="${gnx.toFixed(1)}" y2="${gny.toFixed(1)}" stroke="var(--text)" stroke-width="3" stroke-linecap="round" />
                 <circle cx="${gCx}" cy="${gCy}" r="6" fill="var(--text)" />
               </svg>
               <div class="npf-gauge-readout tabular">
-                <div class="npf-gauge-val">${paceActual.toFixed(2)}</div>
-                <div class="npf-gauge-lbl">lectures / day (7d avg)</div>
+                <div class="npf-gauge-val">${paceActual.toFixed(2)}h</div>
+                <div class="npf-gauge-lbl">hrs / day (7d avg)</div>
               </div>
             </div>
 
             <div class="npf-tiles-col tabular">
               <div class="npf-stat-tile">
                 <small>Target / day</small>
-                <b>${paceReq.toFixed(2)}</b>
+                <b>${paceReq.toFixed(2)}h</b>
                 <span>goal ${escapeHtml(targetFinishStr)}</span>
               </div>
               <div class="npf-stat-tile ${paceGapVal >= 0 ? 'is-pos' : 'is-neg'}">
                 <small>Gap · Forecast</small>
-                <b>${paceGapVal >= 0 ? '+' : '−'}${Math.abs(paceGapVal).toFixed(2)}/d</b>
+                <b>${paceGapVal >= 0 ? '+' : '−'}${Math.abs(paceGapVal).toFixed(2)}h/d</b>
                 <span>est. ${escapeHtml(fProjStr)}</span>
               </div>
             </div>
@@ -2006,7 +2012,7 @@
 
         <div class="npf-card__footer">
           <div class="npf-footer-line tabular">
-            <span>${rollingStats.recentCount} in last ${rollingStats.windowLen}d · All-time ${allTimePace.toFixed(2)}/d (${completedLecturesCount} in ${fDaysSince}d, ${paceActiveDay.toFixed(2)}/active) · ${remainingLecturesCount} left</span>
+            <span>${rollingStats.recentHours.toFixed(1)}h (${rollingStats.recentCount} lecs) in last ${rollingStats.windowLen}d · All-time ${allTimePace.toFixed(2)}h/d (${rollingStats.completedHours.toFixed(1)}h in ${fDaysSince}d) · ${remainingHours.toFixed(1)}h left</span>
             <button type="button" class="npf-icon-btn" data-action="toggle-npf-info" aria-label="Deadline details" aria-expanded="false">${ICONS.help}</button>
             <div class="npf-popover" id="npf-live-info-pop" hidden>
               Your rolling 7-day pace is <strong>${paceActual.toFixed(2)}/day</strong> (${rollingStats.recentCount} lectures in ${rollingStats.windowLen} days), projecting finish on <strong>${escapeHtml(fProjStr)}</strong>. All-time avg: <strong>${allTimePace.toFixed(2)}/day</strong> (${activeRatioPct}% active days). Watch <strong>${paceReq.toFixed(2)}/day</strong> everyday to hit <strong>${escapeHtml(targetFinishStr)}</strong>.
@@ -3669,34 +3675,61 @@
     const completedIds = (store.state && store.state.completed_ids) || {};
     const hasLectureDates = Object.keys(lectureDates).length > 0;
 
+    const vidSecsMap = Object.create(null);
+    (store.courses || []).forEach(c => {
+      (c.videos || []).forEach(v => {
+        if (v && !v.isSyllabus && v.id != null) {
+          vidSecsMap[String(v.id)] = v.duration_in_secs || 0;
+        }
+      });
+    });
+
+    const totalHours = parseFloat(overall.totalHours) || 0;
+    const completedHours = parseFloat(overall.completedHours) || 0;
+    const remainingHours = Math.max(0, totalHours - completedHours);
+
     let recentCount = 0;
+    let recentSecs = 0;
     if (hasLectureDates) {
       for (const vid in lectureDates) {
         if (Object.keys(completedIds).length > 0 && !completedIds[vid]) continue;
         const dStr = lectureDates[vid];
         if (dStr && dStr >= winStartStr && dStr <= todayStr) {
           recentCount++;
+          recentSecs += (vidSecsMap[String(vid)] || 0);
         }
       }
     } else if (completedLectures > 0 && daysSinceStart === 1) {
       recentCount = completedLectures;
+      recentSecs = completedHours * 3600;
     }
 
+    const recentHours = recentSecs / 3600;
     const allTimePace = completedLectures > 0 ? (completedLectures / daysSinceStart) : 0;
     const rollingPace = hasLectureDates || daysSinceStart === 1
       ? (recentCount / windowLen)
       : allTimePace;
+    const allTimeHoursPace = completedHours > 0 ? (completedHours / daysSinceStart) : 0;
+    const rollingHoursPace = hasLectureDates || daysSinceStart === 1
+      ? (recentHours / windowLen)
+      : allTimeHoursPace;
 
     return {
       completedLectures,
       totalLectures,
+      totalHours,
+      completedHours,
+      remainingHours,
+      recentHours,
       todayStr,
       todayMs: today.getTime(),
       daysSinceStart,
       windowLen,
       recentCount,
       rollingPace,
-      allTimePace
+      allTimePace,
+      rollingHoursPace,
+      allTimeHoursPace
     };
   }
 
