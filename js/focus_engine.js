@@ -20,7 +20,7 @@
   const SNAP_PREFIX = 'gate_focus_snap_';
   const IDB_NAME = 'gate_focus_db';
   const IDB_STORE = 'sessions';
-  const SIX_HOURS_MS = 6 * 3600 * 1000;
+  const FIVE_HOURS_MS = 5 * 3600 * 1000;
   const GAP_THRESHOLD_MS = 10 * 60 * 1000;
   const LONG_RUN_CAP_SECS = 12 * 3600;
   const DAY_MS = 86400000;
@@ -89,7 +89,7 @@
     };
   }
 
-  // Date & formatting helpers (6 AM study-day rollover)
+  // Date & formatting helpers (5 AM study-day rollover)
   function formatLocalYYYYMMDD(d) {
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -98,13 +98,13 @@
   }
 
   function studyDateKey(ts) {
-    const shifted = new Date((typeof ts === 'number' ? ts : Date.now()) - SIX_HOURS_MS);
+    const shifted = new Date((typeof ts === 'number' ? ts : Date.now()) - FIVE_HOURS_MS);
     return formatLocalYYYYMMDD(shifted);
   }
 
   function studyDayStartMs(dateStr) {
     const [y, m, d] = dateStr.split('-').map(Number);
-    return new Date(y, m - 1, d, 6, 0, 0, 0).getTime();
+    return new Date(y, m - 1, d, 5, 0, 0, 0).getTime();
   }
 
   function addDaysStr(dateStr, delta) {

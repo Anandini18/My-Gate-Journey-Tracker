@@ -112,7 +112,7 @@
 
   function getEffectiveStudyDate(now = new Date()) {
     const d = new Date(now);
-    if (d.getHours() < 6) {
+    if (d.getHours() < 5) {
       d.setDate(d.getDate() - 1);
     }
     const year = d.getFullYear();
@@ -1736,7 +1736,7 @@
                     ${ICONS.pencil}
                   </button>
                   <div class="prep-popover" id="prep-wf-popover" hidden>
-                    Mon–Sun · 6 AM day rollover · Everyday pace target: <strong>2.5 lectures/day</strong> (18/week).
+                    Mon–Sun · 5 AM day rollover · Everyday pace target: <strong>2.5 lectures/day</strong> (18/week).
                     ${weekProgress.mathTooltip ? `<div style="margin-top:4px;opacity:0.85;">${escapeHtml(weekProgress.mathTooltip)}</div>` : ''}
                   </div>
                 </div>
@@ -2946,7 +2946,7 @@
                 Your why / reasons to keep going (up to 6, one per line, max 80 chars each)
               </label>
               <textarea id="goal-perks-input" rows="5" class="input-text" placeholder="Enter one reason per line (max 6 lines)...">${escapeHtml(perksText)}</textarea>
-              <span class="text-xs text-muted" style="display: block; margin-top: 4px;">Rotates daily on your Goal compass card at the 6 AM study rollover.</span>
+              <span class="text-xs text-muted" style="display: block; margin-top: 4px;">Rotates daily on your Goal compass card at the 5 AM study rollover.</span>
             </div>
           </div>
           <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: var(--space-8); border-top: 1px solid var(--border); padding-top: var(--space-12);">

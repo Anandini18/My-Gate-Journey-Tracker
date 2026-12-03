@@ -1223,9 +1223,9 @@
     const startDate = new Date('2026-08-31T06:00:00+05:30');
     const examDate = new Date('2028-02-02T06:00:00+05:30');
     
-    // Effective study date (6 AM rollover)
+    // Effective study date (5 AM rollover)
     const effectiveNow = new Date(now.getTime());
-    if (effectiveNow.getHours() < 6) {
+    if (effectiveNow.getHours() < 5) {
       effectiveNow.setDate(effectiveNow.getDate() - 1);
     }
     const msDiffStart = Math.max(0, effectiveNow.getTime() - startDate.getTime());

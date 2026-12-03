@@ -5320,8 +5320,9 @@
     if (midnightTimerId) clearTimeout(midnightTimerId);
     if (typeof setTimeout !== 'function') return;
     const now = new Date();
-    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
-    const ms = Math.max(1000, nextMidnight.getTime() - now.getTime());
+    const addDay = now.getHours() >= 5 ? 1 : 0;
+    const nextRollover = new Date(now.getFullYear(), now.getMonth(), now.getDate() + addDay, 5, 0, 1);
+    const ms = Math.max(1000, nextRollover.getTime() - now.getTime());
     midnightTimerId = setTimeout(checkMidnightRollover, Math.min(ms, 86400000));
   }
 

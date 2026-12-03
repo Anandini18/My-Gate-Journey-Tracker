@@ -1823,9 +1823,10 @@
     const dEl = document.getElementById('hero-ist-date');
     if (Render && typeof Render.getISTDateTime === 'function') {
       const ist = Render.getISTDateTime();
-      // Automatically roll over daily gradient, quote, and Day N right after 12:00 AM midnight
-      if (lastRenderedDateKey && lastRenderedDateKey !== ist.date) {
-        lastRenderedDateKey = ist.date;
+      const studyDateKey = getLocalDateString();
+      // Automatically roll over daily gradient, quote, Day N, and Daily Log after 5:00 AM study rollover
+      if (lastRenderedDateKey && lastRenderedDateKey !== studyDateKey) {
+        lastRenderedDateKey = studyDateKey;
         if (typeof renderApp === 'function') {
           renderApp();
         } else {
@@ -1833,7 +1834,7 @@
         }
         return;
       }
-      if (!lastRenderedDateKey) lastRenderedDateKey = ist.date;
+      if (!lastRenderedDateKey) lastRenderedDateKey = studyDateKey;
 
       if (hEl && mEl && sEl) {
         if (hEl.textContent !== ist.hours) hEl.textContent = ist.hours;

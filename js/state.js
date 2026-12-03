@@ -64,9 +64,19 @@
     return new Date();
   }
 
-  // Helper for Local Date String (YYYY-MM-DD) avoiding UTC midnight shift
+  // Helper for Local Date String (YYYY-MM-DD) avoiding UTC midnight shift.
+  // When called with no arguments, uses 5:00 AM study-day rollover (00:00–04:59 counts as previous day).
+  function getStudyDateObj(dateInput) {
+    let d = dateInput ? new Date(dateInput) : getNowDate();
+    if (isNaN(d.getTime())) d = getNowDate();
+    if (d.getHours() < 5) {
+      d.setDate(d.getDate() - 1);
+    }
+    return d;
+  }
+
   function getLocalDateString(dateInput) {
-    const d = dateInput ? new Date(dateInput) : getNowDate();
+    const d = dateInput !== undefined ? new Date(dateInput) : getStudyDateObj();
     if (isNaN(d.getTime())) return '';
     const year = d.getFullYear();
     const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -1153,8 +1163,8 @@
 
     getDateStatus(dateStr) {
       if (dateStr === EXAM_DATE) return 'exam';
-      const now = new Date();
-      const today = getLocalDateString(now);
+      const now = getNowDate();
+      const today = getLocalDateString();
 
       // Explicit red/missed day override from activity_log
       if (this.state.activity_log && this.state.activity_log[dateStr] === false) {
@@ -1171,13 +1181,13 @@
 
       // dateStr < today
       const yesterday = addDays(today, -1);
-      if (dateStr === yesterday && now.getHours() < 6) {
-        return 'pending'; // Cutoff is 6 AM of following morning
+      if (dateStr === yesterday && now.getHours() < 5) {
+        return 'pending'; // Cutoff is 5 AM of following morning
       }
 
       const start = this.state.prep_start_date || '2026-09-01';
       if (dateStr >= start) {
-        return 'missed'; // Soft rose: past 6 AM cutoff with no activity
+        return 'missed'; // Soft rose: past 5 AM cutoff with no activity
       }
       return 'past';
     }
@@ -1810,7 +1820,7 @@
   function getEffectiveStudyDateObj(dateInput) {
     let d = dateInput ? new Date(dateInput) : getNowDate();
     if (isNaN(d.getTime())) d = getNowDate();
-    if (d.getHours() < 6) {
+    if (d.getHours() < 5) {
       d.setDate(d.getDate() - 1);
     }
     return d;
@@ -1892,7 +1902,7 @@
     const dailyTargetStr = Number(dailyTarget || 0).toFixed(2);
     const mathTooltip = isCustomTarget
       ? `User target: ${target} lectures/week (${daysRemaining} days left in cycle: ${monStr} to ${sunStr}). Completed: ${completedThisWeek}. Goal pace for ${targetFinishPretty} is ${defaultTarget}/wk (${dailyTargetStr}/day).`
-      : `Everyday pace target: ${dailyTargetStr} lectures/day × 7 days = ${defaultTarget} lectures/week (goal finish ${targetFinishPretty}). Week runs ${monStr} to ${sunStr} (6 AM day rollover).`;
+      : `Everyday pace target: ${dailyTargetStr} lectures/day × 7 days = ${defaultTarget} lectures/week (goal finish ${targetFinishPretty}). Week runs ${monStr} to ${sunStr} (5 AM day rollover).`;
 
     return {
       monStr,

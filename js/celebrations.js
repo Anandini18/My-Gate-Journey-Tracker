@@ -187,10 +187,13 @@
   }
 
   function getTodayTheme(dateInput) {
-    const d = dateInput instanceof Date ? dateInput : new Date();
+    const raw = dateInput instanceof Date ? new Date(dateInput.getTime()) : new Date();
+    if (raw.getHours() < 5) {
+      raw.setDate(raw.getDate() - 1);
+    }
     const dow = (typeof overrideThemeDay === 'number' && overrideThemeDay >= 0 && overrideThemeDay <= 6)
       ? overrideThemeDay
-      : d.getDay();
+      : raw.getDay();
     const base = THEMES[dow] || THEMES[0];
     const dayPri = (typeof overrideThemeDay === 'number') ? base.palette[0] : getDayPriColor();
     return {
