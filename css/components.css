@@ -6140,7 +6140,7 @@ body.auth-locked .app-container {
   font-size: var(--font-14);
   font-weight: 500;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  animation: toastFade 2500ms ease forwards;
+  animation: toastIn 220ms ease-out forwards;
   pointer-events: auto;
 }
 
@@ -6374,25 +6374,15 @@ body.auth-locked .app-container {
   border-color: var(--accent, var(--primary));
 }
 
-@keyframes toastFade {
+@keyframes toastIn {
   0% {
     opacity: 0;
     transform: translateY(8px);
   }
 
-  10% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  85% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
   100% {
-    opacity: 0;
-    transform: translateY(4px);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
