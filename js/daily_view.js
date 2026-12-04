@@ -336,11 +336,26 @@
     return false;
   }
 
+  function isSkippedUrgentWorkDay(dateStr, dow, state, dayView) {
+    const plans = state && Array.isArray(state.plans) ? state.plans : [];
+    const hasAnyItems = Boolean(dayView && ((dayView.lectureItems && dayView.lectureItems.length > 0) || (dayView.taskItems && dayView.taskItems.length > 0)));
+    if (hasAnyItems) return false;
+    return plans.some(p => {
+      if (!p) return false;
+      if (p.startDate && dateStr < p.startDate) return false;
+      if (p.endDate && dateStr > p.endDate) return false;
+      const inSkipDates = Array.isArray(p.skipDates) && p.skipDates.indexOf(dateStr) !== -1;
+      const inSkipWeekdays = dow !== 0 && Array.isArray(p.skipWeekdays) && p.skipWeekdays.indexOf(dow) !== -1;
+      return inSkipDates || inSkipWeekdays;
+    });
+  }
+
   function renderCellInnerHtml(dateStr, dt, dayView, state, todayStr) {
     const dow = dt.getDay();
     const dayNum = dt.getDate();
     const isComplete = dayView.assigned > 0 && dayView.remaining === 0;
     const isRest = isSkippedSundayRestDay(dateStr, dow, state, dayView);
+    const isUrgentSkip = !isRest && isSkippedUrgentWorkDay(dateStr, dow, state, dayView);
     const note = typeof DailyGoals.getNote === 'function' ? DailyGoals.getNote(dateStr) : { text: '', mood: null };
 
     const subjDots = [];
@@ -406,7 +421,45 @@
 
     const restHtml = isRest ? `
       <div class="dg-rest-frog-wrap" aria-label="Rest day">
-        <svg class="dg-rest-frog-svg" viewBox="0 0 30 28" width="34" height="32" fill="none" stroke="var(--day-c1, var(--dg-accent))" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="dg-rest-stickman-svg dg-snowman-svg" viewBox="0 0 80 82" width="74" height="74" fill="none" stroke="var(--day-c1, var(--dg-accent))" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Twinkling snowflakes -->
+          <path class="dg-snow-flake" d="M13 15v5M10.5 17.5h5M66 13v5M63.5 15.5h5M68 46v4M66 48h4" stroke-width="1.2"/>
+          <g class="dg-stickman-chill">
+            <!-- Top hat -->
+            <path d="M32 16h16v-8c0-1.5-1-2.5-2.5-2.5h-11C33 5.5 32 6.5 32 8v8z"/>
+            <line x1="28" y1="16" x2="52" y2="16" stroke-width="1.8"/>
+            <line x1="32" y1="13" x2="48" y2="13" stroke-width="1.1" opacity="0.7"/>
+            <!-- Head, eyes, carrot nose, smile -->
+            <circle cx="40" cy="25.5" r="9.5"/>
+            <circle cx="36.8" cy="23.5" r="1" fill="var(--day-c1, var(--dg-accent))" stroke="none"/>
+            <circle cx="43.2" cy="23.5" r="1" fill="var(--day-c1, var(--dg-accent))" stroke="none"/>
+            <path d="M40 25.5l5 1.2l-5 1.2z"/>
+            <path d="M36.5 29.8c1.5 1.8 5.5 1.8 7 0" stroke-width="1.3"/>
+            <!-- Cozy scarf -->
+            <path d="M31.5 34c4.5 2 12.5 2 17 0"/>
+            <path class="dg-snow-scarf" d="M44 34.8c2 3.5 3 7.5 2.5 11l3.5-1.5c0-3.5-1-7-2.8-10"/>
+            <!-- Plump body & buttons -->
+            <circle cx="40" cy="51.5" r="15.5"/>
+            <circle cx="40" cy="45.5" r="1.2" fill="var(--day-c1, var(--dg-accent))" stroke="none"/>
+            <circle cx="40" cy="51.5" r="1.2" fill="var(--day-c1, var(--dg-accent))" stroke="none"/>
+            <circle cx="40" cy="57.5" r="1.2" fill="var(--day-c1, var(--dg-accent))" stroke="none"/>
+            <!-- Twig arms raised & waving -->
+            <g class="dg-stickman-arm-l">
+              <path d="M26 44L14 33L10 26"/>
+              <path d="M14 33L9 32M14 33L14 27"/>
+            </g>
+            <g class="dg-stickman-wave-arm">
+              <path d="M54 44L66 33L70 26"/>
+              <path d="M66 33L71 32M66 33L66 27"/>
+            </g>
+          </g>
+        </svg>
+        <span class="dg-rest-label">rest day</span>
+      </div>
+    ` : '';
+    const urgentSkipHtml = isUrgentSkip ? `
+      <div class="dg-urgent-skip-wrap" aria-label="Skip day">
+        <svg class="dg-rest-frog-svg dg-urgent-svg" viewBox="0 0 30 28" width="52" height="48" fill="none" stroke="var(--day-c1, var(--dg-accent))" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <ellipse class="dg-frog-pad" cx="15" cy="25" rx="10" ry="2" opacity="0.35"/>
           <g class="dg-frog-body">
             <path d="M7 18 Q4 21 7 23 M23 18 Q26 21 23 23"/>
@@ -418,7 +471,7 @@
             <path d="M11.8 14 Q15 16.5 18.2 14"/>
           </g>
         </svg>
-        <span class="dg-rest-label">rest day</span>
+        <span class="dg-rest-label">skip day</span>
       </div>
     ` : '';
     const countHtml = dayView.assigned > 0
@@ -457,6 +510,7 @@
       </div>
       ${dotsHtml}
       ${restHtml}
+      ${urgentSkipHtml}
       ${itemsHtml}
       ${footHtml}
     `;
