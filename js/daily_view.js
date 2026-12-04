@@ -2273,7 +2273,7 @@
     setTimeout(() => {
       toast.classList.add('fade-out');
       setTimeout(() => toast.remove(), 160);
-    }, undoInfo ? 4200 : 2400);
+    }, 60000);
   }
 
   function resetComposerState(baseDate) {

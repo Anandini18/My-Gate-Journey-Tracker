@@ -254,7 +254,7 @@
             setTimeout(() => {
               toast.classList.add('fade-out');
               setTimeout(() => toast.remove(), 160);
-            }, 2600);
+            }, 60000);
           });
         }
       }

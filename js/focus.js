@@ -136,7 +136,7 @@
     if (opts.subjectId) t.setAttribute('data-subject', opts.subjectId);
     t.textContent = msg;
     tc.appendChild(t);
-    setTimeout(() => { t.classList.add('fade-out'); setTimeout(() => t.remove(), 160); }, opts.duration || 3200);
+    setTimeout(() => { t.classList.add('fade-out'); setTimeout(() => t.remove(), 160); }, opts.duration || 60000);
   }
   function chime(force) {
     if (!force && !E().getLedger().settings.sound) return;
@@ -257,7 +257,7 @@
     const mins = Math.round(cd.active.durationSecs / 60);
     const saved = stopAction({ completed: true });
     chime(true);
-    toast(`Nandini, your ${mins} minute timer is done. Great focus.`, { duration: 6000, subjectId: saved && saved.subjectId });
+    toast(`Nandini, your ${mins} minute timer is done. Great focus.`, { duration: 60000, subjectId: saved && saved.subjectId });
     refreshBadge();
     renderIfActive();
   }

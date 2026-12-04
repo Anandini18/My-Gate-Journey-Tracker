@@ -97,7 +97,7 @@
     setTimeout(() => {
       toast.classList.add('fade-out');
       setTimeout(() => toast.remove(), 160);
-    }, undoPayload ? 4200 : 2400);
+    }, 60000);
   }
 
   function commitMove(kind, id, fromDate, toDate) {

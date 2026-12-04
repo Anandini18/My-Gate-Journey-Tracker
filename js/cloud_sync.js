@@ -62,7 +62,7 @@
   }
 
   function toast(msg, ms) {
-    if (typeof hooks.showToast === 'function') hooks.showToast(msg, ms || 3500);
+    if (typeof hooks.showToast === 'function') hooks.showToast(msg, ms || 60000);
   }
 
   function getPendingKey(uid) {

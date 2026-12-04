@@ -85,7 +85,7 @@
     setTimeout(() => {
       toast.classList.add('fade-out');
       setTimeout(() => toast.remove(), 160);
-    }, undoData ? 4500 : 2400);
+    }, 60000);
   }
 
   function computeSubjectPace(plan, planItems, todayStr) {

@@ -144,7 +144,7 @@
   }
 
   // Show Toast with Subject & Tier Theming Support
-  function showToast(message, duration = 2500, opts = {}) {
+  function showToast(message, duration = 60000, opts = {}) {
     if (!toastContainer) return;
     const toast = document.createElement('div');
     toast.className = 'toast';
@@ -255,7 +255,7 @@
           store
         });
       } else {
-        showToast(`🏆 ${newlyUnlocked.length} achievements unlocked from your progress so far!`, 4000);
+        showToast(`🏆 ${newlyUnlocked.length} achievements unlocked from your progress so far!`, 60000);
       }
       return;
     }
@@ -277,7 +277,7 @@
       playWinChime();
       newlyUnlocked.forEach((w, idx) => {
         setTimeout(() => {
-          showToast(`🎉 Win Unlocked: ${w.title} (+${w.xp} XP)`, 3800, { tier: w.tier });
+          showToast(`🎉 Win Unlocked: ${w.title} (+${w.xp} XP)`, 60000, { tier: w.tier });
         }, idx * 500);
       });
     }
