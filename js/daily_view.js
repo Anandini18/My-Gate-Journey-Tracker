@@ -420,7 +420,7 @@
       : '';
 
     const restHtml = isRest ? `
-      <div class="dg-rest-frog-wrap" aria-label="Rest day">
+      <div class="dg-rest-frog-wrap" aria-label="Fun day">
         <svg class="dg-rest-stickman-svg dg-snowman-svg" viewBox="0 0 80 82" width="74" height="74" fill="none" stroke="var(--day-c1, var(--dg-accent))" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <!-- Twinkling snowflakes -->
           <path class="dg-snow-flake" d="M13 15v5M10.5 17.5h5M66 13v5M63.5 15.5h5M68 46v4M66 48h4" stroke-width="1.2"/>
@@ -454,7 +454,7 @@
             </g>
           </g>
         </svg>
-        <span class="dg-rest-label">rest day</span>
+        <span class="dg-rest-label">fun day</span>
       </div>
     ` : '';
     const urgentSkipHtml = isUrgentSkip ? `
