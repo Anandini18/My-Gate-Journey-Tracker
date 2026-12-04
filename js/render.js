@@ -110,8 +110,9 @@
       .replace(/'/g, '&#039;');
   }
 
-  function getEffectiveStudyDate(now = new Date()) {
-    const d = new Date(now);
+  function getEffectiveStudyDate(now) {
+    const appState = (typeof window !== 'undefined' && window.AppState) || (typeof root !== 'undefined' && root.AppState) || null;
+    const d = now ? new Date(now) : (appState && typeof appState.getNowDate === 'function' ? appState.getNowDate() : new Date());
     if (d.getHours() < 5) {
       d.setDate(d.getDate() - 1);
     }
@@ -122,10 +123,14 @@
   }
 
   function getTodayDateStr(dateInput) {
-    if (typeof root !== 'undefined' && root.AppState && typeof root.AppState.getLocalDateString === 'function') {
-      return root.AppState.getLocalDateString(dateInput);
+    const appState = (typeof window !== 'undefined' && window.AppState) || (typeof root !== 'undefined' && root.AppState) || null;
+    if (appState && typeof appState.getLocalDateString === 'function') {
+      return appState.getLocalDateString(dateInput);
     }
-    const d = dateInput ? new Date(dateInput) : new Date();
+    if (dateInput === undefined) {
+      return getEffectiveStudyDate();
+    }
+    const d = new Date(dateInput);
     const year = d.getFullYear();
     const month = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');

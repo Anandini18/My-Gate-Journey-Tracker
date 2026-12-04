@@ -584,8 +584,9 @@
           }
           const remote = expandDeserialize(parsedCur);
           ledger.sessions = mergeSessionLists(ledger.sessions, remote.sessions, opts.preferLocalIds);
-          // Protect a running timer started in another tab if local isn't running
-          if (!ledger.running && remote.running && !opts.explicitStop) {
+          // Only preserve a running timer started in another tab if it has a fresh heartbeat (< 2 mins)
+          const remoteBeat = (remote && (remote.lastBeat || (remote.running && remote.running.startedAt))) || 0;
+          if (!ledger.running && remote.running && !opts.explicitStop && (Date.now() - remoteBeat) < 120000) {
             ledger.running = remote.running;
           }
         }
@@ -685,7 +686,7 @@
       if (remote.legacyExtra && typeof remote.legacyExtra === 'object') {
         ledger.legacyExtra = Object.assign({}, ledger.legacyExtra || {}, remote.legacyExtra);
       }
-      if (!ledger.running && remote.running) ledger.running = remote.running;
+      // Never resurrect a stale running timer from cloud sync data on startup/merge
       if (!ledger.lastSubjectId && remote.lastSubjectId) ledger.lastSubjectId = remote.lastSubjectId;
       bumpVersion();
       save({ skipCrossTabMerge: true, skipCloudSync: true, clearIdb: true });

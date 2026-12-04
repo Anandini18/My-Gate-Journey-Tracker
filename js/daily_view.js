@@ -152,6 +152,10 @@
     composerFocused: false,
     iconPickerOpen: false,
     subjectMenuOpen: false,
+    lecturePickerOpen: false,
+    lecPickSubjectId: '',
+    lecPickChapterIdx: 0,
+    lecPickVideoId: '',
     smartParseDismissedText: '',
     composeError: '',
     returnFocusEl: null,
@@ -914,13 +918,78 @@
     return parts.join(' · ');
   }
 
+  function buildLecturePickerHtml(dateStr) {
+    const order = ['5', '35', '36', '37', '38', '45', '67', '74', '86', '118', '141'];
+    const rawCourses = (uiState.lastStore && Array.isArray(uiState.lastStore.courses) && uiState.lastStore.courses.length > 0)
+      ? uiState.lastStore.courses
+      : ((typeof window !== 'undefined' && window.COURSE_DATA && Array.isArray(window.COURSE_DATA.courses)) ? window.COURSE_DATA.courses : []);
+    const courses = [...rawCourses].sort((a, b) => {
+      const ia = order.indexOf(String(a.id));
+      const ib = order.indexOf(String(b.id));
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
+    if (courses.length === 0) return '<div class="dg-lecture-picker-tray"><span class="dg-dialog-sub">No courses loaded.</span></div>';
+    const selCourse = courses.find(c => String(c.id) === String(uiState.lecPickSubjectId)) || courses[0];
+    const chapters = selCourse.chapters || [];
+    const chIdx = Math.min(Math.max(0, Number(uiState.lecPickChapterIdx) || 0), Math.max(0, chapters.length - 1));
+    const selChap = chapters[chIdx] || null;
+    const vidMap = new Map((selCourse.videos || []).map(v => [v.id, v]));
+    const lectures = selChap
+      ? (selChap.videos || selChap.lectures || (Array.isArray(selChap.video_ids) ? selChap.video_ids.map(id => vidMap.get(id)).filter(Boolean) : []))
+      : [];
+    const selLec = lectures.find(v => String(v.id) === String(uiState.lecPickVideoId)) || lectures[0] || null;
+    const isPast = Boolean(dateStr && dateStr < getTodayISO());
+    return `
+      <div class="dg-lecture-picker-tray" role="region" aria-label="Add a lecture">
+        <div class="dg-lec-pick-grid">
+          <label class="dg-lec-field">
+            <span class="dg-tray-lbl">Subject</span>
+            <select id="dg-lec-subject" class="dg-lec-select">
+              ${courses.map(c => `<option value="${escapeHtml(String(c.id))}" ${String(c.id) === String(selCourse.id) ? 'selected' : ''}>${escapeHtml(c.cleanName || c.displayName || c.name)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="dg-lec-field">
+            <span class="dg-tray-lbl">Chapter</span>
+            <select id="dg-lec-chapter" class="dg-lec-select">
+              ${chapters.map((ch, idx) => `<option value="${idx}" ${idx === chIdx ? 'selected' : ''}>${escapeHtml(ch.name)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="dg-lec-field">
+            <span class="dg-tray-lbl">Lecture</span>
+            <select id="dg-lec-item" class="dg-lec-select">
+              ${lectures.length > 0 ? lectures.map(v => {
+                const mins = v.duration_in_secs ? Math.round(v.duration_in_secs / 60) : 0;
+                const doneMark = (uiState.lastStore && uiState.lastStore.isLectureCompleted && uiState.lastStore.isLectureCompleted(v.id)) ? ' ✓' : '';
+                return `<option value="${escapeHtml(String(v.id))}" ${selLec && String(v.id) === String(selLec.id) ? 'selected' : ''}>${escapeHtml(v.title)}${mins ? ` (${mins}m)` : ''}${doneMark}</option>`;
+              }).join('') : '<option value="">No lectures in chapter</option>'}
+            </select>
+          </label>
+        </div>
+        <div class="dg-lec-pick-actions" style="justify-content:space-between;align-items:center;gap:8px;">
+          ${isPast ? `<label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;"><input type="checkbox" id="dg-lec-mark-done" checked><span>Mark as completed</span></label>` : '<span></span>'}
+          <button type="button" class="dg-compose-save-btn dg-lec-add-btn" data-dg-action="add-picked-lecture" data-dg-date="${escapeHtml(dateStr)}" ${selLec ? '' : 'disabled'}>Add lecture to ${escapeHtml(formatShortDayMonth(dateStr))}</button>
+        </div>
+      </div>
+    `;
+  }
+
   function buildComposerHtml(dateStr, state) {
     if (dateStr && dateStr < getTodayISO()) {
       return `
-        <div class="dg-past-frozen-bar">
-          ${iconHtml('lock', 14)}
-          <span>Past day logs are frozen and cannot be edited.</span>
+        <div class="dg-past-frozen-bar" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            ${iconHtml('lock', 14)}
+            <span>Past day logs are frozen for edits.</span>
+          </span>
+          <button
+            type="button"
+            class="dg-pill-btn dg-compose-lec-btn${uiState.lecturePickerOpen ? ' is-active' : ''}"
+            data-dg-action="toggle-lecture-picker"
+            aria-expanded="${uiState.lecturePickerOpen ? 'true' : 'false'}"
+            title="Add a syllabus lecture to this past day"
+          >${iconHtml('play-circle', 14)}<span>+ Lecture</span></button>
         </div>
+        ${uiState.lecturePickerOpen ? buildLecturePickerHtml(dateStr) : ''}
       `;
     }
     const showSuggestions = !uiState.editingTaskId && !(uiState.composerInputText || '').trim();
@@ -1111,6 +1180,13 @@
         >
         <button
           type="button"
+          class="dg-pill-btn dg-compose-lec-btn${uiState.lecturePickerOpen ? ' is-active' : ''}"
+          data-dg-action="toggle-lecture-picker"
+          aria-expanded="${uiState.lecturePickerOpen ? 'true' : 'false'}"
+          title="Add a syllabus lecture for this day"
+        >${iconHtml('play-circle', 14)}<span>+ Lecture</span></button>
+        <button
+          type="button"
           class="dg-icon-btn dg-compose-options-btn${uiState.composerExpanded ? ' is-active' : ''}"
           data-dg-action="toggle-tray"
           aria-label="Task options"
@@ -1118,6 +1194,8 @@
           title="Task options"
         >${iconHtml('sliders', 17)}</button>
       </div>
+
+      ${uiState.lecturePickerOpen ? buildLecturePickerHtml(dateStr) : ''}
     `;
   }
 
@@ -2475,36 +2553,41 @@
     const nextDate = addLocalDaysISO(fromDate, 1);
     uiState.suppressChangedRender = true;
     let undoInfo = null;
-    if (kind === 'lecture' && typeof DailyGoals.moveItem === 'function') {
+    if (kind === 'lecture') {
       const stateBefore = DailyGoals.getAll();
       const prev = (stateBefore.items || []).find(it => it && it.id === id);
-      if (prev) {
-        DailyGoals.moveItem(id, nextDate);
-        undoInfo = { kind: 'lecture', id: id, prevDate: fromDate, nextDate: nextDate };
+      if (prev && typeof DailyGoals.addTask === 'function') {
+        const lecLabel = prev.lectureNumber != null ? `Lecture ${prev.lectureNumber}` : 'Lecture';
+        const created = DailyGoals.addTask({
+          title: `${lecLabel} — ${prev.title}`,
+          icon: 'play-circle',
+          startDate: nextDate,
+          endDate: nextDate,
+          repeat: 'once',
+          minutes: prev.minutes || null,
+          subjectId: prev.subjectId || null,
+          progressByDate: {}
+        });
+        undoInfo = { kind: 'copy-tomorrow', createdId: created ? created.id : null, prevDate: fromDate, nextDate: nextDate };
       }
     } else if (kind === 'task') {
       const stateBefore = DailyGoals.getAll();
       const task = (stateBefore.tasks || []).find(t => t && t.id === id);
-      if (task) {
-        if (task.repeat === 'once') {
-          DailyGoals.updateTask(id, { startDate: nextDate, endDate: nextDate });
-          undoInfo = { kind: 'task-once', id: id, prevDate: fromDate, nextDate: nextDate };
-        } else {
-          const skipped = Array.isArray(task.skippedDates) ? task.skippedDates.slice() : [];
-          if (!skipped.includes(fromDate)) skipped.push(fromDate);
-          DailyGoals.updateTask(id, { skippedDates: skipped });
-          const created = DailyGoals.addTask({
-            title: task.title,
-            icon: task.icon || 'check-circle',
-            startDate: nextDate,
-            endDate: nextDate,
-            repeat: 'once',
-            target: task.target,
-            minutes: task.minutes || null,
-            subjectId: task.subjectId || null
-          });
-          undoInfo = { kind: 'task-repeat', id: id, prevSkipped: task.skippedDates || [], createdId: created ? created.id : null, prevDate: fromDate, nextDate: nextDate };
-        }
+      if (task && typeof DailyGoals.addTask === 'function') {
+        // Keep original task on fromDate untouched (still shown in past day);
+        // create an independent unticked copy on nextDate so ticking it next day never ticks fromDate.
+        const created = DailyGoals.addTask({
+          title: task.title,
+          icon: task.icon || 'check-circle',
+          startDate: nextDate,
+          endDate: nextDate,
+          repeat: 'once',
+          target: task.target,
+          minutes: task.minutes || null,
+          subjectId: task.subjectId || null,
+          progressByDate: {}
+        });
+        undoInfo = { kind: 'copy-tomorrow', createdId: created ? created.id : null, prevDate: fromDate, nextDate: nextDate };
       }
     }
     uiState.suppressChangedRender = false;
@@ -2520,7 +2603,7 @@
       if (body) body.innerHTML = buildDialogBodyHtml(fromDate, dayView, state, null);
       patchDialogHeaderInPlace(fromDate);
     }
-    showToastMessage('Moved to tomorrow', null, undoInfo);
+    showToastMessage('Copied to tomorrow (kept in this day too)', null, undoInfo);
   }
 
   function undoLastMove() {
@@ -2533,7 +2616,9 @@
       return;
     }
     uiState.suppressChangedRender = true;
-    if (info.kind === 'lecture' && typeof DailyGoals.moveItem === 'function') {
+    if (info.kind === 'copy-tomorrow') {
+      if (info.createdId) DailyGoals.removeTask(info.createdId);
+    } else if (info.kind === 'lecture' && typeof DailyGoals.moveItem === 'function') {
       DailyGoals.moveItem(info.id, info.prevDate);
     } else if (info.kind === 'task-once') {
       DailyGoals.updateTask(info.id, { startDate: info.prevDate, endDate: info.prevDate });
@@ -3788,6 +3873,57 @@
           return;
         }
 
+        if (action === 'toggle-lecture-picker') {
+          uiState.lecturePickerOpen = !uiState.lecturePickerOpen;
+          if (uiState.lecturePickerOpen) uiState.composerExpanded = false;
+          patchComposerMount(curDate);
+          return;
+        }
+
+        if (action === 'add-picked-lecture') {
+          const targetDate = actionEl.getAttribute('data-dg-date') || curDate;
+          if (!targetDate) return;
+          const subSel = document.getElementById('dg-lec-subject');
+          const chapSel = document.getElementById('dg-lec-chapter');
+          const lecSel = document.getElementById('dg-lec-item');
+          const markDoneEl = document.getElementById('dg-lec-mark-done');
+          const subId = subSel ? subSel.value : '';
+          const chapIdx = chapSel ? Number(chapSel.value) : 0;
+          const lecId = lecSel ? lecSel.value : '';
+          const rawCourses = (uiState.lastStore && Array.isArray(uiState.lastStore.courses) && uiState.lastStore.courses.length > 0)
+            ? uiState.lastStore.courses
+            : ((typeof window !== 'undefined' && window.COURSE_DATA && Array.isArray(window.COURSE_DATA.courses)) ? window.COURSE_DATA.courses : []);
+          const course = rawCourses.find(c => String(c.id) === String(subId));
+          const chap = course && course.chapters ? course.chapters[chapIdx] : null;
+          const vidMap = new Map(((course && course.videos) || []).map(v => [String(v.id), v]));
+          const lec = vidMap.get(String(lecId)) || (chap && (chap.videos || chap.lectures || []).find(v => String(v.id) === String(lecId)));
+          if (!lec || typeof DailyGoals.addTask !== 'function') return;
+          const mins = lec.duration_in_secs ? Math.max(1, Math.round(lec.duration_in_secs / 60)) : null;
+          const isDone = markDoneEl ? Boolean(markDoneEl.checked) : false;
+          uiState.suppressChangedRender = true;
+          DailyGoals.addTask({
+            title: lec.title,
+            icon: 'play-circle',
+            subjectId: course ? String(course.id) : null,
+            minutes: mins,
+            repeat: 'once',
+            startDate: targetDate,
+            endDate: targetDate,
+            progressByDate: isDone ? { [targetDate]: true } : {}
+          });
+          uiState.suppressChangedRender = false;
+          uiState.lecturePickerOpen = false;
+          patchDayCell(targetDate);
+          patchSummaryMount();
+          const st = DailyGoals.getAll();
+          const body = document.getElementById('dg-dialog-body');
+          if (body) body.innerHTML = buildDialogBodyHtml(targetDate, DailyGoals.getDayView(targetDate, st), st, null);
+          patchDialogHeaderInPlace(targetDate);
+          patchComposerMount(targetDate);
+          showToastMessage(`Added "${lec.title}" to ${formatShortDayMonth(targetDate)}.`, course ? String(course.id) : null);
+          return;
+        }
+
         if (action === 'toggle-item') {
           const itemId = actionEl.getAttribute('data-dg-item-id');
           const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
@@ -4713,6 +4849,23 @@
     });
 
     document.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'dg-lec-subject') {
+        uiState.lecPickSubjectId = e.target.value || '';
+        uiState.lecPickChapterIdx = 0;
+        uiState.lecPickVideoId = '';
+        patchComposerMount(uiState.activeModalDate || getTodayISO());
+        return;
+      }
+      if (e.target && e.target.id === 'dg-lec-chapter') {
+        uiState.lecPickChapterIdx = Number(e.target.value) || 0;
+        uiState.lecPickVideoId = '';
+        patchComposerMount(uiState.activeModalDate || getTodayISO());
+        return;
+      }
+      if (e.target && e.target.id === 'dg-lec-item') {
+        uiState.lecPickVideoId = e.target.value || '';
+        return;
+      }
       if (e.target && e.target.closest && e.target.closest('#dg-settings-popover')) {
         if (typeof DailyGoals.saveSettings !== 'function') return;
         const patch = {};

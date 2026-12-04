@@ -2052,14 +2052,14 @@
         if (uiState.zenOpen) { uiState.zenOpen = false; document.body.style.cursor = ''; renderIfActive(); return; }
         if (uiState.railSheetOpen) { uiState.railSheetOpen = false; renderIfActive(); return; }
       }
-      if (hasModal) return;
+      if (hasModal || document.querySelector('.celebrate-overlay')) return;
       const tag = (document.activeElement && document.activeElement.tagName) || '';
       if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'fx-custom-mins') {
         e.preventDefault();
         const b = containerRef.querySelector('[data-action="focus-apply-custom"]'); if (b) b.click();
         return;
       }
-      if (e.code === 'Space' && uiState.page === 'timer' && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag)) {
+      if (isFocusActive() && e.code === 'Space' && uiState.page === 'timer' && !e.ctrlKey && !e.metaKey && !e.altKey && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(tag)) {
         e.preventDefault(); toggleTimer();
       }
     });

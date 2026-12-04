@@ -1814,7 +1814,7 @@
 
   // 1-second live clock update for the Hero Mission Clock (Targeted node updates)
   let clockIntervalId = null;
-  let lastRenderedDateKey = (Render && typeof Render.getISTDateTime === 'function') ? Render.getISTDateTime().date : null;
+  let lastRenderedDateKey = getLocalDateString();
 
   function tickLiveClock() {
     const hEl = document.getElementById('hero-timer-hours');

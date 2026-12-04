@@ -8444,3 +8444,99 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     animation: none !important;
   }
 }
+
+
+/* Lecture Picker Tray in Day Detail Composer */
+.dg-compose-lec-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.dg-lecture-picker-tray {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--dg-accent, #14B8A6) 38%, rgba(255, 255, 255, 0.12));
+  background: color-mix(in srgb, var(--dg-accent, #14B8A6) 6%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dg-lec-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .dg-lec-pick-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dg-lec-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dg-lec-field .dg-tray-lbl {
+  color: var(--day-c1, var(--dg-accent));
+  font-weight: 600;
+}
+
+.dg-lec-select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--day-c1, var(--dg-accent)) 45%, transparent);
+  background: color-mix(in srgb, var(--day-c1, var(--dg-accent)) 10%, var(--surface, #1C1B20));
+  color: var(--text, #EDECEF);
+  font-size: 12px;
+  font-weight: 500;
+  color-scheme: dark;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+[data-theme="light"] .dg-lec-select {
+  color-scheme: light;
+}
+
+.dg-lec-select:hover {
+  border-color: var(--day-c1, var(--dg-accent));
+}
+
+.dg-lec-select:focus-visible {
+  outline: none;
+  border-color: var(--day-c1, var(--dg-accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--day-c1, var(--dg-accent)) 28%, transparent);
+}
+
+.dg-lec-select option {
+  background: var(--surface, #1C1B20);
+  color: var(--text, #EDECEF);
+}
+
+#dg-lec-mark-done {
+  accent-color: var(--day-c1, var(--dg-accent));
+}
+
+.dg-lec-add-btn {
+  background: transparent;
+  color: var(--day-c1, var(--dg-accent));
+  border: 1.5px solid var(--day-c1, var(--dg-accent));
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.dg-lec-add-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--day-c1, var(--dg-accent)) 16%, transparent);
+  transform: translateY(-1px);
+}
+
+.dg-lec-pick-actions {
+  display: flex;
+  justify-content: flex-end;
+}
