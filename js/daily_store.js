@@ -392,7 +392,7 @@
     return true;
   }
 
-  function rebalancePlan(planId, fromDate) {
+  function rebalancePlan(planId, fromDate, opts) {
     const idStr = String(planId || '');
     if (!idStr) return [];
     const state = readState();
@@ -404,13 +404,31 @@
     }
 
     const effectiveFrom = fromDate || getTodayISO();
-    const rebalanced = DailyGoals.rebalance(idStr, effectiveFrom, state);
+    const options = opts && typeof opts === 'object' ? opts : null;
+    const rebalanced = DailyGoals.rebalance(idStr, effectiveFrom, state, options);
     if (!Array.isArray(rebalanced)) return [];
+
+    if (options) {
+      if (options.endDate && /^\d{4}-\d{2}-\d{2}$/.test(String(options.endDate))) {
+        plan.endDate = String(options.endDate);
+      }
+      if (typeof options.includeSundays === 'boolean') {
+        const skips = Array.isArray(plan.skipWeekdays) ? plan.skipWeekdays.slice() : [];
+        plan.skipWeekdays = options.includeSundays
+          ? skips.filter(d => Number(d) !== 0)
+          : (skips.indexOf(0) === -1 ? skips.concat([0]) : skips);
+      }
+      if (options.paceMode === 'lighter-weekends') {
+        plan.lighterWeekends = true;
+      } else if (options.paceMode === 'even' || options.paceMode === 'frontload') {
+        plan.lighterWeekends = false;
+      }
+    }
 
     const normalizedRebalanced = rebalanced.map(it => normalizeItem(Object.assign({}, it, { planId: idStr })));
     const otherItems = state.items.filter(it => it.planId !== idStr);
     state.items = otherItems.concat(normalizedRebalanced);
-    writeState(state, { action: 'rebalancePlan', planId: idStr, fromDate: effectiveFrom });
+    writeState(state, { action: 'rebalancePlan', planId: idStr, fromDate: effectiveFrom, opts: options });
     return normalizedRebalanced;
   }
 

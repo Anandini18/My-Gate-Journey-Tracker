@@ -93,7 +93,8 @@
 
   function formatShortDate(dateStr) {
     if (!dateStr) return '';
-    const parts = dateStr.split('-');
+    if (dateStr === 'retroactive') return 'Already earned';
+    const parts = String(dateStr).slice(0, 10).split('-');
     if (parts.length < 3) return dateStr;
     const monthIdx = parseInt(parts[1], 10) - 1;
     const day = parseInt(parts[2], 10);
@@ -1663,13 +1664,16 @@
 
           ${recentThreeWins.length > 0 ? `
             <div class="wins-recent-list">
-              ${recentThreeWins.map(w => `
-                <div class="win-recent-badge tier-${w.tier}" data-action="${w.tier === 'legendary' ? 'open-legendary-win' : 'open-wins-gallery'}" data-win-id="${w.id}" role="button" tabindex="0" title="${escapeHtml(w.desc)} · Unlocked ${formatShortDate(w.unlockedAt)}">
+              ${recentThreeWins.map(w => {
+                const wDate = (!w.unlockedAt || w.unlockedAt === 'retroactive') ? 'Earned' : formatShortDate(w.unlockedAt);
+                return `
+                <div class="win-recent-badge tier-${w.tier}" data-action="${w.tier === 'legendary' ? 'open-legendary-win' : 'open-wins-gallery'}" data-win-id="${w.id}" role="button" tabindex="0" title="${escapeHtml(w.desc)} · ${wDate}">
                   <span class="win-tier-dot tier-dot-${w.tier}"></span>
                   <span class="win-recent-title">${escapeHtml(w.title)}</span>
                   <span class="win-recent-xp">+${w.xp} XP</span>
+                  <span class="win-recent-date">${escapeHtml(wDate)}</span>
                 </div>
-              `).join('')}
+              `; }).join('')}
             </div>
           ` : ''}
         </div>
@@ -3365,13 +3369,26 @@
       .sort((a, b) => b.prog.ratio - a.prog.ratio || (a.prog.target - a.prog.value) - (b.prog.target - b.prog.value))
       .slice(0, 6);
 
+    const todayStudyStr = getTodayDateStr();
+    const isWinUnlockedToday = (wData) => {
+      if (!wData || !wData.unlockedAt || wData.unlockedAt === 'retroactive') return false;
+      try {
+        return getEffectiveStudyDate(new Date(wData.unlockedAt)) === todayStudyStr;
+      } catch (e) {
+        return false;
+      }
+    };
+    const todayWinsCount = winsList.filter(w => isWinUnlockedToday(winsMap[w.id])).length;
+
     const q = (searchQuery || '').trim().toLowerCase();
     const TIER_RANK = { legendary: 5, epic: 4, rare: 3, uncommon: 2, common: 1 };
 
     let filteredWins = winsList.filter(w => {
-      const isUnlocked = Boolean(winsMap[w.id]);
+      const wData = winsMap[w.id];
+      const isUnlocked = Boolean(wData);
       if (categoryFilter !== 'all' && w.category !== categoryFilter) return false;
       if (activeTab === 'unlocked' && !isUnlocked) return false;
+      if (activeTab === 'today' && !isWinUnlockedToday(wData)) return false;
       if (activeTab === 'locked' && isUnlocked) return false;
       if (q) {
         const hay = `${w.title || ''} ${w.desc || ''} ${w.category || ''}`.toLowerCase();
@@ -3402,7 +3419,7 @@
     }
 
     const isSoundOn = store && store.isWinsSoundEnabled ? store.isWinsSoundEnabled() : false;
-    const activeTabIdx = activeTab === 'unlocked' ? 1 : (activeTab === 'locked' ? 2 : 0);
+    const activeTabIdx = activeTab === 'unlocked' ? 1 : (activeTab === 'today' ? 2 : (activeTab === 'locked' ? 3 : 0));
     const ringCirc = 2 * Math.PI * 16; // r=16
     const cardRingCirc = 2 * Math.PI * 19; // r=19
 
@@ -3622,6 +3639,7 @@
                 <div class="ach-tabs" role="tablist" data-active-idx="${activeTabIdx}">
                   <button type="button" class="ach-tab-btn ${activeTab === 'all' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="all" role="tab" aria-selected="${activeTab === 'all'}">All (${totalCount})</button>
                   <button type="button" class="ach-tab-btn ${activeTab === 'unlocked' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="unlocked" role="tab" aria-selected="${activeTab === 'unlocked'}">Unlocked (${unlockedCount})</button>
+                  <button type="button" class="ach-tab-btn ${activeTab === 'today' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="today" role="tab" aria-selected="${activeTab === 'today'}">Today's (${todayWinsCount})</button>
                   <button type="button" class="ach-tab-btn ${activeTab === 'locked' ? 'active' : ''}" data-action="filter-wins-tab" data-tab="locked" role="tab" aria-selected="${activeTab === 'locked'}">Locked (${lockedCount})</button>
                   <div class="ach-tab-underline" aria-hidden="true"></div>
                 </div>

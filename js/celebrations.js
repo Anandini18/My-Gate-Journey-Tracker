@@ -675,6 +675,18 @@
     const lvlNewInfo = winsEngine ? winsEngine.getLevel(newXp) : { level: 1, title: 'Novice Aspirant', percent: 0, xpIntoLevel: 0, xpNeededForLevel: 100 };
     const startPct = lvlOldInfo.level === lvlNewInfo.level ? lvlOldInfo.percent : 0;
 
+    const winsMap = (store && typeof store.getWins === 'function') ? store.getWins() : {};
+    const wRecord = winsMap[win.id];
+    let unlockedDateText = '';
+    if (wRecord && wRecord.unlockedAt === 'retroactive') {
+      unlockedDateText = 'Already earned';
+    } else {
+      const dt = (wRecord && wRecord.unlockedAt) ? new Date(wRecord.unlockedAt) : new Date();
+      unlockedDateText = isNaN(dt.getTime())
+        ? ''
+        : `Unlocked ${dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+    }
+
     const overlay = document.createElement('div');
     overlay.className = `celebrate-overlay celebrate-tier-${escapeHtml(win.tier)}`;
     overlay.setAttribute('role', 'dialog');
@@ -694,6 +706,7 @@
         <div class="celebrate-meta-row">
           <span class="celebrate-rarity-badge">${escapeHtml(rarity.label)}</span>
           <span class="celebrate-xp-badge" id="celebrate-xp-count">+0 XP</span>
+          ${unlockedDateText ? `<span class="celebrate-date-badge">${escapeHtml(unlockedDateText)}</span>` : ''}
         </div>
         <h2 class="celebrate-title" id="celebrate-win-title">${escapeHtml(win.title)}</h2>
         <p class="celebrate-personal-msg">

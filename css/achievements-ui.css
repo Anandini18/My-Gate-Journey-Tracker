@@ -474,7 +474,7 @@
 .ach-tabs {
   position: relative;
   display: inline-grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -498,7 +498,7 @@
   position: absolute;
   bottom: -1px;
   left: 0;
-  width: calc(100% / 3);
+  width: calc(100% / 4);
   height: 2px;
   background: var(--theme-accent);
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -506,6 +506,7 @@
 
 .ach-tabs[data-active-idx="1"] .ach-tab-underline { transform: translateX(100%); }
 .ach-tabs[data-active-idx="2"] .ach-tab-underline { transform: translateX(200%); }
+.ach-tabs[data-active-idx="3"] .ach-tab-underline { transform: translateX(300%); }
 
 .ach-controls-right {
   display: flex;

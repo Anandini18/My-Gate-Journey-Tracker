@@ -81,13 +81,26 @@
     return days;
   }
 
-  function buildDayWeights(studyDays, lighterWeekends) {
-    if (!lighterWeekends || !Array.isArray(studyDays) || studyDays.length === 0) {
+  function buildDayWeights(studyDays, lighterWeekends, paceMode) {
+    if (!Array.isArray(studyDays) || studyDays.length === 0) {
+      return null;
+    }
+    if (paceMode === 'frontload') {
+      const k = studyDays.length;
+      if (k <= 1) return [1];
+      return studyDays.map((_, idx) => {
+        const t = idx / (k - 1);
+        return Number((1.5 - 0.9 * t).toFixed(2));
+      });
+    }
+    const useLighter = paceMode === 'lighter-weekends' || (paceMode !== 'even' && lighterWeekends);
+    if (!useLighter) {
       return null;
     }
     return studyDays.map(dateStr => {
       const dt = parseLocalDate(dateStr);
-      return dt && dt.getDay() === 6 ? 0.5 : 1;
+      const day = dt ? dt.getDay() : -1;
+      return (day === 6 || day === 0) ? 0.5 : 1;
     });
   }
 
@@ -397,7 +410,7 @@
     return { version: 1, plans: [], items: [], tasks: [] };
   }
 
-  function rebalance(planId, fromDate, stateOverride) {
+  function rebalance(planId, fromDate, stateOverride, opts) {
     const idStr = String(planId || '');
     if (!idStr) return [];
 
@@ -408,6 +421,7 @@
     const plan = plans.find(p => p && p.id === idStr);
     if (!plan) return [];
 
+    const options = opts && typeof opts === 'object' ? opts : {};
     const planItems = items.filter(it => it && it.planId === idStr);
     if (planItems.length === 0) return [];
 
@@ -415,8 +429,19 @@
     const effectiveStart = (plan.startDate && plan.startDate > baseFrom)
       ? plan.startDate
       : baseFrom;
-    const remainingDays = listStudyDays(effectiveStart, plan.endDate, plan.skipWeekdays, plan.skipDates);
-    const weights = buildDayWeights(remainingDays, Boolean(plan.lighterWeekends));
+    const targetEndDate = (options.endDate && parseLocalDate(options.endDate))
+      ? options.endDate
+      : plan.endDate;
+    let skipWeekdays = Array.isArray(plan.skipWeekdays) ? plan.skipWeekdays.slice() : [];
+    if (typeof options.includeSundays === 'boolean') {
+      if (options.includeSundays) {
+        skipWeekdays = skipWeekdays.filter(d => Number(d) !== 0);
+      } else if (skipWeekdays.indexOf(0) === -1) {
+        skipWeekdays.push(0);
+      }
+    }
+    const remainingDays = listStudyDays(effectiveStart, targetEndDate, skipWeekdays, plan.skipDates);
+    const weights = buildDayWeights(remainingDays, Boolean(plan.lighterWeekends), options.paceMode);
 
     const indexed = planItems.map((it, idx) => ({ item: it, idx: idx }));
     const doneWrapped = indexed.filter(x => Boolean(x.item.done));
