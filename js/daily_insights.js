@@ -203,13 +203,13 @@
     const plan = (state.plans || []).find(p => p && p.id === rebalanceDraft.planId);
     const fromDate = addDays(todayStr, rebalanceDraft.startOffset);
 
-    const incompleteItems = (state.items || [])
-      .filter(it => it && it.planId === rebalanceDraft.planId && !it.done)
+    const overdueInPlan = (state.items || [])
+      .filter(it => it && it.planId === rebalanceDraft.planId && !it.done && it.date && it.date < todayStr)
       .slice()
       .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.title || '').localeCompare(String(b.title || '')));
 
     const validIds = {};
-    incompleteItems.forEach(it => { validIds[it.id] = true; });
+    overdueInPlan.forEach(it => { validIds[it.id] = true; });
     Object.keys(rebalanceDraft.checkedDoneIds).forEach(id => {
       if (!validIds[id]) delete rebalanceDraft.checkedDoneIds[id];
     });
@@ -250,7 +250,7 @@
     const planLabel = plan ? (plan.subjectName || plan.title || plan.subjectId || 'Study Plan') : 'Study Plan';
 
     const activeEntry = activePlans.find(e => e.plan.id === rebalanceDraft.planId);
-    const activeUndoneCount = activeEntry ? activeEntry.undoneCount : incompleteItems.length;
+    const activeUndoneCount = activeEntry ? activeEntry.undoneCount : undoneItems.length;
     const planSelectorHtml = activePlans.length > 1
       ? `<div class="dg-rebal-dd${rebalanceDraft.planMenuOpen ? ' is-open' : ''}">
           <button type="button" class="dg-rebal-dd-btn" data-dg-action="rebal-toggle-plan-dd" aria-haspopup="listbox" aria-expanded="${rebalanceDraft.planMenuOpen ? 'true' : 'false'}">
@@ -301,27 +301,25 @@
         }).join('')
       : `<div class="dg-rebal-empty">${icon('alert-triangle', 15)}<span>No study days in ${esc(formatShortDate(fromDate))} – ${esc(formatShortDate(rebalanceDraft.endDate))}. Extend the end date or include Sundays.</span></div>`;
 
-    const overdueInPlan = incompleteItems.filter(it => it.date && it.date < todayStr);
     const allOverdueChecked = overdueInPlan.length > 0 && overdueInPlan.every(it => Boolean(rebalanceDraft.checkedDoneIds[it.id]));
 
-    const lecListHtml = incompleteItems.length > 0
-      ? incompleteItems.map(it => {
+    const lecListHtml = overdueInPlan.length > 0
+      ? overdueInPlan.map(it => {
           const isChecked = Boolean(rebalanceDraft.checkedDoneIds[it.id]);
-          const isOverdue = Boolean(it.date && it.date < todayStr);
-          const dateLabel = it.date ? formatShortDate(it.date) : 'Unscheduled';
+          const dateLabel = it.date ? formatShortDate(it.date) : 'Overdue';
           const modName = it.moduleName || it.chapter || '';
           return `
-            <label class="dg-rebal-lec-item${isChecked ? ' is-checked' : ''}${isOverdue ? ' is-overdue' : ''}">
+            <label class="dg-rebal-lec-item is-overdue${isChecked ? ' is-checked' : ''}">
               <input type="checkbox" class="dg-rebal-lec-cb" data-dg-rebal-field="toggleDone" data-dg-item-id="${esc(it.id)}"${isChecked ? ' checked' : ''}>
               <span class="dg-rebal-lec-title">${esc(it.title || 'Untitled Lecture')}</span>
               <span class="dg-rebal-lec-meta">
                 ${modName ? `<span class="dg-rebal-lec-mod">${esc(modName)}</span>` : ''}
-                <span class="dg-rebal-lec-date${isOverdue ? ' is-overdue' : ''}">${isOverdue ? 'Overdue · ' : ''}${esc(dateLabel)}</span>
+                <span class="dg-rebal-lec-date is-overdue">Overdue · ${esc(dateLabel)}</span>
               </span>
             </label>
           `;
         }).join('')
-      : `<div class="dg-rebal-lec-done-all">${icon('check-circle', 14)}<span>All lectures in this plan are completed!</span></div>`;
+      : `<div class="dg-rebal-lec-done-all">${icon('check-circle', 14)}<span>No overdue lectures in this plan!</span></div>`;
 
     pop.hidden = false;
     pop.innerHTML = `
@@ -342,15 +340,15 @@
         <div class="dg-rebal-lectures">
           <div class="dg-rebal-lec-head">
             <div class="dg-rebal-lec-title-group">
-              <span class="dg-rebal-opt-label">Not Completed (${incompleteItems.length})</span>
+              <span class="dg-rebal-opt-label">Overdue Lectures (${overdueInPlan.length})</span>
               ${checkedCount > 0 ? `<span class="dg-rebal-lec-selected">${checkedCount} marked completed</span>` : ''}
             </div>
             <div class="dg-rebal-lec-actions">
-              ${overdueInPlan.length > 0 ? `<button type="button" class="dg-rebal-pill${allOverdueChecked ? ' is-active' : ''}" data-dg-action="rebal-select-overdue">${allOverdueChecked ? 'Clear overdue' : `Select overdue (${overdueInPlan.length})`}</button>` : ''}
+              ${overdueInPlan.length > 0 ? `<button type="button" class="dg-rebal-pill${allOverdueChecked ? ' is-active' : ''}" data-dg-action="rebal-select-overdue">${allOverdueChecked ? 'Clear' : `Select all (${overdueInPlan.length})`}</button>` : ''}
               <button type="button" class="dg-btn dg-btn-primary dg-rebal-save-btn" data-dg-action="rebal-save-done"${checkedCount === 0 ? ' disabled' : ''}>${icon('check', 13)}<span>Save${checkedCount > 0 ? ` (${checkedCount})` : ''}</span></button>
             </div>
           </div>
-          <div class="dg-rebal-lec-list" role="list" aria-label="Lectures not completed">
+          <div class="dg-rebal-lec-list" role="list" aria-label="Overdue lectures">
             ${lecListHtml}
           </div>
         </div>
