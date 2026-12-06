@@ -4259,7 +4259,6 @@
   border: 1px solid var(--dg-accent-line);
 }
 
-.dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-check-btn,
 .dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-count-btn,
 .dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-row-edit-btn,
 .dg-unified-dialog.is-past-dialog #dg-dialog-body .dg-row-skip-btn,

@@ -616,7 +616,7 @@
     const subParts = [`${dayView.done} of ${dayView.assigned} done`];
     if (minsStr) subParts.push(minsStr);
     const dayTagHtml = isPast
-      ? '<span class="dg-dialog-tag is-past">Past · Frozen</span>'
+      ? '<span class="dg-dialog-tag is-past">Past</span>'
       : (isToday
         ? '<span class="dg-dialog-tag is-today">Today</span>'
         : '<span class="dg-dialog-tag is-future">Upcoming</span>');
@@ -3982,11 +3982,10 @@
           const itemId = actionEl.getAttribute('data-dg-item-id');
           const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
           const todayStr = getTodayISO();
-          if (dateStr < todayStr) return;
           uiState.suppressChangedRender = true;
           const updated = DailyGoals.toggleItem(itemId);
           let copiedToday = false;
-          if (updated && updated.done && dateStr !== todayStr && typeof DailyGoals.addTask === 'function') {
+          if (updated && updated.done && dateStr > todayStr && typeof DailyGoals.addTask === 'function') {
             const lecLabel = updated.lectureNumber != null ? `Lecture ${updated.lectureNumber}` : 'Lecture';
             DailyGoals.addTask({
               title: `${lecLabel} — ${updated.title}`,
@@ -4017,13 +4016,12 @@
           const taskId = actionEl.getAttribute('data-dg-task-id');
           const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
           const todayStr = getTodayISO();
-          if (dateStr < todayStr) return;
           const isChecked = actionEl.classList.contains('is-checked');
           const nextDone = !isChecked;
           uiState.suppressChangedRender = true;
           const updated = DailyGoals.setTaskProgress(taskId, dateStr, nextDone);
           let copiedToday = false;
-          if (updated && nextDone && dateStr !== todayStr && typeof DailyGoals.addTask === 'function') {
+          if (updated && nextDone && dateStr > todayStr && typeof DailyGoals.addTask === 'function') {
             DailyGoals.addTask({
               title: updated.title,
               icon: updated.icon || 'check-circle',
