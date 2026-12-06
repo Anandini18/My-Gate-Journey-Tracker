@@ -9246,7 +9246,7 @@ button.dm-pill {
 
 @media (prefers-reduced-motion: no-preference) {
   .dm-walker-patrol {
-    animation: dm-boy-patrol 11s ease-in-out infinite alternate;
+    animation: dm-boy-patrol 10s linear infinite;
   }
 
   .dm-walker-body {
@@ -9636,11 +9636,22 @@ button.dm-pill {
 
 @keyframes dm-boy-patrol {
   0% {
+    opacity: 0;
     transform: translate(34px, 48px);
   }
 
+  6% {
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 1;
+    transform: translate(248px, 48px);
+  }
+
   100% {
-    transform: translate(252px, 48px);
+    opacity: 0;
+    transform: translate(256px, 48px);
   }
 }
 

@@ -1011,19 +1011,37 @@
                     </g>
                     <g class="dm-walker-patrol">
                       <g class="dm-walker-body">
-                        <g transform="translate(${-hBubbleW / 2}, -48)">
-                          <rect class="dm-bubble-bg" width="${hBubbleW}" height="18" rx="9" />
-                          <text class="dm-bubble-txt" x="${hBubbleW / 2}" y="12" text-anchor="middle">${escapeHtml(hBubbleTxt)}</text>
+                        <g transform="translate(${-hBubbleW / 2}, -47)">
+                          <rect class="dm-bubble-bg" width="${hBubbleW}" height="16" rx="8" />
+                          <text class="dm-bubble-txt" x="${hBubbleW / 2}" y="11" text-anchor="middle">${escapeHtml(hBubbleTxt)}</text>
                         </g>
-                        <rect x="-7" y="-17" width="4" height="9" rx="2" stroke="var(--home-pri)" stroke-width="1.3" />
-                        <circle cx="0" cy="-24" r="5.5" fill="var(--surface)" stroke="var(--home-pri)" stroke-width="1.6" />
-                        <path d="M-3 -29 C-1 -33 3 -33 4 -29" stroke="var(--home-pri)" stroke-width="1.5" stroke-linecap="round" />
-                        <circle cx="1.8" cy="-24.5" r="0.8" fill="var(--home-pri)" />
-                        <line x1="0" y1="-18.5" x2="0" y2="-6" stroke="var(--home-pri)" stroke-width="1.7" stroke-linecap="round" />
-                        <line class="dm-arm-l" x1="0" y1="-15" x2="-5" y2="-9" stroke="var(--home-pri)" stroke-width="1.5" stroke-linecap="round" />
-                        <line class="dm-arm-r" x1="0" y1="-15" x2="5" y2="-9" stroke="var(--home-pri)" stroke-width="1.5" stroke-linecap="round" />
-                        <line class="dm-leg-l" x1="0" y1="-6" x2="-4.5" y2="11" stroke="var(--home-pri)" stroke-width="1.7" stroke-linecap="round" />
-                        <line class="dm-leg-r" x1="0" y1="-6" x2="4.5" y2="11" stroke="var(--home-pri)" stroke-width="1.7" stroke-linecap="round" />
+                        <!-- Neat backpack behind torso -->
+                        <path d="M-6.5 -16 V-17.5 Q-5 -19 -3.5 -17.5 V-16" stroke="var(--home-pri)" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+                        <rect x="-8.5" y="-16" width="6.5" height="11" rx="2.4" fill="var(--home-tint)" stroke="var(--home-pri)" stroke-width="1.4" />
+                        <path d="M-8.5 -12 Q-5.2 -10.4 -2 -12" stroke="var(--home-pri)" stroke-width="1.1" opacity="0.75" />
+                        <!-- Head + hair + eye + smile -->
+                        <circle cx="0.5" cy="-22.5" r="5.5" fill="var(--surface)" stroke="var(--home-pri)" stroke-width="1.7" />
+                        <path d="M-3.5 -26.5 C-2 -30 3.5 -30 5.5 -26" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" />
+                        <circle cx="2.6" cy="-23" r="0.9" fill="var(--home-pri)" />
+                        <path d="M1.2 -20 Q3 -18.8 4.4 -20" stroke="var(--home-pri)" stroke-width="1.2" stroke-linecap="round" />
+                        <!-- Torso -->
+                        <line x1="0" y1="-17" x2="0" y2="-4.5" stroke="var(--home-pri)" stroke-width="1.9" stroke-linecap="round" />
+                        <!-- Arms with natural elbow bend + hands -->
+                        <g class="dm-arm-l">
+                          <path d="M0 -14 L-4 -9 L-1.5 -5" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                          <circle cx="-1.5" cy="-5" r="1.1" fill="var(--home-pri)" />
+                        </g>
+                        <g class="dm-arm-r">
+                          <path d="M0 -14 L4.5 -9.5 L6.5 -6" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                          <circle cx="6.5" cy="-6" r="1.1" fill="var(--home-pri)" />
+                        </g>
+                        <!-- Legs with knee bend + shoes -->
+                        <g class="dm-leg-l">
+                          <path d="M0 -4.5 L-3.5 4.5 L-4.5 13 L-1.5 13" stroke="var(--home-pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </g>
+                        <g class="dm-leg-r">
+                          <path d="M0 -4.5 L3.8 4 L4.5 13 L7.5 13" stroke="var(--home-pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </g>
                       </g>
                     </g>
                   </svg>`;
