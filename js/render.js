@@ -236,7 +236,18 @@
     };
   }
 
-  function getDailyQuote(daysLeftToGate) {
+  function getDailyQuote(daysLeftToGate, activeSubjectId) {
+    const subjectQuotesMap = (typeof window !== 'undefined' && window.GATE_SUBJECT_QUOTES)
+      ? window.GATE_SUBJECT_QUOTES
+      : (root.GATE_SUBJECT_QUOTES || null);
+    const subjKey = activeSubjectId != null ? String(activeSubjectId) : '';
+    if (subjKey && subjectQuotesMap && subjectQuotesMap[subjKey] && Array.isArray(subjectQuotesMap[subjKey].quotes) && subjectQuotesMap[subjKey].quotes.length > 0) {
+      const subjQuotes = subjectQuotesMap[subjKey].quotes;
+      const daySeed = Math.max(0, 436 - (parseInt(daysLeftToGate, 10) || 0));
+      const idx = daySeed % subjQuotes.length;
+      return subjQuotes[idx] || subjQuotes[0];
+    }
+
     const quotes = (typeof window !== 'undefined' && window.GATE_QUOTES) ? window.GATE_QUOTES : (root.GATE_QUOTES || []);
     if (!quotes || quotes.length === 0) {
       return {
@@ -2163,9 +2174,19 @@
       ? store.getReasonOfDay(reasonsList)
       : (root.AppState && root.AppState.getReasonOfDay ? root.AppState.getReasonOfDay(reasonsList) : { reason: reasonsList[0], index: 0, total: reasonsList.length });
 
+    const activeSubjId = activeSubjectItem && activeSubjectItem.c ? String(activeSubjectItem.c.id) : '';
+    const subjectQuotesMap = (typeof window !== 'undefined' && window.GATE_SUBJECT_QUOTES)
+      ? window.GATE_SUBJECT_QUOTES
+      : (root.GATE_SUBJECT_QUOTES || null);
+    const activeSubjPack = (activeSubjId && subjectQuotesMap && subjectQuotesMap[activeSubjId]) ? subjectQuotesMap[activeSubjId] : null;
+    const activeSubjLeads = (activeSubjPack && Array.isArray(activeSubjPack.leads) && activeSubjPack.leads.length > 0) ? activeSubjPack.leads : null;
+    const daySeedForReminder = Math.max(0, 436 - (parseInt(daysLeft, 10) || 0));
+
     const currentReasonText = (typeof store.currentWhyReasonIndex === 'number' && store.currentWhyReasonIndex >= 0 && store.currentWhyReasonIndex < reasonsList.length)
       ? reasonsList[store.currentWhyReasonIndex]
-      : (rod.reason || reasonsList[0] || 'Proof to myself that consistency works');
+      : (activeSubjLeads
+        ? activeSubjLeads[daySeedForReminder % activeSubjLeads.length]
+        : (rod.reason || reasonsList[0] || 'Proof to myself that consistency works'));
 
     // -----------------------------------------------------------------
     // Section: Today's Tasks (Bullets of Lectures/Rev/PYQ Done + Little Summary)
@@ -2537,7 +2558,7 @@
                 </span>
               </header>
               <blockquote class="dm-quote-body" id="goal-why-text">“${escapeHtml(currentReasonText)}”</blockquote>
-              <p class="dm-quote-sub" id="goal-daily-quote-text">“${escapeHtml(getDailyQuote(daysLeft).text)}”</p>
+              <p class="dm-quote-sub" id="goal-daily-quote-text">“${escapeHtml(getDailyQuote(daysLeft, activeSubjId).text)}”</p>
             </article>
           </section>
         </div>

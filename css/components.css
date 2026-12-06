@@ -8429,14 +8429,14 @@ body.auth-locked .app-container {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 0 4px;
-  opacity: 0.9;
+  padding: 8px 0 2px;
+  opacity: 0.92;
 }
 
 .prep-subj-art svg {
   width: 100%;
-  max-width: 240px;
-  height: 76px;
+  max-width: 310px;
+  height: 98px;
   display: block;
 }
 
