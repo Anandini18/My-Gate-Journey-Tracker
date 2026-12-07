@@ -1108,6 +1108,55 @@
       return;
     }
 
+    if (action === 'inspect-home-win') {
+      const winId = actionEl.getAttribute('data-win-id');
+      const detailEl = document.getElementById('home-win-detail');
+      if (!detailEl || !winId) return;
+      const alreadySelected = actionEl.classList.contains('is-selected') && !detailEl.hidden;
+      document.querySelectorAll('.prep-win-dot.is-selected').forEach(el => el.classList.remove('is-selected'));
+      if (alreadySelected) {
+        detailEl.hidden = true;
+        detailEl.innerHTML = '';
+        return;
+      }
+      const winsList = Array.isArray(window.GATE_WINS) ? window.GATE_WINS : [];
+      const winDef = winsList.find(w => w && w.id === winId);
+      if (!winDef) return;
+      const winsMap = (store.getWins ? store.getWins() : (store.state && store.state.wins)) || {};
+      const entry = winsMap[winId];
+      const unlocked = Boolean(entry);
+      const dateStr = unlocked
+        ? ((!entry.unlockedAt || entry.unlockedAt === 'retroactive') ? 'Earned' : Render.formatShortDate(entry.unlockedAt))
+        : 'Locked';
+      const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      actionEl.classList.add('is-selected');
+      detailEl.hidden = false;
+      detailEl.className = `prep-win-detail tier-${esc(winDef.tier || 'common')}${unlocked ? ' is-unlocked' : ' is-locked'}`;
+      detailEl.innerHTML = `
+        <div class="prep-win-detail-top">
+          <div class="prep-win-detail-badges">
+            <span class="prep-win-detail-tier">${esc((winDef.tier || 'common').toUpperCase())}</span>
+            <span class="prep-win-detail-xp">+${Number(winDef.xp) || 0} XP</span>
+            <span class="prep-win-detail-status">${unlocked ? `Unlocked · ${esc(dateStr)}` : 'Locked'}</span>
+          </div>
+          <button type="button" class="prep-win-detail-close" data-action="close-home-win-detail" aria-label="Close win details">×</button>
+        </div>
+        <div class="prep-win-detail-title">${esc(winDef.title)}</div>
+        <div class="prep-win-detail-desc">${esc(winDef.desc || 'Complete this milestone to unlock.')}</div>
+      `;
+      return;
+    }
+
+    if (action === 'close-home-win-detail') {
+      const detailEl = document.getElementById('home-win-detail');
+      if (detailEl) {
+        detailEl.hidden = true;
+        detailEl.innerHTML = '';
+      }
+      document.querySelectorAll('.prep-win-dot.is-selected').forEach(el => el.classList.remove('is-selected'));
+      return;
+    }
+
     if (action === 'scroll-to-win') {
       const winId = actionEl.getAttribute('data-win-id');
       const target = winId ? document.getElementById('ach-card-' + winId) : null;

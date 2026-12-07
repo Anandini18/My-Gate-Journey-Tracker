@@ -1618,9 +1618,11 @@
       }
     });
     unlockedWinsObjects.sort((a, b) => new Date(b.unlockedAt) - new Date(a.unlockedAt));
+    const lockedWinsObjects = winsList.filter(w => w && !winsMap[w.id]);
+    const orderedWins = [...unlockedWinsObjects, ...lockedWinsObjects];
     const recentThreeWins = unlockedWinsObjects.slice(0, 2);
 
-    const totalWinsCount = winsList.length || 455;
+    const totalWinsCount = Math.max(orderedWins.length, winsList.length || 455);
     const batchSize = 50;
     const batchCount = Math.ceil(totalWinsCount / batchSize);
     const batchPagesHtml = Array.from({ length: batchCount }, (_, bIdx) => {
@@ -1631,8 +1633,11 @@
           <div class="prep-wins-10x5">
             ${Array.from({ length: countInBatch }, (__, j) => {
               const globalIdx = start + j;
-              const on = globalIdx < unlockedCount;
-              return `<span class="prep-win-dot ${on ? 'is-on' : ''}" title="${on ? `Win #${globalIdx + 1} unlocked` : `Win #${globalIdx + 1} locked`}">${on ? '★' : '•'}</span>`;
+              const w = orderedWins[globalIdx] || null;
+              const on = w ? Boolean(winsMap[w.id]) : globalIdx < unlockedCount;
+              const wTitle = w ? w.title : `Win #${globalIdx + 1}`;
+              const wIdAttr = w ? ` data-win-id="${escapeHtml(w.id)}"` : '';
+              return `<button type="button" class="prep-win-dot ${on ? 'is-on' : ''}" data-action="inspect-home-win"${wIdAttr} data-win-idx="${globalIdx}" title="${escapeHtml(`${wTitle} (${on ? 'Unlocked' : 'Locked'})`)}" aria-label="${escapeHtml(wTitle)}">${on ? '★' : '•'}</button>`;
             }).join('')}
           </div>
         </div>
@@ -1690,6 +1695,8 @@
           ` : ''}
 
           ${winsMiniGridHtml}
+
+          <div class="prep-win-detail" id="home-win-detail" hidden></div>
 
           ${recentThreeWins.length > 0 ? `
             <div class="wins-recent-list">
@@ -1981,9 +1988,11 @@
             </div>
 
             <div class="npf-path-wrap">
-              <div class="npf-path" style="--nodes:${chTotal}; --p:${pathP};" role="img" aria-label="${chDone} of ${chTotal} lectures done">
-                <div class="npf-path__fill"></div>
-                ${pathNodesHtml}
+              <div class="npf-path-scroll">
+                <div class="npf-path" style="--nodes:${chTotal}; --p:${pathP};" role="img" aria-label="${chDone} of ${chTotal} lectures done">
+                  <div class="npf-path__fill"></div>
+                  ${pathNodesHtml}
+                </div>
               </div>
               <div class="npf-path__caption tabular">${chDone} of ${chTotal} lectures done${missionChapter ? ` in ${escapeHtml(missionChapter.name)}` : ''}</div>
             </div>
