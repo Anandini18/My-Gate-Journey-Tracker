@@ -1233,8 +1233,8 @@
     const msDiffExam = Math.max(0, examDate.getTime() - effectiveNow.getTime());
     const daysRemaining = Math.ceil(msDiffExam / 86400000);
 
-    // Lectures and hours
-    const completedLectures = completed.length;
+    // Lectures and hours (exclude syllabus intro videos to match store.overallStats())
+    let completedLectures = 0;
     let completedHours = 0;
     const subjectVideoCounts = {};
     const subjectCompletedCounts = {};
@@ -1246,12 +1246,13 @@
       ? store.courses
       : ((typeof window !== 'undefined' && ((window.COURSE_DATA && window.COURSE_DATA.courses) || window.COURSES_DATA)) || []);
     courses.forEach(c => {
-      const vids = c.videos || [];
+      const vids = (c.videos || []).filter(v => !v.isSyllabus);
       subjectVideoCounts[c.id] = vids.length;
       let doneInC = 0;
       vids.forEach(v => {
         if (completedSet.has(v.id)) {
           doneInC++;
+          completedLectures++;
           if (typeof v.duration_in_secs === 'number' && v.duration_in_secs > 0) {
             completedHours += v.duration_in_secs / 3600;
           } else if (v.duration) {
@@ -1267,6 +1268,17 @@
       subjectCompletedCounts[c.id] = doneInC;
       subjectPercents[c.id] = subjectVideoCounts[c.id] > 0 ? Math.round((doneInC / subjectVideoCounts[c.id]) * 100) : 0;
     });
+
+    if (store && typeof store.overallStats === 'function') {
+      try {
+        const os = store.overallStats();
+        if (os && typeof os.completedLectures === 'number') {
+          completedLectures = os.completedLectures;
+        }
+      } catch (_) {}
+    } else if (courses.length === 0) {
+      completedLectures = completed.length;
+    }
 
     // Fallback if courses not loaded in environment
     if (courses.length === 0 && completed.length > 0) {
