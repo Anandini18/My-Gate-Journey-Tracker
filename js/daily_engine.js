@@ -104,6 +104,16 @@
     });
   }
 
+  function getLectureDurationSecs(lec) {
+    if (!lec || typeof lec !== 'object') return 0;
+    const obj = (lec.item && typeof lec.item === 'object') ? lec.item : lec;
+    const rawSecs = Number(obj.durationSecs || obj.duration_in_secs || 0);
+    if (Number.isFinite(rawSecs) && rawSecs > 0) return rawSecs;
+    const mins = Number(obj.minutes || 0);
+    if (Number.isFinite(mins) && mins > 0) return Math.round(mins * 60);
+    return 0;
+  }
+
   function distributeLectures(lectures, studyDays, weights) {
     if (!Array.isArray(lectures) || lectures.length === 0) return [];
     if (!Array.isArray(studyDays) || studyDays.length === 0) return [];
@@ -162,9 +172,8 @@
     // Divide sequentially by lecture hours/duration when duration data is available
     let totalSecs = 0;
     for (let i = 0; i < n; i++) {
-      const lec = lectures[i];
-      const secs = lec && typeof lec === 'object' ? Number(lec.durationSecs || lec.duration_in_secs || 0) : 0;
-      if (Number.isFinite(secs) && secs > 0) totalSecs += secs;
+      const secs = getLectureDurationSecs(lectures[i]);
+      if (secs > 0) totalSecs += secs;
     }
 
     if (totalSecs > 0) {
@@ -179,9 +188,8 @@
         // Ensure at least 1 lecture per day while enough lectures remain
         while (cursor < n && (n - cursor) > (remDays - 1)) {
           const lec = lectures[cursor];
-          const dur = (lec && typeof lec === 'object')
-            ? Math.max(60, Number(lec.durationSecs || lec.duration_in_secs || 0))
-            : 60;
+          const rawDur = getLectureDurationSecs(lec);
+          const dur = rawDur > 0 ? rawDur : 60;
           const nextCum = cumSecs + dur;
           if (dayCount === 0 || Math.abs(nextCum - idealCum) <= Math.abs(cumSecs - idealCum)) {
             result.push({ date: studyDays[d], lecture: lec });
@@ -446,6 +454,22 @@
     const indexed = planItems.map((it, idx) => ({ item: it, idx: idx }));
     const doneWrapped = indexed.filter(x => Boolean(x.item.done));
     const undoneWrapped = indexed.filter(x => !x.item.done);
+
+    // Enrich missing durations from catalog so rebalancing always balances by hours
+    if (undoneWrapped.some(x => getLectureDurationSecs(x) === 0) && plan.subjectId) {
+      const courseObj = resolveSubjectData(plan.subjectId);
+      const cat = courseObj ? collectSubjectLectures(courseObj) : [];
+      const durByLecId = new Map();
+      cat.forEach(l => {
+        if (l && l.lectureId && l.durationSecs > 0) durByLecId.set(String(l.lectureId), l.durationSecs);
+      });
+      undoneWrapped.forEach(x => {
+        if (getLectureDurationSecs(x) === 0 && x.item && x.item.lectureId != null) {
+          const secs = durByLecId.get(String(x.item.lectureId));
+          if (secs > 0) x.durationSecs = secs;
+        }
+      });
+    }
 
     const doneItems = doneWrapped.map(x => ({
       idx: x.idx,
