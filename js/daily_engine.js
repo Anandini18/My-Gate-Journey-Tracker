@@ -114,10 +114,11 @@
     return 0;
   }
 
-  function distributeLectures(lectures, studyDays, weights) {
+  function distributeLectures(lectures, studyDays, weights, opts) {
     if (!Array.isArray(lectures) || lectures.length === 0) return [];
     if (!Array.isArray(studyDays) || studyDays.length === 0) return [];
 
+    const distBy = (opts && opts.by === 'lectures') ? 'lectures' : 'hours';
     const n = lectures.length;
     const k = studyDays.length;
     const result = [];
@@ -169,14 +170,16 @@
       return result;
     }
 
-    // Divide sequentially by lecture hours/duration when duration data is available
+    // Divide sequentially by lecture hours/duration when duration data is available and mode is 'hours'
     let totalSecs = 0;
-    for (let i = 0; i < n; i++) {
-      const secs = getLectureDurationSecs(lectures[i]);
-      if (secs > 0) totalSecs += secs;
+    if (distBy !== 'lectures') {
+      for (let i = 0; i < n; i++) {
+        const secs = getLectureDurationSecs(lectures[i]);
+        if (secs > 0) totalSecs += secs;
+      }
     }
 
-    if (totalSecs > 0) {
+    if (distBy !== 'lectures' && totalSecs > 0) {
       let cursor = 0;
       let cumSecs = 0;
       for (let d = 0; d < k - 1; d++) {

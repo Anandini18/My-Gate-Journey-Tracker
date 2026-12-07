@@ -1437,6 +1437,34 @@
     return ranges.join(', ');
   }
 
+  function computePaceEndDateByHours(startDate, lectures, hoursPerDay, skipWeekdays, skipDates) {
+    const startDt = parseLocalDate(startDate);
+    if (!startDt || !Array.isArray(lectures) || lectures.length === 0) return startDate;
+    const hrs = Math.max(0.5, Math.min(12, Number(hoursPerDay) || 4));
+    let totalSecs = 0;
+    lectures.forEach(it => {
+      const secs = Number(it && (it.durationSecs || it.duration_in_secs) || 0) || (Number(it && it.minutes || 0) * 60) || 3600;
+      totalSecs += secs;
+    });
+    const neededStudyDays = Math.max(1, Math.min(lectures.length, Math.round(totalSecs / (hrs * 3600)) || 1));
+    const skipSet = new Set(Array.isArray(skipWeekdays) ? skipWeekdays.map(Number) : [0]);
+    const skipDateSet = new Set(Array.isArray(skipDates) ? skipDates : []);
+    if (skipSet.size >= 7) return startDate;
+
+    let count = 0;
+    let cur = startDate;
+    for (let step = 0; step < 730; step++) {
+      const dt = parseLocalDate(cur);
+      if (!dt) break;
+      if (!skipSet.has(dt.getDay()) && !skipDateSet.has(cur)) {
+        count++;
+        if (count >= neededStudyDays) return cur;
+      }
+      cur = addLocalDaysISO(cur, 1);
+    }
+    return cur;
+  }
+
   function computePaceEndDate(startDate, lectureCount, perDay, skipWeekdays, skipDates) {
     const startDt = parseLocalDate(startDate);
     if (!startDt || lectureCount <= 0) return startDate;
@@ -1475,7 +1503,9 @@
     const skipCompleted = o.skipCompleted !== false;
     const lighterWeekends = Boolean(o.lighterWeekends);
     const mode = o.mode === 'pace' ? 'pace' : 'dates';
+    const distBy = o.distBy === 'lectures' ? 'lectures' : 'hours';
     const perDay = Math.max(1, Math.min(12, Number(o.perDay) || 3));
+    const hoursPerDay = Math.max(1, Math.min(12, Number(o.hoursPerDay) || 4));
     const existingPlan = o.existingPlan || null;
 
     if (!subject) return { error: 'Subject not found.', items: [], days: [], candidateCount: 0, doneInTrackerCount: 0 };
@@ -1487,7 +1517,9 @@
       : allBaseLectures;
 
     const endDate = mode === 'pace'
-      ? computePaceEndDate(startDate, candidateLectures.length, perDay, skipWeekdays, skipDates)
+      ? (distBy === 'hours'
+        ? computePaceEndDateByHours(startDate, candidateLectures, hoursPerDay, skipWeekdays, skipDates)
+        : computePaceEndDate(startDate, candidateLectures.length, perDay, skipWeekdays, skipDates))
       : (o.endDate || startDate);
 
     if (candidateLectures.length === 0) {
@@ -1537,7 +1569,7 @@
     const weights = typeof DailyGoals.buildDayWeights === 'function'
       ? DailyGoals.buildDayWeights(days, lighterWeekends)
       : null;
-    const distributed = DailyGoals.distributeLectures(candidateLectures, days, weights);
+    const distributed = DailyGoals.distributeLectures(candidateLectures, days, weights, { by: distBy });
     const items = distributed.map((pair, idx) => Object.assign({}, pair.lecture, {
       id: `item_${subject.id}_${pair.lecture.lectureId}_${idx}`,
       date: pair.date,
@@ -1553,9 +1585,14 @@
     });
 
     const activeCounts = days.map(d => byDate[d].length);
+    const activeHours = days.map(d => byDate[d].reduce((s, it) => s + ((Number(it.durationSecs || 0) || (Number(it.minutes || 0) * 60)) / 3600), 0));
     const minPerDay = Math.min(...activeCounts);
     const maxPerDay = Math.max(...activeCounts);
     const avgPerDay = items.length / days.length;
+    const totalHoursAll = activeHours.reduce((a, b) => a + b, 0);
+    const avgHoursPerDay = totalHoursAll / days.length;
+    const minHoursPerDay = Math.min(...activeHours);
+    const maxHoursPerDay = Math.max(...activeHours);
     const todayStr = getTodayISO();
 
     // Build calendar span (including rest days as faint gaps) for load strip, grouped into weeks if > 90 days
@@ -1607,12 +1644,16 @@
 
     const allDaysPreview = days
       .filter(d => byDate[d].length > 0)
-      .map(d => ({
-        date: d,
-        dateLbl: formatWeekdayShortDate(d),
-        rangeText: collapseLectureRanges(byDate[d]),
-        count: byDate[d].length
-      }));
+      .map(d => {
+        const dayMins = Math.round(byDate[d].reduce((s, it) => s + ((Number(it.durationSecs || 0) || (Number(it.minutes || 0) * 60)) / 60), 0));
+        return {
+          date: d,
+          dateLbl: formatWeekdayShortDate(d),
+          rangeText: collapseLectureRanges(byDate[d]),
+          count: byDate[d].length,
+          hoursText: dayMins > 0 ? formatDurationMinutes(dayMins) : ''
+        };
+      });
 
     const examDate = getFutureExamDateISO();
     const warnings = [];
@@ -1656,9 +1697,14 @@
       totalBaseLectures: allBaseLectures.length,
       doneInTrackerCount,
       dayCount: days.length,
+      distBy,
       avgPerDay,
       minPerDay,
       maxPerDay,
+      totalHoursAll,
+      avgHoursPerDay,
+      minHoursPerDay,
+      maxHoursPerDay,
       bars,
       groupedWeeks,
       allDaysPreview,
@@ -1698,19 +1744,26 @@
     if (preview.error) {
       return `<div class="dg-plan-preview-error">${iconHtml('alert-triangle', 15)}<span>${escapeHtml(preview.error)}</span></div>`;
     }
+    const isHours = preview.distBy !== 'lectures';
     const rangeStr = preview.minPerDay === preview.maxPerDay
       ? `${preview.minPerDay}`
       : `${preview.minPerDay} to ${preview.maxPerDay}`;
+    const paceHeadline = isHours
+      ? `about ${preview.avgHoursPerDay.toFixed(1)} hrs a day`
+      : `about ${preview.avgPerDay.toFixed(1)} lectures a day`;
+    const paceSubRange = isHours
+      ? `(~${preview.avgPerDay.toFixed(1)} lecs/day · ${rangeStr})`
+      : `(~${preview.avgHoursPerDay.toFixed(1)} hrs/day · ${rangeStr} lecs)`;
     const showAll = Boolean(pm && pm.showAllDays);
     const visibleDays = showAll ? preview.allDaysPreview : preview.allDaysPreview.slice(0, 3);
     const hasMore = preview.allDaysPreview.length > 3;
 
     return `
       <div class="dg-plan-prev-top">
-        <span class="dg-plan-prev-pace">about ${preview.avgPerDay.toFixed(1)} lectures a day</span>
-        <span class="dg-plan-prev-range">(${escapeHtml(rangeStr)})</span>
+        <span class="dg-plan-prev-pace">${escapeHtml(paceHeadline)}</span>
+        <span class="dg-plan-prev-range">${escapeHtml(paceSubRange)}</span>
       </div>
-      <div class="dg-plan-prev-cap">${preview.lectureCount} lectures over ${preview.dayCount} study days · ends ${escapeHtml(formatWeekdayShortDate(preview.endDate))}</div>
+      <div class="dg-plan-prev-cap">${preview.lectureCount} lectures (~${preview.totalHoursAll.toFixed(1)}h) over ${preview.dayCount} study days · ends ${escapeHtml(formatWeekdayShortDate(preview.endDate))}</div>
       ${preview.examInsight ? `<div class="dg-plan-insight-chip">${iconHtml('target', 13)}<span>${escapeHtml(preview.examInsight)}</span></div>` : ''}
       <div class="dg-plan-load-wrap">${renderLoadStripSvg(preview.bars)}</div>
       <div class="dg-plan-days-list${showAll ? ' is-expanded' : ''}" aria-label="Study days schedule preview">
@@ -1718,7 +1771,7 @@
           <div class="dg-plan-day-row">
             <span class="dg-plan-day-date">${escapeHtml(d.dateLbl)}</span>
             <span class="dg-plan-day-range">${escapeHtml(d.rangeText)}</span>
-            <span class="dg-plan-day-count">${d.count} ${d.count === 1 ? 'lec' : 'lecs'}</span>
+            <span class="dg-plan-day-count">${d.hoursText ? `${escapeHtml(d.hoursText)} · ` : ''}${d.count} ${d.count === 1 ? 'lec' : 'lecs'}</span>
           </div>
         `).join('')}
       </div>
@@ -1745,23 +1798,38 @@
   }
 
   function renderPlanDurationOrPaceHtml(pm, preview) {
+    const distBy = pm.distBy === 'lectures' ? 'lectures' : 'hours';
+    const distToggleHtml = `
+      <div class="dg-plan-dist-row">
+        <span class="dg-plan-sec-label">Distribute by</span>
+        <div class="dg-plan-dist-pills" role="group" aria-label="Distribution basis">
+          <button type="button" class="dg-plan-dist-pill${distBy === 'hours' ? ' is-active' : ''}" data-dg-action="plan-set-dist-by" data-val="hours">Hours</button>
+          <button type="button" class="dg-plan-dist-pill${distBy === 'lectures' ? ' is-active' : ''}" data-dg-action="plan-set-dist-by" data-val="lectures">Lectures</button>
+        </div>
+      </div>
+    `;
+
     if (pm.mode === 'pace') {
+      const isHours = distBy === 'hours';
+      const paceVal = isHours ? pm.hoursPerDay : pm.perDay;
+      const stepVal = isHours ? 0.5 : 1;
       const finishLbl = preview && preview.endDate && !preview.error
         ? `Finishes ${formatHumanShortDate(preview.endDate)}`
         : 'Adjust pace or rest days';
       return `
+        ${distToggleHtml}
         <div class="dg-plan-pace-box">
           <div class="dg-plan-pace-top">
             <span class="dg-plan-sec-label">Daily pace</span>
             <button type="button" class="dg-plan-link-btn" data-dg-action="plan-toggle-pace">Use dates instead</button>
           </div>
           <div class="dg-plan-pace-row">
-            <div class="dg-pace-stepper" role="group" aria-label="Lectures per day">
-              <button type="button" class="dg-pace-step-btn" data-dg-action="plan-pace-step" data-dg-step="-1" aria-label="Decrease lectures per day"${pm.perDay <= 1 ? ' disabled' : ''}>${iconHtml('minus', 14)}</button>
-              <input id="dg-plan-pace-input" class="dg-pace-num" type="number" min="1" max="12" value="${pm.perDay}" aria-label="Lectures per day">
-              <button type="button" class="dg-pace-step-btn" data-dg-action="plan-pace-step" data-dg-step="1" aria-label="Increase lectures per day"${pm.perDay >= 12 ? ' disabled' : ''}>${iconHtml('plus', 14)}</button>
+            <div class="dg-pace-stepper" role="group" aria-label="${isHours ? 'Hours per day' : 'Lectures per day'}">
+              <button type="button" class="dg-pace-step-btn" data-dg-action="plan-pace-step" data-dg-step="-${stepVal}" aria-label="Decrease daily target"${paceVal <= 1 ? ' disabled' : ''}>${iconHtml('minus', 14)}</button>
+              <input id="dg-plan-pace-input" class="dg-pace-num" type="number" min="1" max="12" step="${stepVal}" value="${paceVal}" aria-label="${isHours ? 'Hours per day' : 'Lectures per day'}">
+              <button type="button" class="dg-pace-step-btn" data-dg-action="plan-pace-step" data-dg-step="${stepVal}" aria-label="Increase daily target"${paceVal >= 12 ? ' disabled' : ''}>${iconHtml('plus', 14)}</button>
             </div>
-            <span class="dg-plan-pace-unit">lectures per day</span>
+            <span class="dg-plan-pace-unit">${isHours ? 'hours per day' : 'lectures per day'}</span>
             <span class="dg-plan-pace-finish">${escapeHtml(finishLbl)}</span>
           </div>
         </div>
@@ -1784,6 +1852,7 @@
       : 'Select a valid date range';
 
     return `
+      ${distToggleHtml}
       <div class="dg-plan-sec">
         <div class="dg-plan-sec-head">
           <span class="dg-plan-sec-label">Duration</span>
@@ -1998,7 +2067,9 @@
       skipCompleted: pm.skipCompleted,
       lighterWeekends: pm.lighterWeekends,
       mode: pm.mode,
+      distBy: pm.distBy,
       perDay: pm.perDay,
+      hoursPerDay: pm.hoursPerDay,
       existingPlan: pm.existingPlan
     });
   }
@@ -2107,7 +2178,9 @@
       endDate,
       durationPreset,
       mode: existingPlan && existingPlan.mode === 'pace' ? 'pace' : 'dates',
-      perDay: existingPlan && existingPlan.perDay ? Math.max(1, Math.min(12, Number(existingPlan.perDay))) : 3,
+      distBy: existingPlan && existingPlan.distBy === 'lectures' ? 'lectures' : 'hours',
+      perDay: existingPlan && existingPlan.perDay ? Math.max(1, Math.min(12, Number(existingPlan.perDay))) : 4,
+      hoursPerDay: existingPlan && existingPlan.hoursPerDay ? Math.max(1, Math.min(12, Number(existingPlan.hoursPerDay))) : 4,
       skipWeekdays,
       skipDates,
       skipCompleted: true,
@@ -3707,6 +3780,15 @@
           return;
         }
 
+        if (action === 'plan-set-dist-by') {
+          const pm = uiState.planModal;
+          if (!pm) return;
+          const val = actionEl.getAttribute('data-val');
+          pm.distBy = val === 'lectures' ? 'lectures' : 'hours';
+          updatePlanModalSections({ refreshDuration: true });
+          return;
+        }
+
         if (action === 'plan-toggle-pace') {
           const pm = uiState.planModal;
           if (!pm) return;
@@ -3721,9 +3803,15 @@
           const pm = uiState.planModal;
           if (!pm) return;
           const delta = Number(actionEl.getAttribute('data-dg-step')) || 0;
-          pm.perDay = Math.max(1, Math.min(12, Number(pm.perDay || 3) + delta));
-          const numEl = document.getElementById('dg-plan-pace-input');
-          if (numEl) numEl.value = String(pm.perDay);
+          if (pm.distBy === 'hours') {
+            pm.hoursPerDay = Math.max(1, Math.min(12, Math.round((Number(pm.hoursPerDay || 4) + delta) * 2) / 2));
+            const numEl = document.getElementById('dg-plan-pace-input');
+            if (numEl) numEl.value = String(pm.hoursPerDay);
+          } else {
+            pm.perDay = Math.max(1, Math.min(12, Number(pm.perDay || 4) + delta));
+            const numEl = document.getElementById('dg-plan-pace-input');
+            if (numEl) numEl.value = String(pm.perDay);
+          }
           updatePlanModalSections({ refreshDuration: true });
           return;
         }
@@ -4410,9 +4498,15 @@
         } else if (id === 'dg-plan-end') {
           if (e.target.value) pm.endDate = e.target.value;
         } else if (id === 'dg-plan-pace-input') {
-          const v = Math.max(1, Math.min(12, Math.round(Number(e.target.value) || 3)));
-          pm.perDay = v;
-          e.target.value = String(v);
+          if (pm.distBy === 'hours') {
+            const v = Math.max(1, Math.min(12, Math.round((Number(e.target.value) || 4) * 2) / 2));
+            pm.hoursPerDay = v;
+            e.target.value = String(v);
+          } else {
+            const v = Math.max(1, Math.min(12, Math.round(Number(e.target.value) || 4)));
+            pm.perDay = v;
+            e.target.value = String(v);
+          }
         }
         schedulePlanPreviewUpdate({});
         return;
@@ -4481,7 +4575,7 @@
           const weights = typeof DailyGoals.buildDayWeights === 'function'
             ? DailyGoals.buildDayWeights(futureDays, Boolean(pm.lighterWeekends))
             : null;
-          const distributed = DailyGoals.distributeLectures(unscheduledCandidates, futureDays, weights);
+          const distributed = DailyGoals.distributeLectures(unscheduledCandidates, futureDays, weights, { by: pm.distBy });
           futureItems = distributed.map(pair => Object.assign({}, pair.lecture, { date: pair.date }));
         } else {
           futureItems = unscheduledCandidates.map(it => (it.date < todayStr ? Object.assign({}, it, { date: todayStr }) : it));
@@ -4503,7 +4597,9 @@
         skipWeekdays: Array.from(pm.skipWeekdays),
         skipDates: Array.from(pm.skipDates),
         mode: pm.mode,
-        perDay: pm.mode === 'pace' ? pm.perDay : null,
+        distBy: pm.distBy,
+        perDay: pm.mode === 'pace' && pm.distBy === 'lectures' ? pm.perDay : null,
+        hoursPerDay: pm.mode === 'pace' && pm.distBy === 'hours' ? pm.hoursPerDay : null,
         lighterWeekends: pm.lighterWeekends,
         items: itemsToSave
       });
