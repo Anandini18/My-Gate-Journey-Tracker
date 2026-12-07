@@ -247,6 +247,8 @@
       const g = root.GATE_GRADIENTS.getDailyGradient(idx);
       if (g) {
         return {
+          index: idx,
+          hue: Number(g.hue) || 0,
           accent: dark ? g.priDark : g.priLight,
           soft: dark ? g.tintDark : g.tintLight,
           line: dark ? g.lineDark : g.lineLight,
@@ -257,6 +259,8 @@
       }
     }
     return {
+      index: idx,
+      hue: 0,
       accent: 'var(--home-pri, #14b8a6)',
       soft: 'var(--home-tint, rgba(20, 184, 166, 0.12))',
       line: 'var(--home-line, rgba(20, 184, 166, 0.34))',
@@ -264,6 +268,64 @@
       on: 'var(--home-on, #ffffff)',
       grad: 'var(--home-grad, none)'
     };
+  }
+
+  function getTodayAppTheme(store, dark) {
+    try {
+      if (root.AppRender && typeof root.AppRender.getDailyGradientInfo === 'function') {
+        const gi = root.AppRender.getDailyGradientInfo(store || uiState.lastStore);
+        if (gi && gi.pri) {
+          return {
+            index: Number(gi.index) || 0,
+            hue: gi.theme && typeof gi.theme.hue === 'number' ? gi.theme.hue : 0,
+            accent: gi.pri,
+            soft: gi.tint,
+            line: gi.line,
+            ink: gi.ink,
+            on: gi.on,
+            grad: gi.gradient
+          };
+        }
+      }
+    } catch (_) {
+      // Fallback to weekday theme
+    }
+    const todayDt = parseLocalDate(getTodayISO()) || new Date();
+    return getWeekdayTheme(todayDt.getDay(), dark);
+  }
+
+  function getContrastingDailyTheme(baseTheme, dark) {
+    const baseIdx = baseTheme && typeof baseTheme.index === 'number' ? baseTheme.index : 0;
+    const baseHue = baseTheme && typeof baseTheme.hue === 'number' ? baseTheme.hue : 0;
+    const gradLib = root.GATE_GRADIENTS;
+    if (gradLib && typeof gradLib.getDailyGradient === 'function') {
+      // Deterministic daily jump so alternate color changes every day and contrasts with baseTheme
+      let candidateIdx = (baseIdx * 7 + 137) % 500;
+      for (let attempt = 0; attempt < 24; attempt++) {
+        if (candidateIdx !== baseIdx) {
+          const g = gradLib.getDailyGradient(candidateIdx);
+          if (g) {
+            const h = Number(g.hue) || 0;
+            const rawDiff = Math.abs(h - baseHue) % 360;
+            const hueDist = rawDiff > 180 ? 360 - rawDiff : rawDiff;
+            if (hueDist >= 115 || attempt === 23) {
+              return {
+                index: candidateIdx,
+                hue: h,
+                accent: dark ? g.priDark : g.priLight,
+                soft: dark ? g.tintDark : g.tintLight,
+                line: dark ? g.lineDark : g.lineLight,
+                ink: dark ? g.inkDark : g.inkLight,
+                on: dark ? g.onDark : g.onLight,
+                grad: dark ? g.gradientDark : g.gradientLight
+              };
+            }
+          }
+        }
+        candidateIdx = (candidateIdx + 19) % 500;
+      }
+    }
+    return getWeekdayTheme((baseIdx + 3) % 7, dark);
   }
 
   function applyThemeVarsToEl(el, vars) {
@@ -1256,7 +1318,8 @@
   function buildUnifiedDayDialogHtml(dateStr) {
     const dt = parseLocalDate(dateStr) || new Date();
     const dark = isDarkTheme(uiState.lastStore);
-    const themeVars = getWeekdayTheme(dt.getDay(), dark);
+    const themeA = getTodayAppTheme(uiState.lastStore, dark);
+    const themeVars = dt.getDate() % 2 === 0 ? themeA : getContrastingDailyTheme(themeA, dark);
     const state = DailyGoals.getAll();
     const dayView = DailyGoals.getDayView(dateStr, state);
     const styleAttr = `--dg-accent:${themeVars.accent};--dg-accent-soft:${themeVars.soft};--dg-accent-line:${themeVars.line};--dg-accent-ink:${themeVars.ink};--dg-accent-on:${themeVars.on};`;
@@ -2431,7 +2494,8 @@
     const valid = parseLocalDate(nextDate) ? nextDate : getTodayISO();
     const dt = parseLocalDate(valid) || new Date();
     const dark = isDarkTheme(uiState.lastStore);
-    const themeVars = getWeekdayTheme(dt.getDay(), dark);
+    const themeA = getTodayAppTheme(uiState.lastStore, dark);
+    const themeVars = dt.getDate() % 2 === 0 ? themeA : getContrastingDailyTheme(themeA, dark);
     const backdrop = document.querySelector('#modal-container .dg-modal-backdrop');
     if (backdrop) {
       backdrop.style.setProperty('--dg-accent', themeVars.accent);
@@ -5344,10 +5408,8 @@
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const leadingSpacers = (firstOfMonth.getDay() + 6) % 7; // Mon=0 .. Sun=6
 
-    const todayDt = parseLocalDate(todayStr) || new Date();
-    const todayDow = todayDt.getDay();
-    const themeA = getWeekdayTheme(todayDow, dark);
-    const themeB = getWeekdayTheme((todayDow + 2) % 7, dark);
+    const themeA = getTodayAppTheme(uiState.lastStore, dark);
+    const themeB = getContrastingDailyTheme(themeA, dark);
 
     let cellsHtml = '';
     for (let s = 0; s < leadingSpacers; s++) {
@@ -5364,7 +5426,7 @@
       const dayView = DailyGoals.getDayView(dateStr, state);
       const cellClass = buildCellClasses(dateStr, dayView, todayStr);
       const pct = dayView.assigned > 0 ? Math.round((dayView.done / dayView.assigned) * 100) : 0;
-      const c1 = isEvenDay ? 'var(--accent, ' + cellTheme.accent + ')' : cellTheme.accent;
+      const c1 = cellTheme.accent;
       const c2 = altTheme.accent;
       const styleStr = `--day-c1:${c1};--day-c2:${c2};--day-grad:${cellTheme.grad};--dg-accent:${c1};--dg-accent-soft:color-mix(in srgb, ${c1} 14%, transparent);--dg-accent-line:color-mix(in srgb, ${c1} 42%, transparent);--dg-accent-ink:${c1};--dg-accent-on:${cellTheme.on};--dg-cell-pct:${pct}%;`;
       cellsHtml += `
@@ -5451,7 +5513,7 @@
     }
 
     const dark = isDarkTheme(store);
-    const todayTheme = getWeekdayTheme(todayDt.getDay(), dark);
+    const todayTheme = getTodayAppTheme(store, dark);
     applyThemeVarsToEl(container, todayTheme);
 
     const year = uiState.viewYear;
