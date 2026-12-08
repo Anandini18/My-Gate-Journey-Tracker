@@ -553,6 +553,13 @@
       return;
     }
 
+    if (action === 'open-motivations-drawer') {
+      if (window.Motivation && typeof window.Motivation.openDrawer === 'function') {
+        window.Motivation.openDrawer();
+      }
+      return;
+    }
+
     if (action === 'select-rev-tile') {
       const idx = parseInt(actionEl.getAttribute('data-rev-idx'), 10);
       if (!isNaN(idx) && idx >= 0 && idx < 6) {
@@ -1816,6 +1823,10 @@
   } else {
     renderAll();
     checkAndCelebrateWins(true);
+  }
+
+  if (window.Motivation && typeof window.Motivation.init === 'function') {
+    window.Motivation.init(store);
   }
 
   store.subscribe((ev) => {

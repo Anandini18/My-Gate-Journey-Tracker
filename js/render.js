@@ -612,6 +612,22 @@
           </span>
         </button>
 
+        <button class="nav-item" data-action="open-motivations-drawer" aria-label="Motivations" title="Open unlocked Motivation Cards">
+          <span class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 4.9L19 10l-4.9 2.1L12 17l-2.1-4.9L5 10l4.9-2.1L12 3z"></path></svg>
+            <span class="course-title-text">Motivations</span>
+          </span>
+          ${(() => {
+            try {
+              if (typeof window !== 'undefined' && window.Motivation && typeof window.Motivation.readState === 'function') {
+                const cnt = Object.keys(window.Motivation.readState().lectures || {}).length;
+                return cnt > 0 ? `<span class="course-item-right"><span class="course-pct tabular">${cnt}</span></span>` : '';
+              }
+            } catch (_) {}
+            return '';
+          })()}
+        </button>
+
         <span class="nav-section-title">Courses</span>
         ${coursesHtml}
       </nav>

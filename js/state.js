@@ -612,6 +612,27 @@
 
       this.save();
       this.notify({ type: 'LECTURE_TOGGLED', videoId, isDone: !current });
+
+      if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+        const vObj = this.videoMap.get(videoId);
+        const evtName = !current ? 'lecture:completed' : 'lecture:uncompleted';
+        let chDone = false;
+        if (vObj && !current) {
+          const chName = vObj.chapterOriginalName || vObj.chapter;
+          const st = this.chapterStats(vObj.course_id, chName);
+          chDone = Boolean(st && st.isLecturesDone);
+        }
+        document.dispatchEvent(new CustomEvent(evtName, {
+          detail: {
+            lectureId: videoId,
+            index: vObj && typeof vObj.order === 'number' ? vObj.order : -1,
+            courseId: vObj ? vObj.course_id : null,
+            chapterDone: chDone,
+            title: vObj ? vObj.title : ''
+          }
+        }));
+      }
+
       return !current;
     }
 

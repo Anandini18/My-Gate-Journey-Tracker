@@ -457,9 +457,13 @@
 
   function buildPrefsPayload(uid) {
     const goal = readScopedGoal(uid);
+    const motivations = (typeof window !== 'undefined' && window.Motivation && typeof window.Motivation.exportSyncState === 'function')
+      ? window.Motivation.exportSyncState()
+      : null;
     return {
       goal: goal || null,
-      dailyGoals: readDailyGoalsPayload()
+      dailyGoals: readDailyGoalsPayload(),
+      motivations: motivations || null
     };
   }
 
@@ -567,6 +571,10 @@
 
       if (!dirtySections.has('dailyGoals')) {
         applyDailyGoalsFromCloud(cloudPrefs && cloudPrefs.dailyGoals ? cloudPrefs.dailyGoals : null);
+      }
+
+      if (cloudPrefs && cloudPrefs.motivations && typeof window !== 'undefined' && window.Motivation && typeof window.Motivation.importSyncState === 'function') {
+        window.Motivation.importSyncState(cloudPrefs.motivations);
       }
 
       if (typeof storeRef.reloadForUser === 'function') {

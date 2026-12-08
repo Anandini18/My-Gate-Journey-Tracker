@@ -1,0 +1,703 @@
+/**
+ * motivation_ui.js - Motivation Card Modal, Queue, Persistence & Sidebar Grid Drawer
+ * Exposes window.Motivation. Listens for 'lecture:completed' and 'lecture:uncompleted'.
+ */
+(function (root, factory) {
+  const mod = factory(root);
+  if (typeof module === 'object' && module.exports) module.exports = mod;
+  else root.Motivation = mod;
+}(typeof self !== 'undefined' ? self : this, function (root) {
+  'use strict';
+
+  const STORAGE_KEY = 'gt_motivations_v1';
+  const PAGE_SIZE = 60;
+
+  let storeRef = null;
+  let rootEl = null;
+  let drawerEl = null;
+  let activeCard = null;
+  let lastTriggerEl = null;
+  const cardQueue = [];
+  const pendingDebounceTimers = new Map();
+
+  const drawerState = {
+    open: false,
+    filter: 'all', // 'all' | 'unlocked' | courseId
+    query: '',
+    limit: PAGE_SIZE
+  };
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function readState() {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            return {
+              lectures: parsed.lectures && typeof parsed.lectures === 'object' ? parsed.lectures : {},
+              bonus: parsed.bonus && typeof parsed.bonus === 'object' ? parsed.bonus : {},
+              dailyCounts: parsed.dailyCounts && typeof parsed.dailyCounts === 'object' ? parsed.dailyCounts : {}
+            };
+          }
+        }
+      }
+    } catch (_) {}
+    return { lectures: {}, bonus: {}, dailyCounts: {} };
+  }
+
+  function writeState(st) {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+      }
+      if (root.AppCloudSync && typeof root.AppCloudSync.scheduleSave === 'function') {
+        root.AppCloudSync.scheduleSave('goal');
+      }
+    } catch (_) {}
+  }
+
+  function exportSyncState() {
+    const data = readState();
+    const bag = root.MotivationAnim && typeof root.MotivationAnim.readBagState === 'function'
+      ? root.MotivationAnim.readBagState()
+      : null;
+    return { data, bag };
+  }
+
+  function importSyncState(cloudObj) {
+    if (!cloudObj || typeof cloudObj !== 'object') return;
+    if (cloudObj.data && typeof cloudObj.data === 'object') {
+      const local = readState();
+      const merged = {
+        lectures: Object.assign({}, local.lectures, cloudObj.data.lectures || {}),
+        bonus: Object.assign({}, local.bonus, cloudObj.data.bonus || {}),
+        dailyCounts: Object.assign({}, local.dailyCounts, cloudObj.data.dailyCounts || {})
+      };
+      try {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        }
+      } catch (_) {}
+    }
+    if (cloudObj.bag && root.MotivationAnim && typeof root.MotivationAnim.saveBagState === 'function') {
+      root.MotivationAnim.saveBagState(cloudObj.bag);
+    }
+  }
+
+  function getStore() {
+    return storeRef || root.__appStore || null;
+  }
+
+  function getStatsSnapshot() {
+    const st = getStore();
+    const overall = (st && typeof st.overallStats === 'function')
+      ? st.overallStats()
+      : { totalLectures: 641, completedLectures: 0, percent: 0 };
+    const streak = (st && typeof st.getOverallConsistencyStats === 'function')
+      ? (st.getOverallConsistencyStats().currentStreak || 0)
+      : 0;
+    return { overall, streak };
+  }
+
+  function detectBonusKey(detail, mtvState) {
+    const bank = root.MotivationBank ? root.MotivationBank.getBank() : null;
+    if (!bank) return null;
+    const st = getStore();
+    const { overall, streak } = getStatsSnapshot();
+    const completed = overall.completedLectures || 0;
+    const total = overall.totalLectures || bank.n || 1;
+    const pct = total > 0 ? Math.floor((completed / total) * 100) : 0;
+    const unlockedBonus = mtvState.bonus || {};
+    const now = new Date();
+    const hr = now.getHours();
+    const dow = now.getDay();
+    const todayKey = now.toISOString().slice(0, 10);
+    const todayCount = (mtvState.dailyCounts && mtvState.dailyCounts[todayKey]) || 0;
+
+    const candidates = [];
+    if (completed === 1 && !unlockedBonus.first_ever) candidates.push('first_ever');
+    if (st && detail && detail.courseId) {
+      const cs = st.courseStats(detail.courseId);
+      if (cs && cs.percent === 100 && !unlockedBonus.course_done) candidates.push('course_done');
+    }
+    if (st && detail && detail.chapterDone && !unlockedBonus.module_done) candidates.push('module_done');
+    for (let p = 100; p >= 5; p -= 5) {
+      if (pct >= p && !unlockedBonus[`pct_${p}`]) {
+        candidates.push(`pct_${p}`);
+        break;
+      }
+    }
+    [600, 500, 400, 300, 250, 200, 150, 100, 50, 25].forEach(m => {
+      if (completed >= m && !unlockedBonus[`milestone_${m}`]) candidates.push(`milestone_${m}`);
+    });
+    if (total - completed <= 10 && total - completed > 0 && !unlockedBonus.final_10) candidates.push('final_10');
+    if (total - completed <= 50 && total - completed > 10 && !unlockedBonus.final_50) candidates.push('final_50');
+    if (pct >= 50 && !unlockedBonus.halfway) candidates.push('halfway');
+    [100, 50, 30, 14, 7, 3].forEach(s => {
+      if (streak >= s && !unlockedBonus[`streak_${s}`]) candidates.push(`streak_${s}`);
+    });
+    if (todayCount >= 10 && !unlockedBonus.day_10) candidates.push('day_10');
+    if (todayCount >= 5 && !unlockedBonus.day_5) candidates.push('day_5');
+    if (todayCount >= 3 && !unlockedBonus.day_3) candidates.push('day_3');
+    if (todayCount === 1 && !unlockedBonus.first_today) candidates.push('first_today');
+    if ((hr >= 22 || hr < 4) && !unlockedBonus.late_night) candidates.push('late_night');
+    if (hr >= 5 && hr <= 7 && !unlockedBonus.early_morning) candidates.push('early_morning');
+    if ((dow === 0 || dow === 6) && !unlockedBonus.weekend) candidates.push('weekend');
+
+    return candidates.length > 0 ? candidates[0] : null;
+  }
+
+  function ensureRoots() {
+    if (typeof document === 'undefined') return;
+    if (!rootEl) {
+      rootEl = document.getElementById('motivation-root');
+      if (!rootEl) {
+        rootEl = document.createElement('div');
+        rootEl.id = 'motivation-root';
+        document.body.appendChild(rootEl);
+      }
+    }
+    if (!drawerEl) {
+      drawerEl = document.getElementById('motivation-drawer-root');
+      if (!drawerEl) {
+        drawerEl = document.createElement('div');
+        drawerEl.id = 'motivation-drawer-root';
+        document.body.appendChild(drawerEl);
+      }
+    }
+  }
+
+  function buildConfettiDotsHtml() {
+    const coords = [
+      [-48, -42], [46, -44], [-58, 6], [56, -8], [-42, 46], [48, 42], [0, -58], [-22, -52], [24, -50]
+    ];
+    return coords.map((pt, i) => (
+      `<span class="mtv-confetti-dot" style="left:50%;top:50%;--tx:${pt[0]}px;--ty:${pt[1]}px;animation-delay:${i * 25}ms"></span>`
+    )).join('');
+  }
+
+  function getChapterProgressForPayload(payload) {
+    const st = getStore();
+    if (!st || typeof st.chapterStats !== 'function') return null;
+    const entry = payload && payload.entry;
+    const lid = (payload && payload.lectureId) || (entry && entry.lectureId) || null;
+    let courseId = (entry && entry.courseId) || null;
+    let chapName = (entry && entry.moduleName) || '';
+    if (lid && st.videoMap && typeof st.videoMap.get === 'function') {
+      const v = st.videoMap.get(String(lid));
+      if (v) {
+        courseId = v.course_id || courseId;
+        chapName = v.chapterOriginalName || v.chapter || chapName;
+      }
+    }
+    if (!courseId || !chapName) return null;
+    const cs = st.chapterStats(courseId, chapName);
+    if (!cs || !cs.totalVideos) return null;
+    const done = cs.completedVideos || 0;
+    const total = cs.totalVideos || 0;
+    const rem = Math.max(0, total - done);
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    return { name: chapName, done, total, rem, pct };
+  }
+
+  function renderCardModal(payload) {
+    ensureRoots();
+    if (!rootEl || !payload || !payload.entry) return;
+    activeCard = payload;
+    const entry = payload.entry;
+    const anim = root.MotivationAnim
+      ? root.MotivationAnim.getAnimationById(payload.animId)
+      : { name: 'Study', svg: () => '' };
+    const { overall, streak } = getStatsSnapshot();
+    const pct = overall.totalLectures > 0
+      ? ((overall.completedLectures / overall.totalLectures) * 100).toFixed(1)
+      : '0.0';
+
+    const r = 78;
+    const circ = 2 * Math.PI * r;
+    const pctNum = Math.max(0, Math.min(100, Number(pct) || 0));
+    const offset = circ * (1 - pctNum / 100);
+    const lecNumDisplay = entry.isBonus
+      ? `${entry.title}`
+      : `Lecture ${(entry.index || 0) + 1} of ${overall.totalLectures || 641}`;
+
+    rootEl.innerHTML = `
+      <div class="mtv-modal-backdrop" data-mtv-action="backdrop">
+        <div class="mtv-card mtv-dotted-bg" role="dialog" aria-modal="true" aria-labelledby="mtv-card-title">
+          <div class="mtv-card-top">
+            <div class="mtv-chips">
+              <span class="mtv-concept-chip">${esc(entry.concept)}</span>
+              ${entry.collection ? `<span class="mtv-collection-chip">${esc(entry.collection)}</span>` : ''}
+              ${streak >= 2 ? `<span class="mtv-streak-chip">🔥 ${streak}d</span>` : ''}
+            </div>
+            <button type="button" class="mtv-close-btn" data-mtv-action="close" aria-label="Close motivation card">×</button>
+          </div>
+
+          <div class="mtv-stage">
+            <svg class="mtv-ring-svg" viewBox="0 0 168 168" aria-hidden="true">
+              <circle class="mtv-ring-track" cx="84" cy="84" r="${r}"></circle>
+              <circle class="mtv-ring-fill" cx="84" cy="84" r="${r}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+            </svg>
+            <div class="mtv-confetti-layer" aria-hidden="true">${buildConfettiDotsHtml()}</div>
+            ${anim.svg()}
+          </div>
+
+          <h3 class="mtv-title" id="mtv-card-title">${esc(entry.title)}</h3>
+          ${entry.sourceTitle ? `<div class="mtv-source-pill">Inspired by ${esc(entry.sourceTitle)}</div>` : ''}
+          <div class="mtv-body-wrap">${(() => {
+            const paras = String(entry.text || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+            return paras.map((p, idx) => {
+              if (idx === 0 && entry.isBonus) {
+                const m = p.match(/^([^!.?]+[!.?])\s+([\s\S]+)$/);
+                if (m) {
+                  return `<p class="mtv-body mtv-body-intro"><span class="mtv-lead-line">${esc(m[1])}</span>${esc(m[2])}</p>`;
+                }
+              }
+              const cls = idx === 0
+                ? 'mtv-body mtv-body-intro'
+                : (idx === paras.length - 1 ? 'mtv-body mtv-body-action' : 'mtv-body');
+              return `<p class="${cls}">${esc(p)}</p>`;
+            }).join('');
+          })()}</div>
+          ${entry.quoteLine ? `<blockquote class="mtv-quote-line">“${esc(entry.quoteLine.quote)}” — ${esc(entry.quoteLine.author)}</blockquote>` : ''}
+
+          ${(() => {
+            const cp = getChapterProgressForPayload(payload);
+            if (!cp) return '';
+            return `
+              <div class="mtv-chap-strip">
+                <div class="mtv-chap-row">
+                  <span class="mtv-chap-name">${esc(cp.name)}</span>
+                  <span class="mtv-chap-nums tabular">${cp.done} / ${cp.total} done · ${cp.rem === 0 ? 'Chapter complete!' : `${cp.rem} left`}</span>
+                </div>
+                <div class="mtv-chap-track" role="progressbar" aria-valuenow="${cp.pct}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="mtv-chap-fill" style="width:${cp.pct}%"></div>
+                </div>
+              </div>
+            `;
+          })()}
+
+          <div class="mtv-footer-meta tabular">${esc(lecNumDisplay)} · ${pct}% done</div>
+
+          <div class="mtv-actions">
+            <button type="button" class="mtv-btn-primary" data-mtv-action="close">Keep going</button>
+            <button type="button" class="mtv-btn-ghost" data-mtv-action="open-all">Open all</button>
+            ${cardQueue.length > 0 ? `<button type="button" class="mtv-btn-ghost" data-mtv-action="skip-all">Skip all (${cardQueue.length})</button>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const primaryBtn = rootEl.querySelector('.mtv-btn-primary');
+    if (primaryBtn && typeof primaryBtn.focus === 'function') {
+      requestAnimationFrame(() => primaryBtn.focus({ preventScroll: true }));
+    }
+  }
+
+  function closeCardModal(skipQueue) {
+    if (skipQueue) cardQueue.length = 0;
+    if (cardQueue.length > 0) {
+      const next = cardQueue.shift();
+      renderCardModal(next);
+      return;
+    }
+    activeCard = null;
+    if (rootEl) rootEl.innerHTML = '';
+    if (lastTriggerEl && lastTriggerEl.isConnected && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus({ preventScroll: true });
+    }
+    lastTriggerEl = null;
+  }
+
+  function enqueueOrShow(payload) {
+    if (activeCard) {
+      cardQueue.push(payload);
+      const actionsEl = rootEl && rootEl.querySelector('.mtv-actions');
+      if (actionsEl && !actionsEl.querySelector('[data-mtv-action="skip-all"]')) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mtv-btn-ghost';
+        btn.setAttribute('data-mtv-action', 'skip-all');
+        btn.textContent = `Skip all (${cardQueue.length})`;
+        actionsEl.appendChild(btn);
+      } else if (actionsEl) {
+        const skipBtn = actionsEl.querySelector('[data-mtv-action="skip-all"]');
+        if (skipBtn) skipBtn.textContent = `Skip all (${cardQueue.length})`;
+      }
+      return;
+    }
+    renderCardModal(payload);
+  }
+
+  function handleLectureCompleted(detail) {
+    if (!detail || !detail.lectureId || !root.MotivationBank || !root.MotivationAnim) return;
+    const vid = String(detail.lectureId);
+
+    if (pendingDebounceTimers.has(vid)) {
+      clearTimeout(pendingDebounceTimers.get(vid));
+      pendingDebounceTimers.delete(vid);
+    }
+
+    const timer = setTimeout(() => {
+      pendingDebounceTimers.delete(vid);
+      const st = getStore();
+      if (st && typeof st.isDone === 'function' && !st.isDone(vid)) {
+        return; // Unticked within debounce window
+      }
+
+      const mtvState = readState();
+      const todayKey = new Date().toISOString().slice(0, 10);
+      mtvState.dailyCounts[todayKey] = (mtvState.dailyCounts[todayKey] || 0) + 1;
+
+      const lecEntry = root.MotivationBank.getEntryForLecture(vid);
+      if (!lecEntry) return;
+
+      let lecRecord = mtvState.lectures[vid];
+      if (!lecRecord) {
+        const animId = root.MotivationAnim.drawNextAnimationId();
+        lecRecord = {
+          entryIndex: lecEntry.index,
+          animId,
+          seenAt: new Date().toISOString()
+        };
+        mtvState.lectures[vid] = lecRecord;
+      }
+
+      const bonusKey = detectBonusKey(detail, mtvState);
+      let chosenEntry = lecEntry;
+      let chosenAnimId = lecRecord.animId;
+
+      if (bonusKey) {
+        const bonusEntry = root.MotivationBank.getBonusEntry(bonusKey);
+        if (bonusEntry) {
+          let bRec = mtvState.bonus[bonusKey];
+          if (!bRec) {
+            bRec = {
+              entryIndex: bonusEntry.index,
+              animId: root.MotivationAnim.drawNextAnimationId(),
+              seenAt: new Date().toISOString()
+            };
+            mtvState.bonus[bonusKey] = bRec;
+          }
+          chosenEntry = bonusEntry;
+          chosenAnimId = bRec.animId;
+        }
+      }
+
+      writeState(mtvState);
+      if (drawerState.open) renderDrawer();
+      enqueueOrShow({ entry: chosenEntry, animId: chosenAnimId, lectureId: vid });
+    }, 260);
+
+    pendingDebounceTimers.set(vid, timer);
+  }
+
+  function handleLectureUncompleted(detail) {
+    if (!detail || !detail.lectureId) return;
+    const vid = String(detail.lectureId);
+    if (pendingDebounceTimers.has(vid)) {
+      clearTimeout(pendingDebounceTimers.get(vid));
+      pendingDebounceTimers.delete(vid);
+    }
+  }
+
+  function renderDrawer() {
+    ensureRoots();
+    if (!drawerEl) return;
+    if (!drawerState.open) {
+      drawerEl.innerHTML = '';
+      return;
+    }
+
+    const bank = root.MotivationBank ? root.MotivationBank.getBank() : { n: 0, entries: [], bonus: [] };
+    const mtvState = readState();
+    const st = getStore();
+    const courses = (st && Array.isArray(st.courses)) ? st.courses : [];
+    const unlockedCount = Object.keys(mtvState.lectures).length;
+
+    const q = drawerState.query.trim().toLowerCase();
+    const filtered = bank.entries.filter(e => {
+      const isUnl = Boolean(mtvState.lectures[e.lectureId]);
+      if (drawerState.filter === 'unlocked' && !isUnl) return false;
+      if (drawerState.filter !== 'all' && drawerState.filter !== 'unlocked' && e.courseId !== drawerState.filter) {
+        return false;
+      }
+      if (q) {
+        const hay = `${e.title} ${e.concept} ${e.subjectName} ${e.collection}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const visibleEntries = filtered.slice(0, drawerState.limit);
+    const hasMore = filtered.length > visibleEntries.length;
+
+    const courseChips = courses.map(c => {
+      const label = (c.cleanName || c.displayName || c.name || '').split('(')[0].trim();
+      return `<button type="button" class="mtv-filter-chip${drawerState.filter === String(c.id) ? ' is-active' : ''}" data-mtv-filter="${esc(c.id)}">${esc(label)}</button>`;
+    }).join('');
+
+    const tilesHtml = visibleEntries.map(e => {
+      const rec = mtvState.lectures[e.lectureId];
+      const unlocked = Boolean(rec);
+      const anim = unlocked && root.MotivationAnim ? root.MotivationAnim.getAnimationById(rec.animId) : null;
+      return `
+        <button
+          type="button"
+          class="mtv-tile ${unlocked ? 'is-unlocked' : 'is-locked'}"
+          ${unlocked ? `data-mtv-open-lec="${esc(e.lectureId)}"` : 'disabled aria-disabled="true"'}
+          title="${unlocked ? esc(`${e.title} · ${e.concept}`) : `Locked · Lecture ${e.index + 1}`}"
+        >
+          <span class="mtv-tile-thumb">${unlocked && anim ? anim.svg() : '🔒'}</span>
+          <span class="mtv-tile-num">#${e.index + 1}</span>
+          <span class="mtv-tile-tag">${unlocked ? esc(e.concept) : 'Locked'}</span>
+        </button>
+      `;
+    }).join('');
+
+    const bonusHtml = bank.bonus.map(b => {
+      const rec = mtvState.bonus[b.bonusKey];
+      const unlocked = Boolean(rec);
+      const anim = unlocked && root.MotivationAnim ? root.MotivationAnim.getAnimationById(rec.animId) : null;
+      return `
+        <button
+          type="button"
+          class="mtv-tile ${unlocked ? 'is-unlocked' : 'is-locked'}"
+          ${unlocked ? `data-mtv-open-bonus="${esc(b.bonusKey)}"` : 'disabled aria-disabled="true"'}
+          title="${unlocked ? esc(b.title) : 'Milestone locked'}"
+        >
+          <span class="mtv-tile-thumb">${unlocked && anim ? anim.svg() : '🔒'}</span>
+          <span class="mtv-tile-num">${unlocked ? esc(b.title) : 'Milestone'}</span>
+          <span class="mtv-tile-tag">${unlocked ? esc(b.concept) : 'Locked'}</span>
+        </button>
+      `;
+    }).join('');
+
+    drawerEl.innerHTML = `
+      <div class="mtv-drawer-backdrop" data-mtv-action="close-drawer">
+        <aside class="mtv-drawer mtv-dotted-bg" role="dialog" aria-modal="true" aria-label="Motivations gallery">
+          <div class="mtv-drawer-head">
+            <div class="mtv-drawer-top">
+              <div>
+                <h2 class="mtv-drawer-title">Motivations</h2>
+                <div class="mtv-drawer-counter tabular">${unlockedCount} / ${bank.n} unlocked</div>
+              </div>
+              <button type="button" class="mtv-close-btn" data-mtv-action="close-drawer-btn" aria-label="Close motivations gallery">×</button>
+            </div>
+            <div class="mtv-drawer-controls">
+              <input type="search" class="mtv-search-input" id="mtv-search-input" placeholder="Search concept or lecture..." value="${esc(drawerState.query)}" aria-label="Search unlocked motivations">
+              <button type="button" class="mtv-surprise-btn" data-mtv-action="surprise">Surprise me</button>
+            </div>
+            <div class="mtv-filter-row" role="tablist" aria-label="Filter motivations">
+              <button type="button" class="mtv-filter-chip${drawerState.filter === 'all' ? ' is-active' : ''}" data-mtv-filter="all">All</button>
+              <button type="button" class="mtv-filter-chip${drawerState.filter === 'unlocked' ? ' is-active' : ''}" data-mtv-filter="unlocked">Unlocked</button>
+              ${courseChips}
+            </div>
+          </div>
+
+          <div class="mtv-drawer-scroll">
+            <section>
+              <h3 class="mtv-sec-title">Lectures (${filtered.length})</h3>
+              <div class="mtv-grid" role="grid" aria-label="Lecture motivations grid">
+                ${tilesHtml || '<p style="grid-column:1/-1;color:var(--text-muted);font-size:13px;">No matching motivations yet.</p>'}
+              </div>
+              ${hasMore ? `<button type="button" class="mtv-load-more" data-mtv-action="load-more">Load more (${filtered.length - visibleEntries.length} remaining)</button>` : ''}
+            </section>
+
+            <section>
+              <h3 class="mtv-sec-title">Milestones (${bank.bonus.length})</h3>
+              <div class="mtv-grid" role="grid" aria-label="Milestone motivations grid">
+                ${bonusHtml}
+              </div>
+            </section>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  function openSidebarDrawer() {
+    drawerState.open = true;
+    drawerState.limit = PAGE_SIZE;
+    renderDrawer();
+    const srch = document.getElementById('mtv-search-input');
+    if (srch && typeof srch.focus === 'function') {
+      requestAnimationFrame(() => srch.focus({ preventScroll: true }));
+    }
+  }
+
+  function closeSidebarDrawer() {
+    drawerState.open = false;
+    renderDrawer();
+  }
+
+  function bindGlobalEvents() {
+    if (typeof document === 'undefined' || root.__mtvBound) return;
+    root.__mtvBound = true;
+
+    document.addEventListener('lecture:completed', (ev) => {
+      const detail = ev && ev.detail ? ev.detail : {};
+      const activeEl = document.activeElement;
+      if (activeEl && activeEl.getAttribute && activeEl.getAttribute('data-video-id') === String(detail.lectureId)) {
+        lastTriggerEl = activeEl;
+        activeEl.classList.remove('mtv-tick-pop');
+        void activeEl.offsetWidth;
+        activeEl.classList.add('mtv-tick-pop');
+      }
+      handleLectureCompleted(detail);
+    });
+
+    document.addEventListener('lecture:uncompleted', (ev) => {
+      handleLectureUncompleted(ev && ev.detail ? ev.detail : {});
+    });
+
+    document.addEventListener('click', (ev) => {
+      const target = ev.target;
+      if (!target || !target.closest) return;
+
+      const mtvActionEl = target.closest('[data-mtv-action]');
+      if (mtvActionEl) {
+        const act = mtvActionEl.getAttribute('data-mtv-action');
+        if (act === 'backdrop' && target !== mtvActionEl) return;
+        if (act === 'close-drawer' && target !== mtvActionEl) return;
+        if (act === 'close' || act === 'backdrop') closeCardModal(false);
+        else if (act === 'skip-all') closeCardModal(true);
+        else if (act === 'open-all') {
+          closeCardModal(true);
+          openSidebarDrawer();
+        } else if (act === 'close-drawer' || act === 'close-drawer-btn') {
+          closeSidebarDrawer();
+        } else if (act === 'load-more') {
+          drawerState.limit += PAGE_SIZE;
+          renderDrawer();
+        } else if (act === 'surprise') {
+          const mtvState = readState();
+          const ids = Object.keys(mtvState.lectures);
+          if (ids.length === 0) return;
+          const pickId = ids[Math.floor(Math.random() * ids.length)];
+          const rec = mtvState.lectures[pickId];
+          const entry = root.MotivationBank && root.MotivationBank.getEntryForLecture(pickId);
+          if (entry && rec) renderCardModal({ entry, animId: rec.animId });
+        }
+        return;
+      }
+
+      const filterEl = target.closest('[data-mtv-filter]');
+      if (filterEl) {
+        drawerState.filter = filterEl.getAttribute('data-mtv-filter') || 'all';
+        drawerState.limit = PAGE_SIZE;
+        renderDrawer();
+        return;
+      }
+
+      const lecBtn = target.closest('[data-mtv-open-lec]');
+      if (lecBtn) {
+        const lid = lecBtn.getAttribute('data-mtv-open-lec');
+        const mtvState = readState();
+        const rec = mtvState.lectures[lid];
+        const entry = root.MotivationBank && root.MotivationBank.getEntryForLecture(lid);
+        if (entry && rec) renderCardModal({ entry, animId: rec.animId });
+        return;
+      }
+
+      const bonusBtn = target.closest('[data-mtv-open-bonus]');
+      if (bonusBtn) {
+        const bk = bonusBtn.getAttribute('data-mtv-open-bonus');
+        const mtvState = readState();
+        const rec = mtvState.bonus[bk];
+        const entry = root.MotivationBank && root.MotivationBank.getBonusEntry(bk);
+        if (entry && rec) renderCardModal({ entry, animId: rec.animId });
+      }
+    });
+
+    document.addEventListener('input', (ev) => {
+      if (ev.target && ev.target.id === 'mtv-search-input') {
+        drawerState.query = ev.target.value || '';
+        drawerState.limit = PAGE_SIZE;
+        renderDrawer();
+        const inp = document.getElementById('mtv-search-input');
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        if (activeCard) {
+          closeCardModal(false);
+          return;
+        }
+        if (drawerState.open) {
+          closeSidebarDrawer();
+          return;
+        }
+      }
+
+      // Focus trap inside active modal card
+      if (ev.key === 'Tab' && activeCard && rootEl) {
+        const focusables = Array.from(rootEl.querySelectorAll('button:not([disabled])'));
+        if (focusables.length > 0) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (ev.shiftKey && document.activeElement === first) {
+            ev.preventDefault();
+            last.focus();
+          } else if (!ev.shiftKey && document.activeElement === last) {
+            ev.preventDefault();
+            first.focus();
+          }
+        }
+      }
+
+      // Arrow-key navigation inside Motivation Grid
+      if (drawerState.open && ev.target && ev.target.classList && ev.target.classList.contains('mtv-tile')) {
+        const grid = ev.target.closest('.mtv-grid');
+        if (!grid) return;
+        const tiles = Array.from(grid.querySelectorAll('.mtv-tile:not([disabled])'));
+        const idx = tiles.indexOf(ev.target);
+        if (idx === -1) return;
+        const cols = Math.max(1, Math.floor(grid.clientWidth / 96));
+        let nextIdx = -1;
+        if (ev.key === 'ArrowRight') nextIdx = Math.min(tiles.length - 1, idx + 1);
+        else if (ev.key === 'ArrowLeft') nextIdx = Math.max(0, idx - 1);
+        else if (ev.key === 'ArrowDown') nextIdx = Math.min(tiles.length - 1, idx + cols);
+        else if (ev.key === 'ArrowUp') nextIdx = Math.max(0, idx - cols);
+        if (nextIdx !== -1 && tiles[nextIdx]) {
+          ev.preventDefault();
+          tiles[nextIdx].focus();
+        }
+      }
+    });
+  }
+
+  function init(store) {
+    storeRef = store || storeRef;
+    bindGlobalEvents();
+    if (root.MotivationBank) root.MotivationBank.getBank();
+  }
+
+  bindGlobalEvents();
+
+  return {
+    init,
+    openDrawer: openSidebarDrawer,
+    closeDrawer: closeSidebarDrawer,
+    closeCard: closeCardModal,
+    showForLecture: handleLectureCompleted,
+    readState,
+    exportSyncState,
+    importSyncState
+  };
+}));
