@@ -1625,9 +1625,15 @@
         });
       }
     });
-    unlockedWinsObjects.sort((a, b) => new Date(b.unlockedAt) - new Date(a.unlockedAt));
+    const toWinTs = (u) => {
+      if (!u || u === 'retroactive') return 0;
+      const t = new Date(u).getTime();
+      return Number.isFinite(t) ? t : 0;
+    };
+    unlockedWinsObjects.sort((a, b) => toWinTs(b.unlockedAt) - toWinTs(a.unlockedAt));
     const lockedWinsObjects = winsList.filter(w => w && !winsMap[w.id]);
-    const orderedWins = [...unlockedWinsObjects, ...lockedWinsObjects];
+    const unlockedWinsChrono = unlockedWinsObjects.slice().reverse();
+    const orderedWins = [...unlockedWinsChrono, ...lockedWinsObjects];
     const recentThreeWins = unlockedWinsObjects.slice(0, 2);
 
     const totalWinsCount = Math.max(orderedWins.length, winsList.length || 455);
