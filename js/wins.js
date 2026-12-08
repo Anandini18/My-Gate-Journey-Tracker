@@ -1218,18 +1218,22 @@
       calendarActivity = state.activity_log;
     }
 
-    // Dates and Day math
+    // Dates and Day math (aligned with state.prep_start_date and render.js Roadmap)
     const now = nowDateInput instanceof Date ? nowDateInput : new Date(nowDateInput || (typeof window !== 'undefined' && window.AppState && window.AppState.getNowDate ? window.AppState.getNowDate() : new Date()));
-    const startDate = new Date('2026-08-31T06:00:00+05:30');
-    const examDate = new Date('2028-02-02T06:00:00+05:30');
+    const prepStartStr = (state && typeof state.prep_start_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(state.prep_start_date))
+      ? state.prep_start_date
+      : '2026-09-01';
+    const examDate = new Date('2028-02-02T00:00:00+05:30');
     
     // Effective study date (5 AM rollover)
     const effectiveNow = new Date(now.getTime());
     if (effectiveNow.getHours() < 5) {
       effectiveNow.setDate(effectiveNow.getDate() - 1);
     }
-    const msDiffStart = Math.max(0, effectiveNow.getTime() - startDate.getTime());
-    const journeyDay = Math.floor(msDiffStart / 86400000) + 1;
+    const effectiveDayStart = new Date(effectiveNow.getFullYear(), effectiveNow.getMonth(), effectiveNow.getDate());
+    const startParts = prepStartStr.split('-').map(Number);
+    const journeyStartDay = new Date(startParts[0] || 2026, (startParts[1] || 9) - 1, startParts[2] || 1);
+    const journeyDay = Math.max(1, Math.round((effectiveDayStart.getTime() - journeyStartDay.getTime()) / 86400000) + 1);
     const msDiffExam = Math.max(0, examDate.getTime() - effectiveNow.getTime());
     const daysRemaining = Math.ceil(msDiffExam / 86400000);
 

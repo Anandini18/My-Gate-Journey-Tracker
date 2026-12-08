@@ -10154,6 +10154,18 @@ button.dm-pill {
   color: var(--text-muted);
 }
 
+.dm-quote-tip {
+  display: block;
+  margin-top: 6px;
+}
+
+.dm-quote-tip-label {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--home-pri) 42%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
 @media (max-width: 768px) {
   .dm-layout {
     grid-template-columns: 1fr;

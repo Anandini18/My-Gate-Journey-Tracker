@@ -1349,7 +1349,7 @@
     const todayDate = new Date(todayStr + 'T00:00:00');
     const examIso = '2028-02-02';
     const targetDt = new Date(examIso + 'T00:00:00');
-    const prepStartStr = (store.state && store.state.prep_start_date) || '2026-08-31';
+    const prepStartStr = (store.state && store.state.prep_start_date) || '2026-09-01';
     const journeyStartDt = new Date(prepStartStr + 'T00:00:00');
 
     const totalJourneyDays = 519;
@@ -2599,7 +2599,13 @@
                 </span>
               </header>
               <blockquote class="dm-quote-body" id="goal-why-text">“${escapeHtml(currentReasonText)}”</blockquote>
-              <p class="dm-quote-sub" id="goal-daily-quote-text">“${escapeHtml(dailyTopicQuote.text)}”</p>
+              <p class="dm-quote-sub" id="goal-daily-quote-text">${(() => {
+                const raw = String(dailyTopicQuote && dailyTopicQuote.text || '');
+                const m = raw.match(/^(.*?)\s+(Tip(?:\s+to\s+master\s+it)?:)\s*([\s\S]*)$/i);
+                if (!m) return escapeHtml(raw);
+                const rest = m[3] ? (m[3].charAt(0).toUpperCase() + m[3].slice(1)) : '';
+                return `${escapeHtml(m[1])}<span class="dm-quote-tip"><span class="dm-quote-tip-label">${escapeHtml(m[2])}</span> ${escapeHtml(rest)}</span>`;
+              })()}</p>
             </article>
           </section>
         </div>
