@@ -612,22 +612,6 @@
           </span>
         </button>
 
-        <button class="nav-item" data-action="open-motivations-drawer" aria-label="Motivations" title="Open unlocked Motivation Cards">
-          <span class="nav-item-left">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 4.9L19 10l-4.9 2.1L12 17l-2.1-4.9L5 10l4.9-2.1L12 3z"></path></svg>
-            <span class="course-title-text">Motivations</span>
-          </span>
-          ${(() => {
-            try {
-              if (typeof window !== 'undefined' && window.Motivation && typeof window.Motivation.readState === 'function') {
-                const cnt = Object.keys(window.Motivation.readState().lectures || {}).length;
-                return cnt > 0 ? `<span class="course-item-right"><span class="course-pct tabular">${cnt}</span></span>` : '';
-              }
-            } catch (_) {}
-            return '';
-          })()}
-        </button>
-
         <span class="nav-section-title">Courses</span>
         ${coursesHtml}
       </nav>
@@ -643,9 +627,9 @@
             <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/><path d="M9 9 L7 5 L10.5 7.5 M15 9 L17 5 L13.5 7.5"/></svg>
             <span class="btn-text-hide-collapse">Cute critters: ${(typeof window !== 'undefined' && window.PageCritters && !window.PageCritters.isEnabled()) ? 'Off' : 'On'}</span>
           </button>
-          <button class="btn btn-sm btn-sidebar-stacked" data-action="toggle-sidebar-collapse" title="Collapse sidebar to icon rail" aria-label="Toggle collapsed sidebar">
-            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="14" y2="12"></line><line x1="4" y1="18" x2="18" y2="18"></line></svg>
-            <span class="btn-text-hide-collapse">Collapse</span>
+          <button class="btn btn-sm btn-sidebar-stacked" data-action="open-motivations-drawer" title="Open unlocked Motivation Cards" aria-label="Milestones">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M12 3l2.1 4.9L19 10l-4.9 2.1L12 17l-2.1-4.9L5 10l4.9-2.1L12 3z"></path></svg>
+            <span class="btn-text-hide-collapse">Milestones</span>
           </button>
           <button class="btn btn-sm btn-sidebar-stacked" data-action="open-wins-gallery" title="Achievements & Wins · Level ${levelInfo.level} (${levelInfo.name}) · ${totalXp} XP" aria-label="Open Wins gallery">
             <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H8c-.55 0-1 .45-1 1v1h10v-1c0-.55-.45-1-1-1h-1c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg>
@@ -659,6 +643,10 @@
           <button class="btn btn-sm btn-sidebar-stacked" data-action="open-import-modal" title="Import JSON or Excel progress">
             ${ICONS.upload}
             <span class="btn-text-hide-collapse">Import</span>
+          </button>
+          <button class="btn btn-sm btn-sidebar-stacked" data-action="toggle-sidebar-collapse" title="Collapse sidebar to icon rail" aria-label="Toggle collapsed sidebar">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="14" y2="12"></line><line x1="4" y1="18" x2="18" y2="18"></line></svg>
+            <span class="btn-text-hide-collapse">Collapse</span>
           </button>
         </div>
       </div>
