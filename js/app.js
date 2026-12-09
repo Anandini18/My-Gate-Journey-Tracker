@@ -1874,7 +1874,14 @@
 
   // 1-second live clock update for the Hero Mission Clock (Targeted node updates)
   let clockIntervalId = null;
-  let lastRenderedDateKey = getLocalDateString();
+  const getRolloverKey = () => {
+    const studyKey = getLocalDateString();
+    const appKey = (window.AppState && typeof window.AppState.getAppDayDateString === 'function')
+      ? window.AppState.getAppDayDateString()
+      : studyKey;
+    return `${studyKey}|${appKey}`;
+  };
+  let lastRenderedDateKey = getRolloverKey();
 
   function tickLiveClock() {
     const hEl = document.getElementById('hero-timer-hours');
@@ -1883,8 +1890,8 @@
     const dEl = document.getElementById('hero-ist-date');
     if (Render && typeof Render.getISTDateTime === 'function') {
       const ist = Render.getISTDateTime();
-      const studyDateKey = getLocalDateString();
-      // Automatically roll over daily gradient, quote, Day N, and Daily Log after 5:00 AM study rollover
+      const studyDateKey = getRolloverKey();
+      // Roll over Today's Summary at 5:00 AM and Theme/Daily Log/Calendar/Hero at 6:00 AM
       if (lastRenderedDateKey && lastRenderedDateKey !== studyDateKey) {
         lastRenderedDateKey = studyDateKey;
         if (typeof renderApp === 'function') {

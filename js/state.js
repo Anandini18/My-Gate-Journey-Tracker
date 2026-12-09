@@ -65,7 +65,8 @@
   }
 
   // Helper for Local Date String (YYYY-MM-DD) avoiding UTC midnight shift.
-  // When called with no arguments, uses 5:00 AM study-day rollover (00:00–04:59 counts as previous day).
+  // When called with no arguments, uses 5:00 AM study-day rollover (00:00–04:59 counts as previous day)
+  // for Today's Summary and lecture ticks.
   function getStudyDateObj(dateInput) {
     let d = dateInput ? new Date(dateInput) : getNowDate();
     if (isNaN(d.getTime())) d = getNowDate();
@@ -77,6 +78,25 @@
 
   function getLocalDateString(dateInput) {
     const d = dateInput !== undefined ? new Date(dateInput) : getStudyDateObj();
+    if (isNaN(d.getTime())) return '';
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  // 6:00 AM rollover helper for all other next-day changes (theme, daily log, hero Day N, calendar).
+  function getAppDayDateObj(dateInput) {
+    let d = dateInput ? new Date(dateInput) : getNowDate();
+    if (isNaN(d.getTime())) d = getNowDate();
+    if (d.getHours() < 6) {
+      d.setDate(d.getDate() - 1);
+    }
+    return d;
+  }
+
+  function getAppDayDateString(dateInput) {
+    const d = dateInput !== undefined ? new Date(dateInput) : getAppDayDateObj();
     if (isNaN(d.getTime())) return '';
     const year = d.getFullYear();
     const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -1092,7 +1112,7 @@
     }
 
     getDaysRemainingToExam() {
-      const today = getLocalDateString();
+      const today = getAppDayDateString();
       const examDate = new Date(EXAM_DATE + 'T00:00:00');
       const todayDate = new Date(today + 'T00:00:00');
       return Math.max(0, Math.round((examDate - todayDate) / (1000 * 60 * 60 * 24)));
@@ -1103,7 +1123,7 @@
     }
 
     getDaysRemainingToLectureTarget() {
-      const today = getLocalDateString();
+      const today = getAppDayDateString();
       const targetDate = new Date(this.getLectureGoalDateIso() + 'T00:00:00');
       const todayDate = new Date(today + 'T00:00:00');
       return Math.max(0, Math.round((targetDate - todayDate) / (1000 * 60 * 60 * 24)));
@@ -1125,7 +1145,7 @@
     getLectureTargetDateStr() {
       const overall = this.overallStats ? this.overallStats() : { totalLectures: 0, completedLectures: 0 };
       const remaining = Math.max(0, (overall.totalLectures || 0) - (overall.completedLectures || 0));
-      return remaining > 0 ? this.getLectureGoalDateIso() : getLocalDateString();
+      return remaining > 0 ? this.getLectureGoalDateIso() : getAppDayDateString();
     }
 
     getChaptersRemaining() {
@@ -1185,7 +1205,7 @@
     getDateStatus(dateStr) {
       if (dateStr === EXAM_DATE) return 'exam';
       const now = getNowDate();
-      const today = getLocalDateString();
+      const today = getAppDayDateString();
 
       // Explicit red/missed day override from activity_log
       if (this.state.activity_log && this.state.activity_log[dateStr] === false) {
@@ -1202,13 +1222,13 @@
 
       // dateStr < today
       const yesterday = addDays(today, -1);
-      if (dateStr === yesterday && now.getHours() < 5) {
-        return 'pending'; // Cutoff is 5 AM of following morning
+      if (dateStr === yesterday && now.getHours() < 6) {
+        return 'pending'; // Cutoff is 6 AM of following morning
       }
 
       const start = this.state.prep_start_date || '2026-09-01';
       if (dateStr >= start) {
-        return 'missed'; // Soft rose: past 5 AM cutoff with no activity
+        return 'missed'; // Soft rose: past 6 AM cutoff with no activity
       }
       return 'past';
     }
@@ -1218,7 +1238,7 @@
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       let activeDays = 0;
       let blankDays = 0;
-      const today = getLocalDateString();
+      const today = getAppDayDateString();
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -1281,7 +1301,9 @@
         prevDate = d;
       }
 
-      const today = getLocalDateString();
+      const appToday = getAppDayDateString();
+      const studyToday = getLocalDateString();
+      const today = (studyToday > appToday && map[studyToday]) ? studyToday : appToday;
       const isSun = (ds) => { const [y, m, day] = ds.split('-').map(Number); return new Date(y, m - 1, day).getDay() === 0; };
       let currentStreak = 0;
       let checkDate = today;
@@ -1633,7 +1655,7 @@
     }
 
     getAptitudePracticeStats(nowDateStr) {
-      const todayStr = nowDateStr || getLocalDateString();
+      const todayStr = nowDateStr || getAppDayDateString();
       const apt = this.getAptitudePractice();
       const logs = apt.logs || {};
       const dailyTarget = apt.dailyTarget || 15;
@@ -1841,7 +1863,7 @@
   function getEffectiveStudyDateObj(dateInput) {
     let d = dateInput ? new Date(dateInput) : getNowDate();
     if (isNaN(d.getTime())) d = getNowDate();
-    if (d.getHours() < 5) {
+    if (d.getHours() < 6) {
       d.setDate(d.getDate() - 1);
     }
     return d;
@@ -2545,6 +2567,8 @@
     Store,
     GateDialog,
     getLocalDateString,
+    getAppDayDateString,
+    getAppDayDateObj,
     getNowDate,
     getWeekProgress,
     getNextMilestone,

@@ -37,6 +37,10 @@
 
   function getTodayISO() {
     try {
+      if (root.AppState && typeof root.AppState.getAppDayDateString === 'function') {
+        const s = root.AppState.getAppDayDateString();
+        if (s) return s;
+      }
       if (root.AppState && typeof root.AppState.getLocalDateString === 'function') {
         const s = root.AppState.getLocalDateString();
         if (s) return s;
@@ -44,7 +48,9 @@
     } catch (_) {
       // Fallback to local clock
     }
-    return formatLocalDate(new Date());
+    const d = new Date();
+    if (d.getHours() < 6) d.setDate(d.getDate() - 1);
+    return formatLocalDate(d);
   }
 
   function genId(prefix) {

@@ -121,7 +121,9 @@
     const now = new Date();
     const hr = now.getHours();
     const dow = now.getDay();
-    const todayKey = now.toISOString().slice(0, 10);
+    const todayKey = (root.AppState && typeof root.AppState.getAppDayDateString === 'function')
+      ? root.AppState.getAppDayDateString()
+      : now.toISOString().slice(0, 10);
     const todayCount = (mtvState.dailyCounts && mtvState.dailyCounts[todayKey]) || 0;
 
     const candidates = [];
@@ -356,7 +358,9 @@
       }
 
       const mtvState = readState();
-      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayKey = (root.AppState && typeof root.AppState.getAppDayDateString === 'function')
+        ? root.AppState.getAppDayDateString()
+        : new Date().toISOString().slice(0, 10);
       mtvState.dailyCounts[todayKey] = (mtvState.dailyCounts[todayKey] || 0) + 1;
 
       const lecEntry = root.MotivationBank.getEntryForLecture(vid);

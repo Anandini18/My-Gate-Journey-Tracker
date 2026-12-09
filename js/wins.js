@@ -1225,9 +1225,9 @@
       : '2026-09-01';
     const examDate = new Date('2028-02-02T00:00:00+05:30');
     
-    // Effective study date (5 AM rollover)
+    // Effective app date (6 AM rollover)
     const effectiveNow = new Date(now.getTime());
-    if (effectiveNow.getHours() < 5) {
+    if (effectiveNow.getHours() < 6) {
       effectiveNow.setDate(effectiveNow.getDate() - 1);
     }
     const effectiveDayStart = new Date(effectiveNow.getFullYear(), effectiveNow.getMonth(), effectiveNow.getDate());

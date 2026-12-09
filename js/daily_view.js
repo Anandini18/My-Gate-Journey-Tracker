@@ -212,6 +212,10 @@
 
   function getTodayISO() {
     try {
+      if (root.AppState && typeof root.AppState.getAppDayDateString === 'function') {
+        const s = root.AppState.getAppDayDateString();
+        if (s && parseLocalDate(s)) return s;
+      }
       if (root.AppState && typeof root.AppState.getLocalDateString === 'function') {
         const s = root.AppState.getLocalDateString();
         if (s && parseLocalDate(s)) return s;
@@ -219,7 +223,9 @@
     } catch (_) {
       // Fallback
     }
-    return formatLocalDate(new Date());
+    const d = new Date();
+    if (d.getHours() < 6) d.setDate(d.getDate() - 1);
+    return formatLocalDate(d);
   }
 
   function getDayState(date, todayOverride) {
@@ -5683,8 +5689,8 @@
     if (midnightTimerId) clearTimeout(midnightTimerId);
     if (typeof setTimeout !== 'function') return;
     const now = new Date();
-    const addDay = now.getHours() >= 5 ? 1 : 0;
-    const nextRollover = new Date(now.getFullYear(), now.getMonth(), now.getDate() + addDay, 5, 0, 1);
+    const addDay = now.getHours() >= 6 ? 1 : 0;
+    const nextRollover = new Date(now.getFullYear(), now.getMonth(), now.getDate() + addDay, 6, 0, 1);
     const ms = Math.max(1000, nextRollover.getTime() - now.getTime());
     midnightTimerId = setTimeout(checkMidnightRollover, Math.min(ms, 86400000));
   }

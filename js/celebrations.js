@@ -188,7 +188,7 @@
 
   function getTodayTheme(dateInput) {
     const raw = dateInput instanceof Date ? new Date(dateInput.getTime()) : new Date();
-    if (raw.getHours() < 5) {
+    if (raw.getHours() < 6) {
       raw.setDate(raw.getDate() - 1);
     }
     const dow = (typeof overrideThemeDay === 'number' && overrideThemeDay >= 0 && overrideThemeDay <= 6)

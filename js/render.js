@@ -138,6 +138,23 @@
     return `${year}-${month}-${day}`;
   }
 
+  function getAppDayDateStr(dateInput) {
+    const appState = (typeof window !== 'undefined' && window.AppState) || (typeof root !== 'undefined' && root.AppState) || null;
+    if (appState && typeof appState.getAppDayDateString === 'function') {
+      return appState.getAppDayDateString(dateInput);
+    }
+    const d = dateInput !== undefined
+      ? new Date(dateInput)
+      : (appState && typeof appState.getNowDate === 'function' ? appState.getNowDate() : new Date());
+    if (dateInput === undefined && d.getHours() < 6) {
+      d.setDate(d.getDate() - 1);
+    }
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
   // -------------------------------------------------------------------------
   // Time-Based Greeting Buckets & Rotating Secondary Phrases
   // -------------------------------------------------------------------------
@@ -351,7 +368,7 @@
     }
     const prepStartStr = (store && store.state && store.state.prep_start_date) || '2026-11-01';
     const startDate = new Date(prepStartStr + 'T00:00:00');
-    const todayStr = getTodayDateStr();
+    const todayStr = getAppDayDateStr();
     const todayDate = new Date(todayStr + 'T00:00:00');
     const dayN = Math.max(1, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
 
@@ -598,7 +615,7 @@
             <span class="course-title-text">Aptitude Practice</span>
           </span>
           ${(() => {
-            const aptStats = (store && typeof store.getAptitudePracticeStats === 'function') ? store.getAptitudePracticeStats(getTodayDateStr()) : null;
+            const aptStats = (store && typeof store.getAptitudePracticeStats === 'function') ? store.getAptitudePracticeStats(getAppDayDateStr()) : null;
             return (aptStats && aptStats.totalSolved > 0)
               ? `<span class="course-item-right"><span class="course-pct tabular" style="white-space:nowrap;">${aptStats.todaySolved > 0 ? `${aptStats.todaySolved} Q` : `${aptStats.totalSolved} Q`}</span></span>`
               : '';
@@ -667,7 +684,7 @@
       const overall = store.overallStats();
       const daysLeft = store.getDaysRemainingToExam();
       const chaptersLeft = store.getChaptersRemaining();
-      const todayStr = getTodayDateStr();
+      const todayStr = getAppDayDateStr();
       const goal = getStoredGoal();
       const greetingData = getGreetingData();
       const quote = getHeroQuote(daysLeft);
@@ -1202,7 +1219,8 @@
     const curYear = store.calendarYear || 2026;
     const curMonth = (typeof store.calendarMonth === 'number') ? store.calendarMonth : (new Date()).getMonth();
     const goal = getStoredGoal();
-    const todayStr = getTodayDateStr();
+    const todayStr = getTodayDateStr(); // 5 AM rollover for Today's Summary & Today's Tasks
+    const appDayStr = getAppDayDateStr(); // 6 AM rollover for Calendar & all other next-day UI
 
     // -----------------------------------------------------------------
     // 1. Consistency Calendar Data Preparation
@@ -2423,7 +2441,7 @@
     for (let d = 1; d <= totalDaysInMonth; d++) {
       const dateStr = `${curYear}-${String(curMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
       const status = store.getDateStatus(dateStr);
-      const isToday = (dateStr === todayStr);
+      const isToday = (dateStr === appDayStr);
       let cls = '';
       let statusDesc = 'Upcoming';
       if (status === 'exam') { cls = 'is-exam'; statusDesc = 'Target GATE 2028 Exam Day'; }
@@ -3061,7 +3079,7 @@
    */
   function renderMockModal(store, container) {
     if (!container) return;
-    const todayStr = getTodayDateStr();
+    const todayStr = getAppDayDateStr();
 
     container.innerHTML = `
       <div class="modal-backdrop">
@@ -4118,7 +4136,7 @@
     const overall = store.overallStats();
     const completedLectures = overall.completedLectures || 0;
     const totalLectures = overall.totalLectures || 0;
-    const todayStr = getTodayDateStr();
+    const todayStr = getAppDayDateStr();
     const today = new Date(todayStr + 'T00:00:00');
     const prepStart = new Date(((store.state && store.state.prep_start_date) || '2026-09-01') + 'T00:00:00');
     const daysSinceStart = Math.max(1, Math.round((today - prepStart) / 86400000) + 1);
@@ -5023,7 +5041,7 @@
       window.PageCritters.destroyPageCritters();
     }
 
-    const todayStr = getTodayDateStr();
+    const todayStr = getAppDayDateStr();
     const gradInfo = getDailyGradientInfo(store);
     if (typeof document !== 'undefined' && document.body) {
       if (document.body.removeAttribute) document.body.removeAttribute('data-subject');

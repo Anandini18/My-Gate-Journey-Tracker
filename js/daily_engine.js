@@ -39,6 +39,10 @@
 
   function getTodayISO() {
     try {
+      if (root.AppState && typeof root.AppState.getAppDayDateString === 'function') {
+        const s = root.AppState.getAppDayDateString();
+        if (s && parseLocalDate(s)) return s;
+      }
       if (root.AppState && typeof root.AppState.getLocalDateString === 'function') {
         const s = root.AppState.getLocalDateString();
         if (s && parseLocalDate(s)) return s;
@@ -46,7 +50,9 @@
     } catch (_) {
       // Fallback to local clock
     }
-    return formatLocalDate(new Date());
+    const d = new Date();
+    if (d.getHours() < 6) d.setDate(d.getDate() - 1);
+    return formatLocalDate(d);
   }
 
   function listStudyDays(start, end, skipWeekdays, skipDates) {
