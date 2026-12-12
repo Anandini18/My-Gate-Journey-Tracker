@@ -1,5 +1,5 @@
 {
-  "crawled_at": "2026-11-23T11:20:05.676Z",
+  "crawled_at": "2026-12-12T17:03:11.750Z",
   "courses": [
     {
       "id": "5",
@@ -24621,14 +24621,14 @@
       "id": "141",
       "name": "EM for GATE 2028",
       "cleanName": "Engineering Mathematics",
-      "total_videos": 33,
-      "total_duration_secs": 152838,
-      "total_duration_formatted": "42h 27m 18s (152,838s)",
+      "total_videos": 44,
+      "total_duration_secs": 202143,
+      "total_duration_formatted": "56h 9m 3s (202,143s)",
       "chapters": [
         {
           "name": "Linear Algebra",
-          "total_videos": 20,
-          "total_duration_secs": 93338,
+          "total_videos": 30,
+          "total_duration_secs": 136300,
           "video_ids": [
             "3580",
             "3582",
@@ -24649,7 +24649,17 @@
             "3614",
             "3616",
             "3618",
-            "3620"
+            "3620",
+            "3622",
+            "3626",
+            "3628",
+            "3630",
+            "3632",
+            "3634",
+            "3636",
+            "3638",
+            "3640",
+            "3642"
           ]
         },
         {
@@ -24669,6 +24679,14 @@
             "3572",
             "3574",
             "3576"
+          ]
+        },
+        {
+          "name": "Probability",
+          "total_videos": 1,
+          "total_duration_secs": 6343,
+          "video_ids": [
+            "3646"
           ]
         },
         {
@@ -25123,6 +25141,160 @@
                   ],
                   "folder_path_str": "Linear Algebra",
                   "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3622",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Solving Homogeneous Equations Part 2",
+                  "duration": "1 hrs 4 mins 50 secs",
+                  "duration_in_secs": 3890,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3626",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Solving Non Homogeneous Equations Part 1",
+                  "duration": "1 hrs 25 mins 18 secs",
+                  "duration_in_secs": 5118,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3628",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Solving Non Homogeneous Equations Part 2",
+                  "duration": "54 mins 43 secs",
+                  "duration_in_secs": 3283,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3630",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "dimention of null space and column space",
+                  "duration": "1 hrs 34 mins 43 secs",
+                  "duration_in_secs": 5683,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3632",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "GATE PYQs on system of equations and vectors",
+                  "duration": "1 hrs 39 mins 55 secs",
+                  "duration_in_secs": 5995,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3634",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Introduction to Eigen value and vector part 1",
+                  "duration": "1 hrs 1 mins 37 secs",
+                  "duration_in_secs": 3697,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3636",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Introduction to Eigen value and vector part 2",
+                  "duration": "53 mins 36 secs",
+                  "duration_in_secs": 3216,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3638",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "GATE PYQs on eigen value and vector part 1",
+                  "duration": "1 hrs 15 mins 3 secs",
+                  "duration_in_secs": 4503,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3640",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "GATE PYQs on eigen value and vector part 2",
+                  "duration": "48 mins 43 secs",
+                  "duration_in_secs": 2923,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                },
+                {
+                  "id": "3642",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Diagonalizable matrices and LU decomposition",
+                  "duration": "1 hrs 17 mins 34 secs",
+                  "duration_in_secs": 4654,
+                  "folder_path": [
+                    "Linear Algebra"
+                  ],
+                  "folder_path_str": "Linear Algebra",
+                  "chapter": "Linear Algebra"
+                }
+              ]
+            },
+            {
+              "id": "3644",
+              "title": "Probability",
+              "path": [
+                "Home",
+                "Probability"
+              ],
+              "subfolders": [],
+              "videos": [
+                {
+                  "id": "3646",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Basic Terms and Conditional Probability",
+                  "duration": "1 hrs 45 mins 43 secs",
+                  "duration_in_secs": 6343,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
                 }
               ]
             }
@@ -25554,6 +25726,149 @@
               ],
               "folder_path_str": "Linear Algebra",
               "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3622",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Solving Homogeneous Equations Part 2",
+              "duration": "1 hrs 4 mins 50 secs",
+              "duration_in_secs": 3890,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3626",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Solving Non Homogeneous Equations Part 1",
+              "duration": "1 hrs 25 mins 18 secs",
+              "duration_in_secs": 5118,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3628",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Solving Non Homogeneous Equations Part 2",
+              "duration": "54 mins 43 secs",
+              "duration_in_secs": 3283,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3630",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "dimention of null space and column space",
+              "duration": "1 hrs 34 mins 43 secs",
+              "duration_in_secs": 5683,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3632",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "GATE PYQs on system of equations and vectors",
+              "duration": "1 hrs 39 mins 55 secs",
+              "duration_in_secs": 5995,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3634",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Introduction to Eigen value and vector part 1",
+              "duration": "1 hrs 1 mins 37 secs",
+              "duration_in_secs": 3697,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3636",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Introduction to Eigen value and vector part 2",
+              "duration": "53 mins 36 secs",
+              "duration_in_secs": 3216,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3638",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "GATE PYQs on eigen value and vector part 1",
+              "duration": "1 hrs 15 mins 3 secs",
+              "duration_in_secs": 4503,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3640",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "GATE PYQs on eigen value and vector part 2",
+              "duration": "48 mins 43 secs",
+              "duration_in_secs": 2923,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3642",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Diagonalizable matrices and LU decomposition",
+              "duration": "1 hrs 17 mins 34 secs",
+              "duration_in_secs": 4654,
+              "folder_path": [
+                "Linear Algebra"
+              ],
+              "folder_path_str": "Linear Algebra",
+              "chapter": "Linear Algebra"
+            },
+            {
+              "id": "3646",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Basic Terms and Conditional Probability",
+              "duration": "1 hrs 45 mins 43 secs",
+              "duration_in_secs": 6343,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
             }
           ]
         }
@@ -25985,6 +26300,149 @@
           ],
           "folder_path_str": "Linear Algebra",
           "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3622",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Solving Homogeneous Equations Part 2",
+          "duration": "1 hrs 4 mins 50 secs",
+          "duration_in_secs": 3890,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3626",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Solving Non Homogeneous Equations Part 1",
+          "duration": "1 hrs 25 mins 18 secs",
+          "duration_in_secs": 5118,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3628",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Solving Non Homogeneous Equations Part 2",
+          "duration": "54 mins 43 secs",
+          "duration_in_secs": 3283,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3630",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "dimention of null space and column space",
+          "duration": "1 hrs 34 mins 43 secs",
+          "duration_in_secs": 5683,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3632",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "GATE PYQs on system of equations and vectors",
+          "duration": "1 hrs 39 mins 55 secs",
+          "duration_in_secs": 5995,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3634",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Introduction to Eigen value and vector part 1",
+          "duration": "1 hrs 1 mins 37 secs",
+          "duration_in_secs": 3697,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3636",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Introduction to Eigen value and vector part 2",
+          "duration": "53 mins 36 secs",
+          "duration_in_secs": 3216,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3638",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "GATE PYQs on eigen value and vector part 1",
+          "duration": "1 hrs 15 mins 3 secs",
+          "duration_in_secs": 4503,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3640",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "GATE PYQs on eigen value and vector part 2",
+          "duration": "48 mins 43 secs",
+          "duration_in_secs": 2923,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3642",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Diagonalizable matrices and LU decomposition",
+          "duration": "1 hrs 17 mins 34 secs",
+          "duration_in_secs": 4654,
+          "folder_path": [
+            "Linear Algebra"
+          ],
+          "folder_path_str": "Linear Algebra",
+          "chapter": "Linear Algebra"
+        },
+        {
+          "id": "3646",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Basic Terms and Conditional Probability",
+          "duration": "1 hrs 45 mins 43 secs",
+          "duration_in_secs": 6343,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
         }
       ]
     }

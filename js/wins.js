@@ -248,11 +248,11 @@
       category: "lectures",
       tier: "legendary",
       title: "Every Single Lecture",
-      desc: "Watched all 641 core syllabus lectures.",
+      desc: "Watched all 652 core syllabus lectures.",
       hint: "Complete mastery of the full video curriculum.",
       xp: 200,
-      check: function (stats) { return !!(stats.completedLectures >= 641); },
-      progress: function (stats) { return { value: Math.min(641, stats.completedLectures), target: 641 }; }
+      check: function (stats) { const t = stats.totalLectures || 652; return !!(stats.completedLectures >= t); },
+      progress: function (stats) { const t = stats.totalLectures || 652; return { value: Math.min(t, stats.completedLectures), target: t }; }
     },
     {
       id: "hrs_005",
@@ -820,11 +820,11 @@
       category: "chapters",
       tier: "legendary",
       title: "Every Chapter Mastered",
-      desc: "Completed all 65 syllabus chapters.",
+      desc: "Completed all 66 syllabus chapters.",
       hint: "Every single chapter completely conquered.",
       xp: 200,
-      check: function (stats) { return !!(stats.completedChaptersCount >= 65); },
-      progress: function (stats) { return { value: Math.min(65, stats.completedChaptersCount), target: 65 }; }
+      check: function (stats) { const tc = stats.totalChapters || 66; return !!(stats.completedChaptersCount >= tc); },
+      progress: function (stats) { const tc = stats.totalChapters || 66; return { value: Math.min(tc, stats.completedChaptersCount), target: tc }; }
     },
     {
       id: "rev_first",
@@ -867,8 +867,8 @@
       desc: "Completed 100% of Revision Pass 1.",
       hint: "Every chapter revisited once.",
       xp: 50,
-      check: function (stats) { return !!(stats.r1Count >= 65); },
-      progress: function (stats) { return { value: Math.min(65, stats.r1Count), target: 65 }; }
+      check: function (stats) { const tc = stats.totalChapters || 66; return !!(stats.r1Count >= tc); },
+      progress: function (stats) { const tc = stats.totalChapters || 66; return { value: Math.min(tc, stats.r1Count), target: tc }; }
     },
     {
       id: "rev2_started",
@@ -922,8 +922,8 @@
       desc: "Completed 100% of PYQ Pass 1.",
       hint: "Every past question chapter solved.",
       xp: 100,
-      check: function (stats) { return !!(stats.pyq1Count >= 65); },
-      progress: function (stats) { return { value: Math.min(65, stats.pyq1Count), target: 65 }; }
+      check: function (stats) { const tc = stats.totalChapters || 66; return !!(stats.pyq1Count >= tc); },
+      progress: function (stats) { const tc = stats.totalChapters || 66; return { value: Math.min(tc, stats.pyq1Count), target: tc }; }
     },
     {
       id: "rev_all_six",
@@ -933,8 +933,8 @@
       desc: "Completed all 6 revision and PYQ passes across all chapters.",
       hint: "Total perfection across all six preparation tiers.",
       xp: 200,
-      check: function (stats) { return !!(stats.r1Count >= 65 && stats.r2Count >= 65 && stats.r3Count >= 65 && stats.r4Count >= 65 && stats.pyq1Count >= 65 && stats.pyq2Count >= 65); },
-      progress: function (stats) { return { value: (stats.r1Count>=65?1:0)+(stats.r2Count>=65?1:0)+(stats.r3Count>=65?1:0)+(stats.r4Count>=65?1:0)+(stats.pyq1Count>=65?1:0)+(stats.pyq2Count>=65?1:0), target: 6 }; }
+      check: function (stats) { const tc = stats.totalChapters || 66; return !!(stats.r1Count >= tc && stats.r2Count >= tc && stats.r3Count >= tc && stats.r4Count >= tc && stats.pyq1Count >= tc && stats.pyq2Count >= tc); },
+      progress: function (stats) { const tc = stats.totalChapters || 66; return { value: (stats.r1Count>=tc?1:0)+(stats.r2Count>=tc?1:0)+(stats.r3Count>=tc?1:0)+(stats.r4Count>=tc?1:0)+(stats.pyq1Count>=tc?1:0)+(stats.pyq2Count>=tc?1:0), target: 6 }; }
     },
     {
       id: "mock_first",
@@ -1527,7 +1527,7 @@
         if (pf && typeof pf.paceGap === 'number') paceGap = pf.paceGap;
       } catch (e) {}
     } else {
-      const totalLecs = courses.reduce((a, c) => a + (c.videos || []).length, 0) || 641;
+      const totalLecs = courses.reduce((a, c) => a + (c.videos || []).length, 0) || 652;
       const prepStart = new Date((state.prep_start_date || '2026-11-01') + 'T00:00:00');
       const targetEnd = new Date('2027-09-30T00:00:00');
       const totalSpan = Math.max(1, (targetEnd - prepStart) / 86400000);

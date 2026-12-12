@@ -1090,6 +1090,7 @@
 
     getActivityMap() {
       const map = {};
+      const notExplicitMissed = (d) => !this.state.activity_log || this.state.activity_log[d] !== false;
       if (this.state.activity_log) {
         for (const [d, v] of Object.entries(this.state.activity_log)) {
           if (v) map[d] = true;
@@ -1097,17 +1098,59 @@
       }
       if (this.state.lecture_dates) {
         for (const d of Object.values(this.state.lecture_dates)) {
-          if (d && typeof d === 'string' && (!this.state.activity_log || this.state.activity_log[d] !== false)) map[d] = true;
+          if (d && typeof d === 'string' && notExplicitMissed(d)) map[d] = true;
         }
       }
       if (this.state.chapter_progress) {
         for (const ch of Object.values(this.state.chapter_progress)) {
           if (!ch) continue;
           ['completed_date', 'r1_date', 'r2_date', 'r3_date', 'r4_date', 'pyq1_date', 'pyq2_date'].forEach(k => {
-            if (ch[k] && typeof ch[k] === 'string' && (!this.state.activity_log || this.state.activity_log[ch[k]] !== false)) map[ch[k]] = true;
+            if (ch[k] && typeof ch[k] === 'string' && notExplicitMissed(ch[k])) map[ch[k]] = true;
           });
         }
       }
+      // Daily Log: any ticked lecture item or task marks that date active
+      try {
+        const dgApi = (typeof window !== 'undefined' && window.DailyGoals) || (typeof root !== 'undefined' && root.DailyGoals) || null;
+        if (dgApi && typeof dgApi.getAll === 'function') {
+          const dg = dgApi.getAll();
+          if (dg && Array.isArray(dg.items)) {
+            dg.items.forEach(it => {
+              if (it && it.done && typeof it.date === 'string' && it.date && notExplicitMissed(it.date)) {
+                map[it.date] = true;
+              }
+            });
+          }
+          if (dg && Array.isArray(dg.tasks)) {
+            dg.tasks.forEach(t => {
+              if (!t || !t.progressByDate || typeof t.progressByDate !== 'object') return;
+              for (const [d, val] of Object.entries(t.progressByDate)) {
+                if (d && (val === true || (typeof val === 'number' && val > 0)) && notExplicitMissed(d)) {
+                  map[d] = true;
+                }
+              }
+            });
+          }
+        }
+      } catch (_) {}
+      // Study Timer (Focus): >= 30 minutes (1800s) studied on a day marks that date active
+      try {
+        const fe = (typeof window !== 'undefined' && window.AppFocusEngine) || (typeof root !== 'undefined' && root.AppFocusEngine) || null;
+        if (fe && typeof fe.getAllSlices === 'function') {
+          const daySecs = Object.create(null);
+          const slices = fe.getAllSlices(true, null) || [];
+          slices.forEach(sl => {
+            if (sl && sl.dateKey && sl.secs > 0) {
+              daySecs[sl.dateKey] = (daySecs[sl.dateKey] || 0) + sl.secs;
+            }
+          });
+          for (const [d, secs] of Object.entries(daySecs)) {
+            if (secs >= 1800 && notExplicitMissed(d)) {
+              map[d] = true;
+            }
+          }
+        }
+      } catch (_) {}
       return map;
     }
 

@@ -256,6 +256,7 @@ function assignChapter(courseId, v) {
     if (isStrictSyllabus) return 'Syllabus';
     if (folder.toLowerCase().includes('limits') || folder.toLowerCase().includes('calculus')) return 'Calculus & Limits';
     if (folder.toLowerCase().includes('linear algebra')) return 'Linear Algebra';
+    if (folder.toLowerCase().includes('probability')) return 'Probability';
     return folder || 'General';
   }
 
@@ -282,7 +283,7 @@ const chapterOrder = {
     'Syllabus'
   ],
   '118': ['Introduction to CAO', 'Instruction & Addressing Modes', 'Assembly Language Programming', 'Data Representation & IEEE Floating Point', 'CPU Design & Datapath', 'I/O Organization & Interrupts', 'Memory Hierarchy', 'Cache Memory Organization', 'Pipelining & Hazards', 'Syllabus'],
-  '141': ['Linear Algebra', 'Calculus & Limits', 'Syllabus']
+  '141': ['Linear Algebra', 'Calculus & Limits', 'Probability', 'Syllabus']
 };
 
 // Expected badge counts from platform
@@ -297,7 +298,7 @@ const expectedBadges = {
   '67': 50,
   '86': 45,
   '118': 60,
-  '141': 33
+  '141': 44
 };
 
 // Rule 2: Mandatory Double-Check Verification Audit

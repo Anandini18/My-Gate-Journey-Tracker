@@ -27,13 +27,13 @@ console.log(`PASS: Days remaining to exam verified (${days} days).`);
 // 2. Test Chapters Remaining
 const chaptersRem = store.getChaptersRemaining();
 console.log('Chapters remaining initially:', chaptersRem);
-assert.strictEqual(chaptersRem, 65, 'Total core chapters remaining should be 65 across all 11 subjects');
-console.log('PASS: Total core chapters count verified (65 chapters).');
+assert.strictEqual(chaptersRem, 66, 'Total core chapters remaining should be 66 across all 11 subjects');
+console.log('PASS: Total core chapters count verified (66 chapters).');
 
 // 3. Test Revision Grid Stats
 const revStats = store.getRevisionGridStats();
 console.log('Revision Grid Stats:', revStats);
-assert.strictEqual(revStats.totalChapters, 65);
+assert.strictEqual(revStats.totalChapters, 66);
 assert.strictEqual(revStats.r1.count, 0);
 assert.strictEqual(revStats.r1.percent, 0);
 assert.strictEqual(revStats.pyq1.count, 0);
