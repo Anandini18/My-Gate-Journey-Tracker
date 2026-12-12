@@ -456,6 +456,17 @@
     return updated;
   }
 
+  function removeItem(id) {
+    const idStr = String(id || '');
+    if (!idStr) return false;
+    const state = readState();
+    const prevLen = state.items.length;
+    state.items = state.items.filter(it => it.id !== idStr);
+    if (state.items.length === prevLen) return false;
+    writeState(state, { action: 'removeItem', id: idStr });
+    return true;
+  }
+
   function addTask(taskInput) {
     const input = taskInput && typeof taskInput === 'object' ? taskInput : {};
     const repeat = VALID_REPEATS.indexOf(input.repeat) !== -1 ? input.repeat : 'once';
@@ -787,6 +798,7 @@
     removePlan,
     rebalancePlan,
     toggleItem,
+    removeItem,
     moveItem,
     rescheduleTaskOccurrence,
     addTask,

@@ -749,6 +749,15 @@
             title="Move to tomorrow"
             aria-label="Move ${escapeHtml(item.title)} to tomorrow"
           >${iconHtml('arrow-right', 15)}</button>
+          <button
+            type="button"
+            class="dg-row-action-btn is-danger"
+            data-dg-action="remove-item"
+            data-dg-item-id="${escapeHtml(item.id)}"
+            data-dg-date="${escapeHtml(dateStr)}"
+            title="Delete lecture entry"
+            aria-label="Delete ${escapeHtml(item.title)}"
+          >${iconHtml('trash', 15)}</button>
         </div>
       </div>
     `;
@@ -4143,19 +4152,26 @@
           uiState.suppressChangedRender = true;
           const updated = DailyGoals.toggleItem(itemId);
           let copiedToday = false;
-          if (updated && updated.done && dateStr > todayStr && typeof DailyGoals.addTask === 'function') {
+          if (updated && updated.done && dateStr !== todayStr && typeof DailyGoals.addTask === 'function') {
             const lecLabel = updated.lectureNumber != null ? `Lecture ${updated.lectureNumber}` : 'Lecture';
-            DailyGoals.addTask({
-              title: `${lecLabel} — ${updated.title}`,
-              icon: 'play-circle',
-              subjectId: updated.subjectId || null,
-              minutes: updated.minutes || null,
-              repeat: 'once',
-              startDate: todayStr,
-              endDate: todayStr,
-              progressByDate: { [todayStr]: true }
-            });
-            copiedToday = true;
+            const copyTitle = `${lecLabel} — ${updated.title}`;
+            const existingToday = (DailyGoals.getAll().tasks || []).some(t =>
+              t && t.startDate === todayStr && t.endDate === todayStr && t.title === copyTitle
+              && t.progressByDate && t.progressByDate[todayStr] === true
+            );
+            if (!existingToday) {
+              DailyGoals.addTask({
+                title: copyTitle,
+                icon: 'play-circle',
+                subjectId: updated.subjectId || null,
+                minutes: updated.minutes || null,
+                repeat: 'once',
+                startDate: todayStr,
+                endDate: todayStr,
+                progressByDate: { [todayStr]: true }
+              });
+              copiedToday = true;
+            }
           }
           uiState.suppressChangedRender = false;
           if (updated && updated.done) uiState.summaryJustTicked = true;
@@ -4179,18 +4195,24 @@
           uiState.suppressChangedRender = true;
           const updated = DailyGoals.setTaskProgress(taskId, dateStr, nextDone);
           let copiedToday = false;
-          if (updated && nextDone && dateStr > todayStr && typeof DailyGoals.addTask === 'function') {
-            DailyGoals.addTask({
-              title: updated.title,
-              icon: updated.icon || 'check-circle',
-              subjectId: updated.subjectId || null,
-              minutes: updated.minutes || null,
-              repeat: 'once',
-              startDate: todayStr,
-              endDate: todayStr,
-              progressByDate: { [todayStr]: true }
-            });
-            copiedToday = true;
+          if (updated && nextDone && dateStr !== todayStr && typeof DailyGoals.addTask === 'function') {
+            const existingToday = (DailyGoals.getAll().tasks || []).some(t =>
+              t && t.startDate === todayStr && t.endDate === todayStr && t.title === updated.title
+              && t.progressByDate && t.progressByDate[todayStr] === true
+            );
+            if (!existingToday) {
+              DailyGoals.addTask({
+                title: updated.title,
+                icon: updated.icon || 'check-circle',
+                subjectId: updated.subjectId || null,
+                minutes: updated.minutes || null,
+                repeat: 'once',
+                startDate: todayStr,
+                endDate: todayStr,
+                progressByDate: { [todayStr]: true }
+              });
+              copiedToday = true;
+            }
           }
           uiState.suppressChangedRender = false;
           if (nextDone) uiState.summaryJustTicked = true;
@@ -4229,6 +4251,26 @@
         if (action === 'compose-toggle-sundays') {
           uiState.composerIncludeSundays = !uiState.composerIncludeSundays;
           patchComposerMount(curDate);
+          return;
+        }
+
+        if (action === 'remove-item') {
+          const itemId = actionEl.getAttribute('data-dg-item-id');
+          const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
+          if (!itemId || typeof DailyGoals.removeItem !== 'function') return;
+          uiState.suppressChangedRender = true;
+          const removed = DailyGoals.removeItem(itemId);
+          uiState.suppressChangedRender = false;
+          if (removed) {
+            const pane = uiState.lastContainer || document.getElementById('pane-daily');
+            const nextState = DailyGoals.getAll();
+            if (pane) renderActiveViewMount(pane, nextState, getTodayISO());
+            patchSummaryMount();
+            const body = document.getElementById('dg-dialog-body');
+            if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, nextState), nextState, null);
+            patchDialogHeaderInPlace(dateStr);
+            showToastMessage('Entry deleted.');
+          }
           return;
         }
 

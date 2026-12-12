@@ -1467,6 +1467,20 @@
     }
   });
 
+  // Prevent Spacebar from accidentally toggling lecture or Daily Log checkboxes
+  const LECTURE_OR_DAILY_TICK_SELECTOR = '.lecture-check-input, [data-action="toggle-lecture"], [data-action="toggle-stage"], .dg-row-check, .dg-next-tick, [data-dg-action="toggle-item"], [data-dg-action="toggle-task"]';
+  const blockSpacebarOnTicks = (e) => {
+    if (e.key !== ' ' && e.code !== 'Space') return;
+    const t = e.target;
+    if (!t || typeof t.closest !== 'function') return;
+    if (t.closest(LECTURE_OR_DAILY_TICK_SELECTOR)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+  document.addEventListener('keydown', blockSpacebarOnTicks, true);
+  document.addEventListener('keyup', blockSpacebarOnTicks, true);
+
   // Global Keyboard Shortcuts
   document.addEventListener('keydown', (e) => {
     // Escape closes any open modal or popover
