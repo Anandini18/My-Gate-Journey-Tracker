@@ -479,7 +479,7 @@
           ${visibleItems.map(item => `
             <div class="dg-cell-item${item.done ? ' is-done' : ''}" data-dg-dnd-kind="${item.kind}" data-dg-dnd-id="${escapeHtml(item.id)}" data-dg-date="${escapeHtml(dateStr)}" title="${escapeHtml(item.title)}">
               <span class="dg-cell-item-icon">${iconHtml(item.icon, 12)}</span>
-              <span class="dg-cell-item-title">${escapeHtml(item.title)}</span>
+              <span class="dg-cell-item-title">${renderSplitTitleHtml(item.title)}</span>
             </div>
           `).join('')}
           ${extraCount > 0 ? `<div class="dg-cell-more">+${extraCount} more</div>` : ''}
@@ -710,12 +710,83 @@
     `;
   }
 
-  function buildLectureRowHtml(item, dateStr, subjectNames, isInserting) {
+  function formatHMSClock(secs) {
+    const s = Math.max(0, Math.round(Number(secs) || 0));
+    const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+    const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    return `${hh}:${mm}:${ss}`;
+  }
+
+  function formatHumanDur(secs) {
+    const mins = Math.max(1, Math.round((Number(secs) || 0) / 60));
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h > 0 && m > 0) return `${h} hr ${m} min`;
+    if (h > 0) return `${h} hr`;
+    return `${m} min`;
+  }
+
+  function resolveSplitMeta(item, state) {
+    if (!item) return { splitPart: 0, startSecs: 0, endSecs: 0, durSecs: 0 };
+    const durSecs = Number(item.durationSecs || 0) || (Number(item.minutes || 0) * 60);
+    if (Number(item.splitPart || 0) > 0) {
+      const startSecs = Math.max(0, Number(item.sliceStartSecs || 0));
+      const endSecs = Math.max(startSecs, Number(item.sliceEndSecs || (startSecs + durSecs)));
+      return { splitPart: Number(item.splitPart), startSecs, endSecs, durSecs };
+    }
+    try {
+      const st = state || (typeof DailyGoals.getAll === 'function' ? DailyGoals.getAll() : null);
+      const items = st && Array.isArray(st.items) ? st.items : [];
+      if (item.planId && item.lectureId) {
+        const siblings = items
+          .filter(x => x && x.planId === item.planId && String(x.lectureId) === String(item.lectureId))
+          .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.id || '').localeCompare(String(b.id || '')));
+        if (siblings.length > 1) {
+          const idx = siblings.findIndex(x => x.id === item.id);
+          if (idx !== -1) {
+            let startSecs = 0;
+            for (let i = 0; i < idx; i++) {
+              startSecs += Number(siblings[i].durationSecs || 0) || (Number(siblings[i].minutes || 0) * 60);
+            }
+            return { splitPart: idx + 1, startSecs, endSecs: startSecs + durSecs, durSecs };
+          }
+        }
+      }
+    } catch (_) {}
+    return { splitPart: 0, startSecs: 0, endSecs: durSecs, durSecs };
+  }
+
+  function renderLectureDurationBadge(item, compact, state) {
+    if (!item) return { html: '', isSplit: false };
+    const meta = resolveSplitMeta(item, state);
+    if (meta.splitPart > 0 && meta.durSecs > 0) {
+      const durTxt = formatHumanDur(meta.durSecs);
+      const dispStart = meta.startSecs > 0 ? meta.startSecs + 1 : 0;
+      const dispEnd = Math.max(dispStart, meta.endSecs);
+      const rangeTxt = `${formatHMSClock(dispStart)}–${formatHMSClock(dispEnd)}`;
+      const cls = meta.splitPart > 1 ? 'is-cont' : 'is-part';
+      const prefix = `Part ${meta.splitPart}`;
+      const html = `<span class="dg-dur-badge ${cls}"><span class="dg-dur-part">${prefix}</span><span class="dg-dur-sep">·</span><span>${durTxt}</span>${compact ? '' : `<span class="dg-dur-range">${rangeTxt}</span>`}</span>`;
+      return { html, isSplit: true };
+    }
+    return { html: '<span class="dg-dur-badge is-full">Full</span>', isSplit: false };
+  }
+
+  function renderSplitTitleHtml(rawTitle) {
+    const str = String(rawTitle || '');
+    const m = str.match(/^(.*?)\s*—\s*(\d+h?(?:\s*\d+m)?)\s*duration(?:\s*\(cont\.\))?$/i);
+    if (!m) return escapeHtml(str);
+    return escapeHtml(m[1].trim());
+  }
+
+  function buildLectureRowHtml(item, dateStr, subjectNames, isInserting, state) {
     const subjName = subjectNames[String(item.subjectId)] || `Subject ${item.subjectId || ''}`;
     const lecLabel = item.lectureNumber != null ? `Lecture ${item.lectureNumber}` : 'Lecture';
     const lineTitle = `${lecLabel} — ${item.title}`;
     const trackerDone = typeof DailyGoals.isLectureDoneInTracker === 'function'
       && DailyGoals.isLectureDoneInTracker(item.subjectId, item.lectureId);
+    const durBadge = renderLectureDurationBadge(item, false, state);
 
     return `
       <div class="dg-row dg-detail-row${item.done ? ' is-done' : ''}${isInserting ? ' is-inserting' : ''}" data-dg-item-row="${escapeHtml(item.id)}"${item.subjectId ? ` data-subject="${escapeHtml(item.subjectId)}"` : ''}>
@@ -731,7 +802,8 @@
         >${SVG_CHECK}</button>
         <span class="dg-row-type-icon" aria-hidden="true">${iconHtml('play-circle', 16)}</span>
         <div class="dg-row-content">
-          <div class="dg-row-title">${escapeHtml(lineTitle)}</div>
+          <div class="dg-row-title">${renderSplitTitleHtml(lineTitle)}${!durBadge.isSplit ? ` ${durBadge.html}` : ''}</div>
+          ${durBadge.isSplit ? `<div class="dg-dur-row">${durBadge.html}</div>` : ''}
           <div class="dg-row-sub">
             <span class="dg-dot"${item.subjectId ? ` data-subject="${escapeHtml(item.subjectId)}"` : ''}></span>
             <span>${escapeHtml(subjName)}${item.moduleName ? ` · ${escapeHtml(item.moduleName)}` : ''}</span>
@@ -896,7 +968,7 @@
     if (lectures.length > 0) {
       parts.push('<div class="dg-caption">Lectures</div>');
       lectures.forEach(it => {
-        parts.push(buildLectureRowHtml(it, dateStr, subjectNames, insertingId && insertingId === it.id));
+        parts.push(buildLectureRowHtml(it, dateStr, subjectNames, insertingId && insertingId === it.id, state));
       });
     }
     if (tasks.length > 0) {
@@ -1585,12 +1657,26 @@
       ? DailyGoals.buildDayWeights(days, lighterWeekends)
       : null;
     const distributed = DailyGoals.distributeLectures(candidateLectures, days, weights, { by: distBy });
-    const items = distributed.map((pair, idx) => Object.assign({}, pair.lecture, {
-      id: `item_${subject.id}_${pair.lecture.lectureId}_${idx}`,
-      date: pair.date,
-      done: false,
-      doneAt: null
-    }));
+    const items = distributed.map((pair, idx) => {
+      const lec = pair.lecture;
+      const effSecs = (pair.isSplit && pair.sliceSecs) ? pair.sliceSecs : (lec.durationSecs || 0);
+      const effMins = (pair.isSplit && pair.sliceSecs)
+        ? Math.max(1, Math.round(pair.sliceSecs / 60))
+        : (lec.minutes != null ? lec.minutes : null);
+      return Object.assign({}, lec, {
+        id: `item_${subject.id}_${lec.lectureId}_${idx}`,
+        title: typeof DailyGoals.applySplitMetadata === 'function' ? DailyGoals.applySplitMetadata(lec.title) : lec.title,
+        durationSecs: effSecs,
+        minutes: effMins,
+        sliceStartSecs: pair.isSplit ? (pair.sliceStartSecs || 0) : 0,
+        sliceEndSecs: pair.isSplit ? (pair.sliceEndSecs || effSecs) : effSecs,
+        fullDurationSecs: pair.fullSecs || effSecs,
+        splitPart: pair.isSplit ? (pair.splitPart || 1) : 0,
+        date: pair.date,
+        done: false,
+        doneAt: null
+      });
+    });
 
     const byDate = {};
     days.forEach(d => { byDate[d] = []; });
@@ -1713,6 +1799,7 @@
       doneInTrackerCount,
       dayCount: days.length,
       distBy,
+      candidateLectures,
       avgPerDay,
       minPerDay,
       maxPerDay,
@@ -4605,14 +4692,20 @@
         });
 
         // Only schedule lectures not already logged in past days, and only onto dates >= todayStr
-        const unscheduledCandidates = preview.items
-          .filter(it => !pastLectureIds.has(String(it.lectureId)))
-          .map(it => {
-            const doneAt = prevFutureDoneByLec.get(String(it.lectureId));
-            return doneAt
-              ? Object.assign({}, it, { done: true, doneAt: typeof doneAt === 'string' ? doneAt : null })
-              : it;
-          });
+        const baseCandidates = Array.isArray(preview.candidateLectures) && preview.candidateLectures.length > 0
+          ? preview.candidateLectures
+          : preview.items;
+        const seenCand = new Set();
+        const unscheduledCandidates = [];
+        baseCandidates.forEach(it => {
+          const lid = String(it.lectureId);
+          if (pastLectureIds.has(lid) || seenCand.has(lid)) return;
+          seenCand.add(lid);
+          const doneAt = prevFutureDoneByLec.get(lid);
+          unscheduledCandidates.push(doneAt
+            ? Object.assign({}, it, { done: true, doneAt: typeof doneAt === 'string' ? doneAt : null })
+            : Object.assign({}, it));
+        });
 
         const futureStart = preview.startDate >= todayStr ? preview.startDate : todayStr;
         const futureDays = typeof DailyGoals.listStudyDays === 'function'
@@ -4624,7 +4717,24 @@
             ? DailyGoals.buildDayWeights(futureDays, Boolean(pm.lighterWeekends))
             : null;
           const distributed = DailyGoals.distributeLectures(unscheduledCandidates, futureDays, weights, { by: pm.distBy });
-          futureItems = distributed.map(pair => Object.assign({}, pair.lecture, { date: pair.date }));
+          futureItems = distributed.map((pair, fIdx) => {
+            const lec = pair.lecture;
+            const effSecs = (pair.isSplit && pair.sliceSecs) ? pair.sliceSecs : (lec.durationSecs || 0);
+            const effMins = (pair.isSplit && pair.sliceSecs)
+              ? Math.max(1, Math.round(pair.sliceSecs / 60))
+              : (lec.minutes != null ? lec.minutes : null);
+            return Object.assign({}, lec, {
+              id: `item_${subject.id}_${lec.lectureId}_f${fIdx}`,
+              title: typeof DailyGoals.applySplitMetadata === 'function' ? DailyGoals.applySplitMetadata(lec.title) : lec.title,
+              durationSecs: effSecs,
+              minutes: effMins,
+              sliceStartSecs: pair.isSplit ? (pair.sliceStartSecs || 0) : 0,
+              sliceEndSecs: pair.isSplit ? (pair.sliceEndSecs || effSecs) : effSecs,
+              fullDurationSecs: pair.fullSecs || effSecs,
+              splitPart: pair.isSplit ? (pair.splitPart || 1) : 0,
+              date: pair.date
+            });
+          });
         } else {
           futureItems = unscheduledCandidates.map(it => (it.date < todayStr ? Object.assign({}, it, { date: todayStr }) : it));
         }
@@ -5383,7 +5493,7 @@
                     aria-checked="${item.done ? 'true' : 'false'}"
                   >${SVG_CHECK}</button>
                   <span class="dg-row-type-icon">${iconHtml(item.kind === 'lecture' ? 'play-circle' : item.icon, 15)}</span>
-                  <span class="dg-hero-next-title">${escapeHtml(item.title)}</span>
+                  <span class="dg-hero-next-title">${renderSplitTitleHtml(item.title)}${item.kind === 'lecture' ? ` ${renderLectureDurationBadge(item, false, state).html}` : ''}</span>
                 </div>
               `).join('') : `<div class="dg-hero-empty-line">Tap "+ Add Task" to set your focus for today.</div>`}
             </div>

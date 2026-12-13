@@ -120,6 +120,14 @@
     return 0;
   }
 
+  function stripSplitSuffix(title) {
+    return String(title || '').replace(/\s*—\s*\d+h?(?:\s*\d+m)?\s*duration(?:\s*\(cont\.\))?$/i, '').trim();
+  }
+
+  function applySplitMetadata(baseTitle) {
+    return stripSplitSuffix(baseTitle);
+  }
+
   function distributeLectures(lectures, studyDays, weights, opts) {
     if (!Array.isArray(lectures) || lectures.length === 0) return [];
     if (!Array.isArray(studyDays) || studyDays.length === 0) return [];
@@ -187,31 +195,110 @@
 
     if (distBy !== 'lectures' && totalSecs > 0) {
       let cursor = 0;
+      let remLecSecs = getLectureDurationSecs(lectures[0]) || 60;
+      let offsetSecs = 0;
+      let splitPart = 0;
       let cumSecs = 0;
-      for (let d = 0; d < k - 1; d++) {
-        const remDays = k - d;
+
+      for (let d = 0; d < k - 1 && cursor < n; d++) {
         const frac = hasWeights ? (cumW[d] / totalW) : ((d + 1) / k);
         const idealCum = frac * totalSecs;
+        let needSecs = idealCum - cumSecs;
         let dayCount = 0;
 
-        // Ensure at least 1 lecture per day while enough lectures remain
-        while (cursor < n && (n - cursor) > (remDays - 1)) {
+        while (cursor < n && needSecs > 0) {
           const lec = lectures[cursor];
-          const rawDur = getLectureDurationSecs(lec);
-          const dur = rawDur > 0 ? rawDur : 60;
-          const nextCum = cumSecs + dur;
-          if (dayCount === 0 || Math.abs(nextCum - idealCum) <= Math.abs(cumSecs - idealCum)) {
-            result.push({ date: studyDays[d], lecture: lec });
-            cumSecs = nextCum;
+          const fullDur = getLectureDurationSecs(lec) || 60;
+
+          if (remLecSecs <= needSecs + 300 || (dayCount > 0 && needSecs < 600)) {
+            if (dayCount > 0 && needSecs < 600) break;
+            const isCont = splitPart > 0;
+            const partNum = isCont ? splitPart + 1 : 0;
+            result.push({
+              date: studyDays[d],
+              lecture: lec,
+              sliceSecs: isCont ? remLecSecs : null,
+              sliceStartSecs: isCont ? offsetSecs : 0,
+              sliceEndSecs: fullDur,
+              fullSecs: fullDur,
+              isSplit: isCont,
+              splitPart: partNum
+            });
+            cumSecs += remLecSecs;
+            needSecs -= remLecSecs;
             cursor++;
             dayCount++;
+            if (cursor < n) {
+              remLecSecs = getLectureDurationSecs(lectures[cursor]) || 60;
+              offsetSecs = 0;
+              splitPart = 0;
+            }
           } else {
-            break;
+            const takeSecs = Math.max(600, Math.round(needSecs / 60) * 60);
+            if (remLecSecs - takeSecs < 300) {
+              const isCont = splitPart > 0;
+              const partNum = isCont ? splitPart + 1 : 0;
+              result.push({
+                date: studyDays[d],
+                lecture: lec,
+                sliceSecs: isCont ? remLecSecs : null,
+                sliceStartSecs: isCont ? offsetSecs : 0,
+                sliceEndSecs: fullDur,
+                fullSecs: fullDur,
+                isSplit: isCont,
+                splitPart: partNum
+              });
+              cumSecs += remLecSecs;
+              needSecs -= remLecSecs;
+              cursor++;
+              dayCount++;
+              if (cursor < n) {
+                remLecSecs = getLectureDurationSecs(lectures[cursor]) || 60;
+                offsetSecs = 0;
+                splitPart = 0;
+              }
+            } else {
+              splitPart = splitPart > 0 ? splitPart + 1 : 1;
+              const sliceEnd = Math.min(fullDur, offsetSecs + takeSecs);
+              result.push({
+                date: studyDays[d],
+                lecture: lec,
+                sliceSecs: takeSecs,
+                sliceStartSecs: offsetSecs,
+                sliceEndSecs: sliceEnd,
+                fullSecs: fullDur,
+                isSplit: true,
+                splitPart: splitPart
+              });
+              offsetSecs = sliceEnd;
+              remLecSecs -= takeSecs;
+              cumSecs += takeSecs;
+              needSecs = 0;
+              dayCount++;
+            }
           }
         }
       }
       while (cursor < n) {
-        result.push({ date: studyDays[k - 1], lecture: lectures[cursor++] });
+        const lec = lectures[cursor];
+        const fullDur = getLectureDurationSecs(lec) || 60;
+        const isCont = splitPart > 0;
+        result.push({
+          date: studyDays[k - 1],
+          lecture: lec,
+          sliceSecs: isCont ? remLecSecs : null,
+          sliceStartSecs: isCont ? offsetSecs : 0,
+          sliceEndSecs: fullDur,
+          fullSecs: fullDur,
+          isSplit: isCont,
+          splitPart: isCont ? splitPart + 1 : 0
+        });
+        cursor++;
+        if (cursor < n) {
+          remLecSecs = getLectureDurationSecs(lectures[cursor]) || 60;
+          offsetSecs = 0;
+          splitPart = 0;
+        }
       }
       return result;
     }
@@ -400,16 +487,24 @@
     return assigned.map((pair, idx) => {
       const lec = pair.lecture;
       const lecNum = lec.parsedNum !== null ? lec.parsedNum : (idx + 1);
+      const effSecs = (pair.isSplit && pair.sliceSecs) ? pair.sliceSecs : (lec.durationSecs || 0);
+      const effMins = (pair.isSplit && pair.sliceSecs)
+        ? Math.max(1, Math.round(pair.sliceSecs / 60))
+        : (lec.minutes != null ? lec.minutes : null);
       return {
         id: `item_${subjectId || 'sub'}_${lec.lectureId}_${idx}`,
         planId: '',
         subjectId: subjectId,
         lectureId: lec.lectureId,
         lectureNumber: lecNum,
-        title: lec.title,
+        title: stripSplitSuffix(lec.title),
         moduleName: lec.moduleName,
-        durationSecs: lec.durationSecs || 0,
-        minutes: lec.minutes != null ? lec.minutes : null,
+        durationSecs: effSecs,
+        minutes: effMins,
+        sliceStartSecs: pair.isSplit ? (pair.sliceStartSecs || 0) : 0,
+        sliceEndSecs: pair.isSplit ? (pair.sliceEndSecs || effSecs) : effSecs,
+        fullDurationSecs: pair.fullSecs || effSecs,
+        splitPart: pair.isSplit ? (pair.splitPart || 1) : 0,
         date: pair.date,
         done: false,
         doneAt: null
@@ -493,10 +588,30 @@
       }));
     } else {
       const distributed = distributeLectures(undoneWrapped, remainingDays, weights);
-      reassignedWrapped = distributed.map(pair => ({
-        idx: pair.lecture.idx,
-        item: Object.assign({}, pair.lecture.item, { date: pair.date })
-      }));
+      reassignedWrapped = distributed.map((pair, dIdx) => {
+        const baseItem = pair.lecture.item;
+        const effSecs = (pair.isSplit && pair.sliceSecs) ? pair.sliceSecs : (baseItem.durationSecs || 0);
+        const effMins = (pair.isSplit && pair.sliceSecs)
+          ? Math.max(1, Math.round(pair.sliceSecs / 60))
+          : (baseItem.minutes != null ? baseItem.minutes : null);
+        const nextId = (pair.isSplit && pair.splitPart > 1)
+          ? `${baseItem.id}_p${pair.splitPart}_${dIdx}`
+          : baseItem.id;
+        return {
+          idx: pair.lecture.idx + (pair.splitPart ? pair.splitPart * 0.01 : 0),
+          item: Object.assign({}, baseItem, {
+            id: nextId,
+            date: pair.date,
+            title: stripSplitSuffix(baseItem.title),
+            durationSecs: effSecs,
+            minutes: effMins,
+            sliceStartSecs: pair.isSplit ? (pair.sliceStartSecs || 0) : 0,
+            sliceEndSecs: pair.isSplit ? (pair.sliceEndSecs || effSecs) : effSecs,
+            fullDurationSecs: pair.fullSecs || effSecs,
+            splitPart: pair.isSplit ? (pair.splitPart || 1) : 0
+          })
+        };
+      });
     }
 
     // Preserve original relative lecture sequence while keeping done items completely untouched
@@ -1118,6 +1233,7 @@
     listStudyDays,
     buildDayWeights,
     distributeLectures,
+    applySplitMetadata,
     buildPlanItems,
     rebalance,
     getDayView,

@@ -107,9 +107,16 @@
     if (p.mode === 'pace' || p.mode === 'dates') {
       out.mode = p.mode;
     }
+    if (p.distBy === 'hours' || p.distBy === 'lectures') {
+      out.distBy = p.distBy;
+    }
     if (p.perDay !== undefined && p.perDay !== null) {
       const n = Number(p.perDay);
       if (Number.isFinite(n) && n >= 1) out.perDay = Math.round(n);
+    }
+    if (p.hoursPerDay !== undefined && p.hoursPerDay !== null) {
+      const h = Number(p.hoursPerDay);
+      if (Number.isFinite(h) && h > 0) out.hoursPerDay = Math.round(h * 10) / 10;
     }
     if (p.lighterWeekends) {
       out.lighterWeekends = true;
@@ -127,7 +134,7 @@
     const validMin = Number.isFinite(rawMin) && rawMin > 0
       ? Math.round(rawMin)
       : (validDurSecs > 0 ? Math.max(1, Math.round(validDurSecs / 60)) : null);
-    return {
+    const normalized = {
       id: String(it.id || genId('item')),
       planId: String(it.planId || ''),
       subjectId: it.subjectId != null ? String(it.subjectId) : '',
@@ -141,6 +148,13 @@
       done: done,
       doneAt: done ? (typeof it.doneAt === 'string' && it.doneAt ? it.doneAt : formatLocalDateTime(new Date())) : null
     };
+    if (Number.isFinite(Number(it.splitPart)) && Number(it.splitPart) > 0) {
+      normalized.splitPart = Math.round(Number(it.splitPart));
+      normalized.sliceStartSecs = Math.max(0, Math.round(Number(it.sliceStartSecs) || 0));
+      normalized.sliceEndSecs = Math.max(0, Math.round(Number(it.sliceEndSecs) || validDurSecs));
+      normalized.fullDurationSecs = Math.max(0, Math.round(Number(it.fullDurationSecs) || validDurSecs));
+    }
+    return normalized;
   }
 
   function normalizeProgressMap(rawMap) {
@@ -348,7 +362,9 @@
       skipWeekdays: skipWeekdays,
       skipDates: input.skipDates,
       mode: input.mode,
+      distBy: input.distBy,
       perDay: input.perDay,
+      hoursPerDay: input.hoursPerDay,
       lighterWeekends: input.lighterWeekends,
       createdAt: formatLocalDateTime(new Date())
     });

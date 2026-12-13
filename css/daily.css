@@ -1073,6 +1073,67 @@
   border: 1px solid color-mix(in srgb, var(--sub-pri, var(--dg-accent)) 32%, transparent);
 }
 
+.dg-dur-row {
+  display: flex;
+  align-items: center;
+  margin: 5px 0 3px;
+}
+
+.dg-dur-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dg-dur-badge.is-full {
+  padding: 1px 7px;
+  margin-left: 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  color: var(--dg-accent, var(--home-pri, #0d9488));
+  background: color-mix(in srgb, var(--dg-accent, var(--home-pri, #0d9488)) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dg-accent, var(--home-pri, #0d9488)) 26%, transparent);
+}
+
+.dg-dur-badge.is-part {
+  padding: 3px 9px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--dg-accent, var(--home-pri, #0d9488)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dg-accent, var(--home-pri, #0d9488)) 30%, transparent);
+  border-left: 3px solid var(--dg-accent, var(--home-pri, #0d9488));
+}
+
+.dg-dur-badge.is-cont {
+  padding: 3px 9px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--dg-accent, var(--home-pri, #0d9488)) 8%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--dg-accent, var(--home-pri, #0d9488)) 36%, transparent);
+}
+
+.dg-dur-part {
+  color: var(--dg-accent, var(--home-pri, #0d9488));
+}
+
+.dg-dur-sep {
+  opacity: 0.45;
+}
+
+.dg-dur-range {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 10.5px;
+  opacity: 0.78;
+  padding-left: 4px;
+  border-left: 1px solid color-mix(in srgb, var(--dg-accent, var(--home-pri, #0d9488)) 26%, transparent);
+}
+
 /* Custom animated checkbox */
 .dg-check {
   position: relative;
@@ -2381,12 +2442,8 @@
 .dg-row-title {
   font-size: 15px;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--text);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   transition: opacity 180ms ease;
 }
 
