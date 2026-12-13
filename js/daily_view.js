@@ -4678,9 +4678,9 @@
         const allPrevItems = DailyGoals.getAll().items || [];
         const prevPlanItems = allPrevItems.filter(it => it && it.planId === existingPlan.id);
 
-        // Preserve all past days' daily logs (< todayStr) completely untouched
+        // Preserve completed past days' logs (< todayStr) untouched; reschedule incomplete ones
         const pastItems = prevPlanItems
-          .filter(it => it.date && it.date < todayStr)
+          .filter(it => it.date && it.date < todayStr && it.done)
           .map(it => Object.assign({}, it));
         const pastLectureIds = new Set(pastItems.map(it => String(it.lectureId)));
 
