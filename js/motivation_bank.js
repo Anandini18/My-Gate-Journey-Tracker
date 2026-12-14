@@ -454,7 +454,7 @@
         concept: CONCEPT_POOL[(pct * 3) % CONCEPT_POOL.length],
         collection: COLLECTIONS[(pct / 5) % COLLECTIONS.length],
         bookIdx: (pct / 5) % BOOKS_AND_INTERVIEWS.length,
-        text: `You just crossed ${pct}% of the entire GATE CSE syllabus! ${b.lesson} Reaching ${pct}% proves your daily system is working—carry this exact calm focus into the next 5%.`
+        text: `You just crossed ${pct}% of the entire GATE CSE syllabus! Reaching ${pct}% proves your daily system is working—carry this exact calm focus into the next 5%.`
       });
     }
 
