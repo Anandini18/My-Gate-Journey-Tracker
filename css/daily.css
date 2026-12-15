@@ -8798,6 +8798,11 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   text-decoration: line-through;
 }
 
+#pane-daily .dg-cell[data-state="past"] .dg-cell-item:not(.is-done) .dg-cell-item-title,
+.dg-unified-dialog.is-past-dialog .dg-detail-row:not(.is-done) .dg-row-title {
+  color: color-mix(in srgb, #e04f5f 82%, var(--text-muted));
+}
+
 #pane-daily .dg-cell[data-state="past"] .dg-cell-item:not(.is-done)::after {
   content: '';
   width: 6px;
