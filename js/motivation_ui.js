@@ -212,71 +212,154 @@
     return { name: chapName, done, total, rem, pct };
   }
 
+  let cardCloseTimer = null;
+  let prevBodyOverflow = null;
+  let activeCleanupFns = [];
+
+  function runCardCleanups() {
+    while (activeCleanupFns.length > 0) {
+      const fn = activeCleanupFns.pop();
+      try { if (typeof fn === 'function') fn(); } catch (_) {}
+    }
+  }
+
+  function formatBodyParagraphHtml(p) {
+    const escaped = esc(p);
+    return escaped.replace(/&quot;([^&]{3,48})&quot;|“([^”]{3,48})”/g, (full, a, b) => {
+      const inner = a || b;
+      return `<span class="mtv-emph">“${inner}”</span>`;
+    });
+  }
+
+  function computeRingPercent(entry, cp, overall, streak) {
+    if (entry && entry.isBonus) {
+      const k = String(entry.bonusKey || '');
+      if (k === 'module_done' || k === 'course_done' || k === 'pct_100' || k === 'milestone_650') return 100;
+      if (k.startsWith('pct_')) {
+        const p = parseFloat(k.slice(4));
+        if (Number.isFinite(p)) return Math.max(0, Math.min(100, p));
+      }
+      if (k.startsWith('streak_')) {
+        const targets = [3, 7, 14, 21, 30, 45, 50, 75, 100, 120, 150, 180, 200];
+        const nextT = targets.find(t => t > streak) || Math.max(streak, 1);
+        return Math.min(100, Math.round((streak / nextT) * 100));
+      }
+      if (cp && cp.total > 0) return cp.pct;
+      return overall.totalLectures > 0 ? Math.min(100, (overall.completedLectures / overall.totalLectures) * 100) : 100;
+    }
+    if (cp && cp.total > 0) return cp.pct;
+    return overall.totalLectures > 0 ? Math.min(100, (overall.completedLectures / overall.totalLectures) * 100) : 0;
+  }
+
   function renderCardModal(payload) {
     ensureRoots();
     if (!rootEl || !payload || !payload.entry) return;
+    if (cardCloseTimer) {
+      clearTimeout(cardCloseTimer);
+      cardCloseTimer = null;
+    }
+    runCardCleanups();
+    if (prevBodyOverflow === null && typeof document !== 'undefined' && document.body) {
+      prevBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+    }
     activeCard = payload;
     const entry = payload.entry;
     const anim = root.MotivationAnim
       ? root.MotivationAnim.getAnimationById(payload.animId)
       : { name: 'Study', svg: () => '' };
     const { overall, streak } = getStatsSnapshot();
+    const cp = getChapterProgressForPayload(payload);
     const pct = overall.totalLectures > 0
       ? ((overall.completedLectures / overall.totalLectures) * 100).toFixed(1)
       : '0.0';
 
-    const r = 78;
+    const r = 104;
     const circ = 2 * Math.PI * r;
-    const pctNum = Math.max(0, Math.min(100, Number(pct) || 0));
-    const offset = circ * (1 - pctNum / 100);
+    const initFrac = 0.04;
+    const initOffset = circ * (1 - initFrac);
     const lecNumDisplay = entry.isBonus
       ? `${entry.title}`
       : `Lecture ${(entry.index || 0) + 1} of ${overall.totalLectures || 652}`;
 
+    const paras = String(entry.text || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+    const pullPara = paras[0] || '';
+    const firstBodyPara = paras.length > 2 ? paras[1] : '';
+    const tipPara = paras.length > 1 ? paras[paras.length - 1] : '';
+    const extraParas = paras.length > 3 ? paras.slice(2, -1) : [];
+    const hasCollapsible = extraParas.length > 0 || Boolean(entry.quoteLine);
+
+    const pullHtml = (() => {
+      if (!pullPara) return '';
+      if (entry.isBonus) {
+        const m = pullPara.match(/^([^!.?]+[!.?])\s+([\s\S]+)$/);
+        if (m) {
+          return `<p class="mtv-body mtv-body-pull"><span class="mtv-lead-line">${esc(m[1])}</span>${formatBodyParagraphHtml(m[2])}</p>`;
+        }
+      }
+      return `<p class="mtv-body mtv-body-pull">${formatBodyParagraphHtml(pullPara)}</p>`;
+    })();
+
+    const tipSparkSvg = '<svg class="mtv-tip-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h4M6.5 14h3M5.5 9.5C4.5 8.6 4 7.5 4 6.2a4 4 0 1 1 8 0c0 1.3-.5 2.4-1.5 3.3-.4.4-.7 1-.8 1.5H6.3c-.1-.5-.4-1.1-.8-1.5z"/></svg>';
+
     rootEl.innerHTML = `
       <div class="mtv-modal-backdrop" data-mtv-action="backdrop">
-        <div class="mtv-card mtv-dotted-bg" role="dialog" aria-modal="true" aria-labelledby="mtv-card-title">
-          <div class="mtv-card-top">
+        <div class="mtv-card" role="dialog" aria-modal="true" aria-labelledby="mtv-card-title">
+          <div class="mtv-grab-handle" aria-hidden="true"></div>
+          <header class="mtv-card-top">
             <div class="mtv-chips">
               <span class="mtv-concept-chip">${esc(entry.concept)}</span>
               ${entry.collection ? `<span class="mtv-collection-chip">${esc(entry.collection)}</span>` : ''}
-              ${streak >= 2 ? `<span class="mtv-streak-chip">🔥 ${streak}d</span>` : ''}
+              ${streak >= 2 ? `<span class="mtv-streak-chip"><span class="mtv-streak-flame" aria-hidden="true">🔥</span>${streak}d</span>` : ''}
             </div>
             <button type="button" class="mtv-close-btn" data-mtv-action="close" aria-label="Close motivation card">×</button>
+          </header>
+
+          <div class="mtv-card-body">
+            <aside class="mtv-left-panel mtv-dotted-bg">
+              <div class="mtv-stage-wrap">
+                <div class="mtv-stage">
+                  <svg class="mtv-ring-svg" viewBox="0 0 228 228" aria-hidden="true">
+                    <circle class="mtv-ring-track" cx="114" cy="114" r="${r}"></circle>
+                    <circle class="mtv-ring-fill" cx="114" cy="114" r="${r}" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${initOffset.toFixed(2)}"></circle>
+                  </svg>
+                  <div class="mtv-confetti-layer" aria-hidden="true">${buildConfettiDotsHtml()}</div>
+                  <div class="mtv-anim-float">${anim.svg()}</div>
+                </div>
+                <div class="mtv-read-pct tabular" aria-hidden="true">4%</div>
+                <span class="mtv-sr-only" aria-live="polite" id="mtv-sr-progress">Reading progress 0%</span>
+              </div>
+              <div class="mtv-hero-head">
+                <h3 class="mtv-title" id="mtv-card-title">${esc(entry.title)}</h3>
+                ${entry.sourceTitle ? `<div class="mtv-source-pill"><span class="mtv-source-dot" aria-hidden="true"></span>Inspired by ${esc(entry.sourceTitle)}</div>` : ''}
+              </div>
+            </aside>
+
+            <div class="mtv-card-scroll">
+              <div class="mtv-body-wrap">
+                ${pullHtml}
+                ${firstBodyPara ? `<p class="mtv-body">${formatBodyParagraphHtml(firstBodyPara)}</p>` : ''}
+                ${hasCollapsible ? `
+                  <button type="button" class="mtv-more-btn" data-mtv-action="toggle-more" aria-expanded="false" aria-controls="mtv-more-panel">Read the full insight ▾</button>
+                  <div class="mtv-more-wrap" id="mtv-more-panel" aria-hidden="true">
+                    <div class="mtv-more-inner">
+                      ${extraParas.map(p => `<p class="mtv-body">${formatBodyParagraphHtml(p)}</p>`).join('')}
+                      ${entry.quoteLine ? `
+                        <blockquote class="mtv-quote-line">
+                          <p class="mtv-quote-text">${esc(entry.quoteLine.quote)}</p>
+                          <cite class="mtv-quote-author">— ${esc(entry.quoteLine.author)}</cite>
+                        </blockquote>
+                      ` : ''}
+                    </div>
+                  </div>
+                ` : ''}
+                ${tipPara ? `<div class="mtv-body-action"><span class="mtv-tip-label">${tipSparkSvg}TIP</span><p class="mtv-body">${formatBodyParagraphHtml(tipPara)}</p></div>` : ''}
+              </div>
+            </div>
           </div>
 
-          <div class="mtv-stage">
-            <svg class="mtv-ring-svg" viewBox="0 0 168 168" aria-hidden="true">
-              <circle class="mtv-ring-track" cx="84" cy="84" r="${r}"></circle>
-              <circle class="mtv-ring-fill" cx="84" cy="84" r="${r}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
-            </svg>
-            <div class="mtv-confetti-layer" aria-hidden="true">${buildConfettiDotsHtml()}</div>
-            ${anim.svg()}
-          </div>
-
-          <h3 class="mtv-title" id="mtv-card-title">${esc(entry.title)}</h3>
-          ${entry.sourceTitle ? `<div class="mtv-source-pill">Inspired by ${esc(entry.sourceTitle)}</div>` : ''}
-          <div class="mtv-body-wrap">${(() => {
-            const paras = String(entry.text || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
-            return paras.map((p, idx) => {
-              if (idx === 0 && entry.isBonus) {
-                const m = p.match(/^([^!.?]+[!.?])\s+([\s\S]+)$/);
-                if (m) {
-                  return `<p class="mtv-body mtv-body-intro"><span class="mtv-lead-line">${esc(m[1])}</span>${esc(m[2])}</p>`;
-                }
-              }
-              const cls = idx === 0
-                ? 'mtv-body mtv-body-intro'
-                : (idx === paras.length - 1 ? 'mtv-body mtv-body-action' : 'mtv-body');
-              return `<p class="${cls}">${esc(p)}</p>`;
-            }).join('');
-          })()}</div>
-          ${entry.quoteLine ? `<blockquote class="mtv-quote-line">“${esc(entry.quoteLine.quote)}” — ${esc(entry.quoteLine.author)}</blockquote>` : ''}
-
-          ${(() => {
-            const cp = getChapterProgressForPayload(payload);
-            if (!cp) return '';
-            return `
+          <footer class="mtv-card-footer">
+            ${cp ? `
               <div class="mtv-chap-strip">
                 <div class="mtv-chap-row">
                   <span class="mtv-chap-name">${esc(cp.name)}</span>
@@ -285,25 +368,125 @@
                 <div class="mtv-chap-track" role="progressbar" aria-valuenow="${cp.pct}" aria-valuemin="0" aria-valuemax="100">
                   <div class="mtv-chap-fill" style="width:${cp.pct}%"></div>
                 </div>
+                <div class="mtv-chap-meta tabular">${esc(lecNumDisplay)} · ${pct}% overall</div>
               </div>
-            `;
-          })()}
+            ` : `
+              <div class="mtv-chap-strip">
+                <div class="mtv-chap-row">
+                  <span class="mtv-chap-name">${esc(lecNumDisplay)}</span>
+                  <span class="mtv-chap-nums tabular">${pct}% overall</span>
+                </div>
+                <div class="mtv-chap-track" role="progressbar" aria-valuenow="${Math.round(Number(pct) || 0)}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="mtv-chap-fill" style="width:${Math.min(100, Number(pct) || 0)}%"></div>
+                </div>
+              </div>
+            `}
 
-          <div class="mtv-footer-meta tabular">${esc(lecNumDisplay)} · ${pct}% done</div>
-
-          <div class="mtv-actions">
-            <button type="button" class="mtv-btn-primary" data-mtv-action="close">Keep going</button>
-            <button type="button" class="mtv-btn-ghost" data-mtv-action="open-all">Open all</button>
-            ${cardQueue.length > 0 ? `<button type="button" class="mtv-btn-ghost" data-mtv-action="skip-all">Skip all (${cardQueue.length})</button>` : ''}
-          </div>
+            <div class="mtv-actions">
+              <button type="button" class="mtv-btn-primary" data-mtv-action="close">Keep going</button>
+              <button type="button" class="mtv-btn-ghost" data-mtv-action="open-all">Open all</button>
+              ${cardQueue.length > 0 ? `<button type="button" class="mtv-btn-ghost" data-mtv-action="skip-all">Skip all (${cardQueue.length})</button>` : ''}
+            </div>
+          </footer>
         </div>
       </div>
     `;
+
+    const scrollEl = rootEl.querySelector('.mtv-card-scroll');
+    const topEl = rootEl.querySelector('.mtv-card-top');
+    const ringFill = rootEl.querySelector('.mtv-ring-fill');
+    const stageEl = rootEl.querySelector('.mtv-stage');
+    const pctEl = rootEl.querySelector('.mtv-read-pct');
+    const srPctEl = rootEl.querySelector('#mtv-sr-progress');
+    const bodyWrapEl = rootEl.querySelector('.mtv-body-wrap');
+
+    if (scrollEl) {
+      scrollEl.scrollTop = 0;
+      let rafId = 0;
+      let pulseFired = false;
+      let lastSrStep = 0;
+
+      const updateReadingRing = () => {
+        rafId = 0;
+        if (!scrollEl.isConnected) return;
+        const maxScroll = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
+        if (topEl) topEl.classList.toggle('is-scrolled', scrollEl.scrollTop > 4);
+        let frac = 0.04;
+        if (maxScroll <= 2) {
+          frac = 1;
+        } else {
+          const raw = Math.max(0, Math.min(1, scrollEl.scrollTop / maxScroll));
+          frac = raw >= 0.985 ? 1 : Math.max(0.04, raw);
+        }
+        if (ringFill) {
+          ringFill.style.strokeDashoffset = (circ * (1 - frac)).toFixed(2);
+        }
+        const dispPct = Math.round(frac * 100);
+        if (pctEl) pctEl.textContent = `${dispPct}%`;
+        const srStep = Math.floor(dispPct / 25) * 25;
+        if (srPctEl && srStep !== lastSrStep) {
+          lastSrStep = srStep;
+          srPctEl.textContent = `Reading progress ${srStep}%`;
+        }
+        if (frac >= 1 && !pulseFired) {
+          pulseFired = true;
+          if (stageEl) {
+            stageEl.classList.remove('is-complete-pulse');
+            void stageEl.offsetWidth;
+            stageEl.classList.add('is-complete-pulse');
+          }
+        }
+      };
+
+      const scheduleRingUpdate = () => {
+        if (rafId) return;
+        if (typeof requestAnimationFrame === 'function') {
+          rafId = requestAnimationFrame(updateReadingRing);
+        } else {
+          updateReadingRing();
+        }
+      };
+
+      scrollEl.addEventListener('scroll', scheduleRingUpdate, { passive: true });
+      activeCleanupFns.push(() => {
+        scrollEl.removeEventListener('scroll', scheduleRingUpdate);
+        if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+      });
+
+      if (typeof ResizeObserver === 'function' && bodyWrapEl) {
+        const ro = new ResizeObserver(() => scheduleRingUpdate());
+        ro.observe(bodyWrapEl);
+        activeCleanupFns.push(() => ro.disconnect());
+      }
+
+      if (typeof setTimeout === 'function') {
+        const shortTimer = setTimeout(() => {
+          if (scrollEl.isConnected && (scrollEl.scrollHeight - scrollEl.clientHeight) <= 2) {
+            updateReadingRing();
+          }
+        }, 360);
+        activeCleanupFns.push(() => clearTimeout(shortTimer));
+      }
+    }
 
     const primaryBtn = rootEl.querySelector('.mtv-btn-primary');
     if (primaryBtn && typeof primaryBtn.focus === 'function') {
       requestAnimationFrame(() => primaryBtn.focus({ preventScroll: true }));
     }
+  }
+
+  function finishCloseCardModal() {
+    runCardCleanups();
+    activeCard = null;
+    if (rootEl) rootEl.innerHTML = '';
+    if (prevBodyOverflow !== null && typeof document !== 'undefined' && document.body) {
+      document.body.style.overflow = prevBodyOverflow;
+      prevBodyOverflow = null;
+    }
+    if (lastTriggerEl && lastTriggerEl.isConnected && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus({ preventScroll: true });
+    }
+    lastTriggerEl = null;
   }
 
   function closeCardModal(skipQueue) {
@@ -313,12 +496,18 @@
       renderCardModal(next);
       return;
     }
-    activeCard = null;
-    if (rootEl) rootEl.innerHTML = '';
-    if (lastTriggerEl && lastTriggerEl.isConnected && typeof lastTriggerEl.focus === 'function') {
-      lastTriggerEl.focus({ preventScroll: true });
+    const backdrop = rootEl && rootEl.querySelector('.mtv-modal-backdrop');
+    const reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (backdrop && !reduced && typeof setTimeout === 'function') {
+      backdrop.classList.add('is-closing');
+      if (cardCloseTimer) clearTimeout(cardCloseTimer);
+      cardCloseTimer = setTimeout(() => {
+        cardCloseTimer = null;
+        finishCloseCardModal();
+      }, 180);
+      return;
     }
-    lastTriggerEl = null;
+    finishCloseCardModal();
   }
 
   function enqueueOrShow(payload) {
@@ -575,7 +764,15 @@
         if (act === 'backdrop' && target !== mtvActionEl) return;
         if (act === 'close-drawer' && target !== mtvActionEl) return;
         if (act === 'close' || act === 'backdrop') closeCardModal(false);
-        else if (act === 'skip-all') closeCardModal(true);
+        else if (act === 'toggle-more') {
+          const panel = document.getElementById('mtv-more-panel');
+          if (panel) {
+            const isOpen = panel.classList.toggle('is-open');
+            mtvActionEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            panel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+            mtvActionEl.textContent = isOpen ? 'Show less ▴' : 'Read the full insight ▾';
+          }
+        } else if (act === 'skip-all') closeCardModal(true);
         else if (act === 'open-all') {
           closeCardModal(true);
           openSidebarDrawer();

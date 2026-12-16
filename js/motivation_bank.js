@@ -577,6 +577,54 @@
     (ctx) => `Every time you verify a boundary case by hand, you build the exact poise toppers rely on.`
   ];
 
+  const BOOK_DEEP_ELABS = [
+    (b, ctx) => `When learners rush through ${ctx.subjectName}, they often confuse watching an explanation with owning the underlying mechanism. In reality, ${ctx.concept} only turns into exam-hall marks when you slow down enough to question every assumption in ${ctx.moduleName} and verify why each step follows from first principles. That deliberate patience is what turns ${b.author}'s advice into real problem-solving power.`,
+    (b, ctx) => `Most students underestimate how much hidden leverage lives inside ordinary study days. By treating "${ctx.title}" as an opportunity to sharpen ${ctx.concept} rather than just another box to tick, you build mental models that hold steady even when GATE twists a familiar question into an unfamiliar format. Weeks from now, that quiet thoroughness will feel like effortless intuition.`,
+    (b, ctx) => `Consider what happens in the middle months of preparation when initial excitement cools down and ${ctx.moduleName} demands real focus. Without a steady anchor in ${ctx.concept}, it is easy to jump between resources and lose confidence. Staying grounded in ${b.source} keeps your attention locked on what actually compounds: clear notes, honest self-testing, and calm daily execution.`,
+    (b, ctx) => `In technical subjects like ${ctx.subjectName}, shallow familiarity breaks down the moment a 2-mark numerical changes one boundary condition. Practicing ${ctx.concept} through ${b.source} trains your mind to look past surface formulas and grasp the structural invariant underneath. That deeper clarity stays with you not only for February, but for every systems interview and engineering project ahead.`,
+    (b, ctx) => `Notice how ${b.author}'s core idea directly protects you from study burnout. Instead of relying on dramatic bursts of willpower that collapse after three days, you build a calm, repeatable rhythm around ${ctx.moduleName}. Each clean block you finish adds quiet confidence and leaves ${ctx.remaining} remaining lectures feeling completely manageable.`,
+    (b, ctx) => `Real mastery in ${ctx.subjectName} rarely arrives with loud fireworks while you sit alone at your desk. Instead, it builds silently across sessions like "${ctx.title}", where you refuse to gloss over the awkward middle of a derivation. One day soon, a problem that used to freeze you will suddenly look structured, familiar, and straightforward.`,
+    (b, ctx) => `Every hour you protect for focused ${ctx.concept} creates a widening gap between surface memorizers and genuine problem solvers. ${b.source} reminds us that excellence is mostly an accumulation of clean, unglamorous habits practiced when nobody is watching. Keep honoring the basics in ${ctx.moduleName}, and your accuracy will reflect it.`,
+    (b, ctx) => `At ${ctx.pct}% of the syllabus, your biggest advantage is no longer raw speed—it is consistency of depth. Pairing ${b.author}'s framework with ${ctx.subjectName} ensures you are not merely collecting completed videos, but wiring durable problem-solving circuits that survive timed exam pressure.`,
+    (b, ctx) => `Think of ${ctx.moduleName} as load-bearing architecture for the rest of Computer Science. When you give "${ctx.title}" your full attention and apply ${ctx.concept}, later chapters stop feeling intimidating because your foundations actually hold weight. That is the quiet compounding ${b.source} describes.`,
+    (b, ctx) => `Whenever doubt whispers that a single lecture is too small to matter, remember how ${b.source} frames long-horizon craft. One clean derivation, one caught edge case, and one honest recall check today stack silently over months. By the time mock season peaks, those small bricks form an unshakeable wall of readiness.`,
+    (b, ctx) => `The difference between feeling busy and making real GATE progress lies in how honestly you engage with friction. Inside ${ctx.moduleName}, ${ctx.concept} asks you to pause when something feels blurry instead of nodding along at high playback speed. That brief pause is exactly where durable learning happens.`,
+    (b, ctx) => `Great engineering learners share a calm respect for fundamentals. Rather than hunting for exotic shortcuts across ${ctx.subjectName}, they use principles like ${b.source} to make the core syllabus second nature. Completing lecture ${ctx.lecInMod} of ${ctx.totalInMod} with that mindset is genuine mastery in motion.`
+  ];
+
+  const STORY_REFLECTIONS = [
+    (ctx) => `Notice how little drama was involved in that breakthrough—just steady attention, honest error correction, and patience with slow early returns. Bring that exact composure to ${ctx.moduleName} tonight.`,
+    (ctx) => `That lesson translates straight to your desk: stop judging your entire preparation by how a single tough evening feels, and focus instead on making this ${ctx.subjectName} block clean and honest.`,
+    (ctx) => `When you look back months from now, you will see that ordinary evenings spent working through "${ctx.title}" were the exact moments that built your confidence.`,
+    (ctx) => `True confidence is never loud; it is simply the quiet certainty that you have tested your understanding on hard cases and didn't look away when things got tricky.`,
+    (ctx) => `Protect your curiosity during ${ctx.moduleName}, because learners who genuinely want to see how the gears fit together always outlast learners who only chase checkboxes.`,
+    (ctx) => `Every clean repetition wires your recall a little tighter, making future revision cycles faster, calmer, and noticeably sharper.`,
+    (ctx) => `Even when progress feels invisible in a single day, the underlying skill curve is bending steadily in your favor across all ${ctx.remaining} lectures ahead.`,
+    (ctx) => `Keep your process simple, your feedback honest, and your rest protected—that combination never fails over a long technical journey.`,
+    (ctx) => `Small, disciplined sessions like this one remove exam-month panic before it ever has a chance to form.`,
+    (ctx) => `You don't need perfect days to achieve an extraordinary result; you only need to keep showing up cleanly on ordinary ones.`
+  ];
+
+  const MATH_SECOND_LAYERS = [
+    (ctx) => `In timed exams, working memory is your scarcest resource. When core ${ctx.subjectName} patterns are practiced until they feel automatic, your mind stays free to spot subtle traps and multi-step twists without rushing.`,
+    (ctx) => `Notice how much calmer problem-solving becomes when you replace guesswork with structured verification. Checking units, boundary values, and small test cases takes ten seconds in practice and prevents costly negative marks.`,
+    (ctx) => `Short, focused review loops also beat marathon cramming because memory consolidation happens during sleep and spaced retrieval. Giving ${ctx.moduleName} a quick two-minute recall tomorrow locks it in twice as deep.`,
+    (ctx) => `Top scorers rarely rely on superhuman speed; instead, they eliminate wasted steps—clean scratchpad layout, clear variable naming, and disciplined elimination of wrong assumptions.`,
+    (ctx) => `By tying today's ${ctx.subjectName} idea to concrete previous-year questions, you train both conceptual intuition and exam-pattern recognition at the exact same time.`,
+    (ctx) => `Efficiency is simply respecting your own energy: doing high-focus reasoning when your mind is fresh, logging mistakes without self-criticism, and stopping cleanly before fatigue ruins accuracy.`,
+    (ctx) => `When you build a habit of reconstructing key formulas from scratch instead of memorizing blindly, even an unfamiliar twist on exam day becomes solvable from first principles.`,
+    (ctx) => `Steady weekly pacing protects your motivation too, because realistic daily wins keep momentum alive across months instead of burning you out in week three.`
+  ];
+
+  const PERSPECTIVE_PARAS = [
+    (b, ctx) => `Stepping back for a wider view: at ${ctx.pct}% completion, you are building far more than exam readiness for one February morning. Every tough concept you tame in ${ctx.subjectName} upgrades how you reason about systems, algorithms, and complexity for the rest of your engineering career. Keep honoring ${ctx.concept} with quiet pride.`,
+    (b, ctx) => `Keep your horizon steady as you move past "${ctx.title}". The syllabus looks huge only when you try to carry all ${ctx.remaining} remaining lectures in your head at once; when you carry only today's honest block, the path stays calm, clear, and completely doable.`,
+    (b, ctx) => `Remember why you started this tracker in the first place: to prove to yourself that patient, structured effort can conquer an ambitious goal. Each completed lecture in ${ctx.moduleName} is concrete evidence stored in your own history that you follow through on what matters.`,
+    (b, ctx) => `Do not underestimate the quiet power of finishing a session cleanly. When you pair ${b.source}'s wisdom with consistent daily logging, you remove guesswork from your preparation and replace anxiety with measurable, steady progress.`,
+    (b, ctx) => `As you wrap up this block in ${ctx.subjectName}, give yourself genuine credit for the unseen effort behind that tick mark. Nobody else sees the concentration it took to sit still, trace examples, and stay with ${ctx.moduleName}—yet those private hours are what build top-tier outcomes.`,
+    (b, ctx) => `Trust the compounding curve you are riding right now. Whether today felt effortless or heavy, logging "${ctx.title}" moved you forward, strengthened your ${ctx.concept}, and brought your goal one concrete step closer.`
+  ];
+
   const STAGE_OPENERS = [
     (ctx) => `Checking off "${ctx.title}" moves you to ${ctx.lecInMod} of ${ctx.totalInMod} in ${ctx.moduleName} (${ctx.subjectName}), bringing your overall syllabus to ${ctx.pct}%.`,
     (ctx) => `With "${ctx.title}" complete, ${ctx.moduleName} is now ${ctx.lecInMod}/${ctx.totalInMod} done, and ${ctx.remaining} lectures remain across the entire syllabus.`,
@@ -751,29 +799,37 @@
 
     const p2 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
       const fn = BOOK_FRAMES[(ctx.idx + k * 3 + Math.floor(rng() * BOOK_FRAMES.length)) % BOOK_FRAMES.length];
-      return fn(b, ctx);
+      const elab = BOOK_DEEP_ELABS[(ctx.idx * 5 + k * 7 + Math.floor(rng() * BOOK_DEEP_ELABS.length)) % BOOK_DEEP_ELABS.length];
+      return `${fn(b, ctx)} ${elab(b, ctx)}`;
     }, seed + 23);
 
     const p3 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
       const sf = STORY_FRAMES[(ctx.idx + k * 5 + Math.floor(rng() * STORY_FRAMES.length)) % STORY_FRAMES.length];
       const st = STORY_TAILS[(ctx.idx + k * 7 + Math.floor(rng() * STORY_TAILS.length)) % STORY_TAILS.length];
-      return sf(b, ctx, st(ctx));
+      const sr = STORY_REFLECTIONS[(ctx.idx * 3 + k * 11 + Math.floor(rng() * STORY_REFLECTIONS.length)) % STORY_REFLECTIONS.length];
+      return `${sf(b, ctx, st(ctx))} ${sr(ctx)}`;
     }, seed + 37);
 
     const p4 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
       const lead = MATH_AND_TOPPER_LEADS[(ctx.idx + k + Math.floor(rng() * MATH_AND_TOPPER_LEADS.length)) % MATH_AND_TOPPER_LEADS.length];
       const core = MATH_AND_TOPPER_CORES[(ctx.idx * 3 + k * 5 + Math.floor(rng() * MATH_AND_TOPPER_CORES.length)) % MATH_AND_TOPPER_CORES.length];
+      const layer = MATH_SECOND_LAYERS[(ctx.idx * 5 + k * 9 + Math.floor(rng() * MATH_SECOND_LAYERS.length)) % MATH_SECOND_LAYERS.length];
       const closer = MATH_AND_TOPPER_CLOSERS[(ctx.idx * 7 + k * 11 + Math.floor(rng() * MATH_AND_TOPPER_CLOSERS.length)) % MATH_AND_TOPPER_CLOSERS.length];
-      return `${lead} ${core}. ${closer(ctx)}`;
+      return `${lead} ${core}. ${layer(ctx)} ${closer(ctx)}`;
     }, seed + 53);
 
     const p5 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
+      const persp = PERSPECTIVE_PARAS[(ctx.idx * 7 + k * 3 + Math.floor(rng() * PERSPECTIVE_PARAS.length)) % PERSPECTIVE_PARAS.length];
+      return persp(b, ctx);
+    }, seed + 61);
+
+    const p6 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
       const act = PRACTICAL_ACTIONS[(ctx.idx + k * 3 + Math.floor(rng() * PRACTICAL_ACTIONS.length)) % PRACTICAL_ACTIONS.length](ctx, b);
       const ref = CLOSING_REFLECTIONS[(ctx.idx * 5 + k * 7 + Math.floor(rng() * CLOSING_REFLECTIONS.length)) % CLOSING_REFLECTIONS.length];
       return `${act} ${ref}`;
     }, seed + 71);
 
-    return `${p1}\n\n${p2}\n\n${p3}\n\n${p4}\n\n${p5}`;
+    return `${p1}\n\n${p2}\n\n${p3}\n\n${p4}\n\n${p5}\n\n${p6}`;
   }
 
   function buildBonusEntries(n, usedParagraphs) {
@@ -876,14 +932,16 @@
       };
       const seed = (n + i + 1) * 1301 + 97;
       const p1 = pickUniqueParagraph(usedParagraphs, () => sp.text, seed);
-      const p2 = pickUniqueParagraph(usedParagraphs, (k, rng) => BOOK_FRAMES[(ctx.idx + k * 3 + Math.floor(rng() * BOOK_FRAMES.length)) % BOOK_FRAMES.length](b, ctx), seed + 17);
-      const p3 = pickUniqueParagraph(usedParagraphs, (k, rng) => STORY_FRAMES[(ctx.idx + k * 5 + Math.floor(rng() * STORY_FRAMES.length)) % STORY_FRAMES.length](b, ctx, STORY_TAILS[(ctx.idx + k * 7) % STORY_TAILS.length](ctx)), seed + 31);
+      const p2 = pickUniqueParagraph(usedParagraphs, (k, rng) => `${BOOK_FRAMES[(ctx.idx + k * 3 + Math.floor(rng() * BOOK_FRAMES.length)) % BOOK_FRAMES.length](b, ctx)} ${BOOK_DEEP_ELABS[(ctx.idx * 5 + k * 7) % BOOK_DEEP_ELABS.length](b, ctx)}`, seed + 17);
+      const p3 = pickUniqueParagraph(usedParagraphs, (k, rng) => `${STORY_FRAMES[(ctx.idx + k * 5 + Math.floor(rng() * STORY_FRAMES.length)) % STORY_FRAMES.length](b, ctx, STORY_TAILS[(ctx.idx + k * 7) % STORY_TAILS.length](ctx))} ${STORY_REFLECTIONS[(ctx.idx * 3 + k * 11) % STORY_REFLECTIONS.length](ctx)}`, seed + 31);
       const p4 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
         const lead = MATH_AND_TOPPER_LEADS[(ctx.idx + k + Math.floor(rng() * MATH_AND_TOPPER_LEADS.length)) % MATH_AND_TOPPER_LEADS.length];
         const core = MATH_AND_TOPPER_CORES[(ctx.idx * 3 + k * 5 + Math.floor(rng() * MATH_AND_TOPPER_CORES.length)) % MATH_AND_TOPPER_CORES.length];
+        const layer = MATH_SECOND_LAYERS[(ctx.idx * 5 + k * 9) % MATH_SECOND_LAYERS.length];
         const closer = MATH_AND_TOPPER_CLOSERS[(ctx.idx * 7 + k * 11 + Math.floor(rng() * MATH_AND_TOPPER_CLOSERS.length)) % MATH_AND_TOPPER_CLOSERS.length];
-        return `${lead} ${core}. ${closer(ctx)}`;
+        return `${lead} ${core}. ${layer(ctx)} ${closer(ctx)}`;
       }, seed + 47);
+      const p5 = pickUniqueParagraph(usedParagraphs, (k, rng) => `${PRACTICAL_ACTIONS[(ctx.idx + k * 3 + Math.floor(rng() * PRACTICAL_ACTIONS.length)) % PRACTICAL_ACTIONS.length](ctx, b)} ${CLOSING_REFLECTIONS[(ctx.idx * 5 + k * 7) % CLOSING_REFLECTIONS.length]}`, seed + 67);
 
       return {
         id: `bonus_${sp.key}`,
@@ -894,7 +952,7 @@
         concept: sp.concept,
         collection: sp.collection,
         sourceTitle: b.source,
-        text: `${p1}\n\n${p2}\n\n${p3}\n\n${p4}`,
+        text: `${p1}\n\n${p2}\n\n${p3}\n\n${p4}\n\n${p5}`,
         quoteLine: { quote: b.quote, author: b.author }
       };
     });
