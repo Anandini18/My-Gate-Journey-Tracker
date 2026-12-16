@@ -251,6 +251,73 @@
     return overall.totalLectures > 0 ? Math.min(100, (overall.completedLectures / overall.totalLectures) * 100) : 0;
   }
 
+  function getDialogVariant(entry) {
+    if (!entry || !entry.isBonus) return 'lecture';
+    const k = String(entry.bonusKey || '');
+    if (k.startsWith('streak_')) return 'streak';
+    if (k === 'module_done' || k === 'course_done' || k === 'pct_100' || k.startsWith('subject_')) return 'completion';
+    return 'milestone';
+  }
+
+  function isReducedMotion() {
+    return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function spawnSparkleBurst(container, count) {
+    if (!container || !container.isConnected || isReducedMotion()) return;
+    const burst = document.createElement('div');
+    burst.className = 'mtv-sparkle-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    const starSvg = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>';
+    for (let i = 0; i < count; i++) {
+      const sp = document.createElement('span');
+      const isStar = i % 3 === 0;
+      sp.className = `mtv-sparkle${isStar ? ' is-star' : ''}`;
+      if (isStar) sp.innerHTML = starSvg;
+      const angle = (Math.PI * 2 * i) / count + ((i % 2 === 0 ? 1 : -1) * 0.18);
+      const dist = 70 + ((i * 19) % 50);
+      sp.style.setProperty('--sx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+      sp.style.setProperty('--sy', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+      sp.style.setProperty('--srot', `${(i % 2 === 0 ? 140 : -140)}deg`);
+      sp.style.setProperty('--sdelay', `${(i % 4) * 35}ms`);
+      burst.appendChild(sp);
+    }
+    container.appendChild(burst);
+    const cleanupTimer = setTimeout(() => {
+      if (burst.parentNode) burst.parentNode.removeChild(burst);
+    }, 1050);
+    activeCleanupFns.push(() => {
+      clearTimeout(cleanupTimer);
+      if (burst.parentNode) burst.parentNode.removeChild(burst);
+    });
+  }
+
+  function tweenNumberEl(el, fromVal, toVal, durationMs) {
+    if (!el || !el.isConnected) return;
+    if (isReducedMotion() || fromVal === toVal || typeof requestAnimationFrame !== 'function') {
+      el.textContent = String(toVal);
+      return;
+    }
+    let rafId = 0;
+    const start = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    const tick = (now) => {
+      if (!el.isConnected) return;
+      const t = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(fromVal + (toVal - fromVal) * eased);
+      el.textContent = String(val);
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        el.textContent = String(toVal);
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+    activeCleanupFns.push(() => {
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+    });
+  }
+
   function renderCardModal(payload) {
     ensureRoots();
     if (!rootEl || !payload || !payload.entry) return;
@@ -265,19 +332,22 @@
     }
     activeCard = payload;
     const entry = payload.entry;
+    const variant = getDialogVariant(entry);
+    const reduced = isReducedMotion();
     const anim = root.MotivationAnim
       ? root.MotivationAnim.getAnimationById(payload.animId)
       : { name: 'Study', svg: () => '' };
     const { overall, streak } = getStatsSnapshot();
     const cp = getChapterProgressForPayload(payload);
-    const pct = overall.totalLectures > 0
-      ? ((overall.completedLectures / overall.totalLectures) * 100).toFixed(1)
-      : '0.0';
+    const pctNum = overall.totalLectures > 0
+      ? Math.min(100, (overall.completedLectures / overall.totalLectures) * 100)
+      : 0;
+    const pct = pctNum.toFixed(1);
 
     const r = 104;
     const circ = 2 * Math.PI * r;
-    const initFrac = 0.04;
-    const initOffset = circ * (1 - initFrac);
+    const initFrac = 0;
+    const initOffset = circ;
     const lecNumDisplay = entry.isBonus
       ? `${entry.title}`
       : `Lecture ${(entry.index || 0) + 1} of ${overall.totalLectures || 652}`;
@@ -302,9 +372,34 @@
 
     const tipSparkSvg = '<svg class="mtv-tip-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h4M6.5 14h3M5.5 9.5C4.5 8.6 4 7.5 4 6.2a4 4 0 1 1 8 0c0 1.3-.5 2.4-1.5 3.3-.4.4-.7 1-.8 1.5H6.3c-.1-.5-.4-1.1-.8-1.5z"/></svg>';
 
+    let titleHtml = esc(entry.title);
+    let streakTargetNum = null;
+    if (variant === 'streak') {
+      const mStreak = String(entry.title || '').match(/^(\d+)([\s\S]*)$/);
+      if (mStreak) {
+        streakTargetNum = parseInt(mStreak[1], 10);
+        titleHtml = `<span class="mtv-title-num">${reduced ? streakTargetNum : 0}</span>${esc(mStreak[2])}`;
+      }
+    }
+
+    const ambientStarsHtml = variant === 'completion'
+      ? `<div class="mtv-ambient-stars" aria-hidden="true">
+          <span class="mtv-ambient-star s1">✦</span>
+          <span class="mtv-ambient-star s2">✦</span>
+          <span class="mtv-ambient-star s3">✦</span>
+        </div>`
+      : '';
+
+    const fillTargetFrac = cp
+      ? Math.max(0, Math.min(1, cp.pct / 100))
+      : Math.max(0, Math.min(1, pctNum / 100));
+    const fillFromFrac = cp
+      ? Math.max(0, Math.min(fillTargetFrac, (Math.max(0, cp.done - 1) / Math.max(1, cp.total))))
+      : Math.max(0, Math.min(fillTargetFrac, ((Math.max(0, overall.completedLectures - 1)) / Math.max(1, overall.totalLectures || 1))));
+
     rootEl.innerHTML = `
       <div class="mtv-modal-backdrop" data-mtv-action="backdrop">
-        <div class="mtv-card" role="dialog" aria-modal="true" aria-labelledby="mtv-card-title">
+        <div class="mtv-card is-variant-${variant}" role="dialog" aria-modal="true" aria-labelledby="mtv-card-title">
           <div class="mtv-grab-handle" aria-hidden="true"></div>
           <header class="mtv-card-top">
             <div class="mtv-chips">
@@ -323,14 +418,14 @@
                     <circle class="mtv-ring-track" cx="114" cy="114" r="${r}"></circle>
                     <circle class="mtv-ring-fill" cx="114" cy="114" r="${r}" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${initOffset.toFixed(2)}"></circle>
                   </svg>
-                  <div class="mtv-confetti-layer" aria-hidden="true">${buildConfettiDotsHtml()}</div>
+                  ${ambientStarsHtml}
                   <div class="mtv-anim-float">${anim.svg()}</div>
                 </div>
-                <div class="mtv-read-pct tabular" aria-hidden="true">4%</div>
+                <div class="mtv-read-pct tabular" aria-hidden="true">0%</div>
                 <span class="mtv-sr-only" aria-live="polite" id="mtv-sr-progress">Reading progress 0%</span>
               </div>
               <div class="mtv-hero-head">
-                <h3 class="mtv-title" id="mtv-card-title">${esc(entry.title)}</h3>
+                <h3 class="mtv-title" id="mtv-card-title">${titleHtml}</h3>
                 ${entry.sourceTitle ? `<div class="mtv-source-pill"><span class="mtv-source-dot" aria-hidden="true"></span>Inspired by ${esc(entry.sourceTitle)}</div>` : ''}
               </div>
             </aside>
@@ -340,7 +435,7 @@
                 ${pullHtml}
                 ${firstBodyPara ? `<p class="mtv-body">${formatBodyParagraphHtml(firstBodyPara)}</p>` : ''}
                 ${hasCollapsible ? `
-                  <button type="button" class="mtv-more-btn" data-mtv-action="toggle-more" aria-expanded="false" aria-controls="mtv-more-panel">Read the full insight ▾</button>
+                  <button type="button" class="mtv-more-btn" data-mtv-action="toggle-more" aria-expanded="false" aria-controls="mtv-more-panel"><span class="mtv-more-label">Read the full insight</span><span class="mtv-more-chev" aria-hidden="true">▾</span></button>
                   <div class="mtv-more-wrap" id="mtv-more-panel" aria-hidden="true">
                     <div class="mtv-more-inner">
                       ${extraParas.map(p => `<p class="mtv-body">${formatBodyParagraphHtml(p)}</p>`).join('')}
@@ -363,10 +458,10 @@
               <div class="mtv-chap-strip">
                 <div class="mtv-chap-row">
                   <span class="mtv-chap-name">${esc(cp.name)}</span>
-                  <span class="mtv-chap-nums tabular">${cp.done} / ${cp.total} done · ${cp.rem === 0 ? 'Chapter complete!' : `${cp.rem} left`}</span>
+                  <span class="mtv-chap-nums tabular"><span class="mtv-chap-done-num">${reduced ? cp.done : Math.max(0, cp.done - 1)}</span> / ${cp.total} done · ${cp.rem === 0 ? 'Chapter complete!' : `${cp.rem} left`}</span>
                 </div>
                 <div class="mtv-chap-track" role="progressbar" aria-valuenow="${cp.pct}" aria-valuemin="0" aria-valuemax="100">
-                  <div class="mtv-chap-fill" style="width:${cp.pct}%"></div>
+                  <div class="mtv-chap-fill" style="--mtv-fill-from:${fillFromFrac.toFixed(4)};--mtv-fill-to:${fillTargetFrac.toFixed(4)};"></div>
                 </div>
                 <div class="mtv-chap-meta tabular">${esc(lecNumDisplay)} · ${pct}% overall</div>
               </div>
@@ -376,8 +471,8 @@
                   <span class="mtv-chap-name">${esc(lecNumDisplay)}</span>
                   <span class="mtv-chap-nums tabular">${pct}% overall</span>
                 </div>
-                <div class="mtv-chap-track" role="progressbar" aria-valuenow="${Math.round(Number(pct) || 0)}" aria-valuemin="0" aria-valuemax="100">
-                  <div class="mtv-chap-fill" style="width:${Math.min(100, Number(pct) || 0)}%"></div>
+                <div class="mtv-chap-track" role="progressbar" aria-valuenow="${Math.round(pctNum)}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="mtv-chap-fill" style="--mtv-fill-from:${fillFromFrac.toFixed(4)};--mtv-fill-to:${fillTargetFrac.toFixed(4)};"></div>
                 </div>
               </div>
             `}
@@ -396,33 +491,70 @@
     const topEl = rootEl.querySelector('.mtv-card-top');
     const ringFill = rootEl.querySelector('.mtv-ring-fill');
     const stageEl = rootEl.querySelector('.mtv-stage');
+    const stageWrapEl = rootEl.querySelector('.mtv-stage-wrap');
     const pctEl = rootEl.querySelector('.mtv-read-pct');
     const srPctEl = rootEl.querySelector('#mtv-sr-progress');
     const bodyWrapEl = rootEl.querySelector('.mtv-body-wrap');
+    const doneNumEl = rootEl.querySelector('.mtv-chap-done-num');
+    const titleNumEl = rootEl.querySelector('.mtv-title-num');
+
+    if (cp && doneNumEl) {
+      tweenNumberEl(doneNumEl, Math.max(0, cp.done - 1), cp.done, 500);
+    }
+    if (streakTargetNum !== null && titleNumEl) {
+      tweenNumberEl(titleNumEl, 0, streakTargetNum, 500);
+    }
+    if (variant === 'completion' && stageEl && !reduced) {
+      const mobileSparkles = typeof window !== 'undefined' && window.innerWidth < 600;
+      const openSparkTimer = setTimeout(() => {
+        if (stageEl.isConnected) spawnSparkleBurst(stageEl, mobileSparkles ? 6 : 12);
+      }, 280);
+      activeCleanupFns.push(() => clearTimeout(openSparkTimer));
+    }
 
     if (scrollEl) {
       scrollEl.scrollTop = 0;
       let rafId = 0;
       let pulseFired = false;
       let lastSrStep = 0;
+      let lastMilestone = 0;
+      let bumpTimer = null;
 
       const updateReadingRing = () => {
         rafId = 0;
         if (!scrollEl.isConnected) return;
         const maxScroll = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
         if (topEl) topEl.classList.toggle('is-scrolled', scrollEl.scrollTop > 4);
-        let frac = 0.04;
+        let frac = 0;
         if (maxScroll <= 2) {
           frac = 1;
         } else {
           const raw = Math.max(0, Math.min(1, scrollEl.scrollTop / maxScroll));
-          frac = raw >= 0.985 ? 1 : Math.max(0.04, raw);
+          frac = raw >= 0.985 ? 1 : raw;
         }
         if (ringFill) {
           ringFill.style.strokeDashoffset = (circ * (1 - frac)).toFixed(2);
         }
+        if (stageEl) {
+          stageEl.style.setProperty('--mtv-ring-glow-alpha', (0.20 + frac * 0.25).toFixed(2));
+        }
         const dispPct = Math.round(frac * 100);
         if (pctEl) pctEl.textContent = `${dispPct}%`;
+
+        const milestone = dispPct >= 75 ? 75 : (dispPct >= 50 ? 50 : (dispPct >= 25 ? 25 : 0));
+        if (milestone > lastMilestone && dispPct < 100) {
+          lastMilestone = milestone;
+          if (stageWrapEl && !reduced) {
+            stageWrapEl.classList.remove('is-milestone-bump');
+            void stageWrapEl.offsetWidth;
+            stageWrapEl.classList.add('is-milestone-bump');
+            if (bumpTimer) clearTimeout(bumpTimer);
+            bumpTimer = setTimeout(() => {
+              if (stageWrapEl.isConnected) stageWrapEl.classList.remove('is-milestone-bump');
+            }, 340);
+          }
+        }
+
         const srStep = Math.floor(dispPct / 25) * 25;
         if (srPctEl && srStep !== lastSrStep) {
           lastSrStep = srStep;
@@ -430,10 +562,12 @@
         }
         if (frac >= 1 && !pulseFired) {
           pulseFired = true;
-          if (stageEl) {
+          if (stageEl && !reduced) {
             stageEl.classList.remove('is-complete-pulse');
             void stageEl.offsetWidth;
             stageEl.classList.add('is-complete-pulse');
+            const isMob = typeof window !== 'undefined' && window.innerWidth < 600;
+            spawnSparkleBurst(stageEl, isMob ? 6 : 12);
           }
         }
       };
@@ -451,6 +585,7 @@
       activeCleanupFns.push(() => {
         scrollEl.removeEventListener('scroll', scheduleRingUpdate);
         if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+        if (bumpTimer) clearTimeout(bumpTimer);
       });
 
       if (typeof ResizeObserver === 'function' && bodyWrapEl) {
@@ -464,7 +599,7 @@
           if (scrollEl.isConnected && (scrollEl.scrollHeight - scrollEl.clientHeight) <= 2) {
             updateReadingRing();
           }
-        }, 360);
+        }, 420);
         activeCleanupFns.push(() => clearTimeout(shortTimer));
       }
     }
@@ -497,14 +632,22 @@
       return;
     }
     const backdrop = rootEl && rootEl.querySelector('.mtv-modal-backdrop');
-    const reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (backdrop && !reduced && typeof setTimeout === 'function') {
-      backdrop.classList.add('is-closing');
-      if (cardCloseTimer) clearTimeout(cardCloseTimer);
-      cardCloseTimer = setTimeout(() => {
-        cardCloseTimer = null;
+    const cardEl = rootEl && rootEl.querySelector('.mtv-card');
+    if (backdrop && !isReducedMotion() && typeof setTimeout === 'function') {
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        if (cardCloseTimer) {
+          clearTimeout(cardCloseTimer);
+          cardCloseTimer = null;
+        }
         finishCloseCardModal();
-      }, 180);
+      };
+      backdrop.classList.add('is-closing');
+      if (cardEl) cardEl.addEventListener('animationend', done, { once: true });
+      if (cardCloseTimer) clearTimeout(cardCloseTimer);
+      cardCloseTimer = setTimeout(done, 300);
       return;
     }
     finishCloseCardModal();
@@ -770,7 +913,8 @@
             const isOpen = panel.classList.toggle('is-open');
             mtvActionEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             panel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-            mtvActionEl.textContent = isOpen ? 'Show less ▴' : 'Read the full insight ▾';
+            const lbl = mtvActionEl.querySelector('.mtv-more-label');
+            if (lbl) lbl.textContent = isOpen ? 'Show less' : 'Read the full insight';
           }
         } else if (act === 'skip-all') closeCardModal(true);
         else if (act === 'open-all') {

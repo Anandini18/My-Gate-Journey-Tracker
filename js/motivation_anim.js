@@ -45,17 +45,18 @@
     const hr = o.hr || 15;
     const tx = o.tx || hx;
     const ty = o.ty || (hy + hr + 2);
+    const th = o.torsoH || 26;
     const lArm = o.lArm || `M${tx - 10} ${ty + 6} Q${tx - 21} ${ty + 14} ${tx - 22} ${ty + 24}`;
     const rArm = o.rArm || `M${tx + 10} ${ty + 6} Q${tx + 21} ${ty + 14} ${tx + 22} ${ty + 24}`;
-    const lLeg = o.lLeg || `M${tx - 6} ${ty + 28} L${tx - 10} ${ty + 49} L${tx - 15} ${ty + 49}`;
-    const rLeg = o.rLeg || `M${tx + 6} ${ty + 28} L${tx + 10} ${ty + 49} L${tx + 15} ${ty + 49}`;
+    const lLeg = o.noLegs ? '' : (o.lLeg || `M${tx - 6} ${ty + th + 2} L${tx - 10} ${ty + th + 23} L${tx - 15} ${ty + th + 23}`);
+    const rLeg = o.noLegs ? '' : (o.rLeg || `M${tx + 6} ${ty + th + 2} L${tx + 10} ${ty + th + 23} L${tx + 15} ${ty + th + 23}`);
     const lHand = endPt(lArm);
     const rHand = endPt(rArm);
     return `
       <g class="mtv-char ${o.bodyCls || 'mtv-char-bob'}">
         ${head(hx, hy, hr)}
-        <path d="M${tx - 10} ${ty + 3} Q${tx} ${ty - 1} ${tx + 10} ${ty + 3} L${tx + 12} ${ty + 26} Q${tx} ${ty + 31} ${tx - 12} ${ty + 26} Z" fill="var(--mtv-soft-fill, rgba(255,255,255,0.05))"/>
-        <path d="M${tx - 6} ${ty + 17} H${tx + 6}" opacity="0.45"/>
+        <path d="M${tx - 10} ${ty + 3} Q${tx} ${ty - 1} ${tx + 10} ${ty + 3} L${tx + 12} ${ty + th} Q${tx} ${ty + th + 5} ${tx - 12} ${ty + th} Z" fill="var(--mtv-soft-fill, rgba(255,255,255,0.05))"/>
+        <path d="M${tx - 6} ${ty + Math.min(17, th - 4)} H${tx + 6}" opacity="0.45"/>
         <g class="mtv-arm-l ${o.lArmCls || ''}" style="transform-origin:${tx - 10}px ${ty + 6}px">
           <path d="${lArm}"/>
           ${lHand ? `<circle cx="${lHand.x}" cy="${lHand.y}" r="2.2" fill="var(--surface, #111)"/>` : ''}
@@ -64,8 +65,8 @@
           <path d="${rArm}"/>
           ${rHand ? `<circle cx="${rHand.x}" cy="${rHand.y}" r="2.2" fill="var(--surface, #111)"/>` : ''}
         </g>
-        <path class="mtv-leg-l ${o.lLegCls || ''}" style="transform-origin:${tx - 6}px ${ty + 28}px" d="${lLeg}"/>
-        <path class="mtv-leg-r ${o.rLegCls || ''}" style="transform-origin:${tx + 6}px ${ty + 28}px" d="${rLeg}"/>
+        ${lLeg ? `<path class="mtv-leg-l ${o.lLegCls || ''}" style="transform-origin:${tx - 6}px ${ty + th + 2}px" d="${lLeg}"/>` : ''}
+        ${rLeg ? `<path class="mtv-leg-r ${o.rLegCls || ''}" style="transform-origin:${tx + 6}px ${ty + th + 2}px" d="${rLeg}"/>` : ''}
       </g>
     `;
   }
@@ -82,8 +83,8 @@
     { id: 'puzzle_solve', name: 'Puzzle Solved', caption: 'Concepts snapping into place.', prop: '<path d="M28 132 H132"/><path class="mtv-prop-float" d="M108 58 H128 V70 C134 70 134 80 128 80 V92 H108 V58 Z" fill="var(--mtv-soft-fill)"/>', cfg: { hx: 64, hy: 58, rArm: 'M72 80 L98 74', rArmCls: 'mtv-arm-pump' } },
     { id: 'high_five_star', name: 'Star High-Five', caption: 'Reaching higher every session.', prop: '<path class="mtv-star-pulse" d="M118 32 L123 42 L134 44 L126 52 L128 63 L118 57 L108 63 L110 52 L102 44 L113 42 Z" fill="var(--mtv-soft-fill)"/>', cfg: { hx: 70, hy: 60, rArm: 'M78 82 L104 54', rArmCls: 'mtv-arm-pump' } },
     { id: 'meditate', name: 'Calm Meditation', caption: 'A quiet mind learns twice as fast.', prop: '<path d="M30 132 H130"/><circle class="mtv-prop-float" cx="118" cy="36" r="10"/><circle cx="104" cy="48" r="3"/><circle cx="96" cy="54" r="1.8"/>', cfg: { hx: 80, hy: 62, lArm: 'M72 84 Q60 98 66 106', rArm: 'M88 84 Q100 98 94 106', lLeg: 'M74 108 Q54 114 58 124 L78 124', rLeg: 'M86 108 Q106 114 102 124 L82 124' } },
-    { id: 'rocket_ride', name: 'Rocket Launch', caption: 'Trajectory pointing up.', prop: '<path class="mtv-jump" d="M80 20 C94 38 96 68 92 98 H68 C64 68 66 38 80 20 Z" fill="var(--mtv-soft-fill)"/><path class="mtv-flame" d="M73 102 L80 124 L87 102"/>', cfg: { hx: 80, hy: 52, hr: 11, lArm: 'M72 68 L62 60', rArm: 'M88 68 L98 60', lLeg: 'M76 92 L76 98', rLeg: 'M84 92 L84 98' } },
-    { id: 'under_tree', name: 'Reading Under a Tree', caption: 'Deep roots, steady shade.', prop: '<path d="M24 132 H136"/><path d="M120 132 V72"/><circle cx="120" cy="56" r="24" fill="var(--mtv-soft-fill)"/><rect x="48" y="106" width="22" height="14" rx="2"/>', cfg: { hx: 56, hy: 66, lArm: 'M48 88 L50 108', rArm: 'M64 88 L68 108', lLeg: 'M50 112 L42 130', rLeg: 'M62 112 L72 130' } },
+    { id: 'rocket_ride', name: 'Rocket Launch', caption: 'Trajectory pointing up.', prop: '<path d="M24 134 H136"/><g class="mtv-jump"><path d="M112 28 C124 44 126 68 122 92 H102 C98 68 100 44 112 28 Z" fill="var(--mtv-soft-fill)"/><circle cx="112" cy="58" r="5"/><path class="mtv-flame" d="M106 95 L112 114 L118 95"/></g>', cfg: { hx: 56, hy: 58, rArm: 'M64 80 L84 64', rArmCls: 'mtv-arm-wave' } },
+    { id: 'under_tree', name: 'Reading Under a Tree', caption: 'Deep roots, steady shade.', prop: '<path d="M24 132 H136"/><path d="M120 132 V72"/><circle cx="120" cy="56" r="24" fill="var(--mtv-soft-fill)"/><rect x="70" y="96" width="20" height="14" rx="2" fill="var(--surface, #111)"/>', cfg: { hx: 52, hy: 62, lArm: 'M44 84 L42 104', rArm: 'M60 84 L72 98', lLeg: 'M46 108 L40 130', rLeg: 'M58 108 L64 130' } },
     { id: 'whiteboard', name: 'Whiteboard Clarity', caption: 'Explaining it makes it yours.', prop: '<rect x="86" y="42" width="54" height="40" rx="4" fill="var(--mtv-soft-fill)"/><path d="M96 56 H128 M96 66 H118 M100 82 L94 128 M126 82 L132 128"/>', cfg: { hx: 52, hy: 58, rArm: 'M60 80 L94 64', rArmCls: 'mtv-arm-wave' } },
     { id: 'stack_blocks', name: 'Stacking Blocks', caption: 'Bricks become towers.', prop: '<path d="M24 132 H136"/><rect x="104" y="114" width="22" height="18" rx="3"/><rect x="104" y="94" width="22" height="18" rx="3"/><rect class="mtv-prop-float" x="104" y="72" width="22" height="18" rx="3" fill="var(--mtv-soft-fill)"/>', cfg: { hx: 64, hy: 58, rArm: 'M72 80 L102 80' } },
     { id: 'sip_tea', name: 'Post-Study Tea', caption: 'Pause and let it sink in.', prop: '<path d="M28 132 H132"/><rect x="96" y="80" width="16" height="14" rx="3"/><path d="M112 84 C117 84 117 91 112 91"/><path class="mtv-steam" d="M102 74 Q100 68 104 62"/>', cfg: { hx: 72, hy: 56, rArm: 'M80 78 L96 86' } },
@@ -94,28 +95,28 @@
     { id: 'sunrise_cheer', name: 'Sunrise Cheer', caption: 'New morning, fresh momentum.', prop: '<path d="M24 128 H136"/><path class="mtv-star-pulse" d="M40 128 A40 40 0 0 1 120 128" opacity="0.35"/><line x1="80" y1="22" x2="80" y2="32"/><line x1="42" y1="40" x2="49" y2="47"/><line x1="118" y1="40" x2="111" y2="47"/>', cfg: { lArm: 'M72 78 L54 54', rArm: 'M88 78 L106 54' } },
     { id: 'idea_bulb', name: 'Idea Spark', caption: 'Everything just clicked.', prop: '<circle class="mtv-star-pulse" cx="80" cy="24" r="9" fill="var(--mtv-soft-fill)"/><path d="M76 33 H84 M78 36 H82"/>', cfg: { hx: 80, hy: 62, rArm: 'M88 82 L104 68', rArmCls: 'mtv-arm-wave' } },
     { id: 'debug_bug', name: 'Bug Detective', caption: 'Inspect, isolate, fix.', prop: '<circle class="mtv-prop-float" cx="114" cy="76" r="12"/><line x1="123" y1="85" x2="134" y2="96"/><circle cx="114" cy="76" r="4"/>', cfg: { hx: 64, hy: 58, rArm: 'M72 80 L102 78' } },
-    { id: 'hug_laptop', name: 'Laptop Buddy', caption: 'One solid session at a time.', prop: '<rect x="64" y="88" width="32" height="22" rx="3" fill="var(--mtv-soft-fill)"/><line x1="60" y1="112" x2="100" y2="112"/>', cfg: { lArm: 'M72 82 L64 98', rArm: 'M88 82 L96 98' } },
+    { id: 'hug_laptop', name: 'Laptop Buddy', caption: 'One solid session at a time.', prop: '<path d="M24 132 H136"/><rect x="92" y="96" width="32" height="22" rx="3" fill="var(--mtv-soft-fill)"/><line x1="88" y1="120" x2="128" y2="120"/>', cfg: { hx: 60, hy: 58, rArm: 'M68 80 L90 104' } },
     { id: 'friendly_wave', name: 'Friendly Wave', caption: 'Glad you showed up today.', prop: '<path d="M30 132 H130"/>', cfg: { rArm: 'M88 78 Q108 62 114 48', rArmCls: 'mtv-arm-wave' } },
     { id: 'thumbs_up', name: 'Big Thumbs Up', caption: 'Solid work. Keep going.', prop: '<path d="M30 132 H130"/><path class="mtv-arm-pump" d="M108 76 V64 C108 60 113 60 113 66 V74 H122 V86 H108 Z"/>', cfg: { rArm: 'M88 80 L108 80' } },
     { id: 'rest_zzz', name: 'Productive Rest', caption: 'Sleep locks memory in place.', prop: '<path d="M26 126 H134"/><path class="mtv-prop-float" d="M108 42 H118 L108 52 H118 M122 30 H130 L122 38 H130"/>', cfg: { hx: 64, hy: 72, lArm: 'M56 94 L50 110', rArm: 'M72 94 L82 108' } },
     { id: 'pack_bag', name: 'Packed for IIT', caption: 'Prepared for the journey.', prop: '<path d="M26 132 H134"/><rect x="102" y="96" width="24" height="32" rx="5" fill="var(--mtv-soft-fill)"/><path d="M109 96 V90 H119 V96"/>', cfg: { hx: 68, hy: 58, rArm: 'M76 80 L102 104' } },
     { id: 'cross_bridge', name: 'Crossing the Bridge', caption: 'Every lecture bridges a gap.', prop: '<path d="M20 124 Q80 96 140 124"/><line x1="36" y1="118" x2="36" y2="136"/><line x1="124" y1="118" x2="124" y2="136"/>', cfg: { hx: 80, hy: 48, lLegCls: 'mtv-leg-walk', rLegCls: 'mtv-leg-walk-b' } },
-    { id: 'summit_flag', name: 'Mountain Summit', caption: 'Higher view every week.', prop: '<path d="M20 134 L72 64 L106 106 L124 84 L144 134"/><line x1="72" y1="64" x2="72" y2="34"/><path class="mtv-flag" d="M72 34 L94 41 L72 48 Z" fill="var(--mtv-soft-fill)"/>', cfg: { hx: 52, hy: 54, hr: 12, lLeg: 'M48 92 L44 106', rLeg: 'M56 92 L62 102' } },
+    { id: 'summit_flag', name: 'Mountain Summit', caption: 'Higher view every week.', prop: '<path d="M20 134 L72 64 L106 106 L124 84 L144 134"/><line x1="72" y1="64" x2="72" y2="34"/><path class="mtv-flag" d="M72 34 L94 41 L72 48 Z" fill="var(--mtv-soft-fill)"/>', cfg: { hx: 48, hy: 62, hr: 12, torsoH: 20, lArm: 'M40 82 L30 74', rArm: 'M56 82 L70 72', lLeg: 'M44 98 L40 108', rLeg: 'M52 98 L58 102' } },
     { id: 'coffee_cheer', name: 'Coffee Cheer', caption: 'Fuelled and focused.', prop: '<path d="M26 132 H134"/><rect x="106" y="64" width="16" height="18" rx="3" fill="var(--mtv-soft-fill)"/><path class="mtv-steam" d="M111 58 Q109 52 113 46"/>', cfg: { rArm: 'M88 80 L106 72', rArmCls: 'mtv-arm-pump' } },
     { id: 'victory_lap', name: 'Victory Ribbon', caption: 'Breaking through another limit.', prop: '<path d="M24 132 H136"/><path class="mtv-prop-float" d="M36 92 Q80 84 124 92"/>', cfg: { lLegCls: 'mtv-leg-walk', rLegCls: 'mtv-leg-walk-b', lArm: 'M72 78 L54 66', rArm: 'M88 78 L106 66' } },
     { id: 'kite_fly', name: 'Flying a Kite', caption: 'Aiming high with steady control.', prop: '<path class="mtv-prop-float" d="M122 24 L136 38 L122 52 L108 38 Z" fill="var(--mtv-soft-fill)"/><path d="M88 78 Q106 62 116 45"/>', cfg: { hx: 66, hy: 60, rArm: 'M74 82 L88 78' } },
     { id: 'telescope', name: 'Stargazing Ahead', caption: 'Keep your eyes on the big target.', prop: '<path d="M24 132 H136"/><line x1="76" y1="74" x2="128" y2="42" stroke-width="4"/><line x1="102" y1="58" x2="96" y2="132"/><line x1="102" y1="58" x2="112" y2="132"/>', cfg: { hx: 58, hy: 60, rArm: 'M66 82 L84 70' } },
     { id: 'paint_canvas', name: 'Painting Progress', caption: 'Shaping your mastery daily.', prop: '<rect x="96" y="48" width="38" height="46" rx="3" fill="var(--mtv-soft-fill)"/><line x1="106" y1="94" x2="100" y2="132"/><line x1="124" y1="94" x2="130" y2="132"/>', cfg: { hx: 58, hy: 60, rArm: 'M66 82 L94 70', rArmCls: 'mtv-arm-wave' } },
     { id: 'juggle_stars', name: 'Juggling Stars', caption: 'Balancing life and study with grace.', prop: '<circle class="mtv-prop-float" cx="56" cy="34" r="4"/><circle class="mtv-star-pulse" cx="80" cy="24" r="5"/><circle class="mtv-prop-float" cx="104" cy="34" r="4"/>', cfg: { lArm: 'M72 78 L54 64', rArm: 'M88 78 L106 64', lArmCls: 'mtv-arm-wave', rArmCls: 'mtv-arm-wave-b' } },
-    { id: 'umbrella_walk', name: 'Rain or Shine', caption: 'Showing up regardless of mood.', prop: '<path d="M46 42 A34 26 0 0 1 114 42 Z" fill="var(--mtv-soft-fill)"/><line x1="80" y1="42" x2="80" y2="82"/>', cfg: { hx: 74, hy: 64, hr: 13, lLegCls: 'mtv-leg-walk', rLegCls: 'mtv-leg-walk-b', rArm: 'M80 84 L80 70' } },
-    { id: 'play_guitar', name: 'Study Groove', caption: 'Find your flow state.', prop: '<ellipse class="mtv-prop-float" cx="84" cy="92" rx="14" ry="9" fill="var(--mtv-soft-fill)"/><line x1="94" y1="86" x2="118" y2="70"/>', cfg: { lArm: 'M72 82 L82 94', rArm: 'M88 82 L102 82' } },
-    { id: 'row_boat', name: 'Rowing Forward', caption: 'Steady strokes cross oceans.', prop: '<path class="mtv-char-bob" d="M34 114 H126 L114 132 H46 Z" fill="var(--mtv-soft-fill)"/><path d="M22 136 Q80 130 138 136"/>', cfg: { hx: 80, hy: 66, hr: 14, rArm: 'M88 88 L106 108', lArm: 'M72 88 L54 108', lLeg: 'M74 110 L74 114', rLeg: 'M86 110 L86 114' } },
+    { id: 'umbrella_walk', name: 'Rain or Shine', caption: 'Showing up regardless of mood.', prop: '<path d="M62 42 A36 24 0 0 1 134 42 Z" fill="var(--mtv-soft-fill)"/><line x1="98" y1="42" x2="98" y2="80"/>', cfg: { hx: 68, hy: 60, hr: 13, lLegCls: 'mtv-leg-walk', rLegCls: 'mtv-leg-walk-b', rArm: 'M76 80 L98 76' } },
+    { id: 'play_guitar', name: 'Study Groove', caption: 'Find your flow state.', prop: '<ellipse class="mtv-prop-float" cx="84" cy="92" rx="14" ry="9" fill="var(--surface, #111)"/><line x1="96" y1="87" x2="120" y2="72"/>', cfg: { lArm: 'M72 82 L82 92', rArm: 'M88 82 L102 82' } },
+    { id: 'row_boat', name: 'Rowing Forward', caption: 'Steady strokes cross oceans.', prop: '<path d="M22 136 Q80 130 138 136"/>', fg: '<path class="mtv-char-bob" d="M34 112 H126 L114 130 H46 Z" fill="var(--surface, #111)"/>', cfg: { hx: 80, hy: 68, hr: 13, torsoH: 22, noLegs: true, rArm: 'M88 88 L106 110', lArm: 'M72 88 L54 110' } },
     { id: 'moon_flag', name: 'Moon Landing', caption: 'Small step, giant leap.', prop: '<path d="M22 132 Q80 116 138 132"/><line x1="116" y1="124" x2="116" y2="62"/><path class="mtv-flag" d="M116 62 L138 70 L116 78 Z" fill="var(--mtv-soft-fill)"/>', cfg: { hx: 68, hy: 58, rArm: 'M76 80 L114 78' } },
     { id: 'tightrope', name: 'Steady Balance', caption: 'Composure under pressure.', prop: '<line x1="20" y1="128" x2="140" y2="128"/>', cfg: { bodyCls: 'mtv-dance', lArm: 'M72 78 L42 74', rArm: 'M88 78 L118 74' } },
     { id: 'skip_rope', name: 'Energy Skip', caption: 'Keep your energy light.', prop: '<path class="mtv-prop-float" d="M46 86 Q80 144 114 86"/>', cfg: { bodyCls: 'mtv-jump', lArm: 'M72 80 L48 86', rArm: 'M88 80 L112 86' } },
     { id: 'paper_plane', name: 'Paper Plane', caption: 'Send doubt flying.', prop: '<path class="mtv-prop-float" d="M108 46 L142 32 L122 60 L118 50 Z" fill="var(--mtv-soft-fill)"/>', cfg: { hx: 64, hy: 58, rArm: 'M72 80 L106 54' } },
     { id: 'campfire', name: 'Warm Campfire', caption: 'Keep the inner fire steady.', prop: '<path d="M24 132 H136"/><path class="mtv-flame" d="M114 128 C104 116 112 104 116 96 C122 106 128 118 114 128 Z" fill="var(--mtv-soft-fill)"/>', cfg: { hx: 62, hy: 64, rArm: 'M70 86 L96 96' } },
-    { id: 'hot_balloon', name: 'Rising Higher', caption: 'Lifting above yesterday.', prop: '<circle class="mtv-jump" cx="80" cy="48" r="24" fill="var(--mtv-soft-fill)"/><rect class="mtv-jump" x="70" y="90" width="20" height="16" rx="3"/><line x1="64" y1="68" x2="72" y2="90"/><line x1="96" y1="68" x2="88" y2="90"/>', cfg: { hx: 80, hy: 82, hr: 7, lArm: 'M76 92 L70 86', rArm: 'M84 92 L90 86', lLeg: 'M78 104 L78 106', rLeg: 'M82 104 L82 106' } },
+    { id: 'hot_balloon', name: 'Rising Higher', caption: 'Lifting above yesterday.', prop: '<circle cx="80" cy="42" r="22" fill="var(--mtv-soft-fill)"/><line x1="64" y1="58" x2="68" y2="96"/><line x1="96" y1="58" x2="92" y2="96"/>', fg: '<rect x="66" y="96" width="28" height="18" rx="4" fill="var(--surface, #111)"/>', cfg: { bodyCls: 'mtv-char-bob', hx: 80, hy: 76, hr: 9, torsoH: 10, noLegs: true, lArm: 'M72 90 L68 96', rArm: 'M88 90 L92 96' } },
     { id: 'compass', name: 'True North', caption: 'Direction beats speed.', prop: '<circle class="mtv-star-pulse" cx="118" cy="76" r="14" fill="var(--mtv-soft-fill)"/><polygon points="118,66 122,76 118,86 114,76"/>', cfg: { hx: 64, hy: 58, rArm: 'M72 80 L102 76' } },
     { id: 'unlock_door', name: 'Key to Mastery', caption: 'Unlocking another door.', prop: '<rect x="104" y="54" width="32" height="78" rx="4" fill="var(--mtv-soft-fill)"/><circle cx="112" cy="94" r="2.5"/>', cfg: { hx: 64, hy: 58, rArm: 'M72 80 L98 92' } },
     { id: 'chess_move', name: 'Strategic Move', caption: 'Think two moves ahead.', prop: '<path d="M24 132 H136"/><path class="mtv-prop-float" d="M108 132 L110 106 L120 102 L124 114 L116 118 L122 132 Z" fill="var(--mtv-soft-fill)"/>', cfg: { hx: 64, hy: 58, rArm: 'M72 80 L104 98' } },
@@ -130,7 +131,7 @@
     name: s.name,
     caption: s.caption,
     svg() {
-      return wrapSvg(s.prop + charPose(s.cfg), `mtv-scene-${s.id}`);
+      return wrapSvg(s.prop + charPose(s.cfg) + (s.fg || ''), `mtv-scene-${s.id}`);
     }
   }));
 
