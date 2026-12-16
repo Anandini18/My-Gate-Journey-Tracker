@@ -1196,6 +1196,10 @@
   }
 
   function renderHomeView(store, container) {
+    if (typeof document !== 'undefined' && document.body && document.body.style.overflow === 'hidden') {
+      const mc = document.getElementById('modal-container');
+      if (!mc || !mc.innerHTML.trim()) document.body.style.overflow = '';
+    }
     if (typeof window !== 'undefined' && window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
       window.PageCritters.destroyPageCritters();
     }
@@ -2137,10 +2141,20 @@
 
         <div class="npf-card__footer">
           <div class="npf-footer-line tabular">
-            <span>${rollingStats.recentHours.toFixed(1)}h (${rollingStats.recentCount} lecs) in last ${rollingStats.windowLen}d · All-time ${allTimePace.toFixed(2)}h/d (${rollingStats.completedHours.toFixed(1)}h in ${fDaysSince}d) · ${remainingHours.toFixed(1)}h left</span>
+            ${(() => {
+              const todayActNpf = (store && typeof store.getTodayActivity === 'function') ? store.getTodayActivity(todayStr) : null;
+              const todayLecs = (todayActNpf && todayActNpf.lectures) ? todayActNpf.lectures.length : 0;
+              const todayHrs = ((todayActNpf && todayActNpf.totalDurationSecs ? todayActNpf.totalDurationSecs : 0) / 3600);
+              return `<span><span style="color:var(--home-pri);font-weight:600;">Today: ${todayHrs.toFixed(2)}h (${todayLecs} ${todayLecs === 1 ? 'lec' : 'lecs'})</span> · ${rollingStats.recentHours.toFixed(1)}h (${rollingStats.recentCount} lecs) in last ${rollingStats.windowLen}d · All-time ${allTimePace.toFixed(2)}h/d (${rollingStats.completedHours.toFixed(1)}h in ${fDaysSince}d) · ${remainingHours.toFixed(1)}h left</span>`;
+            })()}
             <button type="button" class="npf-icon-btn" data-action="toggle-npf-info" aria-label="Deadline details" aria-expanded="false">${ICONS.help}</button>
             <div class="npf-popover" id="npf-live-info-pop" hidden>
-              Your rolling 7-day pace is <strong>${paceActual.toFixed(2)}/day</strong> (${rollingStats.recentCount} lectures in ${rollingStats.windowLen} days), projecting finish on <strong>${escapeHtml(fProjStr)}</strong>. All-time avg: <strong>${allTimePace.toFixed(2)}/day</strong> (${activeRatioPct}% active days). Watch <strong>${paceReq.toFixed(2)}/day</strong> everyday to hit <strong>${escapeHtml(targetFinishStr)}</strong>.
+              ${(() => {
+                const todayActNpf = (store && typeof store.getTodayActivity === 'function') ? store.getTodayActivity(todayStr) : null;
+                const todayLecs = (todayActNpf && todayActNpf.lectures) ? todayActNpf.lectures.length : 0;
+                const todayHrs = ((todayActNpf && todayActNpf.totalDurationSecs ? todayActNpf.totalDurationSecs : 0) / 3600);
+                return `Today: <strong>${todayHrs.toFixed(2)}h</strong> (${todayLecs} ${todayLecs === 1 ? 'lecture' : 'lectures'}). `;
+              })()}Your rolling 7-day pace is <strong>${paceActual.toFixed(2)}/day</strong> (${rollingStats.recentCount} lectures in ${rollingStats.windowLen} days), projecting finish on <strong>${escapeHtml(fProjStr)}</strong>. All-time avg: <strong>${allTimePace.toFixed(2)}/day</strong> (${activeRatioPct}% active days). Watch <strong>${paceReq.toFixed(2)}/day</strong> everyday to hit <strong>${escapeHtml(targetFinishStr)}</strong>.
             </div>
           </div>
         </div>
