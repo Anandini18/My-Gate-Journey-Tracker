@@ -109,10 +109,10 @@ async function run() {
     if (seenTexts.has(b.text)) dupes++;
     seenTexts.add(b.text);
   }
-  assert.strictEqual(bank.total, bank.n + 50, 'Bank length must equal n + 50');
-  assert.strictEqual(dupes, 0, 'Zero duplicate paragraphs');
+  assert.strictEqual(bank.total, bank.n + 100, 'Bank length must equal n + 100');
+  assert.strictEqual(dupes, 0, 'Zero duplicate entries');
   assert.strictEqual(consec, 0, 'Zero consecutive same concept');
-  results.push({ test: '1. Bank (n+50, 0 dupes, 0 consec concept)', status: 'PASS' });
+  results.push({ test: '1. Bank (n+100, 0 dupes, 0 consec concept)', status: 'PASS' });
 
   // 2. Rotation test (220 draws)
   const draws = [];

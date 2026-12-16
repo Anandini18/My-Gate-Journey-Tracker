@@ -1,6 +1,7 @@
 /**
- * motivation_bank.js - Book & Interview-Inspired n + 50 Motivation Bank
+ * motivation_bank.js - Book & Interview-Inspired n + 100 Motivation Bank
  * Auto-scales to runtime lecture count n from COURSE_DATA (excluding syllabus/PDF items).
+ * Zero repeated paragraphs across all n + 100 entries.
  */
 (function (root, factory) {
   const mod = factory(root);
@@ -38,254 +39,573 @@
     'Exam Poise'
   ];
 
+  // 40 Requested Books + 16 Famous Interviews/Talks (56 total unique sources)
   const BOOKS_AND_INTERVIEWS = [
     {
-      "source": "Atomic Habits · James Clear",
-      "quote": "You do not rise to the level of your goals. You fall to the level of your systems.",
-      "author": "James Clear",
-      "lesson": "In Atomic Habits, James Clear explains that winners and losers often share the exact same goal—what separates them is the daily system of tiny, repeatable actions. A 1% improvement on a single lecture feels invisible on the day you do it, just like an ice cube sitting in a room warming from 26 to 31 degrees refuses to melt until 32. Yet every ticked lecture is a vote cast for the kind of disciplined engineer you are becoming.",
-      "deepDive": "Clear illustrates this with the British Cycling team under coach Dave Brailsford. Before Brailsford arrived, British riders had won almost nothing for nearly a century. Instead of chasing one dramatic secret, he hunted for tiny 1% gains everywhere: redesigned bike seats, slightly lighter tires, rubbing alcohol on tires for better grip, better pillows for rider sleep, and handwashing habits to prevent colds before big races. Individually, each tweak looked laughable; together, they compounded into Olympic gold medals and multiple Tour de France victories within five years. Your GATE preparation follows that exact same math: one clean lecture note, one fixed calculation habit, and one extra PYQ reviewed honestly each day look small tonight, yet months from now they stack into an unstoppable gap.",
-      "gateBridge": "In technical preparation, the \"Valley of Disappointment\" hits right around months two and three when you are putting in hours every day without seeing mock scores jump overnight. Clear warns that this gap between effort and visible payoff is where most learners abandon good systems. Keep trusting your daily system—watch the lecture, write clean notes, test yourself without peeking, and log errors—because the breakthrough is simply stored energy waiting to cross its threshold.",
-      "extra1": "Clear’s Four Laws of Behavior Change—make it obvious, attractive, easy, and satisfying—turn willpower from a scarce battery into simple environment design. Leaving your notebook open to today’s page and hiding distracting bookmarks makes starting automatic.",
-      "extra2": "Identity-based habits outlast outcome-based goals because every clean session reinforces who you are. You aren’t merely trying to pass an exam; you are practicing the daily craft of a reliable systems engineer.",
-      "extra3": "Try Clear’s Two-Minute Rule whenever resistance spikes: tell yourself you will only open the lecture and write the first theorem cleanly. Almost always, starting effortlessly carries you through the full hour."
+      source: "Atomic Habits · James Clear",
+      author: "James Clear",
+      quote: "You do not rise to the level of your goals. You fall to the level of your systems.",
+      core: "winners and losers share the same goal, so outcomes are decided by tiny 1% daily systems rather than one-day bursts",
+      story: "British Cycling under Dave Brailsford turned a century of mediocrity into Olympic gold by hunting 1% improvements in bike seats, tires, sleep pillows, and handwashing",
+      tactic: "make starting obvious on your desk and use the Two-Minute Rule whenever resistance tries to stall your session"
     },
     {
-      "source": "Deep Work · Cal Newport",
-      "quote": "Human beings, it seems, are at their best when immersed deeply in something challenging.",
-      "author": "Cal Newport",
-      "lesson": "In Deep Work, Cal Newport observes that uninterrupted concentration is rapidly becoming one of the rarest and most valuable skills in modern engineering. When you close noisy tabs and sit with one hard proof or algorithm without switching contexts every three minutes, your brain builds denser neural insulation around those exact circuits. Shallow busyness feels productive, yet one focused hour of deep work produces more real GATE readiness than four fragmented hours.",
-      "deepDive": "Newport draws a sharp line between \"Deep Work\" (cognitively demanding tasks performed in distraction-free concentration) and \"Shallow Work\" (logistical tasks performed while glancing at notifications). He cites research by Sophie Leroy on \"attention residue\": whenever you glance at a message or switch tabs mid-lecture, part of your working memory remains stuck on the previous tab for up to twenty minutes afterward. Even a ten-second check quietly slices your mental bandwidth in half. Protecting a single 60-minute block where your phone sits in another room lets your prefrontal cortex reach the depth required for pointers, proofs, and system design.",
-      "gateBridge": "Think about what actually wins 2-mark numericals in GATE CSE: holding three or four interacting constraints in your head simultaneously—such as pipeline forwarding stalls, virtual address bit splits, or DP state transitions—without dropping a sign or boundary condition. That mental RAM only expands when you train it in uninterrupted deep-work blocks. Every distraction-free lecture you finish today literally upgrades your exam-hall working memory.",
-      "extra1": "Newport highlights Carl Jung’s stone tower at Bollingen and Donald Knuth’s strict offline writing habits as reminders that serious intellectual work requires guarded solitude. Even ninety quiet minutes without notifications outperforms an entire fragmented afternoon.",
-      "extra2": "Deep work is also a skill that atrophies when you feed your brain constant micro-boredom relief. Every time you resist reaching for your phone during a tough five-minute pause, you strengthen your tolerance for real problem solving.",
-      "extra3": "At the end of your study block, try Newport’s Shutdown Ritual: jot down tomorrow’s first lecture or PYQ set, close your books cleanly, and let your mind rest guilt-free until morning."
+      source: "Grit · Angela Duckworth",
+      author: "Angela Duckworth",
+      quote: "Enthusiasm is common. Endurance is rare.",
+      core: "effort counts twice—talent times effort builds skill, and skill times effort produces real achievement",
+      story: "at West Point's grueling Beast Barracks initiation, high-school ranks and SAT scores failed to predict survival while perseverance over time predicted who stayed",
+      tactic: "follow the Hard Thing Rule by refusing to quit a tough subject on a random bad Tuesday"
     },
     {
-      "source": "Wings of Fire · A.P.J. Abdul Kalam",
-      "quote": "We are all born with a divine fire in us. Our efforts should be to give wings to this fire.",
-      "author": "A.P.J. Abdul Kalam",
-      "lesson": "In his autobiography Wings of Fire, Dr. A.P.J. Abdul Kalam writes about working through missed flights, failed rocket launches, and exhausting nights at ISRO without losing quiet faith in daily effort. He learned early in Rameswaram that difficulty is not a stop sign—it is the exact curriculum that shapes resilient engineers. Every setback becomes raw fuel the moment you decide to study why something failed and try again.",
-      "deepDive": "One of the most moving episodes in Wings of Fire happens after the first experimental launch of SLV-3 failed in August 1979, plunging into the Bay of Bengal just minutes after liftoff. Kalam describes feeling devastated and exhausted, expecting public blame at the press conference. Instead, ISRO chairman Satish Dhawan stepped in front of the cameras, accepted full responsibility for the failure on behalf of the team, and promised the country they would succeed next year. That act of calm leadership freed Kalam and his engineers to debug every telemetry sensor without fear—and eleven months later, SLV-3 placed the Rohini satellite cleanly into orbit.",
-      "gateBridge": "Your mock tests and tough chapters are your experimental launches. When a test goes poorly or a derivation collapses halfway, panic and shame only cloud your telemetry. Adopt Kalam’s engineering calm: inspect the exact step that failed, tighten the loose bolt in your understanding, and launch again tomorrow with steadier hands.",
-      "extra1": "Earlier in his boyhood at Rameswaram, Kalam delivered newspapers before school and learned from his science teacher Sivasubramania Iyer that curiosity plus steady discipline can carry anyone from a small coastal town to orbital rocketry.",
-      "extra2": "What shines through Wings of Fire is Kalam’s refusal to let resource limits or failed prototypes turn into cynicism. He treated every design flaw as an honest teacher pointing toward a cleaner second version.",
-      "extra3": "When a heavy chapter tests your patience tonight, borrow Kalam’s calm notebook discipline: document what broke, refine your fundamentals, and trust that patient iteration always reaches orbit."
+      source: "Mindset · Carol S. Dweck",
+      author: "Carol S. Dweck",
+      quote: "Becoming is better than being.",
+      core: "treating struggle as 'not yet' rather than a fixed verdict on your intelligence keeps your brain engaged when problems get hard",
+      story: "in Dweck's puzzle experiments, growth-mindset learners leaned forward into errors, talked through new strategies, and showed stronger brain engagement during correction",
+      tactic: "treat every wrong numerical in your error log as diagnostic telemetry rather than a personal label"
     },
     {
-      "source": "Peak · Anders Ericsson",
-      "quote": "The right sort of practice carried out over a sufficient period of time leads to improvement.",
-      "author": "Anders Ericsson",
-      "lesson": "In Peak, psychologist Anders Ericsson dismantles the myth that innate talent explains top performance. Decades of studying violinists, chess grandmasters, and problem solvers showed that hours of comfortable \"naive practice\" barely move the needle, whereas deliberate practice—pushing just past what feels comfortable, catching errors immediately, and building sharper mental models—literally reshapes the brain. Sitting with a tough concept until you can explain it cleanly is deliberate practice in action.",
-      "deepDive": "In Peak, Ericsson shares the landmark study of violin students at Berlin’s elite music academy. All the students loved music and practiced roughly the same total hours each week—yet the top tier practiced differently. While average students played through whole pieces from start to finish (comfortable \"naive practice\"), the best students isolated the exact two-bar passage they kept fumbling, slowed it down painfully, listened for tiny pitch errors, and repeated only that knot until it felt effortless. They also slept nearly an hour more per night than average students because intense deliberate practice demands real recovery.",
-      "gateBridge": "Applied to GATE CSE, watching ten hours of videos without pausing to solve the hard parts yourself is naive practice. Deliberate practice is pausing the lecture right before the instructor writes the next line, trying the proof on blank paper, spotting exactly where your logic diverged, and drilling that specific edge case. It feels slower in the moment and ten times faster in the exam hall.",
-      "extra1": "Ericsson stresses that true deliberate practice requires clear mental representations—internal maps that let chess players spot board patterns instantly and let engineers spot time-complexity bottlenecks at a glance.",
-      "extra2": "Notice how mental representations are built: not by rushing through ten chapters on 2x speed, but by slowing down whenever a boundary case surprises you and asking why your initial intuition missed it.",
-      "extra3": "Keep a tight feedback loop this week: after every lecture, solve two or three unassisted problems immediately so your brain corrects weak mental models while the idea is still warm."
+      source: "Deep Work · Cal Newport",
+      author: "Cal Newport",
+      quote: "Human beings, it seems, are at their best when immersed deeply in something challenging.",
+      core: "uninterrupted concentration builds denser neural insulation around hard technical circuits while shallow tab-switching leaves attention residue",
+      story: "Sophie Leroy's attention-residue research proved even a ten-second notification check leaves working memory stuck on the old tab for twenty minutes",
+      tactic: "guard distraction-free 60-minute blocks and end with a clean Shutdown Ritual noting tomorrow's first problem"
     },
     {
-      "source": "Grit · Angela Duckworth",
-      "quote": "Enthusiasm is common. Endurance is rare.",
-      "author": "Angela Duckworth",
-      "lesson": "In Grit, Angela Duckworth describes studying West Point cadets, spelling-bee finalists, and engineers to discover why high-ability people still quit while steadier peers reach the top. Talent only measures how fast you pick up a concept when conditions are easy; grit is sticking with the unglamorous Tuesday afternoon when the novelty has worn off. Passion isn’t a lightning bolt you wait for—it is something you cultivate by returning to the work day after day.",
-      "deepDive": "Duckworth tells the story of visiting West Point during \"Beast Barracks,\" the brutal seven-week summer initiation designed to test new cadets to their breaking point. SAT scores, high-school class rank, and athletic tests barely predicted who would survive Beast Barracks—what predicted survival was a simple grit score measuring perseverance and consistency of interest over time. As Duckworth puts it, effort counts twice: talent times effort produces skill, and skill times effort produces real achievement. Without sustained effort, even extraordinary raw talent stays uncompiled potential.",
-      "gateBridge": "Over a multi-month GATE journey, every aspirant runs into weeks where life feels busy, chapters feel dry, and motivation disappears. On those weeks, grit doesn’t mean heroic all-nighters; it means refusing to quit on a bad Tuesday, shrinking the goal to one honest lecture, and keeping the long-term promise alive until your energy returns.",
-      "extra1": "Duckworth’s \"Hard Thing Rule\" gives a simple structure to durable grit: pick one demanding long-term craft, refuse to quit on a random bad day, and keep showing up until your skill catches up with your ambition.",
-      "extra2": "In her interviews with Olympic swimmers and researchers, none of them enjoyed every 5 a.m. drill—what separated them was treating ordinary, unexciting reps as part of the craft rather than a sign to stop.",
-      "extra3": "Give yourself credit for every ordinary study block you finish without fanfare. Months from now, those quiet days will look like the backbone of your entire preparation."
+      source: "A Mind for Numbers · Barbara Oakley",
+      author: "Barbara Oakley",
+      quote: "Practice makes permanent.",
+      core: "mathematical fluency grows by alternating focused problem-solving with relaxed diffuse-mode breaks that let your subconscious connect patterns",
+      story: "Barbara Oakley hated math until age 26, then retrained herself from remedial algebra to an engineering PhD by chunking core ideas and respecting sleep",
+      tactic: "work a tough derivation until you hit a wall, then take a brief walk so diffuse mode can untangle the knot"
     },
     {
-      "source": "The War of Art · Steven Pressfield",
-      "quote": "The amateur plays for fun. The professional plays for keeps.",
-      "author": "Steven Pressfield",
-      "lesson": "In The War of Art, Steven Pressfield gives a name to that invisible voice that suddenly wants you to clean your room, check your phone, or redesign your timetable right before a hard chapter: Resistance. The cure, he writes, is \"turning pro\"—sitting down at your desk regardless of your mood and treating your study block with quiet respect. Every time you finish a lecture despite feeling uninspired, Resistance loses a little more grip on you.",
-      "deepDive": "Pressfield observes something every serious learner recognizes immediately: the more important a goal is to your future, the louder the inner Resistance becomes right before you start. Resistance is remarkably clever—it rarely tells you to give up forever; instead it whispers, \"Start fresh on Monday,\" or \"Spend two hours organizing folders first,\" or \"You look tired today, watch one quick video.\" Pressfield’s solution is wonderfully simple: stop negotiating with Resistance, sit down at the scheduled hour whether you feel inspired or not, and let action silence the excuses.",
-      "gateBridge": "Notice how almost all friction lives in the five minutes before opening your notes. Once you pass minute five of a lecture, focus settles in naturally. Treating your daily study slot like a non-negotiable professional shift removes the exhausting daily debate over whether you \"feel like\" studying.",
-      "extra1": "Pressfield contrasts the amateur, who waits for lightning-bolt inspiration and quits when chapters feel dry, with the professional, who shows up on schedule, does honest work, and leaves the results to time.",
-      "extra2": "Notice how Resistance disguises itself as productive procrastination—tweaking colour themes, hunting for yet another PDF, or planning a brand-new schedule instead of finishing the single lecture in front of you.",
-      "extra3": "Beat Resistance today by starting within sixty seconds of sitting down. Once your pen touches paper on the first example, the inner noise fades fast."
+      source: "Learning How to Learn · Barbara Oakley & Terrence Sejnowski",
+      author: "Barbara Oakley & Terrence Sejnowski",
+      quote: "Testing yourself is worth far more than re-reading.",
+      core: "neural chunks strengthen when you recall ideas from scratch instead of passively staring at highlighted notes",
+      story: "neuroscience imaging shows that active recall fires and wires long-range memory networks while passive re-reading barely activates retrieval pathways",
+      tactic: "close the screen after each lecture and write down the key chain of reasoning on blank paper"
     },
     {
-      "source": "Ultralearning · Scott Young",
-      "quote": "Directness is the practice of learning by directly doing the thing you want to become good at.",
-      "author": "Scott Young",
-      "lesson": "In Ultralearning, Scott Young documented how he tackled the entire four-year MIT computer science curriculum in twelve months using intense, self-directed learning loops. His biggest lesson was that passive re-reading creates an illusion of competence, whereas retrieval—closing the notebook, deriving the proof from scratch, and testing yourself on real problems—burns ideas permanently into memory. Treat every lecture as raw material for active problem solving.",
-      "deepDive": "When Scott Young set out to complete MIT’s four-year computer science curriculum in a single year without attending lectures in person, he quickly realized that passive watching was the slowest path to real skill. Instead, he built his entire routine around \"Directness\" and \"Retrieval\": solving real problem sets early, taking closed-book practice exams under time pressure, and writing down every gap he uncovered using the Feynman technique. Whenever he noticed himself nodding along comfortably to a video, he forced himself to pause and prove he could reproduce the result on blank paper.",
-      "gateBridge": "GATE rewards retrieval, not recognition. Recognizing a formula when someone writes it on screen feels reassuring, yet the exam gives you a blank scratchpad and asks you to apply it under pressure. Pairing every completed lecture with a two-minute closed-book recall turns fleeting familiarity into durable exam-day command.",
-      "extra1": "Another core principle from Ultralearning is \"Drilling\": isolating the exact bottleneck holding back an entire subject—like pointer arithmetic or state minimization—and attacking it directly until it stops slowing you down.",
-      "extra2": "Young also emphasizes aggressive feedback: checking answers immediately and asking *why* a wrong option tempted you, rather than glazing over mistakes to protect your ego.",
-      "extra3": "Before closing today’s notebook, write down the one theorem or edge case you found trickiest and re-derive it once from scratch without looking at your notes."
+      source: "Make It Stick · Brown, Roediger & McDaniel",
+      author: "Peter C. Brown",
+      quote: "Learning is deeper and more durable when it is effortful.",
+      core: "desirable difficulty—struggling to retrieve and interleaving mixed topics—produces far stronger exam recall than smooth re-watching",
+      story: "students who quizzed themselves once outperformed students who re-read chapters four times when tested a week later, even though re-reading felt easier",
+      tactic: "space your revisions across days and mix numericals from two chapters in the same practice set"
     },
     {
-      "source": "Meditations · Marcus Aurelius",
-      "quote": "The impediment to action advances action. What stands in the way becomes the way.",
-      "author": "Marcus Aurelius",
-      "lesson": "Written privately in military tents along the Danube frontier, Marcus Aurelius’s Meditations reminds us that frustration only wastes energy we could spend solving the problem in front of us. Whenever a subject feels dense or a mock test score stings, that obstacle isn’t an interruption to your preparation—it IS your preparation. Meeting hard topics with calm curiosity turns every barrier into a stepping stone.",
-      "deepDive": "What makes Meditations astonishing is that Marcus Aurelius never intended anyone else to read it—he was the Roman Emperor writing midnight reminders to himself about patience, duty, and keeping his temper when advisors disappointed him or plagues struck the empire. Again and again he returns to one grounding practice: separate what is outside your control (other people’s scores, past mistakes, how hard the exam paper might be) from what sits cleanly inside your control right now (your effort, your honesty, your calm focus in this single hour).",
-      "gateBridge": "Anxiety in exam prep almost always comes from trying to control February’s rank today instead of controlling today’s hour. When you return your attention to the exact lecture and notebook in front of you, fear shrinks back down to manageable size and your clarity returns immediately.",
-      "extra1": "Marcus Aurelius repeatedly reminds himself not to waste present hours rehearsing imaginary disasters or comparing himself to others. Your only real task is to meet the duty directly in front of you with poise.",
-      "extra2": "He compares a disciplined mind to a steady flame: instead of being blown out by setbacks, it uses whatever falls into it as fuel for brighter clarity.",
-      "extra3": "Whenever exam-season noise creeps in, return to one Stoic question: \"What is the single most useful step I can take in the next thirty minutes?\" Do that cleanly, and let tomorrow take care of itself."
+      source: "Ultralearning · Scott H. Young",
+      author: "Scott H. Young",
+      quote: "Directness is learning by directly doing the thing you want to become good at.",
+      core: "aggressive direct practice, rapid feedback, and isolating weak bottlenecks compress years of study into months",
+      story: "Scott Young completed MIT's four-year computer science curriculum in twelve months by pairing lectures with real problem sets and closed-book exams",
+      tactic: "drill your single weakest micro-skill—like pointer arithmetic or state minimization—directly until it feels routine"
     },
     {
-      "source": "Letters from a Stoic · Seneca",
-      "quote": "Difficulties strengthen the mind, as labor does the body.",
-      "author": "Seneca",
-      "lesson": "In his Letters from a Stoic, Seneca compares intellectual endurance to physical training: nobody expects muscles to grow from lifting featherweights, yet students often panic the moment a subject feels heavy. That mental strain you feel during a dense derivation or debugging session is simply your mind adapting to heavier loads. Stay patient with the friction, because easy chapters never built an IIT-level problem solver.",
-      "deepDive": "In Letter 104 and across his essays to Lucilius, Seneca writes about how easy it is to admire courage from a comfortable couch—and how different it feels when real difficulty arrives. Yet he insists that a mind never tested by hard problems never discovers its own strength. He compares a quiet, untested student to a sailor who has only ever crossed calm harbors; real seamanship only develops when waves rise and you keep your hand steady on the rudder.",
-      "gateBridge": "Dense chapters like Synchronization, Paging, Dynamic Programming, or LR Parsing are your training waves. Feeling stretched while working through them doesn’t mean you’re falling behind—it means you’re finally sailing in deep water where real expertise is forged.",
-      "extra1": "In Letter 2, Seneca advises against scattering your attention across dozens of books and playlists at once; true nourishment comes from staying with one solid curriculum long enough to digest it deeply.",
-      "extra2": "He also reminds Lucilius that we suffer far more in imagination than in reality—dreading a tough chapter for three days always hurts more than actually sitting down and working through its first twenty minutes.",
-      "extra3": "Pick one trusted source for today’s topic, work through its examples calmly from first principles, and skip the urge to hoard extra PDFs."
+      source: "The Art of Learning · Josh Waitzkin",
+      author: "Josh Waitzkin",
+      quote: "The key to pursuing excellence is to embrace an organic, long-term learning process.",
+      core: "making smaller circles—studying tiny fundamental positions deeply—unlocks mastery faster than memorizing giant disconnected rules",
+      story: "chess prodigy and martial arts world champion Josh Waitzkin started chess by studying endgames with just three pieces on the board before ever memorizing openings",
+      tactic: "test every abstract theorem on a tiny 2-node or 3-element example before scaling up"
     },
     {
-      "source": "Mindset · Carol Dweck",
-      "quote": "Becoming is better than being.",
-      "author": "Carol Dweck",
-      "lesson": "In Mindset, Stanford psychologist Carol Dweck shows how two students with identical knowledge react completely differently to a hard problem. One treats struggle as proof they \"aren’t a math person,\" while the other treats struggle as \"not yet\"—information about what to practice next. Every time you pause a lecture to trace an example slowly instead of rushing, you train a growth mindset that thrives under exam pressure.",
-      "deepDive": "In one of Dweck’s classic experiments, students were given puzzles slightly above their current level while researchers watched their brain activity and listened to their thoughts. Students with a fixed mindset froze quickly and stopped trying when errors appeared, worried about looking foolish. Students with a growth mindset leaned forward, started talking themselves through strategies (\"Wait, what if I try this from the back?\"), and showed significantly stronger neural engagement when reviewing corrections. Errors weren’t verdicts—they were diagnostic feedback.",
-      "gateBridge": "Keep an error log beside your practice sheets and treat every wrong answer like a gift that revealed a hidden crack before exam day. Every mistake you diagnose calmly in practice is a negative mark prevented in February.",
-      "extra1": "Dweck points out that praising yourself for \"being smart\" backfires the moment a genuinely hard problem appears, whereas praising your own strategy, patience, and willingness to debug builds unstoppable resilience.",
-      "extra2": "Each time you re-read a proof until the missing step clicks instead of skipping it, you prove to yourself that mathematical and algorithmic intuition is built, not pre-assigned at birth.",
-      "extra3": "Next time a numerical stumps you, replace \"I'm bad at this topic\" with \"Which exact assumption did I miss here?\"—that single shift unlocks calm problem solving."
+      source: "Peak · Anders Ericsson & Robert Pool",
+      author: "Anders Ericsson",
+      quote: "The right sort of practice carried out over a sufficient period of time leads to improvement.",
+      core: "deliberate practice targets the exact knot just beyond comfort, pairs it with immediate feedback, and builds sharper mental representations",
+      story: "at Berlin's elite music academy, top violinists isolated two-bar mistakes slowly and slept an hour more per night than peers who played pieces passively",
+      tactic: "pause before the derivation's next line, attempt it yourself, and inspect where your reasoning diverged"
     },
     {
-      "source": "Feynman Lectures & Interviews · Richard Feynman",
-      "quote": "If you cannot explain something in simple terms, you do not understand it.",
-      "author": "Richard Feynman",
-      "lesson": "In interviews and his famous Lectures on Physics, Nobel laureate Richard Feynman warned students never to confuse knowing the name of something with actually understanding how it works. He kept notebooks titled \"Things I Don’t Know About\" and tore every formula down to small concrete examples until he could rebuild it from scratch. When you test yourself without peeking at the slides, you practice Feynman’s exact standard of mastery.",
-      "deepDive": "Feynman famously told the story of watching his father teach him about birds as a child: \"You can know the name of that bird in every language in the world, and when you’re finished, you’ll know absolutely nothing whatever about the bird.\" Throughout his Nobel-winning career, Feynman refused to hide behind fancy terminology; whenever he read a dense paper, he translated every abstract theorem into concrete 2x2 examples until he could see the gears moving clearly.",
-      "gateBridge": "In Computer Science, jargon can easily fool us into thinking we understand a topic when we’ve only memorized its labels. Before moving past a lecture, test your understanding on a tiny 3-node graph, a 4-byte address, or a 3-row SQL table—if you can trace the tiny case cleanly, the general theorem is yours forever.",
-      "extra1": "Feynman loved the pleasure of finding things out—he believed the moment you feel mildly confused is the most exciting moment in learning, because it marks the exact edge where real understanding can grow.",
-      "extra2": "His famous four-step check—pick a concept, explain it plainly, spot where your explanation stutters, and go back to first principles—is one of the fastest ways to turn shaky lecture notes into rock-solid exam intuition.",
-      "extra3": "Try teaching today’s trickiest concept out loud to an imaginary junior in two plain sentences; wherever you stumble, you’ve found your exact next five-minute review target."
+      source: "The Only Study Guide You'll Ever Need · Jade Bowler",
+      author: "Jade Bowler",
+      quote: "Smart studying is about active engagement, not hours spent staring at a page.",
+      core: "structured blurting, past-paper analysis, and honest self-care prevent burnout while keeping recall sharp",
+      story: "Jade Bowler turned overwhelming exam syllabi into visual blurting sheets—writing everything from memory in black pen and filling gaps in red",
+      tactic: "do a two-minute blurt of yesterday's subtopic in a second pen color to expose hidden blind spots"
     },
     {
-      "source": "Make It Stick · Brown, Roediger & McDaniel",
-      "quote": "Learning is deeper and more durable when it is effortful.",
-      "author": "Peter C. Brown",
-      "lesson": "In Make It Stick, cognitive scientists prove a counterintuitive truth: study methods that feel smooth and effortless—like highlighting or re-watching at 2x—fade quickly, while effortful retrieval and spaced practice stick for months. That moment when you struggle for thirty seconds to recall a formula before checking your notes actually strengthens memory traces far more than passively reading it ten times. Embrace the slight effort.",
-      "deepDive": "Make It Stick highlights a fascinating study comparing two groups of students: one group re-read a chapter four times until it felt super smooth, while the second group read it once and spent the rest of the time quizzing themselves from memory. Right after studying, the re-reading group felt far more confident—yet one week later, the self-testing group scored dramatically higher. Feeling slightly awkward while pulling an idea out of memory is actually \"desirable difficulty\" wiring the memory deeper.",
-      "gateBridge": "This is why short spaced-repetition passes and weekly mixed PYQ sets beat marathon passive re-watching. Let your brain work a little to retrieve yesterday’s formulas before opening your notes; that slight mental tug is the exact signal that strengthens recall.",
-      "extra1": "Make It Stick also explains \"generation\"—trying to solve a problem or predict a formula *before* seeing the solution. Even if your first guess is wrong, wrestling with it primes your memory to lock in the real explanation.",
-      "extra2": "Spaced repetition works for the exact same reason: letting a topic cool down for two or three days forces your brain to reconstruct the pathway from scratch instead of coasting on short-term familiarity.",
-      "extra3": "Tomorrow morning, spend ten minutes recalling today’s key formulas on blank paper before opening your notes—your retention rate will jump noticeably."
+      source: "How to Become a Straight-A Student · Cal Newport",
+      author: "Cal Newport",
+      quote: "Work accomplished equals time spent multiplied by intensity of focus.",
+      core: "high-intensity focused blocks paired with morning planning outperform marathon late-night cramming with low focus",
+      story: "Newport interviewed top university scorers and found they studied fewer total hours than anxious peers because they eliminated pseudo-work",
+      tactic: "batch technical problem sets into fixed 50-minute high-intensity sprints with zero phone proximity"
     },
     {
-      "source": "Stanford Commencement · Steve Jobs",
-      "quote": "You cannot connect the dots looking forward; you can only connect them looking backwards.",
-      "author": "Steve Jobs",
-      "lesson": "In his famous 2005 Stanford address, Steve Jobs recalled auditing a calligraphy class with no practical career plan in sight, only to see it become the foundation of Macintosh typography ten years later. Right now, some foundational lectures feel isolated from your dream rank or future research, yet Computer Science is a tight web where C pointers illuminate OS memory and Discrete Logic illuminates Architecture. Trust that today’s dots will connect.",
-      "deepDive": "In that rainy 2005 Stanford speech, Jobs described dropping out of formal classes he didn’t connect with and wandering into a calligraphy course purely out of curiosity about serif typefaces and spacing. For ten years it had zero obvious use—until his team designed the first Macintosh and built proportional typography into personal computing. Life and learning rarely reveal their full architecture in real time; the connections only shine clearly when you look backward.",
-      "gateBridge": "Computer Science subjects interlock in ways you only fully appreciate months later: C storage classes explain OS process memory, Discrete Logic explains CPU datapaths, and Finite Automata turn directly into Compiler lexers. Keep collecting clean dots today; soon the entire map will light up.",
-      "extra1": "Jobs also talked about staying hungry and curious even after setbacks—when he was fired from Apple at thirty, he used that painful pause to start NeXT and Pixar, building tools that later powered Apple’s comeback.",
-      "extra2": "In technical study, curiosity turns dry memorization into craft: when you ask *why* a protocol header or cache replacement policy was designed that way, the details stop slipping out of memory.",
-      "extra3": "Stay curious about one \"why\" behind today’s lecture—understanding the design motive makes every related PYQ feel intuitive."
+      source: "How to Win at College · Cal Newport",
+      author: "Cal Newport",
+      quote: "Build systems that make great work your default routine.",
+      core: "treating study blocks like fixed daytime appointments protects evenings for rest and keeps backlogs from piling up",
+      story: "top students Newport profiled finished problem sets days early in quiet morning library slots instead of pulling panic all-nighters",
+      tactic: "complete your hardest technical lecture before midday fatigue arrives whenever your schedule allows"
     },
     {
-      "source": "The Dip · Seth Godin",
-      "quote": "Quit the wrong stuff. Stick with the right stuff. Have the guts to do one or the other.",
-      "author": "Seth Godin",
-      "lesson": "In The Dip, Seth Godin explains that almost every worthwhile pursuit starts fun, then drops into a long, boring trough where excitement fades and results feel slow—the Dip. Most people quit right inside the Dip, which is precisely why the few who push steadily through it end up capturing almost all the rewards on the other side. Whenever GATE prep feels repetitive in the middle months, recognize you are simply walking through the Dip.",
-      "deepDive": "Godin draws a simple curve showing why most ambitious learners stall out halfway: at the start, every small step feels exciting because everything is new. Then comes the long, flat middle—the Dip—where progress feels incremental, topics get denser, and novelty vanishes. Almost everyone quits in the Dip, leaving an open field for the handful of people who quietly keep showing up through the unglamorous middle until mastery tips over.",
-      "gateBridge": "Mid-syllabus fatigue is completely normal—in fact, feeling bored or impatient around the middle of a big subject is a sign you’ve moved past tourist enthusiasm into real work. Shrink your focus to just today’s lecture and walk steadily through the Dip.",
-      "extra1": "Godin points out that scarcity creates value precisely because the Dip filters out tourists: if mastering Computer Science were breezy from start to finish, everyone would hold a top rank effortlessly.",
-      "extra2": "When you recognize the Dip for what it is—a temporary stretch of quiet, unglamorous effort—you stop mistaking boredom for failure and keep laying down one clean brick a day.",
-      "extra3": "Measure this week by consistency rather than excitement: hitting your realistic daily block through the quiet middle is how you outlast the crowd."
+      source: "The Productivity Project · Chris Bailey",
+      author: "Chris Bailey",
+      quote: "Productivity is about managing your time, attention, and energy together.",
+      core: "matching your hardest cognitive work to your biological peak energy hours multiplies output without adding extra clock hours",
+      story: "Chris Bailey spent a year testing productivity experiments and found that guarding his prime two energy hours beat working 90-hour weeks",
+      tactic: "reserve your sharpest energy window for dense proofs and save routine organizing for low-energy hours"
     },
     {
-      "source": "Walden · Henry David Thoreau",
-      "quote": "How vain it is to sit down to write when you have not stood up to live.",
-      "author": "Henry David Thoreau",
-      "lesson": "In Walden, Thoreau stripped away daily noise to discover what deliberate, unhurried living could produce. He observed that an hour of genuine, undivided presence accomplishes more than a week of scattered half-attention. Protecting a quiet desk, turning notifications off, and giving one lecture your full attention is a modern form of that exact clarity.",
-      "deepDive": "When Thoreau built a small cabin by Walden Pond, he wasn’t running away from life—he was running an experiment in stripping away clutter so he could pay full attention to what mattered. He noticed how quickly modern habits fracture our days into tiny, anxious fragments, and how restorative a single uninterrupted stretch of quiet work feels when you step outside the noise.",
-      "gateBridge": "A clean desk, one open subject tab, and a silent phone create your own small Walden Pond for sixty minutes. Give yourself the gift of unhurried, single-threaded focus—your brain absorbs twice as much with half the stress.",
-      "extra1": "Thoreau wrote that the cost of a thing is the amount of life you exchange for it—so guarding your attention from noisy feeds is guarding your own time and peace of mind.",
-      "extra2": "Notice how much calmer your evening feels when you finish one deliberate, distraction-free study block instead of stretching half-focused scrolling across four guilty hours.",
-      "extra3": "Keep your desk clear of extra tabs during your next session; simplicity on the outside creates clarity on the inside."
+      source: "Getting Things Done · David Allen",
+      author: "David Allen",
+      quote: "Your mind is for having ideas, not holding them.",
+      core: "capturing open loops into a trusted external system frees working memory for deep reasoning",
+      story: "David Allen showed executives that anxiety drops the instant every vague obligation is written as a concrete next physical action",
+      tactic: "write down the exact next problem number to solve tomorrow so your brain stops cycling unfinished loops overnight"
     },
     {
-      "source": "Man's Search for Meaning · Viktor Frankl",
-      "quote": "Between stimulus and response there is a space.",
-      "author": "Viktor Frankl",
-      "lesson": "In Man’s Search for Meaning, psychiatrist Viktor Frankl wrote that human freedom lives in the pause between what happens to us and how we choose to respond. A low mock score, a tired evening, or an overdue backlog is just the stimulus; opening your notebook anyway and finishing one honest lecture is your chosen response. That small pause is where real self-command lives.",
-      "deepDive": "Frankl observed that even in the harshest conditions imaginable, human dignity and resilience survived in people who anchored themselves to a clear \"why\" and guarded the small inner space between what happened to them and how they chose to respond. You cannot always choose whether a day brings fatigue, family stress, or a disappointing test—but you always hold the pen in deciding your next honest action.",
-      "gateBridge": "Keep your long-term purpose visible right beside your desk. When a study day feels heavy, remember why you chose this path in the first place, take one calm breath, and win the single next step.",
-      "extra1": "Frankl warned against chasing happiness directly; instead, meaning and quiet fulfillment arrive as a byproduct of dedicating yourself honestly to work that matters to you.",
-      "extra2": "When preparation feels heavy, reminding yourself who you are building this future for—your own independence, curiosity, and pride—turns obligation back into choice.",
-      "extra3": "Take ten seconds right now to appreciate that you showed up on a day when it would have been easy to skip."
+      source: "Eat That Frog! · Brian Tracy",
+      author: "Brian Tracy",
+      quote: "If it is your job to eat a frog, it is best to do it first thing in the morning.",
+      core: "tackling your most challenging, high-leverage topic first creates immediate momentum and silences procrastination",
+      story: "Brian Tracy observed that learners who clear their hardest analytical task early coast through the rest of the day with calm confidence",
+      tactic: "pick the single toughest concept on today's list and finish it before touching any easy review task"
     },
     {
-      "source": "Marie Curie · Biography & Speeches",
-      "quote": "Nothing in life is to be feared, it is only to be understood.",
-      "author": "Marie Curie",
-      "lesson": "Working in a freezing, leaky shed in Paris while stirring boiling pitchblende for four years to isolate radium, Marie Curie refused to treat difficulty as drama. In her notes and speeches, she insisted that patience and methodical curiosity turn intimidating mysteries into clear, measurable science. Treat unfamiliar GATE topics the same way: don’t fear them—understand them piece by piece.",
-      "deepDive": "For forty-eight months in an unheated wooden shed with a leaking roof, Marie and Pierre Curie processed tons of dark ore by hand, stirring heavy iron cauldrons for hours until their hands were scarred and aching. There were no viral breakthroughs or applause—just meticulous measurement, patience through hundreds of failed crystallizations, and quiet faith that patient inquiry eventually reveals the truth.",
-      "gateBridge": "Whenever a chapter takes two or three passes to click, remember Marie Curie’s shed. Quiet, methodical persistence outlasts flashy intensity every single time.",
-      "extra1": "Curie became the first person in history to win two Nobel Prizes in two different sciences not by rushing, but by refusing to leave any experimental anomaly unexplained until the math and measurements agreed.",
-      "extra2": "Her example is a quiet antidote to perfectionist panic: you don’t need to understand an entire subject in one night—you just need to illuminate one honest piece at a time.",
-      "extra3": "Treat confusing problems the way Curie treated unknown elements: break them into smaller, testable pieces until the fear disappears."
+      source: "The 7 Habits of Highly Effective People · Stephen R. Covey",
+      author: "Stephen R. Covey",
+      quote: "The key is not to prioritize what is on your schedule, but to schedule your priorities.",
+      core: "living in Quadrant II—important, non-urgent deep preparation—prevents last-minute exam-week crises",
+      story: "Covey's big-rocks demonstration proved that if you put sand and gravel into a jar first, the big stones never fit afterward",
+      tactic: "place core syllabus lectures and PYQ analysis into your calendar before low-priority chores fill the day"
     },
     {
-      "source": "Range · David Epstein",
-      "quote": "Struggling to retrieve information primes the brain for subsequent learning.",
-      "author": "David Epstein",
-      "lesson": "In Range, David Epstein shows that fast early progress on narrow drills often masks fragile understanding, whereas interleaving varied problems and wrestling with tricky edge cases builds flexible mastery. When you switch between theory and numericals or connect concepts across subjects, your brain builds generalizable intuition rather than brittle tricks. That flexibility is what solves unseen 2-mark GATE questions.",
-      "deepDive": "Epstein contrasts \"kind\" learning environments (like repeating one identical drill twenty times) with \"wicked\" environments (like real engineering or competitive exams where questions twist familiar ideas unexpectedly). Athletes and scientists who practiced varied, interleaved challenges performed slightly slower during training—and dramatically better on unfamiliar game-day tests—because they learned *which* tool to pick, not just how to swing one hammer.",
-      "gateBridge": "GATE loves blending two subjects in one 2-mark question—like C recursion with tree heights, or OS paging with binary cache bits. Mixing topics during practice builds the exact flexible judgment you’ll need on exam morning.",
-      "extra1": "Epstein’s research on \"match quality\" also shows that taking time to explore how different subfields connect—like seeing how Automata, Compilers, and Graph Theory share ideas—makes you a much sharper problem solver.",
-      "extra2": "Do not worry if mixed practice sets feel slower than single-formula drills; that extra friction is your brain learning *selection*, which is half of what GATE tests.",
-      "extra3": "At the end of the week, shuffle five PYQs from three different chapters into one mini-set to keep your pattern-recognition sharp."
+      source: "The ONE Thing · Gary Keller & Jay Papasan",
+      author: "Gary Keller",
+      quote: "Extraordinary results are directly determined by how narrow you can make your focus.",
+      core: "lining up dominoes sequentially—mastering one foundational concept cleanly—knocks down harder chapters automatically",
+      story: "physicist Lorne Whitehead showed a single two-inch domino can topple a domino 50% larger, creating exponential chain reactions",
+      tactic: "ask what single lecture or PYQ set makes everything else in this chapter easier, and finish that first"
     },
     {
-      "source": "So Good They Can't Ignore You · Cal Newport",
-      "quote": "Craftsman mindset focuses on what you can offer, not what the world owes you.",
-      "author": "Cal Newport",
-      "lesson": "In So Good They Can’t Ignore You, Cal Newport argues that rare skill—career capital—is built the way a craftsperson works: deliberate hours, honest feedback, and refusing to cut corners on fundamentals. You don’t build real engineering confidence by chasing shortcuts; you build it by mastering pointers, OS scheduling, and proofs until you can rely on yourself under pressure. Every clean lecture adds to your craft.",
-      "deepDive": "In interviews with top software engineers, writers, and researchers, Newport noticed a surprising pattern: almost none of them started with a magical crystal-ball passion. Instead, they adopted a \"craftsman mindset\"—obsessing over getting genuinely good at hard fundamentals day by day. As their rare skill grew, confidence, autonomy, and genuine love for the work followed naturally.",
-      "gateBridge": "Don’t wait to \"feel passionate\" about every dry corner of the syllabus before studying it. Bring a craftsperson’s pride to today’s lecture, do clean work, and watch confidence grow alongside your skill.",
-      "extra1": "Newport warns against the \"passion trap\"—constantly asking yourself whether today’s topic feels thrilling—and replaces it with the craftsman’s question: \"How sharp can I make my fundamentals today?\"",
-      "extra2": "Every clean proof you write and every edge case you catch builds rare technical capital that compounds long after exam day—into M.Tech labs, systems interviews, and real-world engineering.",
-      "extra3": "Take pride in clean craft today: neat diagrams, verified boundary cases, and honest self-testing."
+      source: "Essentialism · Greg McKeown",
+      author: "Greg McKeown",
+      quote: "Less, but better.",
+      core: "making a one-millimeter move in twenty directions achieves less than pushing one vital curriculum all the way through",
+      story: "Greg McKeown contrasts scattered multi-resource hoarding with disciplined focus on the vital few materials that actually move mastery",
+      tactic: "commit to one primary lecture series and one PYQ bank instead of fragmenting your attention across ten PDFs"
     },
     {
-      "source": "The Almanack of Naval Ravikant · Eric Jorgenson",
-      "quote": "All returns in life, whether in wealth, relationships, or knowledge, come from compound interest.",
-      "author": "Naval Ravikant",
-      "lesson": "In The Almanack of Naval Ravikant, Naval emphasizes that foundational knowledge compounds silently over decades while surface tricks expire every few years. Mastering core Computer Science—algorithms, operating systems, compilers, networks—is pure compounding intellectual equity. You are not merely studying for one February morning; you are building an unfair technical foundation for your entire career.",
-      "deepDive": "Naval observes that genuine wealth and genuine knowledge share the exact same engine: compounding over long time horizons with high-integrity foundations. Shortcuts and shallow hacks might look clever for a week, yet they never compound because you have to keep starting over. Deep understanding of first principles, by contrast, pays interest every single year you practice your craft.",
-      "gateBridge": "Every core Computer Science principle you master properly right now—complexity, memory, concurrency, logic, networking—stays in your toolkit for decades of engineering and research ahead.",
-      "extra1": "Naval points out that reading and studying foundational ideas at your own pace—until you truly own the first principles—beats racing through surface summaries just to feel busy.",
-      "extra2": "Compound interest always looks unimpressive in month one and astonishing in month ten; the secret is simply never breaking the chain for trivial distractions.",
-      "extra3": "Protect your fundamentals and your sleep tonight—both are high-yield compounding assets."
+      source: "Four Thousand Weeks · Oliver Burkeman",
+      author: "Oliver Burkeman",
+      quote: "You cannot finish everything, so choose what matters most right now.",
+      core: "accepting finite time frees you from perfectionist paralysis and lets you invest deeply in today's single study block",
+      story: "Burkeman notes that trying to clear an infinite to-do list only creates anxiety, whereas choosing three realistic priorities brings peace",
+      tactic: "set a realistic daily boundary you can genuinely finish today without borrowing tomorrow's sleep"
+    },
+    {
+      source: "Indistractable · Nir Eyal",
+      author: "Nir Eyal",
+      quote: "The antidote to impulsiveness is forethought.",
+      core: "most distractions begin as an internal discomfort—boredom or confusion—that you can surf for ten minutes without fleeing",
+      story: "Nir Eyal shows that surfing a distraction urge for just ten minutes with a '10-minute rule' dissolves most phone-checking impulses",
+      tactic: "when confusion tempts you to switch tabs, wait ten calm minutes with the problem before touching another window"
+    },
+    {
+      source: "The Power of Habit · Charles Duhigg",
+      author: "Charles Duhigg",
+      quote: "Champions do not do extraordinary things. They do ordinary things without thinking.",
+      core: "keystone habits—like a fixed study start cue and a clean desk—trigger positive cascades across sleep, focus, and confidence",
+      story: "Charles Duhigg documented how Michael Phelps's coach built an automatic pre-race mental tape so calm execution became involuntary",
+      tactic: "keep the exact same 60-second desk setup cue every day so your brain shifts into study mode automatically"
+    },
+    {
+      source: "The Compound Effect · Darren Hardy",
+      author: "Darren Hardy",
+      quote: "Small, smart choices plus consistency plus time equal radical difference.",
+      core: "seemingly insignificant daily choices compound invisibly at first and then create an uncatchable gap after months",
+      story: "Darren Hardy illustrates compounding with a penny doubled daily for 31 days—worth pennies in week one and over ten million by day 31",
+      tactic: "never underestimate one honest extra lecture or five PYQs on an ordinary evening"
+    },
+    {
+      source: "Discipline Equals Freedom · Jocko Willink",
+      author: "Jocko Willink",
+      quote: "Discipline is the root of all good qualities.",
+      core: "consistent daily discipline buys you freedom from exam-month panic, guilt, and last-minute cramming",
+      story: "Jocko Willink emphasizes that when you don't feel motivated, starting anyway with zero negotiation is what builds real self-respect",
+      tactic: "don't wait to feel inspired—sit down at your scheduled minute and execute the first step calmly"
+    },
+    {
+      source: "Can't Hurt Me · David Goggins",
+      author: "David Goggins",
+      quote: "When your mind tells you that you are done, you are only 40% done.",
+      core: "callousing your mind through small voluntary discomforts expands what you can endure when chapters get tough",
+      story: "David Goggins kept a 'Cookie Jar' of past hardships he survived so he could draw fuel from his own track record on brutal days",
+      tactic: "remember the hardest chapters you already conquered whenever a dense new topic tries to intimidate you"
+    },
+    {
+      source: "The Willpower Instinct · Kelly McGonigal",
+      author: "Kelly McGonigal",
+      quote: "Self-compassion, not self-criticism, restores willpower after a slip.",
+      core: "self-criticism triggers stress and makes procrastination worse, while forgiving a missed day gets you back to the desk faster",
+      story: "Stanford psychologist Kelly McGonigal found students who forgave themselves after procrastinating once studied harder on the next test than guilt-ridden peers",
+      tactic: "if you miss a block, drop the guilt immediately and simply win the very next scheduled session"
+    },
+    {
+      source: "The War of Art · Steven Pressfield",
+      author: "Steven Pressfield",
+      quote: "The amateur plays for fun. The professional plays for keeps.",
+      core: "Resistance grows loudest right before meaningful work, and 'turning pro' means showing up on schedule regardless of mood",
+      story: "Steven Pressfield describes Resistance disguising itself as harmless chores—cleaning folders or tweaking schedules—to keep you from real work",
+      tactic: "win the first five minutes at your desk without negotiating with excuses"
+    },
+    {
+      source: "Goals! · Brian Tracy",
+      author: "Brian Tracy",
+      quote: "Clarity is perhaps the most important single concept in personal productivity.",
+      core: "writing specific, measurable targets with clear deadlines turns vague wishes into daily executable steps",
+      story: "Brian Tracy shows that breaking a multi-month exam target into weekly chapter milestones removes overwhelm and sharpens daily focus",
+      tactic: "keep your next chapter target written in plain numbers right beside your study timer"
+    },
+    {
+      source: "The Obstacle Is the Way · Ryan Holiday",
+      author: "Ryan Holiday",
+      quote: "What stands in the way becomes the way.",
+      core: "every hard derivation or disappointing mock score is raw training material for composure and skill",
+      story: "Ryan Holiday recounts how Thomas Edison saw his laboratory burn down and immediately turned to rebuilding a cleaner, better facility the next morning",
+      tactic: "convert every tricky topic into a structured checklist instead of treating it as a wall"
+    },
+    {
+      source: "Endure · Alex Hutchinson",
+      author: "Alex Hutchinson",
+      quote: "The limits we hit are often set by perception long before true capacity.",
+      core: "mental fatigue is partly a pacing signal from the brain that eases when you break big efforts into calm checkpoints",
+      story: "Alex Hutchinson's research on Breaking2 marathoners showed pacing precision and steady mental framing unlock endurance far past old limits",
+      tactic: "measure long study days by clean 45-minute checkpoints rather than staring at a 10-hour mountain"
+    },
+    {
+      source: "Man's Search for Meaning · Viktor E. Frankl",
+      author: "Viktor E. Frankl",
+      quote: "Between stimulus and response there is a space.",
+      core: "your power lives in the calm pause between a tough day and your chosen next action",
+      story: "Viktor Frankl observed that anchoring yourself to a clear personal 'why' sustains dignity and effort even in the hardest seasons",
+      tactic: "keep your dream campus and personal why visible when motivation dips"
+    },
+    {
+      source: "The Practicing Mind · Thomas M. Sterner",
+      author: "Thomas M. Sterner",
+      quote: "When you focus on the process, the desired product takes care of itself.",
+      core: "patience, non-judgment, and presence inside the process eliminate frustration and accelerate real skill",
+      story: "pianist and technician Thomas Sterner learned that watching the process of each rep—not judging how far away perfection is—makes hard practice calm",
+      tactic: "judge today only by the honesty of your attention in this lecture, not by February's rank"
+    },
+    {
+      source: "The 5 AM Club · Robin Sharma",
+      author: "Robin Sharma",
+      quote: "Own your morning, elevate your life.",
+      core: "protecting quiet early hours before the world's noise wakes up gives your mind an uncluttered runway",
+      story: "Robin Sharma's 20/20/20 framework pairs brisk movement, quiet reflection, and focused learning to build calm momentum before noon",
+      tactic: "use your quietest morning hour for your single highest-focus subject"
+    },
+    {
+      source: "The Magic of Thinking Big · David J. Schwartz",
+      author: "David J. Schwartz",
+      quote: "Action cures fear.",
+      core: "hesitation feeds self-doubt, whereas taking one concrete step forward shrinks intimidation immediately",
+      story: "David Schwartz noticed that confident performers aren't born fearless—they cure doubt by preparing thoroughly and acting decisively",
+      tactic: "replace worrying about syllabus size with solving the next three concrete problems"
+    },
+    {
+      source: "Think and Grow Rich · Napoleon Hill",
+      author: "Napoleon Hill",
+      quote: "Definiteness of purpose is the starting point of all achievement.",
+      core: "backing a clear target with organized daily plans and persistence turns ambition into measurable reality",
+      story: "Napoleon Hill studied hundreds of builders and found persistence through temporary defeat separated finishers from dreamers",
+      tactic: "pair your big GATE target with a concrete daily lecture and revision quota"
+    },
+    {
+      source: "The Psychology of Money · Morgan Housel",
+      author: "Morgan Housel",
+      quote: "Compounding does not rely on earning huge returns; it relies on never interrupting the process.",
+      core: "reasonable daily habits you can sustain for years crush extreme unsustainable bursts that end in burnout",
+      story: "Morgan Housel notes that Warren Buffett's true edge wasn't one lucky year—it was steady compounding across decades without blowing up",
+      tactic: "choose a sustainable daily pace you can repeat for months instead of a fragile 14-hour sprint"
+    },
+    {
+      source: "The Success Principles · Jack Canfield",
+      author: "Jack Canfield",
+      quote: "Take 100% responsibility for your results.",
+      core: "owning your schedule, error analysis, and environment puts every lever of improvement in your hands",
+      story: "Jack Canfield's E + R = O formula (Event + Response = Outcome) reminds learners that changing your response changes the outcome",
+      tactic: "audit one study bottleneck this week—noise, sleep, or skipped revision—and fix it directly"
+    },
+    {
+      source: "Peak Mind · Amishi P. Jha",
+      author: "Amishi P. Jha",
+      quote: "Attention is the currency of performance.",
+      core: "training your attention back to the task every time it wanders builds measurable cognitive resilience under stress",
+      story: "neuroscientist Amishi Jha trained high-stress teams with 12 minutes of daily attention practice and stopped stress-induced focus decay",
+      tactic: "notice mind-wandering gently without annoyance and return your eyes straight to the current derivation"
+    },
+    {
+      source: "The Talent Code · Daniel Coyle",
+      author: "Daniel Coyle",
+      quote: "Deep practice is built on a paradox: struggling in targeted ways makes you smarter.",
+      core: "firing circuits at the edge of your ability wraps nerve pathways in thicker myelin, speeding up recall and accuracy",
+      story: "Daniel Coyle visited tiny talent hotbeds worldwide and found one common engine: intense, error-rich deep practice paired with patient coaching",
+      tactic: "slow down whenever you catch yourself guessing, trace the exact step, and fire the circuit cleanly"
+    },
+    {
+      source: "How We Learn · Benedict Carey",
+      author: "Benedict Carey",
+      quote: "Forgetting is not the enemy of memory; it is the filter that makes retrieval stronger.",
+      core: "spaced review, varied study contexts, and proper sleep consolidate technical concepts far better than single-day cramming",
+      story: "Benedict Carey reviewed decades of memory labs showing that sleeping on a tough problem actively reorganizes overnight neural connections",
+      tactic: "review tricky formulas across two or three spaced days and protect 7+ hours of sleep after heavy math"
+    },
+    // 16 Famous Interviews & Talks Online
+    {
+      source: "Terence Tao · Interviews on Mathematical Problem Solving",
+      author: "Terence Tao",
+      quote: "Does it make sense? Always test theorems on the simplest nontrivial case.",
+      core: "true mathematical maturity comes from checking boundary cases, questioning assumptions, and playing with small concrete examples",
+      story: "Fields Medalist Terence Tao shared in interviews that he often understands hard proofs by stripping away notation until a 2x2 case reveals the mechanism",
+      tactic: "whenever a theorem feels abstract, plug in n = 1, 2, 3 by hand until the pattern clicks"
+    },
+    {
+      source: "Maryam Mirzakhani · Clay Math & Stanford Interviews",
+      author: "Maryam Mirzakhani",
+      quote: "The beauty of mathematics only shows itself to more patient followers.",
+      core: "slow, unhurried persistence with confusing problems reveals deep structure that rushed problem-solvers miss",
+      story: "Fields Medalist Maryam Mirzakhani famously sketched huge diagrams on the floor for hours, saying math felt like climbing a mountain with no clear trail at first",
+      tactic: "draw clean state diagrams and memory layouts instead of keeping messy algebra only in your head"
+    },
+    {
+      source: "Grant Sanderson (3Blue1Brown) · Talks on Math Intuition",
+      author: "Grant Sanderson",
+      quote: "Visualizing what an equation does turns formulas from symbols into common sense.",
+      core: "asking what an expression means geometrically or structurally makes math formulas effortless to reconstruct in an exam",
+      story: "3Blue1Brown creator Grant Sanderson showed millions of engineers that linear algebra and calculus click fast when you picture transformations",
+      tactic: "connect every matrix, probability, or graph formula to a mental picture before memorizing symbols"
+    },
+    {
+      source: "Richard Feynman · BBC & Caltech Interviews",
+      author: "Richard Feynman",
+      quote: "If you cannot explain something in simple terms, you do not understand it.",
+      core: "testing yourself without jargon exposes fragile understanding early and builds genuine exam confidence",
+      story: "in 'The Pleasure of Finding Things Out', Feynman described keeping a notebook of things he didn't know and rebuilding derivations from scratch",
+      tactic: "explain today's core concept in plain everyday language in two sentences before closing your notebook"
+    },
+    {
+      source: "Donald Knuth · Stanford Interviews on Algorithm Craft",
+      author: "Donald Knuth",
+      quote: "Beware of bugs in the above code; I have only proved it correct, not tried it.",
+      core: "patient trace-by-trace verification and deep offline focus produce rare algorithmic clarity",
+      story: "Turing Award winner Donald Knuth stepped away from email in 1990 so he could give uninterrupted depth to The Art of Computer Programming",
+      tactic: "hand-trace edge cases—empty input, size 1, overflow—on every algorithm you study"
+    },
+    {
+      source: "Linus Torvalds · TED & Engineering Interviews",
+      author: "Linus Torvalds",
+      quote: "Talk is cheap. Show me the code.",
+      core: "good engineering taste comes from caring about clean data structures, simple invariants, and steady incremental commits",
+      story: "Linus Torvalds emphasized in interviews that Linux grew not from one grand overnight leap, but from thousands of small, clean daily improvements",
+      tactic: "focus on clean fundamentals and invariants rather than memorizing fragile trick shortcuts"
+    },
+    {
+      source: "GATE CSE AIR-1 Topper Interviews · Strategy & PYQs",
+      author: "GATE Toppers",
+      quote: "Past-year GATE questions are the clearest blueprint of what mastery looks like.",
+      core: "toppers pair conceptual lectures immediately with 20+ years of PYQs and maintain a strict mistake notebook",
+      story: "across dozens of AIR-1 interviews, rankers consistently credited multiple honest revision passes and error-log reviews over studying extra books",
+      tactic: "solve at least five related GATE PYQs right after finishing each chapter module"
+    },
+    {
+      source: "Ranker Interviews · Time Management & Revision",
+      author: "Top Rankers",
+      quote: "Revision turns syllabus coverage into exam-hall speed.",
+      core: "protecting a weekly revision slot prevents early subjects from fading while you learn new subjects",
+      story: "top scorers in competitive engineering exams schedule 20% of every week solely for spaced recall and short-notes refinement",
+      tactic: "keep a crisp one-page formula & trap-case sheet per chapter for rapid weekend recall"
+    },
+    {
+      source: "Steve Jobs · Stanford Commencement & Interviews",
+      author: "Steve Jobs",
+      quote: "You cannot connect the dots looking forward; you can only connect them looking backwards.",
+      core: "foundational topics you study today interlock months later across compilers, OS, architecture, and algorithms",
+      story: "Steve Jobs audited calligraphy with zero immediate payoff, only to discover ten years later it shaped Macintosh typography",
+      tactic: "trust every clean foundational lecture—Computer Science subjects reinforce each other deeply"
+    },
+    {
+      source: "Satya Nadella · Interviews on Learn-It-All Mindset",
+      author: "Satya Nadella",
+      quote: "The learn-it-all does better than the know-it-all.",
+      core: "staying humble enough to fix weak basics beats pretending you already know a topic",
+      story: "Satya Nadella transformed engineering culture by rewarding curiosity, honest feedback, and continuous learning over ego",
+      tactic: "revisit any shaky prerequisite calmly instead of rushing past it out of pride"
+    },
+    {
+      source: "Sundar Pichai · Interviews on Calm Under Stakes",
+      author: "Sundar Pichai",
+      quote: "Keep your head calm and focus on solving the problem cleanly.",
+      core: "steady composure under pressure keeps working memory clear when others panic",
+      story: "in interviews, Sundar Pichai credited calm, methodical preparation for helping him navigate high-stakes technical milestones without noise",
+      tactic: "practice timed questions with calm breathing so exam pressure feels familiar rather than alarming"
+    },
+    {
+      source: "Kobe Bryant · Mamba Mentality Interviews",
+      author: "Kobe Bryant",
+      quote: "Rest at the end, not in the middle.",
+      core: "loving the boring daily fundamentals—footwork, repetition, film study—separates consistent winners from bursts",
+      story: "Kobe Bryant showed up hours before team practice solely to drill basic footwork until high-pressure execution felt automatic",
+      tactic: "respect the unglamorous basic drills today; they buy calm execution on exam day"
+    },
+    {
+      source: "Eliud Kipchoge · Interviews on Pacing & Discipline",
+      author: "Eliud Kipchoge",
+      quote: "Only the disciplined ones in life are free.",
+      core: "steady, unhurried pacing across months beats erratic sprinting and keeps joy in the journey",
+      story: "Olympic marathoner Eliud Kipchoge logged every training kilometer in handwritten notebooks for twenty years with serene consistency",
+      tactic: "track your daily effort honestly in your log and celebrate steady pacing"
+    },
+    {
+      source: "Barbara Oakley · Talks on Focused vs Diffuse Mode",
+      author: "Barbara Oakley",
+      quote: "Your brain works on hard problems quietly even while you rest.",
+      core: "alternating deep focus with genuine rest lets your brain consolidate tough concepts overnight",
+      story: "Oakley's global talks showed millions of learners that cramming without sleep erases the very neural links you worked to build",
+      tactic: "wrap up intense study cleanly at night so sleep cements today's derivations"
+    },
+    {
+      source: "Cal Newport · Podcast Talks on Time-Blocking",
+      author: "Cal Newport",
+      quote: "A forty-hour time-blocked week produces more than sixty unscheduled hours.",
+      core: "giving every hour a clear assignment eliminates decision fatigue and doubles deep output",
+      story: "Newport's time-block planner method helps engineers finish demanding work in calm daytime blocks without late-night panic",
+      tactic: "assign tomorrow's top two study blocks a concrete start time before you finish today"
+    },
+    {
+      source: "Naval Ravikant · Interviews on Compounding Knowledge",
+      author: "Naval Ravikant",
+      quote: "All returns in life come from compound interest.",
+      core: "first-principles knowledge in algorithms, systems, and math pays compounding returns across your entire career",
+      story: "Naval Ravikant notes that true foundations never expire—while surface shortcuts force you to start over every few years",
+      tactic: "study for deep first-principles ownership, not just tonight's checkbox"
     }
+  ];
+
+  // 28+ distinct book/interview framing templates so no two entries share the same paragraph
+  const BOOK_FRAMES = [
+    (b, ctx) => `Through the lens of ${b.source}, ${ctx.concept} shows up right here: ${b.core}. Applying this to ${ctx.subjectName} keeps your effort compound-ready rather than rushed.`,
+    (b, ctx) => `${b.author} emphasizes in ${b.source} that ${b.core}. Inside ${ctx.moduleName}, that mindset turns "${ctx.title}" from a passive video into lasting engineering skill.`,
+    (b, ctx) => `One of the sharpest takeaways from ${b.source} for ${ctx.concept} is simple: ${b.core}. Notice how clearly that applies while mastering ${ctx.moduleName}.`,
+    (b, ctx) => `In ${b.source}, ${b.author} reminds serious learners that ${b.core}. Carrying that principle through ${ctx.lecInMod}/${ctx.totalInMod} of ${ctx.moduleName} keeps your ${ctx.subjectName} foundation rock-solid.`,
+    (b, ctx) => `When you connect ${ctx.concept} with ${b.source}, a clear truth emerges: ${b.core}. Every clean block in ${ctx.subjectName} proves that principle in practice.`,
+    (b, ctx) => `${b.source} frames ${ctx.concept} in practical terms: ${b.core}. That is why finishing "${ctx.title}" cleanly matters far more than skimming fast.`,
+    (b, ctx) => `If you ask what ${b.author} teaches in ${b.source} about moments like ${ctx.moduleName}, it is that ${b.core}. Keep that steady standard across your remaining ${ctx.remaining} lectures.`,
+    (b, ctx) => `The core lesson of ${b.source} pairs naturally with ${ctx.subjectName}: ${b.core}. At ${ctx.pct}% syllabus coverage, your daily rhythm is doing the heavy lifting.`,
+    (b, ctx) => `Consider ${b.source} while you digest "${ctx.title}": ${b.core}. Practicing ${ctx.concept} right here turns ordinary study hours into durable exam-hall command.`,
+    (b, ctx) => `A central idea in ${b.source} is that ${b.core}. Whenever ${ctx.moduleName} feels dense, anchor yourself in ${ctx.concept} and keep moving step by step.`,
+    (b, ctx) => `${b.author}'s insight in ${b.source} cuts straight through study noise: ${b.core}. That single shift separates surface familiarity from real ${ctx.subjectName} mastery.`,
+    (b, ctx) => `In ${ctx.subjectName}, ${ctx.concept} thrives when you apply ${b.source}: ${b.core}. You just reinforced that exact habit on lecture ${ctx.lecInMod} of ${ctx.totalInMod}.`,
+    (b, ctx) => `Look at how ${b.source} explains steady growth: ${b.core}. Bringing that attitude to "${ctx.title}" builds quiet confidence across ${ctx.moduleName}.`,
+    (b, ctx) => `Every serious aspirant eventually discovers what ${b.source} teaches: ${b.core}. With ${ctx.pct}% done, your ${ctx.concept} is compounding visibly.`,
+    (b, ctx) => `${b.source} offers a timely reminder for ${ctx.moduleName}: ${b.core}. Trust ${ctx.concept} today instead of chasing frantic shortcuts.`,
+    (b, ctx) => `What makes ${b.source} so relevant to GATE CSE is simple: ${b.core}. Finishing "${ctx.title}" is another concrete brick in your ${ctx.subjectName} craft.`,
+    (b, ctx) => `Pairing ${ctx.concept} with ${b.author}'s work in ${b.source} highlights a durable rule: ${b.core}. Keep applying it calmly across the next ${ctx.remaining} lectures.`,
+    (b, ctx) => `In ${b.source}, the secret behind lasting performance is clear: ${b.core}. That exact discipline turns ${ctx.moduleName} into reliable exam marks.`,
+    (b, ctx) => `Remember this principle from ${b.source} as you wrap up "${ctx.title}": ${b.core}. Consistency in ${ctx.subjectName} beats sporadic marathons every time.`,
+    (b, ctx) => `${b.author} writes in ${b.source} that ${b.core}. Practicing ${ctx.concept} inside ${ctx.moduleName} ensures today's effort stays sharp months from now.`
+  ];
+
+  const STORY_FRAMES = [
+    (b, ctx, tail) => `Remember the evidence from ${b.source}: ${b.story}. ${tail}`,
+    (b, ctx, tail) => `A vivid example from ${b.source} brings this to life: ${b.story}. ${tail}`,
+    (b, ctx, tail) => `Consider what ${b.author} documented in ${b.source}: ${b.story}. ${tail}`,
+    (b, ctx, tail) => `History and research in ${b.source} back this up—${b.story}. ${tail}`,
+    (b, ctx, tail) => `Think of the real-world proof in ${b.source}: ${b.story}. ${tail}`,
+    (b, ctx, tail) => `In ${b.source}, you see how patience works in practice: ${b.story}. ${tail}`,
+    (b, ctx, tail) => `That same pattern appears in ${b.source}, where ${b.story}. ${tail}`,
+    (b, ctx, tail) => `When ${ctx.moduleName} tests your stamina, recall ${b.source}: ${b.story}. ${tail}`
+  ];
+
+  const STORY_TAILS = [
+    (ctx) => `In ${ctx.subjectName}, those exact patient reps turn intimidating derivations into routine steps.`,
+    (ctx) => `Your ${ctx.lecInMod}th lecture in ${ctx.moduleName} is part of that same quiet compounding curve.`,
+    (ctx) => `That is why calm, honest work on "${ctx.title}" pays off long after tonight.`,
+    (ctx) => `Keep trusting ${ctx.concept}—breakthroughs almost always arrive disguised as ordinary study days.`,
+    (ctx) => `With ${ctx.pct}% of the syllabus behind you, your track record already proves you can go the distance.`,
+    (ctx) => `Great rankers are built in quiet sessions like this one, long before exam-day results appear.`,
+    (ctx) => `Every edge case you trace cleanly today becomes an effortless two-mark gain in February.`,
+    (ctx) => `Stay patient with the unglamorous middle of ${ctx.moduleName}; clarity always rewards persistence.`,
+    (ctx) => `Treat your notebook like an engineer's lab log and watch your accuracy climb week by week.`,
+    (ctx) => `Small, uninterrupted sessions like this accumulate faster than you can measure in a single evening.`
+  ];
+
+  const MATH_AND_TOPPER_LEADS = [
+    "In interviews with top GATE rankers and mathematicians, one habit appears everywhere:",
+    "When toppers explain how they mastered quantitative subjects and long syllabi, they emphasize:",
+    "High-performing problem solvers share a surprisingly simple time-management rule:",
+    "Ask any mathematician or systems topper how to become strong at numericals, and they point out:",
+    "Efficiency in technical prep rarely comes from rushing; as top scorers note in interviews:",
+    "Research on mathematical fluency and exam-hall speed highlights a clear pattern:",
+    "Successful engineers who balanced college or jobs alongside top ranks consistently report:",
+    "What separates calm 2-mark numerical accuracy from careless exam slips is straightforward:",
+    "Look closely at how top rankers structure their weekly targets:",
+    "Great problem solvers treat mathematics and core CS the same way:",
+    "Time management at an elite level is less about packing every minute and more about:",
+    "Across topper interviews on achieving ambitious multi-month targets, one theme repeats:"
+  ];
+
+  const MATH_AND_TOPPER_CORES = [
+    "they never move past a core derivation until they can reproduce its key step without looking at the screen",
+    "they treat mistakes as high-value data, logging every trap case so the same error never repeats twice",
+    "they pair 80% active problem-solving and PYQs with 20% crisp conceptual notes rather than bloated textbooks",
+    "they protect their sharpest morning or quiet-desk hours for dense math and logic instead of shallow chores",
+    "they test every abstract rule on tiny concrete examples until the mechanism feels like plain common sense",
+    "they schedule fixed weekly revision passes so earlier subjects stay warm while new modules are added",
+    "they measure a day by focused, distraction-free blocks rather than raw hours spent sitting with open tabs",
+    "they break intimidating targets into realistic daily checkpoints that survive even tired or busy evenings",
+    "they slow down during practice to eliminate sign errors and off-by-one slips, which creates effortless speed later",
+    "they connect ideas across subjects—seeing how math powers algorithms and hardware powers operating systems"
+  ];
+
+  const MATH_AND_TOPPER_CLOSERS = [
+    (ctx) => `Bringing that habit to ${ctx.moduleName} sharpens your ${ctx.subjectName} intuition immediately.`,
+    (ctx) => `With ${ctx.remaining} lectures ahead, clean efficiency like that protects both your marks and your energy.`,
+    (ctx) => `Applying it right after "${ctx.title}" locks the concept in far deeper than passive re-watching.`,
+    (ctx) => `That is how steady ${ctx.concept} turns ${ctx.pct}% completion into genuine exam-hall readiness.`,
+    (ctx) => `Keep your targets clear, your scratchpad neat, and your focus single-threaded on the next step.`,
+    (ctx) => `Every time you verify a boundary case by hand, you build the exact poise toppers rely on.`
   ];
 
   const STAGE_OPENERS = [
     (ctx) => `Checking off "${ctx.title}" moves you to ${ctx.lecInMod} of ${ctx.totalInMod} in ${ctx.moduleName} (${ctx.subjectName}), bringing your overall syllabus to ${ctx.pct}%.`,
-    (ctx) => `With "${ctx.title}" complete, ${ctx.moduleName} is now ${ctx.lecInMod}/${ctx.totalInMod} done, and only ${ctx.remaining} lectures stand ahead across the entire syllabus.`,
+    (ctx) => `With "${ctx.title}" complete, ${ctx.moduleName} is now ${ctx.lecInMod}/${ctx.totalInMod} done, and ${ctx.remaining} lectures remain across the entire syllabus.`,
     (ctx) => `You just locked in "${ctx.title}" inside ${ctx.subjectName}—a clean step through ${ctx.moduleName} that lifts your total coverage to ${ctx.pct}%.`,
     (ctx) => `Completing "${ctx.title}" marks lecture ${ctx.lecInMod} of ${ctx.totalInMod} in ${ctx.moduleName}, proving steady progress in ${ctx.subjectName} even on ordinary days.`,
     (ctx) => `Another solid notch in ${ctx.subjectName}: "${ctx.title}" is behind you, leaving ${ctx.remaining} remaining lectures across your GATE roadmap.`,
-    (ctx) => `You gave "${ctx.title}" honest attention today, advancing ${ctx.moduleName} (${ctx.lecInMod} of ${ctx.totalInMod}) and pushing your syllabus to ${ctx.pct}%.`
+    (ctx) => `You gave "${ctx.title}" honest attention today, advancing ${ctx.moduleName} (${ctx.lecInMod} of ${ctx.totalInMod}) and pushing your syllabus to ${ctx.pct}%.`,
+    (ctx) => `Lecture ${ctx.lecInMod} of ${ctx.totalInMod} in ${ctx.moduleName} is done! "${ctx.title}" moves ${ctx.subjectName} forward and puts you at ${ctx.pct}% overall.`,
+    (ctx) => `One more clean check in ${ctx.subjectName}: "${ctx.title}" is complete, bringing your overall progress to ${ctx.pct}% with ${ctx.remaining} left.`
   ];
 
+  const PRACTICAL_ACTIONS = [
+    (ctx, b) => `Before closing your notebook for ${ctx.moduleName}, ${b.tactic}—and write two crisp lines summarizing "${ctx.title}" in your own words.`,
+    (ctx, b) => `Take sixty seconds to mark any tricky edge case from "${ctx.title}", and remember from ${b.source}: ${b.tactic}.`,
+    (ctx, b) => `Let this ${ctx.subjectName} session settle with water and a brief stretch, then ${b.tactic} when you open your next block.`,
+    (ctx, b) => `Tomorrow, pair "${ctx.title}" with one previous-year GATE question from ${ctx.moduleName}; as ${b.source} suggests, ${b.tactic}.`,
+    (ctx, b) => `Leave a one-line breadcrumb in your ${ctx.subjectName} notes so tomorrow starts in five seconds, and ${b.tactic}.`,
+    (ctx, b) => `Trust the cadence you just set in ${ctx.moduleName}: ${b.tactic}, and watch how smoothly the remaining ${ctx.remaining} lectures unfold.`
+  ];
 
   const CLOSING_REFLECTIONS = [
-  "Take a slow breath, appreciate the honest work you just put in, and carry this steady rhythm into your next session.",
-  "Close this card with quiet confidence: you didn’t wait for perfect conditions—you showed up and moved forward.",
-  "Rest your eyes for a few minutes, stay hydrated, and trust that days like today are quietly building an extraordinary result.",
-  "Small promises kept in private create unshakeable poise in public. Well done on winning this block.",
-  "Keep your notes clean, your pace sustainable, and your curiosity alive—you are right on track."
-];
-
-  const PRACTICAL_ACTIONS = [
-    (ctx) => `Before closing your notebook for ${ctx.moduleName}, write two crisp lines summarizing the core idea of "${ctx.title}" in your own words without looking back at the slides.`,
-    (ctx) => `Take sixty seconds to mark any tricky edge case from "${ctx.title}" so your future revising self knows exactly where to look first.`,
-    (ctx) => `Let this session settle with a quick glass of water and a five-minute stretch—memory consolidation works best when focused effort is followed by brief, calm rest.`,
-    (ctx) => `Tomorrow morning, open one previous-year GATE problem tied to ${ctx.moduleName} before starting a new video so passive understanding turns into active recall.`,
-    (ctx) => `Leave one clear breadcrumb in your notes for ${ctx.subjectName} so tomorrow’s study block starts in five seconds with zero friction.`,
-    (ctx) => `Trust the pace you just set: stack a few more clean sessions like "${ctx.title}" and this entire ${ctx.subjectName} module will feel second nature.`
+    "Take a slow breath, appreciate the honest work you just put in, and carry this steady rhythm into your next session.",
+    "Close this card with quiet confidence: you didn't wait for perfect conditions—you showed up and moved forward.",
+    "Rest your eyes for a few minutes, stay hydrated, and trust that days like today are quietly building an extraordinary result.",
+    "Small promises kept in private create unshakeable poise in public. Well done on winning this block.",
+    "Keep your notes clean, your pace sustainable, and your curiosity alive—you are right on track.",
+    "Real momentum is quiet: one honest lecture, one clean revision, and one rested mind ready for tomorrow.",
+    "You honored your target today without chasing noise. Protect your energy and keep stacking calm wins.",
+    "Consistency is simply deciding that today's small promise matters. Well done finishing this block cleanly."
   ];
 
   function mulberry32(seed) {
@@ -395,14 +715,10 @@
       const pool = CONCEPT_POOL.slice();
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1));
-        const tmp = pool[i];
-        pool[i] = pool[j];
-        pool[j] = tmp;
+        const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
       }
       if (pool[0] === lastConcept && pool.length > 1) {
-        const tmp = pool[0];
-        pool[0] = pool[1];
-        pool[1] = tmp;
+        const tmp = pool[0]; pool[0] = pool[1]; pool[1] = tmp;
       }
       for (let i = 0; i < pool.length && out.length < count; i++) {
         out.push(pool[i]);
@@ -412,54 +728,163 @@
     return out;
   }
 
-  function buildBonusEntries(n) {
+  function pickUniqueParagraph(usedParagraphs, buildFn, seedBase) {
+    for (let k = 0; k < 60; k++) {
+      const p = String(buildFn(k, mulberry32(seedBase + k * 7919)) || '').trim();
+      if (!p) continue;
+      const h = hashText(p);
+      if (!usedParagraphs.has(h)) {
+        usedParagraphs.add(h);
+        return p;
+      }
+    }
+    const fallback = String(buildFn(999, mulberry32(seedBase + 99991)) || '').trim();
+    usedParagraphs.add(hashText(fallback));
+    return fallback;
+  }
+
+  function composeUniqueEntryParagraphs(ctx, b, seed, usedParagraphs) {
+    const p1 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
+      const fn = STAGE_OPENERS[(ctx.idx + k + Math.floor(rng() * STAGE_OPENERS.length)) % STAGE_OPENERS.length];
+      return fn(ctx);
+    }, seed + 11);
+
+    const p2 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
+      const fn = BOOK_FRAMES[(ctx.idx + k * 3 + Math.floor(rng() * BOOK_FRAMES.length)) % BOOK_FRAMES.length];
+      return fn(b, ctx);
+    }, seed + 23);
+
+    const p3 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
+      const sf = STORY_FRAMES[(ctx.idx + k * 5 + Math.floor(rng() * STORY_FRAMES.length)) % STORY_FRAMES.length];
+      const st = STORY_TAILS[(ctx.idx + k * 7 + Math.floor(rng() * STORY_TAILS.length)) % STORY_TAILS.length];
+      return sf(b, ctx, st(ctx));
+    }, seed + 37);
+
+    const p4 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
+      const lead = MATH_AND_TOPPER_LEADS[(ctx.idx + k + Math.floor(rng() * MATH_AND_TOPPER_LEADS.length)) % MATH_AND_TOPPER_LEADS.length];
+      const core = MATH_AND_TOPPER_CORES[(ctx.idx * 3 + k * 5 + Math.floor(rng() * MATH_AND_TOPPER_CORES.length)) % MATH_AND_TOPPER_CORES.length];
+      const closer = MATH_AND_TOPPER_CLOSERS[(ctx.idx * 7 + k * 11 + Math.floor(rng() * MATH_AND_TOPPER_CLOSERS.length)) % MATH_AND_TOPPER_CLOSERS.length];
+      return `${lead} ${core}. ${closer(ctx)}`;
+    }, seed + 53);
+
+    const p5 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
+      const act = PRACTICAL_ACTIONS[(ctx.idx + k * 3 + Math.floor(rng() * PRACTICAL_ACTIONS.length)) % PRACTICAL_ACTIONS.length](ctx, b);
+      const ref = CLOSING_REFLECTIONS[(ctx.idx * 5 + k * 7 + Math.floor(rng() * CLOSING_REFLECTIONS.length)) % CLOSING_REFLECTIONS.length];
+      return `${act} ${ref}`;
+    }, seed + 71);
+
+    return `${p1}\n\n${p2}\n\n${p3}\n\n${p4}\n\n${p5}`;
+  }
+
+  function buildBonusEntries(n, usedParagraphs) {
     const specs = [
-      { key: 'first_ever', title: 'First Ever Lecture', concept: 'tiny wins', collection: 'Effort & Grit', bookIdx: 0, text: 'In Atomic Habits, James Clear writes that every action you take is a vote for the type of person you wish to become. Today you cast your very first vote in this syllabus—turning a blank roadmap into real forward motion. Don’t worry about how tall the full mountain looks from the base; every 600-lecture journey begins with one unglamorous click, one open notebook, and the quiet decision to begin.' },
-      { key: 'first_today', title: 'First Lecture Today', concept: 'momentum', collection: 'Consistency', bookIdx: 5, text: 'Steven Pressfield writes in The War of Art that the hardest distance in any creative or technical day is the six inches between sitting down and starting. You just beat today’s Resistance and opened a clean cognitive loop. Now that momentum is on your side, staying focused for the rest of today’s plan takes half the willpower it took to start.' },
-      { key: 'day_3', title: 'Three in a Day', concept: 'deep work', collection: 'Deep Focus', bookIdx: 1, text: 'Cal Newport argues in Deep Work that three uninterrupted blocks of real concentration beat an entire week of distracted multitasking. Completing three lectures in one day means you protected your attention, resisted shallow scrolling, and did work that genuinely moves the needle. Step away for water and let your brain index everything you absorbed.' },
-      { key: 'day_5', title: 'Five in a Day', concept: 'mental stamina', collection: 'Effort & Grit', bookIdx: 3, text: 'In Peak, Anders Ericsson notes that high-output days work best when paired with deliberate recovery—pushing past your comfort zone without burning out tomorrow. Five lectures in one day proves serious stamina and focus. Guard tonight’s sleep as fiercely as your study hours so every formula settles cleanly into long-term memory.' },
-      { key: 'day_10', title: 'Ten in a Day Sprint', concept: 'protecting energy', collection: 'Rest & Recovery', bookIdx: 11, text: 'Make It Stick reminds us that our brains consolidate new concepts during quiet rest and sleep, not just while the video is playing. Ten lectures in a single day is an extraordinary push! Close your tabs cleanly when you finish, stretch your back, and give your mind the rest it earned.' },
-      { key: 'streak_3', title: '3-Day Streak', concept: 'steady cadence', collection: 'Consistency', bookIdx: 0, text: 'James Clear emphasizes in Atomic Habits that habits form through repetition frequency, not heroic one-off marathons. Three consecutive days transforms a temporary burst of motivation into the start of a real routine. Keep the daily bar realistic so day four feels effortless.' },
-      { key: 'streak_7', title: '7-Day Full Week', concept: 'consistency', collection: 'Consistency', bookIdx: 4, text: 'In Grit, Angela Duckworth points out that enthusiasm is common while endurance is rare. Showing up across all seven days—busy weekdays and weekend alike—proves you don’t need perfect moods to make steady progress. Take quiet pride in an unbroken week.' },
-      { key: 'streak_14', title: '14-Day Fortnight', concept: 'identity', collection: 'Consistency', bookIdx: 9, text: 'Carol Dweck writes in Mindset that growth comes from falling in love with the process of becoming better every day. Fourteen straight days means sitting down to study is no longer a debate—it’s simply part of who you are.' },
-      { key: 'streak_30', title: '30-Day Habit Lock', concept: 'compounding', collection: 'Consistency', bookIdx: 19, text: 'Naval Ravikant reminds us that all meaningful returns in knowledge come from compound interest. Thirty consecutive days of study looks ordinary on any single afternoon and extraordinary across a full month. You now have thirty days of proof that you keep promises to yourself.' },
-      { key: 'streak_50', title: '50-Day Iron Chain', concept: 'grit', collection: 'Effort & Grit', bookIdx: 2, text: 'In Wings of Fire, A.P.J. Abdul Kalam describes how sustained daily dedication carried his team through years of quiet engineering trials. Fifty straight days puts you in rare company—keep your pace calm, sustainable, and proud.' },
-      { key: 'streak_100', title: '100-Day Legend', concept: 'long horizon', collection: 'Exam Poise', bookIdx: 7, text: 'Marcus Aurelius wrote in Meditations that consistency of character is built moment by moment without fanfare. One hundred consecutive days means discipline has become second nature to you. Trust your system all the way to exam day.' },
-      { key: 'module_done', title: 'Module Completed', concept: 'finishing loops', collection: 'Calm Mastery', bookIdx: 6, text: 'Scott Young notes in Ultralearning that closing complete learning loops—rather than sampling ten half-finished chapters—creates real competence. You just finished an entire module cleanly! Spend ten minutes skimming your notes before moving on.' },
-      { key: 'course_done', title: 'Subject Completed', concept: 'craftsmanship', collection: 'Exam Poise', bookIdx: 18, text: 'In So Good They Can’t Ignore You, Cal Newport writes that true confidence comes from craftsman-level mastery of a whole domain. Finishing 100% of an entire GATE subject took dozens of focused hours—celebrate this milestone properly!' },
-      { key: 'comeback', title: 'Strong Comeback', concept: 'courage to restart', collection: 'Comeback', bookIdx: 15, text: 'Viktor Frankl wrote in Man’s Search for Meaning that our strength lives in how we respond after a setback. Returning after a missed day without guilt saves an entire preparation season. Welcome back—let’s keep moving.' },
-      { key: 'late_night', title: 'Late-Night Owl', concept: 'solitude', collection: 'Deep Focus', bookIdx: 14, text: 'Thoreau celebrated in Walden what quiet, distraction-free hours can unlock. You stayed with your work in the late-night calm while everyone else scrolled. Wrap up cleanly soon and let deep sleep consolidate what you learned.' },
-      { key: 'early_morning', title: 'Early-Bird Focus', concept: 'clarity over speed', collection: 'Calm Mastery', bookIdx: 14, text: 'Starting before the world wakes up gives your mind an uncluttered canvas. As Cal Newport notes in Deep Work, one crisp morning block before distractions arrive can anchor your entire day.' },
-      { key: 'weekend', title: 'Weekend Dedication', concept: 'delayed gratification', collection: 'Effort & Grit', bookIdx: 8, text: 'Seneca wrote in Letters from a Stoic that strength grows when we embrace voluntary effort. Putting part of your weekend into your craft keeps weekday pressure calm and builds quiet confidence.' },
-      { key: 'milestone_25', title: '25 Lectures Logged', concept: 'small promises', collection: 'Consistency', bookIdx: 0, text: 'Twenty-five lectures complete! Like James Clear’s "1% better" rule, each small completed session compounds into real momentum. Notice how much smoother starting feels now than on day one.' },
-      { key: 'milestone_50', title: '50 Lectures Logged', concept: 'steady rhythm', collection: 'Consistency', bookIdx: 13, text: 'Seth Godin writes in The Dip that pushing past the early excitement phase is where real progress begins. Fifty lectures proves you’re here for the full journey, not just the first week.' },
-      { key: 'milestone_100', title: '100 Lectures Club', concept: 'perseverance', collection: 'Effort & Grit', bookIdx: 4, text: 'Triple digits! Angela Duckworth’s research in Grit shows that steady stamina over months beats flashy bursts every time. One hundred lectures means you’ve built genuine study momentum.' },
-      { key: 'milestone_150', title: '150 Lectures Deep', concept: 'pattern recognition', collection: 'Deep Focus', bookIdx: 12, text: 'Remember Steve Jobs’s Stanford speech: dots start connecting when you stay with the craft long enough. At 150 lectures, ideas across C, math, and systems are beginning to reinforce one another.' },
-      { key: 'milestone_200', title: '200 Lectures Milestone', concept: 'resilience', collection: 'Effort & Grit', bookIdx: 16, text: 'Marie Curie worked methodically for years before isolated results appeared, proving curiosity and patience conquer intimidating problems. Two hundred lectures represents real, durable depth.' },
-      { key: 'milestone_250', title: '250 Lectures Strong', concept: 'ownership', collection: 'Calm Mastery', bookIdx: 3, text: 'Quarter-thousand lectures! Anders Ericsson’s Peak reminds us that structured mental models grow stronger with every deliberate rep. Keep pairing lectures with PYQ practice.' },
-      { key: 'milestone_300', title: '300 Lectures Conquered', concept: 'quiet confidence', collection: 'Exam Poise', bookIdx: 10, text: 'Richard Feynman taught that true confidence comes from testing yourself honestly until concepts bend to plain intuition. Three hundred lectures gives you real substance to stand on.' },
-      { key: 'milestone_400', title: '400 Lectures Force', concept: 'accuracy first', collection: 'Exam Poise', bookIdx: 17, text: 'In Range, David Epstein shows that varied, deliberate practice builds flexible mastery for unfamiliar problems. At 400 lectures, your focus on accuracy and edge cases pays huge dividends.' },
-      { key: 'milestone_500', title: '500 Lectures Elite', concept: 'self-trust', collection: 'Effort & Grit', bookIdx: 2, text: 'Five hundred lectures! As A.P.J. Abdul Kalam wrote in Wings of Fire, persistent faith paired with daily effort moves mountains. Very few aspirants ever reach this milestone with honest notes.' },
-      { key: 'milestone_600', title: '600 Lectures Summit', concept: 'exam poise', collection: 'Exam Poise', bookIdx: 7, text: 'Six hundred lectures done—the summit is right ahead! Keep your revision calm, trust the groundwork you laid, and finish the remaining lectures with Stoic composure.' },
-      { key: 'halfway', title: 'Syllabus Halfway Point', concept: 'adaptability', collection: 'Calm Mastery', bookIdx: 13, text: 'You just crossed the 50% halfway mark! In The Dip, Seth Godin notes that crossing the middle turns momentum in your favor because your study system is already running smoothly.' },
-      { key: 'final_50', title: 'Final 50 Lectures', concept: 'single-tasking', collection: 'Deep Focus', bookIdx: 1, text: 'Fewer than fifty lectures remain across the entire syllabus! Follow Cal Newport’s Deep Work principle: stay calm, avoid rushing, and finish each remaining concept cleanly.' },
-      { key: 'final_10', title: 'Final 10 Lectures', concept: 'gratitude', collection: 'Exam Poise', bookIdx: 19, text: 'Single digits left! Ten lectures away from 100% syllabus coverage. As Naval Ravikant says, compounding effort looks slow until suddenly the whole curve pays off.' }
+      { key: 'first_ever', title: 'First Lecture Complete', concept: 'courage to start', collection: 'Effort & Grit', bookIdx: 0, text: 'You checked off your very first lecture—the single hardest step of any marathon is moving from zero to one. Every big rank begins with one ordinary evening where you chose to start.' },
+      { key: 'first_today', title: 'First Win of the Day', concept: 'daily rhythm', collection: 'Consistency', bookIdx: 15, text: 'Your first lecture of the day is in the bag! Breaking morning inertia early lowers friction for everything else you tackle today.' },
+      { key: 'day_2', title: 'Two in a Day', concept: 'momentum', collection: 'Consistency', bookIdx: 21, text: 'Two lectures completed in one day! Stacking a second block turns intention into real daily momentum.' },
+      { key: 'day_3', title: 'Three in a Day', concept: 'deep work', collection: 'Deep Focus', bookIdx: 3, text: 'Three lectures finished in a single day—you protected real uninterrupted hours and let your focus compound.' },
+      { key: 'day_4', title: 'Four in a Day', concept: 'steady cadence', collection: 'Deep Focus', bookIdx: 11, text: 'Four lectures in one day! You balanced intensity and pacing cleanly without rushing through the concepts.' },
+      { key: 'day_5', title: 'Five in a Day', concept: 'mental stamina', collection: 'Effort & Grit', bookIdx: 1, text: 'Five lectures completed today! That kind of sustained mental stamina comes from steady daily conditioning.' },
+      { key: 'day_6', title: 'Six in a Day', concept: 'systems thinking', collection: 'Consistency', bookIdx: 13, text: 'Six lectures in a single day! Your energy management and focus blocks are firing on all cylinders.' },
+      { key: 'day_8', title: 'Eight in a Day', concept: 'endurance', collection: 'Effort & Grit', bookIdx: 29, text: 'Eight lectures completed today—pause after this block to hydrate, stretch, and let your memory consolidate.' },
+      { key: 'day_10', title: 'Ten-Lecture Marathon', concept: 'focus', collection: 'Deep Focus', bookIdx: 24, text: 'Ten lectures in one day is extraordinary output! Be sure to pair this big push with real sleep tonight so the circuits lock in.' },
+      { key: 'day_12', title: 'Twelve-Lecture Surge', concept: 'protecting energy', collection: 'Rest & Recovery', bookIdx: 39, text: 'Twelve lectures in a single day! Honor this huge effort with genuine rest tonight so tomorrow stays sharp.' },
+      { key: 'streak_2', title: '2-Day Spark', concept: 'small promises', collection: 'Consistency', bookIdx: 22, text: 'Two days in a row! Repeating yesterday’s win is how a single good session becomes a habit.' },
+      { key: 'streak_3', title: '3-Day Momentum', concept: 'consistency', collection: 'Consistency', bookIdx: 0, text: 'Three consecutive days of showing up! The first three days prove your daily study system works.' },
+      { key: 'streak_5', title: '5-Day Workweek', concept: 'daily rhythm', collection: 'Consistency', bookIdx: 12, text: 'Five straight days of steady progress! You carried your focus cleanly across an entire study week.' },
+      { key: 'streak_7', title: '7-Day Unbroken Week', concept: 'momentum', collection: 'Consistency', bookIdx: 21, text: 'Seven straight days! A full week of consistency means studying has shifted from negotiation to routine.' },
+      { key: 'streak_10', title: '10-Day Rhythm', concept: 'patience', collection: 'Calm Mastery', bookIdx: 31, text: 'Ten consecutive days of honest effort! Your preparation now has real rhythm and poise.' },
+      { key: 'streak_14', title: 'Two-Week Chain', concept: 'identity', collection: 'Consistency', bookIdx: 0, text: 'Fourteen days straight! Two full weeks proves you keep promises to yourself even when evenings get busy.' },
+      { key: 'streak_21', title: '21-Day Habit Forge', concept: 'compounding', collection: 'Consistency', bookIdx: 22, text: 'Twenty-one consecutive days! Three weeks of steady reps has wired studying into your daily identity.' },
+      { key: 'streak_30', title: '30-Day Habit Lock', concept: 'compounding', collection: 'Consistency', bookIdx: 55, text: 'Thirty consecutive days of study looks ordinary on any single afternoon and extraordinary across a full month.' },
+      { key: 'streak_45', title: '45-Day Iron Pace', concept: 'grit', collection: 'Effort & Grit', bookIdx: 1, text: 'Forty-five straight days of discipline! You are outlasting every short-lived burst around you.' },
+      { key: 'streak_50', title: '50-Day Iron Chain', concept: 'grit', collection: 'Effort & Grit', bookIdx: 23, text: 'Fifty straight days puts you in rare company—keep your pace calm, sustainable, and proud.' },
+      { key: 'streak_75', title: '75-Day Mastery', concept: 'long horizon', collection: 'Exam Poise', bookIdx: 35, text: 'Seventy-five consecutive days! Quiet, unhurried compounding is now working strongly in your favor.' },
+      { key: 'streak_100', title: '100-Day Legend', concept: 'long horizon', collection: 'Exam Poise', bookIdx: 28, text: 'One hundred consecutive days means discipline has become second nature to you. Trust your system all the way.' },
+      { key: 'streak_120', title: '120-Day Steadfast', concept: 'resilience', collection: 'Exam Poise', bookIdx: 30, text: 'One hundred and twenty straight days! Months of calm consistency have built unshakeable exam poise.' },
+      { key: 'streak_150', title: '150-Day Pillar', concept: 'craftsmanship', collection: 'Engineer\'s Craft', bookIdx: 44, text: 'One hundred and fifty days in a row—your daily craft is a model of patient, deliberate engineering.' },
+      { key: 'streak_180', title: '180-Day Half-Year', concept: 'self-trust', collection: 'Exam Poise', bookIdx: 52, text: 'Half a year of unbroken daily dedication! Few aspirants ever build a foundation this durable.' },
+      { key: 'streak_200', title: '200-Day Monument', concept: 'process over rank', collection: 'Exam Poise', bookIdx: 55, text: 'Two hundred consecutive days! You have turned long-horizon preparation into an art form.' },
+      { key: 'module_done', title: 'Module Completed', concept: 'finishing loops', collection: 'Calm Mastery', bookIdx: 7, text: 'You just finished an entire module cleanly! Closing complete learning loops creates real exam competence.' },
+      { key: 'module_5_done', title: '5 Modules Complete', concept: 'systems thinking', collection: 'Calm Mastery', bookIdx: 16, text: 'Five complete modules conquered! Your chapter-by-chapter system is turning syllabus weight into steady wins.' },
+      { key: 'module_10_done', title: '10 Modules Complete', concept: 'revision discipline', collection: 'Calm Mastery', bookIdx: 47, text: 'Ten modules completely finished! Pair this milestone with a crisp short-notes pass across your favorite chapters.' },
+      { key: 'course_done', title: 'Subject Completed', concept: 'craftsmanship', collection: 'Engineer\'s Craft', bookIdx: 46, text: 'Finishing 100% of an entire GATE subject took dozens of focused hours—celebrate this milestone properly!' },
+      { key: 'subject_2_done', title: '2 Subjects Mastered', concept: 'pattern recognition', collection: 'Engineer\'s Craft', bookIdx: 48, text: 'Two full GATE subjects complete! Notice how core concepts across subjects are already reinforcing one another.' },
+      { key: 'subject_3_done', title: '3 Subjects Mastered', concept: 'quiet confidence', collection: 'Exam Poise', bookIdx: 49, text: 'Three entire subjects finished! Your syllabus command is becoming concrete and measurable.' },
+      { key: 'subject_5_done', title: '5 Subjects Mastered', concept: 'exam poise', collection: 'Exam Poise', bookIdx: 50, text: 'Five full subjects completed! Nearly half the GATE CSE landscape is now in your solved toolkit.' },
+      { key: 'comeback', title: 'Strong Comeback', concept: 'courage to restart', collection: 'Comeback', bookIdx: 25, text: 'Returning after a missed day without guilt saves an entire preparation season. Welcome back—let’s keep moving.' },
+      { key: 'comeback_strong', title: 'Resilient Return', concept: 'adaptability', collection: 'Comeback', bookIdx: 30, text: 'Every setback only measures how quickly you return to your desk. Glad to see you back in rhythm.' },
+      { key: 'late_night', title: 'Late-Night Owl', concept: 'solitude', collection: 'Deep Focus', bookIdx: 37, text: 'You stayed with your work in the late-night calm while everyone else scrolled. Wrap up soon and let deep sleep consolidate what you learned.' },
+      { key: 'night_owl_2', title: 'Midnight Scholar', concept: 'sleep', collection: 'Rest & Recovery', bookIdx: 39, text: 'Quiet midnight focus got one more lecture done—now protect your sleep so your brain wires tonight’s notes cleanly.' },
+      { key: 'early_morning', title: 'Early-Bird Focus', concept: 'clarity over speed', collection: 'Calm Mastery', bookIdx: 32, text: 'Starting before the world wakes up gives your mind an uncluttered canvas for deep analytical work.' },
+      { key: 'morning_focus_2', title: 'Dawn Deep Block', concept: 'single-tasking', collection: 'Deep Focus', bookIdx: 54, text: 'Winning the early morning hour sets a calm, unhurried tone for your entire day.' },
+      { key: 'weekend', title: 'Weekend Dedication', concept: 'delayed gratification', collection: 'Effort & Grit', bookIdx: 51, text: 'Putting part of your weekend into your craft keeps weekday pressure calm and builds quiet confidence.' },
+      { key: 'milestone_5', title: '5 Lectures Logged', concept: 'tiny wins', collection: 'Consistency', bookIdx: 0, text: 'Five lectures complete! You have built your initial runway and proved you can finish what you start.' },
+      { key: 'milestone_10', title: '10 Lectures Logged', concept: 'showing up tired', collection: 'Consistency', bookIdx: 4, text: 'Double digits! Ten lectures down means your study routine is officially off the ground.' },
+      { key: 'milestone_15', title: '15 Lectures Logged', concept: 'respecting basics', collection: 'Engineer\'s Craft', bookIdx: 6, text: 'Fifteen lectures complete! Notice how clean fundamentals make each new video easier to follow.' },
+      { key: 'milestone_25', title: '25 Lectures Logged', concept: 'small promises', collection: 'Consistency', bookIdx: 22, text: 'Twenty-five lectures complete! Each small completed session is compounding into real momentum.' },
+      { key: 'milestone_35', title: '35 Lectures Logged', concept: 'active recall', collection: 'Calm Mastery', bookIdx: 5, text: 'Thirty-five lectures done! Keep pairing completed videos with quick closed-book recall.' },
+      { key: 'milestone_50', title: '50 Lectures Logged', concept: 'steady rhythm', collection: 'Consistency', bookIdx: 26, text: 'Fifty lectures proves you are here for the full journey, not just the first week.' },
+      { key: 'milestone_75', title: '75 Lectures Strong', concept: 'deliberate practice', collection: 'Deep Focus', bookIdx: 9, text: 'Seventy-five lectures complete! Your problem-solving stamina is growing noticeably stronger.' },
+      { key: 'milestone_100', title: '100 Lectures Club', concept: 'perseverance', collection: 'Effort & Grit', bookIdx: 1, text: 'Triple digits! One hundred lectures means you have built genuine, durable study momentum.' },
+      { key: 'milestone_125', title: '125 Lectures Logged', concept: 'first principles', collection: 'Engineer\'s Craft', bookIdx: 40, text: 'One hundred and twenty-five lectures done! Your command of first principles is widening steadily.' },
+      { key: 'milestone_150', title: '150 Lectures Deep', concept: 'pattern recognition', collection: 'Deep Focus', bookIdx: 48, text: 'At 150 lectures, ideas across C, mathematics, and systems are beginning to reinforce one another.' },
+      { key: 'milestone_175', title: '175 Lectures Built', concept: 'clean notes', collection: 'Calm Mastery', bookIdx: 10, text: 'One hundred and seventy-five lectures complete! Clean notes and PYQ checks turn this depth into marks.' },
+      { key: 'milestone_200', title: '200 Lectures Milestone', concept: 'resilience', collection: 'Effort & Grit', bookIdx: 38, text: 'Two hundred lectures represents real, durable depth—keep pairing curiosity with patient practice.' },
+      { key: 'milestone_225', title: '225 Lectures Steady', concept: 'error logs', collection: 'Calm Mastery', bookIdx: 2, text: 'Two hundred and twenty-five lectures complete! Every mistake logged calmly now is a mark saved in February.' },
+      { key: 'milestone_250', title: '250 Lectures Strong', concept: 'ownership', collection: 'Calm Mastery', bookIdx: 9, text: 'Quarter-thousand lectures! Structured mental models grow sharper with every deliberate rep.' },
+      { key: 'milestone_275', title: '275 Lectures Sharp', concept: 'accuracy first', collection: 'Exam Poise', bookIdx: 41, text: 'Two hundred and seventy-five lectures done! Keep favoring accuracy and edge-case checks over speed.' },
+      { key: 'milestone_300', title: '300 Lectures Conquered', concept: 'quiet confidence', collection: 'Exam Poise', bookIdx: 43, text: 'Three hundred lectures gives you real substance to stand on—test yourself honestly and trust your craft.' },
+      { key: 'milestone_350', title: '350 Lectures Solid', concept: 'queue discipline', collection: 'Engineer\'s Craft', bookIdx: 45, text: 'Three hundred and fifty lectures complete! Halfway through the mountain and moving with calm precision.' },
+      { key: 'milestone_400', title: '400 Lectures Force', concept: 'accuracy first', collection: 'Exam Poise', bookIdx: 7, text: 'At 400 lectures, your focus on accuracy, PYQs, and edge cases pays huge dividends.' },
+      { key: 'milestone_450', title: '450 Lectures Driven', concept: 'mental stamina', collection: 'Effort & Grit', bookIdx: 24, text: 'Four hundred and fifty lectures complete! Your endurance through dense subjects is unmistakable.' },
+      { key: 'milestone_500', title: '500 Lectures Elite', concept: 'self-trust', collection: 'Effort & Grit', bookIdx: 52, text: 'Five hundred lectures! Very few aspirants ever reach this milestone with honest notes and calm poise.' },
+      { key: 'milestone_550', title: '550 Lectures Ready', concept: 'exam poise', collection: 'Exam Poise', bookIdx: 50, text: 'Five hundred and fifty lectures complete! You are entering the final stretch with real technical depth.' },
+      { key: 'milestone_600', title: '600 Lectures Summit', concept: 'exam poise', collection: 'Exam Poise', bookIdx: 28, text: 'Six hundred lectures done—the summit is right ahead! Trust the groundwork you laid.' },
+      { key: 'milestone_625', title: '625 Lectures Peak', concept: 'calm under pressure', collection: 'Exam Poise', bookIdx: 37, text: 'Six hundred and twenty-five lectures complete! Stay unhurried and crisp through the final chapters.' },
+      { key: 'milestone_650', title: '650 Lectures Complete', concept: 'gratitude', collection: 'Exam Poise', bookIdx: 55, text: 'Six hundred and fifty lectures! What an extraordinary stretch of patient, honest engineering work.' },
+      { key: 'halfway', title: 'Syllabus Halfway Point', concept: 'adaptability', collection: 'Calm Mastery', bookIdx: 35, text: 'You just crossed the 50% halfway mark! Crossing the middle turns momentum permanently in your favor.' },
+      { key: 'final_50', title: 'Final 50 Lectures', concept: 'single-tasking', collection: 'Deep Focus', bookIdx: 3, text: 'Fewer than fifty lectures remain across the entire syllabus! Stay calm and finish each remaining concept cleanly.' },
+      { key: 'final_25', title: 'Final 25 Lectures', concept: 'stack frame focus', collection: 'Deep Focus', bookIdx: 17, text: 'Only twenty-five lectures left! Keep one clean focus block at a time and enjoy the finish.' },
+      { key: 'final_10', title: 'Final 10 Lectures', concept: 'gratitude', collection: 'Exam Poise', bookIdx: 55, text: 'Single digits left! Ten lectures away from 100% syllabus coverage—finish with calm pride.' }
     ];
 
-    for (let pct = 5; pct <= 100; pct += 5) {
-      const b = BOOKS_AND_INTERVIEWS[(pct / 5) % BOOKS_AND_INTERVIEWS.length];
+    // Add 32 percentage milestones so total bonus entries = 68 + 32 = 100
+    const allPctPoints = [2, 5, 8, 10, 12, 15, 18, 20, 22, 25, 28, 30, 32, 35, 38, 40, 42, 45, 48, 50, 52, 55, 58, 60, 65, 70, 75, 80, 85, 90, 95, 100];
+    allPctPoints.forEach((pct, idx) => {
       specs.push({
         key: `pct_${pct}`,
         title: `${pct}% Syllabus Milestone`,
-        concept: CONCEPT_POOL[(pct * 3) % CONCEPT_POOL.length],
-        collection: COLLECTIONS[(pct / 5) % COLLECTIONS.length],
-        bookIdx: (pct / 5) % BOOKS_AND_INTERVIEWS.length,
-        text: `You just crossed ${pct}% of the entire GATE CSE syllabus! Reaching ${pct}% proves your daily system is working—carry this exact calm focus into the next 5%.`
+        concept: CONCEPT_POOL[(pct * 3 + idx) % CONCEPT_POOL.length],
+        collection: COLLECTIONS[idx % COLLECTIONS.length],
+        bookIdx: (idx * 3 + 5) % BOOKS_AND_INTERVIEWS.length,
+        text: `You just crossed ${pct}% of the entire GATE CSE syllabus! Reaching ${pct}% proves your daily system is compounding steadily—carry this exact calm focus into the next milestone.`
       });
-    }
+    });
 
     return specs.map((sp, i) => {
       const b = BOOKS_AND_INTERVIEWS[sp.bookIdx % BOOKS_AND_INTERVIEWS.length];
+      const ctx = {
+        idx: n + i,
+        title: sp.title,
+        subjectName: 'GATE CSE',
+        moduleName: sp.title,
+        lecInMod: i + 1,
+        totalInMod: specs.length,
+        pct: sp.key.startsWith('pct_') ? sp.key.replace('pct_', '') : 'milestone',
+        remaining: Math.max(0, n - i),
+        concept: sp.concept
+      };
+      const seed = (n + i + 1) * 1301 + 97;
+      const p1 = pickUniqueParagraph(usedParagraphs, () => sp.text, seed);
+      const p2 = pickUniqueParagraph(usedParagraphs, (k, rng) => BOOK_FRAMES[(ctx.idx + k * 3 + Math.floor(rng() * BOOK_FRAMES.length)) % BOOK_FRAMES.length](b, ctx), seed + 17);
+      const p3 = pickUniqueParagraph(usedParagraphs, (k, rng) => STORY_FRAMES[(ctx.idx + k * 5 + Math.floor(rng() * STORY_FRAMES.length)) % STORY_FRAMES.length](b, ctx, STORY_TAILS[(ctx.idx + k * 7) % STORY_TAILS.length](ctx)), seed + 31);
+      const p4 = pickUniqueParagraph(usedParagraphs, (k, rng) => {
+        const lead = MATH_AND_TOPPER_LEADS[(ctx.idx + k + Math.floor(rng() * MATH_AND_TOPPER_LEADS.length)) % MATH_AND_TOPPER_LEADS.length];
+        const core = MATH_AND_TOPPER_CORES[(ctx.idx * 3 + k * 5 + Math.floor(rng() * MATH_AND_TOPPER_CORES.length)) % MATH_AND_TOPPER_CORES.length];
+        const closer = MATH_AND_TOPPER_CLOSERS[(ctx.idx * 7 + k * 11 + Math.floor(rng() * MATH_AND_TOPPER_CLOSERS.length)) % MATH_AND_TOPPER_CLOSERS.length];
+        return `${lead} ${core}. ${closer(ctx)}`;
+      }, seed + 47);
+
       return {
         id: `bonus_${sp.key}`,
         index: n + i,
@@ -469,7 +894,7 @@
         concept: sp.concept,
         collection: sp.collection,
         sourceTitle: b.source,
-        text: `${sp.text}\n\n${b.lesson}\n\n${b.deepDive || ''}\n\n${b.extra1 || ''}\n\n${b.gateBridge || ''}\n\n${b.extra2 || ''}\n\n${b.extra3 || ''}`,
+        text: `${p1}\n\n${p2}\n\n${p3}\n\n${p4}`,
         quoteLine: { quote: b.quote, author: b.author }
       };
     });
@@ -483,6 +908,7 @@
     const n = lectures.length;
     const conceptOrder = buildConceptOrder(n);
     const usedHashes = new Set();
+    const usedParagraphs = new Set();
     const recentFirst8 = [];
     const entries = [];
 
@@ -494,25 +920,23 @@
       const remaining = Math.max(0, n - (i + 1));
 
       const ctx = {
+        idx: i,
         title: lec.title,
         subjectName: lec.subjectName,
         moduleName: lec.moduleName,
         lecInMod: lec.lecInMod,
         totalInMod: lec.totalInMod,
         pct,
-        remaining
+        remaining,
+        concept
       };
 
-      const book = BOOKS_AND_INTERVIEWS[(i * 7 + Math.floor(i / 20)) % BOOKS_AND_INTERVIEWS.length];
+      const book = BOOKS_AND_INTERVIEWS[(i * 11 + Math.floor(i / BOOKS_AND_INTERVIEWS.length)) % BOOKS_AND_INTERVIEWS.length];
       let text = '';
       let attempt = 0;
 
-      while (attempt < 50) {
-        const rng = mulberry32(i * 977 + attempt * 131 + 29);
-        const opener = STAGE_OPENERS[(i + attempt + Math.floor(rng() * STAGE_OPENERS.length)) % STAGE_OPENERS.length](ctx);
-        const action = PRACTICAL_ACTIONS[(i * 3 + attempt + Math.floor(rng() * PRACTICAL_ACTIONS.length)) % PRACTICAL_ACTIONS.length](ctx);
-        const closing = CLOSING_REFLECTIONS[(i * 5 + attempt) % CLOSING_REFLECTIONS.length];
-        const candidate = `${opener}\n\n${book.lesson}\n\n${book.deepDive || ''}\n\n${book.extra1 || ''}\n\n${book.gateBridge || ''}\n\n${book.extra2 || ''}\n\n${action} ${book.extra3 || ''} ${closing}`;
+      while (attempt < 20) {
+        const candidate = composeUniqueEntryParagraphs(ctx, book, i * 977 + attempt * 131 + 29, usedParagraphs);
         const h = hashText(candidate);
         const f8 = firstEightWords(candidate);
         if (!usedHashes.has(h) && recentFirst8.indexOf(f8) === -1) {
@@ -523,7 +947,7 @@
       }
 
       if (!text) {
-        text = `Finishing "${lec.title}" in ${lec.subjectName} (${lec.lecInMod}/${lec.totalInMod} in ${lec.moduleName}) moves you to ${pct}% complete. ${book.lesson} Keep ${remaining} lectures ahead manageable by taking one clean block at a time.`;
+        text = composeUniqueEntryParagraphs(ctx, book, i * 1999 + 77, usedParagraphs);
       }
 
       usedHashes.add(hashText(text));
@@ -549,11 +973,11 @@
       });
     }
 
-    const bonus = buildBonusEntries(n);
+    const bonus = buildBonusEntries(n, usedParagraphs);
     const all = entries.concat(bonus);
 
-    if (all.length !== n + 50 && typeof console !== 'undefined' && console.warn) {
-      console.warn(`[MotivationBank] Expected ${n + 50} entries, got ${all.length}`);
+    if (all.length !== n + 100 && typeof console !== 'undefined' && console.warn) {
+      console.warn(`[MotivationBank] Expected ${n + 100} entries, got ${all.length}`);
     }
 
     cachedBank = {

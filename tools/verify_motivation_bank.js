@@ -43,16 +43,27 @@ for (const b of bank.bonus) {
   seenTexts.add(b.text);
 }
 
+const seenParas = new Set();
+let duplicateParas = 0;
+for (const e of bank.all) {
+  for (const p of e.text.split(/\n\n+/).map(x => x.trim()).filter(Boolean)) {
+    if (seenParas.has(p)) duplicateParas++;
+    seenParas.add(p);
+  }
+}
+
 console.log('=== Motivation Bank Verification Log ===');
 console.log('Runtime lecture count (n):', n);
-console.log('Expected bank.total (n + 50):', n + 50);
+console.log('Expected bank.total (n + 100):', n + 100);
 console.log('Actual bank.total:', bank.total);
 console.log('Bonus entries:', bank.bonus.length);
-console.log('Duplicates found:', duplicates);
+console.log('Sources (books + interviews):', ctx.MotivationBank.BOOKS_AND_INTERVIEWS.length);
+console.log('Duplicates found (full entries):', duplicates);
+console.log('Duplicate paragraphs across all entries:', duplicateParas);
 console.log('Consecutive same-concept count:', consecutiveSameConcept);
 console.log('Word count range (lecture entries):', minWords, 'to', maxWords, 'words');
 console.log('Missing entries:', missingCount);
 
-const ok = bank.total === n + 50 && bank.bonus.length === 50 && duplicates === 0 && consecutiveSameConcept === 0 && missingCount === 0;
+const ok = bank.total === n + 100 && bank.bonus.length === 100 && duplicates === 0 && duplicateParas === 0 && consecutiveSameConcept === 0 && missingCount === 0;
 console.log('Status:', ok ? 'PASS' : 'FAIL');
 process.exit(ok ? 0 : 1);
