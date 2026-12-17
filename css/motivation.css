@@ -1000,8 +1000,28 @@
 }
 
 .mtv-tile.is-locked {
-  opacity: 0.48;
+  opacity: 0.72;
   cursor: default;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--mtv-pri) 22%, var(--border));
+  background: color-mix(in srgb, var(--text-muted) 6%, var(--surface));
+}
+
+.mtv-tile.is-locked .mtv-tile-thumb {
+  color: color-mix(in srgb, var(--mtv-pri) 28%, var(--text-muted));
+  filter: grayscale(0.45);
+}
+
+.mtv-tile.is-locked .mtv-anim-svg * {
+  animation: none !important;
+}
+
+.mtv-tile.is-locked .mtv-tile-num {
+  color: var(--text-muted);
+}
+
+.mtv-tile.is-locked .mtv-tile-tag {
+  color: color-mix(in srgb, var(--text-muted) 80%, transparent);
 }
 
 .mtv-tile-thumb {

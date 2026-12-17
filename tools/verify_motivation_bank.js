@@ -54,7 +54,7 @@ for (const e of bank.all) {
 
 console.log('=== Motivation Bank Verification Log ===');
 console.log('Runtime lecture count (n):', n);
-console.log('Expected bank.total (n + 100):', n + 100);
+console.log('Expected bank.total (n + 200):', n + 200);
 console.log('Actual bank.total:', bank.total);
 console.log('Bonus entries:', bank.bonus.length);
 console.log('Sources (books + interviews):', ctx.MotivationBank.BOOKS_AND_INTERVIEWS.length);
@@ -64,6 +64,6 @@ console.log('Consecutive same-concept count:', consecutiveSameConcept);
 console.log('Word count range (lecture entries):', minWords, 'to', maxWords, 'words');
 console.log('Missing entries:', missingCount);
 
-const ok = bank.total === n + 100 && bank.bonus.length === 100 && duplicates === 0 && duplicateParas === 0 && consecutiveSameConcept === 0 && missingCount === 0;
+const ok = bank.total === n + 200 && bank.bonus.length === 200 && duplicates === 0 && duplicateParas === 0 && consecutiveSameConcept === 0 && missingCount === 0;
 console.log('Status:', ok ? 'PASS' : 'FAIL');
 process.exit(ok ? 0 : 1);

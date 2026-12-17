@@ -116,6 +116,9 @@
     const { overall, streak } = getStatsSnapshot();
     const completed = overall.completedLectures || 0;
     const total = overall.totalLectures || bank.n || 1;
+    const completedHours = Number(overall.completedHours || 0);
+    const completedChapters = Number(overall.completedChapters || 0);
+    const totalChapters = Number(overall.totalChapters || 0);
     const pct = total > 0 ? Math.floor((completed / total) * 100) : 0;
     const unlockedBonus = mtvState.bonus || {};
     const now = new Date();
@@ -124,37 +127,129 @@
     const todayKey = (root.AppState && typeof root.AppState.getAppDayDateString === 'function')
       ? root.AppState.getAppDayDateString()
       : now.toISOString().slice(0, 10);
-    const todayCount = (mtvState.dailyCounts && mtvState.dailyCounts[todayKey]) || 0;
+    const dailyCounts = mtvState.dailyCounts || {};
+    const todayCount = dailyCounts[todayKey] || 0;
+
+    const shiftDateKey = (daysBack) => {
+      const d = new Date(now.getTime() - daysBack * 86400000);
+      return d.toISOString().slice(0, 10);
+    };
+    const yesterdayKey = shiftDateKey(1);
+    const twoDaysAgoKey = shiftDateKey(2);
+    const activeDaysList = Object.keys(dailyCounts).filter(k => dailyCounts[k] > 0).sort();
+    const activeDaysCount = activeDaysList.length;
+    let weekLecs = 0;
+    for (let d = 0; d < 7; d++) weekLecs += (dailyCounts[shiftDateKey(d)] || 0);
 
     const candidates = [];
     if (completed === 1 && !unlockedBonus.first_ever) candidates.push('first_ever');
-    if (st && detail && detail.courseId) {
-      const cs = st.courseStats(detail.courseId);
-      if (cs && cs.percent === 100 && !unlockedBonus.course_done) candidates.push('course_done');
+
+    // Subject completion, breadth & progress
+    if (st && Array.isArray(st.courses) && typeof st.courseStats === 'function') {
+      let doneSubjects = 0;
+      let startedSubjects = 0;
+      let aptDone = false;
+      st.courses.forEach(c => {
+        const cs = st.courseStats(c.id);
+        if (!cs) return;
+        if ((cs.completedLectures || 0) > 0) startedSubjects++;
+        if (cs.percent === 100) {
+          doneSubjects++;
+          if (String(c.id) === 'aptitude' || /aptitude/i.test(c.name || c.cleanName || '')) aptDone = true;
+        }
+      });
+      if (detail && detail.courseId) {
+        const curCs = st.courseStats(detail.courseId);
+        if (curCs && curCs.percent === 100 && !unlockedBonus.course_done) candidates.push('course_done');
+        if (curCs && curCs.percent >= 75 && !unlockedBonus.subj_three_quarter) candidates.push('subj_three_quarter');
+        if (curCs && curCs.percent >= 50 && !unlockedBonus.subj_half) candidates.push('subj_half');
+        if (curCs && curCs.percent >= 25 && !unlockedBonus.subj_quarter) candidates.push('subj_quarter');
+      }
+      if (aptDone && !unlockedBonus.aptitude_done) candidates.push('aptitude_done');
+      [11, 10, 9, 8, 7, 6, 5, 4, 3, 2].forEach(sc => {
+        if (doneSubjects >= sc && !unlockedBonus[`subject_${sc}_done`]) candidates.push(`subject_${sc}_done`);
+      });
+      [10, 8, 5, 3, 1].forEach(bc => {
+        if (startedSubjects >= bc && !unlockedBonus[`breadth_${bc}`]) candidates.push(`breadth_${bc}`);
+      });
     }
+
+    // Chapter / module completion milestones
     if (st && detail && detail.chapterDone && !unlockedBonus.module_done) candidates.push('module_done');
-    for (let p = 100; p >= 5; p -= 5) {
+    if (totalChapters > 0 && completedChapters >= totalChapters && !unlockedBonus.module_all_done) candidates.push('module_all_done');
+    [60, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 3, 2].forEach(mc => {
+      if (completedChapters >= mc && !unlockedBonus[`module_${mc}_done`]) candidates.push(`module_${mc}_done`);
+    });
+
+    // Percentage checkpoints (sorted highest first)
+    const pctPoints = [100, 99, 98, 96, 95, 92, 90, 88, 85, 82, 80, 78, 75, 72, 70, 66, 65, 60, 58, 55, 52, 50, 48, 45, 42, 40, 38, 35, 33, 32, 30, 28, 25, 24, 22, 20, 18, 16, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+    for (let i = 0; i < pctPoints.length; i++) {
+      const p = pctPoints[i];
       if (pct >= p && !unlockedBonus[`pct_${p}`]) {
         candidates.push(`pct_${p}`);
         break;
       }
     }
-    [600, 500, 400, 300, 250, 200, 150, 100, 50, 25].forEach(m => {
+
+    // Lecture count milestones
+    [650, 625, 600, 550, 500, 450, 400, 350, 300, 275, 250, 225, 200, 175, 150, 125, 100, 90, 75, 60, 50, 40, 35, 25, 20, 15, 10, 5, 3, 2].forEach(m => {
       if (completed >= m && !unlockedBonus[`milestone_${m}`]) candidates.push(`milestone_${m}`);
     });
     if (total - completed <= 10 && total - completed > 0 && !unlockedBonus.final_10) candidates.push('final_10');
-    if (total - completed <= 50 && total - completed > 10 && !unlockedBonus.final_50) candidates.push('final_50');
+    if (total - completed <= 25 && total - completed > 10 && !unlockedBonus.final_25) candidates.push('final_25');
+    if (total - completed <= 50 && total - completed > 25 && !unlockedBonus.final_50) candidates.push('final_50');
     if (pct >= 50 && !unlockedBonus.halfway) candidates.push('halfway');
-    [100, 50, 30, 14, 7, 3].forEach(s => {
+
+    // Study hours watched milestones
+    [900, 800, 650, 500, 400, 300, 200, 150, 100, 75, 50, 35, 20, 10, 5, 1].forEach(h => {
+      if (completedHours >= h && !unlockedBonus[`hours_${h}`]) candidates.push(`hours_${h}`);
+    });
+
+    // Streak & active days milestones
+    [200, 180, 150, 120, 100, 75, 50, 45, 30, 21, 14, 10, 7, 5, 3, 2].forEach(s => {
       if (streak >= s && !unlockedBonus[`streak_${s}`]) candidates.push(`streak_${s}`);
     });
-    if (todayCount >= 10 && !unlockedBonus.day_10) candidates.push('day_10');
-    if (todayCount >= 5 && !unlockedBonus.day_5) candidates.push('day_5');
-    if (todayCount >= 3 && !unlockedBonus.day_3) candidates.push('day_3');
+    [150, 120, 90, 60, 45, 30, 21, 14, 7, 3].forEach(ad => {
+      if (activeDaysCount >= ad && !unlockedBonus[`active_days_${ad}`]) candidates.push(`active_days_${ad}`);
+    });
+
+    // Daily, rolling weekly, comeback & weekend volume
+    [12, 10, 8, 6, 5, 4, 3, 2].forEach(dc => {
+      if (todayCount >= dc && !unlockedBonus[`day_${dc}`]) candidates.push(`day_${dc}`);
+    });
+    [25, 20, 15, 10].forEach(wc => {
+      if (weekLecs >= wc && !unlockedBonus[`week_${wc}_lecs`]) candidates.push(`week_${wc}_lecs`);
+    });
+    if (todayCount >= 2 && (dailyCounts[yesterdayKey] || 0) >= 2) {
+      if ((dailyCounts[twoDaysAgoKey] || 0) >= 2 && !unlockedBonus.three_days_2plus) candidates.push('three_days_2plus');
+      if (!unlockedBonus.two_days_2plus) candidates.push('two_days_2plus');
+    }
+    if (todayCount === 1 && activeDaysList.length >= 2) {
+      const prevDay = activeDaysList[activeDaysList.length - 2];
+      const gapDays = Math.round((new Date(todayKey) - new Date(prevDay)) / 86400000);
+      if (gapDays >= 2) {
+        if (unlockedBonus.comeback_strong && !unlockedBonus.comeback_3) candidates.push('comeback_3');
+        if (unlockedBonus.comeback && !unlockedBonus.comeback_strong) candidates.push('comeback_strong');
+        if (!unlockedBonus.comeback) candidates.push('comeback');
+      }
+    }
     if (todayCount === 1 && !unlockedBonus.first_today) candidates.push('first_today');
+
+    // Time-of-day & day-of-week
     if ((hr >= 22 || hr < 4) && !unlockedBonus.late_night) candidates.push('late_night');
+    if ((hr >= 22 || hr < 2) && !unlockedBonus.night_owl_2) candidates.push('night_owl_2');
     if (hr >= 5 && hr <= 7 && !unlockedBonus.early_morning) candidates.push('early_morning');
+    if (hr >= 5 && hr < 7 && !unlockedBonus.time_dawn_6) candidates.push('time_dawn_6');
+    if (hr >= 6 && hr <= 8 && !unlockedBonus.morning_focus_2) candidates.push('morning_focus_2');
+    if (hr >= 8 && hr < 11 && !unlockedBonus.time_morning_8) candidates.push('time_morning_8');
+    if (hr >= 11 && hr < 14 && !unlockedBonus.time_midday_12) candidates.push('time_midday_12');
+    if (hr >= 14 && hr < 17 && !unlockedBonus.time_afternoon_15) candidates.push('time_afternoon_15');
+    if (hr >= 17 && hr < 20 && !unlockedBonus.time_evening_18) candidates.push('time_evening_18');
+    if (hr >= 20 && hr < 22 && !unlockedBonus.time_prime_20) candidates.push('time_prime_20');
+    if (dow === 0 && (dailyCounts[yesterdayKey] || 0) > 0 && !unlockedBonus.weekend_both) candidates.push('weekend_both');
     if ((dow === 0 || dow === 6) && !unlockedBonus.weekend) candidates.push('weekend');
+    const dowKeys = ['dow_sun', 'dow_mon', 'dow_tue', 'dow_wed', 'dow_thu', 'dow_fri', null];
+    if (dowKeys[dow] && !unlockedBonus[dowKeys[dow]]) candidates.push(dowKeys[dow]);
 
     return candidates.length > 0 ? candidates[0] : null;
   }
@@ -786,35 +881,37 @@
     const tilesHtml = visibleEntries.map(e => {
       const rec = mtvState.lectures[e.lectureId];
       const unlocked = Boolean(rec);
-      const anim = unlocked && root.MotivationAnim ? root.MotivationAnim.getAnimationById(rec.animId) : null;
+      const previewAnimId = unlocked ? rec.animId : (e.index % 50);
+      const anim = root.MotivationAnim ? root.MotivationAnim.getAnimationById(previewAnimId) : null;
       return `
         <button
           type="button"
           class="mtv-tile ${unlocked ? 'is-unlocked' : 'is-locked'}"
           ${unlocked ? `data-mtv-open-lec="${esc(e.lectureId)}"` : 'disabled aria-disabled="true"'}
-          title="${unlocked ? esc(`${e.title} · ${e.concept}`) : `Locked · Lecture ${e.index + 1}`}"
+          title="${esc(`${e.title} · ${e.concept}${unlocked ? '' : ' (Locked)'}`)}"
         >
-          <span class="mtv-tile-thumb">${unlocked && anim ? anim.svg() : '🔒'}</span>
+          <span class="mtv-tile-thumb">${anim ? anim.svg() : ''}</span>
           <span class="mtv-tile-num">#${e.index + 1}</span>
-          <span class="mtv-tile-tag">${unlocked ? esc(e.concept) : 'Locked'}</span>
+          <span class="mtv-tile-tag">${unlocked ? esc(e.concept) : esc(e.title)}</span>
         </button>
       `;
     }).join('');
 
-    const bonusHtml = bank.bonus.map(b => {
+    const bonusHtml = bank.bonus.map((b, bIdx) => {
       const rec = mtvState.bonus[b.bonusKey];
       const unlocked = Boolean(rec);
-      const anim = unlocked && root.MotivationAnim ? root.MotivationAnim.getAnimationById(rec.animId) : null;
+      const previewAnimId = unlocked ? rec.animId : (bIdx % 50);
+      const anim = root.MotivationAnim ? root.MotivationAnim.getAnimationById(previewAnimId) : null;
       return `
         <button
           type="button"
           class="mtv-tile ${unlocked ? 'is-unlocked' : 'is-locked'}"
           ${unlocked ? `data-mtv-open-bonus="${esc(b.bonusKey)}"` : 'disabled aria-disabled="true"'}
-          title="${unlocked ? esc(b.title) : 'Milestone locked'}"
+          title="${esc(`${b.title}${unlocked ? '' : ' (Locked)'}`)}"
         >
-          <span class="mtv-tile-thumb">${unlocked && anim ? anim.svg() : '🔒'}</span>
-          <span class="mtv-tile-num">${unlocked ? esc(b.title) : 'Milestone'}</span>
-          <span class="mtv-tile-tag">${unlocked ? esc(b.concept) : 'Locked'}</span>
+          <span class="mtv-tile-thumb">${anim ? anim.svg() : ''}</span>
+          <span class="mtv-tile-num">${esc(b.title)}</span>
+          <span class="mtv-tile-tag">${esc(b.concept)}</span>
         </button>
       `;
     }).join('');

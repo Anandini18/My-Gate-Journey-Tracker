@@ -904,7 +904,7 @@
       { key: 'final_10', title: 'Final 10 Lectures', concept: 'gratitude', collection: 'Exam Poise', bookIdx: 55, text: 'Single digits left! Ten lectures away from 100% syllabus coverage—finish with calm pride.' }
     ];
 
-    // Add 32 percentage milestones so total bonus entries = 68 + 32 = 100
+    // Add 32 percentage milestones (total = 100)
     const allPctPoints = [2, 5, 8, 10, 12, 15, 18, 20, 22, 25, 28, 30, 32, 35, 38, 40, 42, 45, 48, 50, 52, 55, 58, 60, 65, 70, 75, 80, 85, 90, 95, 100];
     allPctPoints.forEach((pct, idx) => {
       specs.push({
@@ -916,6 +916,117 @@
         text: `You just crossed ${pct}% of the entire GATE CSE syllabus! Reaching ${pct}% proves your daily system is compounding steadily—carry this exact calm focus into the next milestone.`
       });
     });
+
+    // Add 100 more diverse achievable milestones across 7 bases (total = 200)
+    const extraSpecs = [
+      // 1. Time-of-day & Day-of-week Rhythms (12)
+      { key: 'time_dawn_6', title: '6 AM Starter', concept: 'clarity over speed', collection: 'Calm Mastery', bookIdx: 32, text: 'Finishing a lecture before 7 AM gives you a quiet lead before the rest of the day begins.' },
+      { key: 'time_morning_8', title: 'Morning Block', concept: 'deep work', collection: 'Deep Focus', bookIdx: 3, text: 'Completing a lecture in the crisp morning window protects your sharpest analytical hours.' },
+      { key: 'time_midday_12', title: 'Noon Focus', concept: 'single-tasking', collection: 'Deep Focus', bookIdx: 17, text: 'Using the midday hour for a clean lecture turns an ordinary afternoon into real progress.' },
+      { key: 'time_afternoon_15', title: 'Afternoon Push', concept: 'showing up tired', collection: 'Effort & Grit', bookIdx: 29, text: 'Pushing through the mid-afternoon dip builds the steady grit that carries full-length mock tests.' },
+      { key: 'time_evening_18', title: 'Evening Anchor', concept: 'daily rhythm', collection: 'Consistency', bookIdx: 15, text: 'Locking in an evening lecture turns post-sunset hours into your reliable daily anchor.' },
+      { key: 'time_prime_20', title: 'Night Prime Block', concept: 'solitude', collection: 'Deep Focus', bookIdx: 11, text: 'An uncluttered 8–10 PM study block lets complex proofs and code settle cleanly.' },
+      { key: 'dow_mon', title: 'Monday Momentum', concept: 'courage to start', collection: 'Consistency', bookIdx: 0, text: 'Starting the week with a completed Monday lecture sets the tone for the next six days.' },
+      { key: 'dow_tue', title: 'Tuesday Traction', concept: 'steady cadence', collection: 'Consistency', bookIdx: 21, text: 'Tuesday traction proves Monday was not a one-off burst—your week is already rolling.' },
+      { key: 'dow_wed', title: 'Midweek Bridge', concept: 'patience', collection: 'Calm Mastery', bookIdx: 31, text: 'Showing up on Wednesday bridges the early-week spark straight into a strong weekend.' },
+      { key: 'dow_thu', title: 'Thursday Drive', concept: 'momentum', collection: 'Effort & Grit', bookIdx: 1, text: 'Thursday effort separates people who coast into Friday from people who finish strong.' },
+      { key: 'dow_fri', title: 'Friday Finish', concept: 'finishing loops', collection: 'Calm Mastery', bookIdx: 14, text: 'Closing a lecture on Friday leaves your mind light and proud heading into the weekend.' },
+      { key: 'dow_sun', title: 'Sunday Edge', concept: 'delayed gratification', collection: 'Effort & Grit', bookIdx: 51, text: 'Investing a quiet Sunday session gives you an effortless head start on Monday morning.' },
+
+      // 2. Active Study-Days Count (10)
+      { key: 'active_days_3', title: '3 Active Days', concept: 'small promises', collection: 'Consistency', bookIdx: 22, text: 'Three distinct days of study logged! Every calendar mark is proof that you keep showing up.' },
+      { key: 'active_days_7', title: '7 Active Days', concept: 'daily rhythm', collection: 'Consistency', bookIdx: 0, text: 'Seven separate study days completed! Your tracker is filling with real, honest checkmarks.' },
+      { key: 'active_days_14', title: '14 Active Days', concept: 'identity', collection: 'Consistency', bookIdx: 21, text: 'Fourteen active study days! Regardless of gaps, you keep returning to the desk.' },
+      { key: 'active_days_21', title: '21 Active Days', concept: 'compounding', collection: 'Consistency', bookIdx: 22, text: 'Twenty-one active days logged! Studying is no longer an experiment—it is part of your life.' },
+      { key: 'active_days_30', title: '30 Active Days', concept: 'long horizon', collection: 'Exam Poise', bookIdx: 19, text: 'Thirty full days of study logged across your journey—patient effort is compounding quietly.' },
+      { key: 'active_days_45', title: '45 Active Days', concept: 'perseverance', collection: 'Effort & Grit', bookIdx: 1, text: 'Forty-five active study days! Look how far steady, unglamorous sessions have carried you.' },
+      { key: 'active_days_60', title: '60 Active Days', concept: 'craftsmanship', collection: 'Engineer\'s Craft', bookIdx: 9, text: 'Sixty days of active learning! Two months of real desk hours sit behind your concepts now.' },
+      { key: 'active_days_90', title: '90 Active Days', concept: 'resilience', collection: 'Exam Poise', bookIdx: 28, text: 'Ninety active study days! Three months of showing up builds real confidence under exam pressure.' },
+      { key: 'active_days_120', title: '120 Active Days', concept: 'self-trust', collection: 'Exam Poise', bookIdx: 52, text: 'One hundred and twenty active days logged! Your preparation rests on a deep, proven foundation.' },
+      { key: 'active_days_150', title: '150 Active Days', concept: 'process over rank', collection: 'Exam Poise', bookIdx: 55, text: 'One hundred and fifty days of honest study! You have earned genuine trust in your process.' },
+
+      // 3. Subject Breadth & Completion (16)
+      { key: 'subj_quarter', title: 'Subject 25% Done', concept: 'respecting basics', collection: 'Engineer\'s Craft', bookIdx: 6, text: 'Crossing 25% in a subject means its core vocabulary is no longer foreign—you are inside it.' },
+      { key: 'subj_half', title: 'Subject Halfway', concept: 'pattern recognition', collection: 'Calm Mastery', bookIdx: 48, text: 'Halfway through an entire GATE subject! Ideas inside this subject are starting to connect.' },
+      { key: 'subj_three_quarter', title: 'Subject 75% Done', concept: 'finishing loops', collection: 'Exam Poise', bookIdx: 41, text: 'Three-quarters of a subject complete! Only the final stretch stands between you and mastery.' },
+      { key: 'breadth_1', title: '1st Subject Opened', concept: 'curiosity', collection: 'Engineer\'s Craft', bookIdx: 4, text: 'You opened your first GATE subject—every big tree grows from one clean first branch.' },
+      { key: 'breadth_3', title: '3 Subjects Explored', concept: 'systems thinking', collection: 'Engineer\'s Craft', bookIdx: 40, text: 'You have active progress across three different subjects! Notice how concepts cross-pollinate.' },
+      { key: 'breadth_5', title: '5 Subjects Explored', concept: 'adaptability', collection: 'Calm Mastery', bookIdx: 39, text: 'Five different GATE subjects touched! Your mental map of Computer Science is widening fast.' },
+      { key: 'breadth_8', title: '8 Subjects Explored', concept: 'long horizon', collection: 'Engineer\'s Craft', bookIdx: 44, text: 'Eight subjects underway! You are building balanced familiarity across almost the entire syllabus.' },
+      { key: 'breadth_10', title: '10 Subjects Explored', concept: 'ownership', collection: 'Exam Poise', bookIdx: 49, text: 'Ten subjects active! No corner of the GATE CSE syllabus feels intimidating anymore.' },
+      { key: 'subject_4_done', title: '4 Subjects Mastered', concept: 'quiet confidence', collection: 'Exam Poise', bookIdx: 46, text: 'Four entire GATE subjects completed! That is serious, measurable syllabus command.' },
+      { key: 'subject_6_done', title: '6 Subjects Mastered', concept: 'perseverance', collection: 'Effort & Grit', bookIdx: 23, text: 'Six complete subjects finished! More than half the subjects are now in your solved column.' },
+      { key: 'subject_7_done', title: '7 Subjects Mastered', concept: 'exam poise', collection: 'Exam Poise', bookIdx: 50, text: 'Seven full subjects conquered! Your revision notes now span most of the exam blueprint.' },
+      { key: 'subject_8_done', title: '8 Subjects Mastered', concept: 'craftsmanship', collection: 'Engineer\'s Craft', bookIdx: 47, text: 'Eight subjects 100% done! You are operating at top-tier preparation discipline.' },
+      { key: 'subject_9_done', title: '9 Subjects Mastered', concept: 'accuracy first', collection: 'Exam Poise', bookIdx: 42, text: 'Nine complete subjects finished! Keep your PYQ accuracy sharp as the finish line nears.' },
+      { key: 'subject_10_done', title: '10 Subjects Mastered', concept: 'self-trust', collection: 'Exam Poise', bookIdx: 52, text: 'Ten subjects mastered! Only one final subject separates you from total syllabus completion.' },
+      { key: 'subject_11_done', title: 'All Subjects Mastered', concept: 'gratitude', collection: 'Exam Poise', bookIdx: 55, text: 'Every single GATE CSE subject is 100% complete! Take a deep breath—you finished the entire mountain.' },
+      { key: 'aptitude_done', title: 'Aptitude Mastered', concept: 'accuracy first', collection: 'Exam Poise', bookIdx: 43, text: 'General Aptitude 100% complete! Those fifteen high-yield marks are now yours to protect.' },
+
+      // 4. Module / Chapter Milestones (12)
+      { key: 'module_2_done', title: '2 Modules Complete', concept: 'tiny wins', collection: 'Consistency', bookIdx: 7, text: 'Two full modules closed! Finishing chapters cleanly beats leaving ten half-watched folders.' },
+      { key: 'module_3_done', title: '3 Modules Complete', concept: 'momentum', collection: 'Consistency', bookIdx: 16, text: 'Three modules 100% done! Your chapter completion streak is building real confidence.' },
+      { key: 'module_15_done', title: '15 Modules Complete', concept: 'clean notes', collection: 'Calm Mastery', bookIdx: 10, text: 'Fifteen chapters finished! Every closed module is one fewer topic to worry about later.' },
+      { key: 'module_20_done', title: '20 Modules Complete', concept: 'active recall', collection: 'Calm Mastery', bookIdx: 6, text: 'Twenty modules complete! Pair this win with a quick formula-sheet scan of earlier chapters.' },
+      { key: 'module_25_done', title: '25 Modules Complete', concept: 'compounding', collection: 'Engineer\'s Craft', bookIdx: 22, text: 'Twenty-five modules conquered! Quarter-century of finished chapters sitting in your toolkit.' },
+      { key: 'module_30_done', title: '30 Modules Complete', concept: 'systems thinking', collection: 'Calm Mastery', bookIdx: 14, text: 'Thirty modules completely done! Nearly half the chapters in the syllabus are checked off.' },
+      { key: 'module_35_done', title: '35 Modules Complete', concept: 'mental stamina', collection: 'Effort & Grit', bookIdx: 29, text: 'Thirty-five chapters finished! Your sustained chapter-by-chapter execution is paying off.' },
+      { key: 'module_40_done', title: '40 Modules Complete', concept: 'quiet confidence', collection: 'Exam Poise', bookIdx: 48, text: 'Forty modules complete! You have turned massive syllabus volume into forty neat, closed loops.' },
+      { key: 'module_45_done', title: '45 Modules Complete', concept: 'endurance', collection: 'Effort & Grit', bookIdx: 24, text: 'Forty-five chapters finished! Stay calm and methodical through the remaining modules.' },
+      { key: 'module_50_done', title: '50 Modules Complete', concept: 'mastery', collection: 'Exam Poise', bookIdx: 9, text: 'Fifty complete modules! That is rare, disciplined execution across the GATE CSE curriculum.' },
+      { key: 'module_60_done', title: '60 Modules Complete', concept: 'calm under pressure', collection: 'Exam Poise', bookIdx: 37, text: 'Sixty modules finished! Just a handful of chapters remain before 100% syllabus coverage.' },
+      { key: 'module_all_done', title: 'All Modules Complete', concept: 'gratitude', collection: 'Exam Poise', bookIdx: 55, text: 'Every single chapter across the entire syllabus is 100% complete! Extraordinary dedication.' },
+
+      // 5. Study Hours Watched (16)
+      { key: 'hours_1', title: '1 Hour Invested', concept: 'courage to start', collection: 'Consistency', bookIdx: 0, text: 'Your first full hour of GATE CSE lectures is logged! Every hundred-hour craft begins with hour one.' },
+      { key: 'hours_5', title: '5 Hours Invested', concept: 'small promises', collection: 'Consistency', bookIdx: 15, text: 'Five hours of focused learning completed! You are building real study-desk endurance.' },
+      { key: 'hours_10', title: '10 Hours Invested', concept: 'deep work', collection: 'Deep Focus', bookIdx: 3, text: 'Ten hours of lectures watched! Ten intentional hours already put you ahead of casual intentions.' },
+      { key: 'hours_20', title: '20 Hours Invested', concept: 'deliberate practice', collection: 'Deep Focus', bookIdx: 7, text: 'Twenty hours invested—notice how fast new concepts click once you cross the initial 20-hour mark.' },
+      { key: 'hours_35', title: '35 Hours Invested', concept: 'steady cadence', collection: 'Consistency', bookIdx: 13, text: 'Thirty-five hours of structured study! Your daily attention span is visibly lengthening.' },
+      { key: 'hours_50', title: '50 Hours Invested', concept: 'patience', collection: 'Calm Mastery', bookIdx: 31, text: 'Fifty hours of honest lecture study! Half a hundred hours of genuine mental reps.' },
+      { key: 'hours_75', title: '75 Hours Invested', concept: 'compounding', collection: 'Consistency', bookIdx: 22, text: 'Seventy-five hours watched! Your early fundamentals are now compounding into faster comprehension.' },
+      { key: 'hours_100', title: '100 Hours Club', concept: 'grit', collection: 'Effort & Grit', bookIdx: 1, text: 'One hundred hours of GATE CSE lectures! Triple-digit study hours is real, undeniable work.' },
+      { key: 'hours_150', title: '150 Hours Deep', concept: 'first principles', collection: 'Engineer\'s Craft', bookIdx: 40, text: 'One hundred and fifty hours logged! You have built serious stamina for dense technical material.' },
+      { key: 'hours_200', title: '200 Hours Strong', concept: 'resilience', collection: 'Effort & Grit', bookIdx: 30, text: 'Two hundred hours of focused study! Few learners ever invest two hundred honest hours in their craft.' },
+      { key: 'hours_300', title: '300 Hours Scholar', concept: 'craftsmanship', collection: 'Engineer\'s Craft', bookIdx: 9, text: 'Three hundred hours of deep study! Your engineering intuition is noticeably sharper now.' },
+      { key: 'hours_400', title: '400 Hours Force', concept: 'endurance', collection: 'Effort & Grit', bookIdx: 29, text: 'Four hundred hours logged! You have proven you can sustain high-level technical focus over months.' },
+      { key: 'hours_500', title: '500 Hours Elite', concept: 'long horizon', collection: 'Exam Poise', bookIdx: 35, text: 'Five hundred hours of study! Half a thousand hours of deliberate work sits behind your rank goal.' },
+      { key: 'hours_650', title: '650 Hours Peak', concept: 'quiet confidence', collection: 'Exam Poise', bookIdx: 49, text: 'Six hundred and fifty hours invested! Your depth across theory and systems is unmistakable.' },
+      { key: 'hours_800', title: '800 Hours Titan', concept: 'self-trust', collection: 'Exam Poise', bookIdx: 52, text: 'Eight hundred hours of lectures! You are in the final stretch of an extraordinary marathon.' },
+      { key: 'hours_900', title: '900 Hours Legend', concept: 'process over rank', collection: 'Exam Poise', bookIdx: 55, text: 'Nine hundred hours of honest preparation! Carry this calm mastery straight into the exam hall.' },
+
+      // 6. Rolling Volume & Multi-Session Habits (8)
+      { key: 'two_days_2plus', title: 'Back-to-Back 2+', concept: 'momentum', collection: 'Consistency', bookIdx: 21, text: 'Two or more lectures both yesterday and today! Back-to-back multi-lecture days accelerate syllabus speed.' },
+      { key: 'three_days_2plus', title: '3-Day Double-Up', concept: 'mental stamina', collection: 'Effort & Grit', bookIdx: 23, text: 'Three straight days of 2+ lectures! You are stacking serious daily volume with calm control.' },
+      { key: 'week_10_lecs', title: '10 Lecs in 7 Days', concept: 'steady rhythm', collection: 'Consistency', bookIdx: 12, text: 'Ten lectures completed in the last seven days! Double-digit weekly pace keeps you right on track.' },
+      { key: 'week_15_lecs', title: '15 Lecs in 7 Days', concept: 'deep work', collection: 'Deep Focus', bookIdx: 3, text: 'Fifteen lectures in seven days! That is a crisp, high-output study week.' },
+      { key: 'week_20_lecs', title: '20 Lecs in 7 Days', concept: 'systems thinking', collection: 'Effort & Grit', bookIdx: 13, text: 'Twenty lectures in a single week! Your schedule and energy management are working together cleanly.' },
+      { key: 'week_25_lecs', title: '25 Lecs in 7 Days', concept: 'endurance', collection: 'Effort & Grit', bookIdx: 24, text: 'Twenty-five lectures in seven days—protect your sleep and revision notes so all twenty-five stick!' },
+      { key: 'comeback_3', title: 'Bounce-Back Veteran', concept: 'courage to restart', collection: 'Comeback', bookIdx: 25, text: 'Every time life interrupted, you came back to your desk without drama. Returning is a superpower.' },
+      { key: 'weekend_both', title: 'Full Weekend Sweep', concept: 'delayed gratification', collection: 'Effort & Grit', bookIdx: 51, text: 'Lectures completed on both Saturday and Sunday! A full weekend sweep builds huge Monday confidence.' },
+
+      // 7. Granular Percentage & Lecture Checkpoints (26)
+      { key: 'milestone_2', title: '2 Lectures Logged', concept: 'tiny wins', collection: 'Consistency', bookIdx: 0, text: 'Two lectures down—the hardest inertia is already behind you.' },
+      { key: 'milestone_3', title: '3 Lectures Logged', concept: 'small promises', collection: 'Consistency', bookIdx: 22, text: 'Three lectures complete! Your first trio of wins is officially on the board.' },
+      { key: 'milestone_20', title: '20 Lectures Logged', concept: 'steady cadence', collection: 'Consistency', bookIdx: 11, text: 'Twenty lectures complete! Your study routine is finding its natural pace.' },
+      { key: 'milestone_40', title: '40 Lectures Logged', concept: 'active recall', collection: 'Calm Mastery', bookIdx: 6, text: 'Forty lectures finished! Keep testing yourself on key ideas before moving to the next folder.' },
+      { key: 'milestone_60', title: '60 Lectures Logged', concept: 'error logs', collection: 'Calm Mastery', bookIdx: 2, text: 'Sixty lectures done! Every subtle concept you clarify today saves marks in the exam.' },
+      { key: 'milestone_90', title: '90 Lectures Logged', concept: 'perseverance', collection: 'Effort & Grit', bookIdx: 1, text: 'Ninety lectures complete! Triple digits are right around the corner.' }
+    ];
+
+    const extraPctPoints = [1, 3, 4, 6, 7, 9, 11, 14, 16, 24, 33, 66, 72, 78, 82, 88, 92, 96, 98, 99];
+    extraPctPoints.forEach((pct, idx) => {
+      extraSpecs.push({
+        key: `pct_${pct}`,
+        title: `${pct}% Syllabus Checkpoint`,
+        concept: CONCEPT_POOL[(pct * 7 + idx + 11) % CONCEPT_POOL.length],
+        collection: COLLECTIONS[(idx + 2) % COLLECTIONS.length],
+        bookIdx: (idx * 5 + 9) % BOOKS_AND_INTERVIEWS.length,
+        text: `You reached ${pct}% of the entire GATE CSE syllabus! Every single percentage point represents real concepts understood and retained.`
+      });
+    });
+
+    extraSpecs.forEach(sp => specs.push(sp));
 
     return specs.map((sp, i) => {
       const b = BOOKS_AND_INTERVIEWS[sp.bookIdx % BOOKS_AND_INTERVIEWS.length];
@@ -1034,8 +1145,8 @@
     const bonus = buildBonusEntries(n, usedParagraphs);
     const all = entries.concat(bonus);
 
-    if (all.length !== n + 100 && typeof console !== 'undefined' && console.warn) {
-      console.warn(`[MotivationBank] Expected ${n + 100} entries, got ${all.length}`);
+    if (all.length !== n + 200 && typeof console !== 'undefined' && console.warn) {
+      console.warn(`[MotivationBank] Expected ${n + 200} entries, got ${all.length}`);
     }
 
     cachedBank = {
