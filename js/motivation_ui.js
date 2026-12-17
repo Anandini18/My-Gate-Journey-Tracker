@@ -901,6 +901,34 @@
       const target = ev.target;
       if (!target || !target.closest) return;
 
+      const filterEl = target.closest('[data-mtv-filter]');
+      if (filterEl) {
+        drawerState.filter = filterEl.getAttribute('data-mtv-filter') || 'all';
+        drawerState.limit = PAGE_SIZE;
+        renderDrawer();
+        return;
+      }
+
+      const lecBtn = target.closest('[data-mtv-open-lec]');
+      if (lecBtn) {
+        const lid = lecBtn.getAttribute('data-mtv-open-lec');
+        const mtvState = readState();
+        const rec = mtvState.lectures[lid];
+        const entry = root.MotivationBank && root.MotivationBank.getEntryForLecture(lid);
+        if (entry && rec) renderCardModal({ entry, animId: rec.animId });
+        return;
+      }
+
+      const bonusBtn = target.closest('[data-mtv-open-bonus]');
+      if (bonusBtn) {
+        const bk = bonusBtn.getAttribute('data-mtv-open-bonus');
+        const mtvState = readState();
+        const rec = mtvState.bonus[bk];
+        const entry = root.MotivationBank && root.MotivationBank.getBonusEntry(bk);
+        if (entry && rec) renderCardModal({ entry, animId: rec.animId });
+        return;
+      }
+
       const mtvActionEl = target.closest('[data-mtv-action]');
       if (mtvActionEl) {
         const act = mtvActionEl.getAttribute('data-mtv-action');
@@ -934,34 +962,6 @@
           const entry = root.MotivationBank && root.MotivationBank.getEntryForLecture(pickId);
           if (entry && rec) renderCardModal({ entry, animId: rec.animId });
         }
-        return;
-      }
-
-      const filterEl = target.closest('[data-mtv-filter]');
-      if (filterEl) {
-        drawerState.filter = filterEl.getAttribute('data-mtv-filter') || 'all';
-        drawerState.limit = PAGE_SIZE;
-        renderDrawer();
-        return;
-      }
-
-      const lecBtn = target.closest('[data-mtv-open-lec]');
-      if (lecBtn) {
-        const lid = lecBtn.getAttribute('data-mtv-open-lec');
-        const mtvState = readState();
-        const rec = mtvState.lectures[lid];
-        const entry = root.MotivationBank && root.MotivationBank.getEntryForLecture(lid);
-        if (entry && rec) renderCardModal({ entry, animId: rec.animId });
-        return;
-      }
-
-      const bonusBtn = target.closest('[data-mtv-open-bonus]');
-      if (bonusBtn) {
-        const bk = bonusBtn.getAttribute('data-mtv-open-bonus');
-        const mtvState = readState();
-        const rec = mtvState.bonus[bk];
-        const entry = root.MotivationBank && root.MotivationBank.getBonusEntry(bk);
-        if (entry && rec) renderCardModal({ entry, animId: rec.animId });
       }
     });
 
