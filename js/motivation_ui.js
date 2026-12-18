@@ -144,42 +144,48 @@
     const candidates = [];
     if (completed === 1 && !unlockedBonus.first_ever) candidates.push('first_ever');
 
-    // Subject completion, breadth & progress
+    // Subject completion, breadth & progress (scoped to the ticked course)
     if (st && Array.isArray(st.courses) && typeof st.courseStats === 'function') {
       let doneSubjects = 0;
       let startedSubjects = 0;
-      let aptDone = false;
+      let curCourseObj = null;
       st.courses.forEach(c => {
+        if (detail && detail.courseId && String(c.id) === String(detail.courseId)) curCourseObj = c;
         const cs = st.courseStats(c.id);
         if (!cs) return;
         if ((cs.completedLectures || 0) > 0) startedSubjects++;
-        if (cs.percent === 100) {
-          doneSubjects++;
-          if (String(c.id) === 'aptitude' || /aptitude/i.test(c.name || c.cleanName || '')) aptDone = true;
-        }
+        if (cs.percent === 100) doneSubjects++;
       });
       if (detail && detail.courseId) {
         const curCs = st.courseStats(detail.courseId);
-        if (curCs && curCs.percent === 100 && !unlockedBonus.course_done) candidates.push('course_done');
+        const isAptitude = String(detail.courseId) === 'aptitude'
+          || (curCourseObj && /aptitude/i.test(curCourseObj.name || curCourseObj.cleanName || ''));
+        if (curCs && curCs.percent === 100) {
+          if (isAptitude && !unlockedBonus.aptitude_done) candidates.push('aptitude_done');
+          if (!unlockedBonus.course_done) candidates.push('course_done');
+          [11, 10, 9, 8, 7, 6, 5, 4, 3, 2].forEach(sc => {
+            if (doneSubjects >= sc && !unlockedBonus[`subject_${sc}_done`]) candidates.push(`subject_${sc}_done`);
+          });
+        }
         if (curCs && curCs.percent >= 75 && !unlockedBonus.subj_three_quarter) candidates.push('subj_three_quarter');
         if (curCs && curCs.percent >= 50 && !unlockedBonus.subj_half) candidates.push('subj_half');
         if (curCs && curCs.percent >= 25 && !unlockedBonus.subj_quarter) candidates.push('subj_quarter');
+        if (curCs && curCs.completedLectures === 1) {
+          [10, 8, 5, 3, 1].forEach(bc => {
+            if (startedSubjects >= bc && !unlockedBonus[`breadth_${bc}`]) candidates.push(`breadth_${bc}`);
+          });
+        }
       }
-      if (aptDone && !unlockedBonus.aptitude_done) candidates.push('aptitude_done');
-      [11, 10, 9, 8, 7, 6, 5, 4, 3, 2].forEach(sc => {
-        if (doneSubjects >= sc && !unlockedBonus[`subject_${sc}_done`]) candidates.push(`subject_${sc}_done`);
-      });
-      [10, 8, 5, 3, 1].forEach(bc => {
-        if (startedSubjects >= bc && !unlockedBonus[`breadth_${bc}`]) candidates.push(`breadth_${bc}`);
-      });
     }
 
-    // Chapter / module completion milestones
-    if (st && detail && detail.chapterDone && !unlockedBonus.module_done) candidates.push('module_done');
-    if (totalChapters > 0 && completedChapters >= totalChapters && !unlockedBonus.module_all_done) candidates.push('module_all_done');
-    [60, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 3, 2].forEach(mc => {
-      if (completedChapters >= mc && !unlockedBonus[`module_${mc}_done`]) candidates.push(`module_${mc}_done`);
-    });
+    // Chapter / module completion milestones (scoped to actual chapter completion)
+    if (st && detail && detail.chapterDone) {
+      if (!unlockedBonus.module_done) candidates.push('module_done');
+      if (totalChapters > 0 && completedChapters >= totalChapters && !unlockedBonus.module_all_done) candidates.push('module_all_done');
+      [60, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 3, 2].forEach(mc => {
+        if (completedChapters >= mc && !unlockedBonus[`module_${mc}_done`]) candidates.push(`module_${mc}_done`);
+      });
+    }
 
     // Percentage checkpoints (sorted highest first)
     const pctPoints = [100, 99, 98, 96, 95, 92, 90, 88, 85, 82, 80, 78, 75, 72, 70, 66, 65, 60, 58, 55, 52, 50, 48, 45, 42, 40, 38, 35, 33, 32, 30, 28, 25, 24, 22, 20, 18, 16, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
