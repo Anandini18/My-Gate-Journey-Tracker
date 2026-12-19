@@ -102,7 +102,7 @@
     const st = getStore();
     const overall = (st && typeof st.overallStats === 'function')
       ? st.overallStats()
-      : { totalLectures: 652, completedLectures: 0, percent: 0 };
+      : { totalLectures: 657, completedLectures: 0, percent: 0 };
     const streak = (st && typeof st.getOverallConsistencyStats === 'function')
       ? (st.getOverallConsistencyStats().currentStreak || 0)
       : 0;
@@ -451,7 +451,7 @@
     const initOffset = circ;
     const lecNumDisplay = entry.isBonus
       ? `${entry.title}`
-      : `Lecture ${(entry.index || 0) + 1} of ${overall.totalLectures || 652}`;
+      : `Lecture ${(entry.index || 0) + 1} of ${overall.totalLectures || 657}`;
 
     const paras = String(entry.text || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
     const pullPara = paras[0] || '';

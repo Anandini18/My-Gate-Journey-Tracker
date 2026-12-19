@@ -248,11 +248,11 @@
       category: "lectures",
       tier: "legendary",
       title: "Every Single Lecture",
-      desc: "Watched all 652 core syllabus lectures.",
+      desc: "Watched all 657 core syllabus lectures.",
       hint: "Complete mastery of the full video curriculum.",
       xp: 200,
-      check: function (stats) { const t = stats.totalLectures || 652; return !!(stats.completedLectures >= t); },
-      progress: function (stats) { const t = stats.totalLectures || 652; return { value: Math.min(t, stats.completedLectures), target: t }; }
+      check: function (stats) { const t = stats.totalLectures || 657; return !!(stats.completedLectures >= t); },
+      progress: function (stats) { const t = stats.totalLectures || 657; return { value: Math.min(t, stats.completedLectures), target: t }; }
     },
     {
       id: "hrs_005",
@@ -1527,7 +1527,7 @@
         if (pf && typeof pf.paceGap === 'number') paceGap = pf.paceGap;
       } catch (e) {}
     } else {
-      const totalLecs = courses.reduce((a, c) => a + (c.videos || []).length, 0) || 652;
+      const totalLecs = courses.reduce((a, c) => a + (c.videos || []).length, 0) || 657;
       const prepStart = new Date((state.prep_start_date || '2026-11-01') + 'T00:00:00');
       const targetEnd = new Date('2027-09-30T00:00:00');
       const totalSpan = Math.max(1, (targetEnd - prepStart) / 86400000);

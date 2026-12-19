@@ -15,7 +15,7 @@ async function verifyAll() {
   const store = new Store();
   store.initData(rawCourses);
 
-  // 1. Lecture counts verification (663 total across all 11 GATE CSE subjects)
+  // 1. Lecture counts verification (668 total across all 11 GATE CSE subjects)
   console.log('1. Checking Lecture & Course Counts...');
   const expectedCounts = {
     '5': { name: 'Discrete Maths', total: 50, core: 49 },
@@ -28,7 +28,7 @@ async function verifyAll() {
     '67': { name: 'Databases (DBMS)', total: 50, core: 49 },
     '86': { name: 'Compiler Design', total: 45, core: 44 },
     '118': { name: 'Computer Architecture (CAO)', total: 60, core: 59 },
-    '141': { name: 'Engineering Mathematics', total: 44, core: 43 }
+    '141': { name: 'Engineering Mathematics', total: 49, core: 48 }
   };
 
   let totalAllVideos = 0;
@@ -51,11 +51,11 @@ async function verifyAll() {
     totalCoreVideos += actualCore;
   });
 
-  console.log(`  Total Videos Across Courses: ${totalAllVideos} (Expected: 663)`);
-  assert.strictEqual(totalAllVideos, 663, 'Grand total of videos must equal 663');
+  console.log(`  Total Videos Across Courses: ${totalAllVideos} (Expected: 668)`);
+  assert.strictEqual(totalAllVideos, 668, 'Grand total of videos must equal 668');
   console.log('  Total Core Study Lectures: ' + totalCoreVideos + ' (Excluding 11 optional syllabus videos)');
-  assert.strictEqual(totalCoreVideos, 652, 'Grand total of core lectures must equal 652');
-  console.log('  PASS: Counts match 100% (663 total across 11 subjects).\n');
+  assert.strictEqual(totalCoreVideos, 657, 'Grand total of core lectures must equal 657');
+  console.log('  PASS: Counts match 100% (668 total across 11 subjects).\n');
 
   // 2. TOC Sorting Check (Lectures 14-16 order)
   console.log('2. Checking TOC Natural Lecture Ordering...');

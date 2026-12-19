@@ -31,9 +31,9 @@
 
     if (courses.length === 0) {
       return {
-        totalLectures: 652,
+        totalLectures: 657,
         totalChapters: 66,
-        totalHours: 957,
+        totalHours: 962,
         subjectCount: 11,
         subjects: [
           { id: '5', name: 'Discrete Maths', lectures: 50, chapters: 6, hours: 94 },
@@ -46,7 +46,7 @@
           { id: '67', name: 'Databases (DBMS)', lectures: 50, chapters: 6, hours: 82 },
           { id: '86', name: 'Compiler Design', lectures: 45, chapters: 8, hours: 58 },
           { id: '118', name: 'Computer Architecture (CAO)', lectures: 60, chapters: 10, hours: 81 },
-          { id: '141', name: 'Engineering Mathematics', lectures: 44, chapters: 4, hours: 56 }
+          { id: '141', name: 'Engineering Mathematics', lectures: 49, chapters: 4, hours: 61 }
         ]
       };
     }

@@ -1,5 +1,5 @@
 {
-  "crawled_at": "2026-12-12T17:03:11.750Z",
+  "crawled_at": "2026-12-19T13:41:31.210Z",
   "courses": [
     {
       "id": "5",
@@ -24621,9 +24621,9 @@
       "id": "141",
       "name": "EM for GATE 2028",
       "cleanName": "Engineering Mathematics",
-      "total_videos": 44,
-      "total_duration_secs": 202143,
-      "total_duration_formatted": "56h 9m 3s (202,143s)",
+      "total_videos": 49,
+      "total_duration_secs": 218627,
+      "total_duration_formatted": "60h 43m 47s (218,627s)",
       "chapters": [
         {
           "name": "Linear Algebra",
@@ -24683,10 +24683,15 @@
         },
         {
           "name": "Probability",
-          "total_videos": 1,
-          "total_duration_secs": 6343,
+          "total_videos": 6,
+          "total_duration_secs": 22827,
           "video_ids": [
-            "3646"
+            "3646",
+            "3648",
+            "3650",
+            "3652",
+            "3654",
+            "3656"
           ]
         },
         {
@@ -25295,6 +25300,71 @@
                   ],
                   "folder_path_str": "Probability",
                   "chapter": "Probability"
+                },
+                {
+                  "id": "3648",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "practice questions on conditional probability",
+                  "duration": "1 hrs 7 mins 42 secs",
+                  "duration_in_secs": 4062,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
+                },
+                {
+                  "id": "3650",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "practice questions on conditional probability and multiplication theorem",
+                  "duration": "57 mins 38 secs",
+                  "duration_in_secs": 3458,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
+                },
+                {
+                  "id": "3652",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "practice questions on multiplication Theorem",
+                  "duration": "50 mins 46 secs",
+                  "duration_in_secs": 3046,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
+                },
+                {
+                  "id": "3654",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Practice Questions On Basics of  Probability",
+                  "duration": "51 mins 47 secs",
+                  "duration_in_secs": 3107,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
+                },
+                {
+                  "id": "3656",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Independent Events Part 1",
+                  "duration": "46 mins 51 secs",
+                  "duration_in_secs": 2811,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
                 }
               ]
             }
@@ -25869,6 +25939,71 @@
               ],
               "folder_path_str": "Probability",
               "chapter": "Probability"
+            },
+            {
+              "id": "3648",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "practice questions on conditional probability",
+              "duration": "1 hrs 7 mins 42 secs",
+              "duration_in_secs": 4062,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
+            },
+            {
+              "id": "3650",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "practice questions on conditional probability and multiplication theorem",
+              "duration": "57 mins 38 secs",
+              "duration_in_secs": 3458,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
+            },
+            {
+              "id": "3652",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "practice questions on multiplication Theorem",
+              "duration": "50 mins 46 secs",
+              "duration_in_secs": 3046,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
+            },
+            {
+              "id": "3654",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Practice Questions On Basics of  Probability",
+              "duration": "51 mins 47 secs",
+              "duration_in_secs": 3107,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
+            },
+            {
+              "id": "3656",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Independent Events Part 1",
+              "duration": "46 mins 51 secs",
+              "duration_in_secs": 2811,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
             }
           ]
         }
@@ -26438,6 +26573,71 @@
           "title": "Basic Terms and Conditional Probability",
           "duration": "1 hrs 45 mins 43 secs",
           "duration_in_secs": 6343,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3648",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "practice questions on conditional probability",
+          "duration": "1 hrs 7 mins 42 secs",
+          "duration_in_secs": 4062,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3650",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "practice questions on conditional probability and multiplication theorem",
+          "duration": "57 mins 38 secs",
+          "duration_in_secs": 3458,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3652",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "practice questions on multiplication Theorem",
+          "duration": "50 mins 46 secs",
+          "duration_in_secs": 3046,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3654",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Practice Questions On Basics of  Probability",
+          "duration": "51 mins 47 secs",
+          "duration_in_secs": 3107,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3656",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Independent Events Part 1",
+          "duration": "46 mins 51 secs",
+          "duration_in_secs": 2811,
           "folder_path": [
             "Probability"
           ],

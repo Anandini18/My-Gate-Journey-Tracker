@@ -740,7 +740,7 @@
 
       // Derived syllabus, pace gap, phases, and resume lecture for Mission Briefing Hero
       const watchedLecs = overall.completedLectures || 0;
-      const totalLecs = Math.max(1, overall.totalLectures || 652);
+      const totalLecs = Math.max(1, overall.totalLectures || 657);
       const syllabusPct = ((watchedLecs / totalLecs) * 100).toFixed(1);
       const elapsedPctExact = ((dayN / Math.max(1, totalJourneyDays)) * 100).toFixed(1);
       const dailyLecTarget = (store && typeof store.getDailyLectureTarget === 'function') ? store.getDailyLectureTarget() : 2.5;
