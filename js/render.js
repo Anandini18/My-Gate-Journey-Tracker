@@ -609,10 +609,10 @@
           ${(typeof window !== 'undefined' && window.AppFocus && typeof window.AppFocus.sidebarBadgeHtml === 'function') ? window.AppFocus.sidebarBadgeHtml(store) : ''}
         </button>
 
-        <button class="nav-item ${store.activeCourseId === 'aptitude-practice' ? 'active' : ''}" data-action="select-course" data-course-id="aptitude-practice" aria-label="Aptitude Practice" title="Maths & Aptitude daily practice calendar">
+        <button class="nav-item ${store.activeCourseId === 'aptitude-practice' ? 'active' : ''}" data-action="select-course" data-course-id="aptitude-practice" aria-label="Maths Practice" title="Maths & Aptitude daily practice calendar">
           <span class="nav-item-left">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"></rect><line x1="8" y1="2" x2="8" y2="6"></line><line x1="16" y1="2" x2="16" y2="6"></line><line x1="3" y1="9.5" x2="21" y2="9.5"></line><path d="M8.5 14h2.5m-1.25-1.25v2.5M14 14h2.5M14 17h2.5"></path></svg>
-            <span class="course-title-text">Aptitude Practice</span>
+            <span class="course-title-text">Maths Practice</span>
           </span>
           ${(() => {
             const aptStats = (store && typeof store.getAptitudePracticeStats === 'function') ? store.getAptitudePracticeStats(getAppDayDateStr()) : null;
@@ -5356,6 +5356,7 @@
               </label>
               <div style="display:flex;gap:8px;align-items:center;">
                 <input type="number" id="apt-q-count-input" min="0" max="500" value="${entry.count || 0}" class="input-text" style="font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;">
+                <button type="button" class="btn btn-sm" data-action="apt-bump-input" data-delta="2">+2</button>
                 <button type="button" class="btn btn-sm" data-action="apt-bump-input" data-delta="5">+5</button>
                 <button type="button" class="btn btn-sm" data-action="apt-bump-input" data-delta="10">+10</button>
                 <button type="button" class="btn btn-sm" data-action="apt-bump-input" data-delta="20">+20</button>
