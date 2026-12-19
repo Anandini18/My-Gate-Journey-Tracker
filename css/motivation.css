@@ -528,6 +528,14 @@
   color: color-mix(in srgb, var(--mtv-pri) 82%, var(--text));
 }
 
+.mtv-accent-hi {
+  background: color-mix(in srgb, var(--mtv-pri) 16%, transparent);
+  color: color-mix(in srgb, var(--mtv-pri) 88%, var(--text));
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
 /* Progressive disclosure */
 .mtv-more-btn {
   align-self: flex-start;

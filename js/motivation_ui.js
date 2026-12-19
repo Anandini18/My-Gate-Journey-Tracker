@@ -141,6 +141,24 @@
     let weekLecs = 0;
     for (let d = 0; d < 7; d++) weekLecs += (dailyCounts[shiftDateKey(d)] || 0);
 
+    const nowIso = now.toISOString();
+    const checkTieredMilestone = (thresholds, currentVal, keyFn) => {
+      for (let i = 0; i < thresholds.length; i++) {
+        const t = thresholds[i];
+        if (currentVal >= t) {
+          for (let j = i + 1; j < thresholds.length; j++) {
+            const lk = keyFn(thresholds[j]);
+            if (!unlockedBonus[lk]) {
+              unlockedBonus[lk] = { entryIndex: -1, animId: 0, seenAt: nowIso, backfilled: true };
+            }
+          }
+          const k = keyFn(t);
+          if (!unlockedBonus[k]) candidates.push(k);
+          break;
+        }
+      }
+    };
+
     const candidates = [];
     if (completed === 1 && !unlockedBonus.first_ever) candidates.push('first_ever');
 
@@ -163,17 +181,19 @@
         if (curCs && curCs.percent === 100) {
           if (isAptitude && !unlockedBonus.aptitude_done) candidates.push('aptitude_done');
           if (!unlockedBonus.course_done) candidates.push('course_done');
-          [11, 10, 9, 8, 7, 6, 5, 4, 3, 2].forEach(sc => {
-            if (doneSubjects >= sc && !unlockedBonus[`subject_${sc}_done`]) candidates.push(`subject_${sc}_done`);
-          });
+          checkTieredMilestone([11, 10, 9, 8, 7, 6, 5, 4, 3, 2], doneSubjects, sc => `subject_${sc}_done`);
         }
-        if (curCs && curCs.percent >= 75 && !unlockedBonus.subj_three_quarter) candidates.push('subj_three_quarter');
-        if (curCs && curCs.percent >= 50 && !unlockedBonus.subj_half) candidates.push('subj_half');
-        if (curCs && curCs.percent >= 25 && !unlockedBonus.subj_quarter) candidates.push('subj_quarter');
+        if (curCs) {
+          if (curCs.percent >= 75) {
+            if (!unlockedBonus.subj_three_quarter) candidates.push('subj_three_quarter');
+          } else if (curCs.percent >= 50) {
+            if (!unlockedBonus.subj_half) candidates.push('subj_half');
+          } else if (curCs.percent >= 25) {
+            if (!unlockedBonus.subj_quarter) candidates.push('subj_quarter');
+          }
+        }
         if (curCs && curCs.completedLectures === 1) {
-          [10, 8, 5, 3, 1].forEach(bc => {
-            if (startedSubjects >= bc && !unlockedBonus[`breadth_${bc}`]) candidates.push(`breadth_${bc}`);
-          });
+          checkTieredMilestone([10, 8, 5, 3, 1], startedSubjects, bc => `breadth_${bc}`);
         }
       }
     }
@@ -182,50 +202,31 @@
     if (st && detail && detail.chapterDone) {
       if (!unlockedBonus.module_done) candidates.push('module_done');
       if (totalChapters > 0 && completedChapters >= totalChapters && !unlockedBonus.module_all_done) candidates.push('module_all_done');
-      [60, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 3, 2].forEach(mc => {
-        if (completedChapters >= mc && !unlockedBonus[`module_${mc}_done`]) candidates.push(`module_${mc}_done`);
-      });
+      checkTieredMilestone([60, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 3, 2], completedChapters, mc => `module_${mc}_done`);
     }
 
     // Percentage checkpoints (sorted highest first)
     const pctPoints = [100, 99, 98, 96, 95, 92, 90, 88, 85, 82, 80, 78, 75, 72, 70, 66, 65, 60, 58, 55, 52, 50, 48, 45, 42, 40, 38, 35, 33, 32, 30, 28, 25, 24, 22, 20, 18, 16, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
-    for (let i = 0; i < pctPoints.length; i++) {
-      const p = pctPoints[i];
-      if (pct >= p && !unlockedBonus[`pct_${p}`]) {
-        candidates.push(`pct_${p}`);
-        break;
-      }
-    }
+    checkTieredMilestone(pctPoints, pct, p => `pct_${p}`);
 
     // Lecture count milestones
-    [650, 625, 600, 550, 500, 450, 400, 350, 300, 275, 250, 225, 200, 175, 150, 125, 100, 90, 75, 60, 50, 40, 35, 25, 20, 15, 10, 5, 3, 2].forEach(m => {
-      if (completed >= m && !unlockedBonus[`milestone_${m}`]) candidates.push(`milestone_${m}`);
-    });
+    const lecMilestones = [650, 625, 600, 550, 500, 450, 400, 350, 300, 275, 250, 225, 200, 175, 150, 125, 100, 90, 75, 60, 50, 40, 35, 25, 20, 15, 10, 5, 3, 2];
+    checkTieredMilestone(lecMilestones, completed, m => `milestone_${m}`);
     if (total - completed <= 10 && total - completed > 0 && !unlockedBonus.final_10) candidates.push('final_10');
     if (total - completed <= 25 && total - completed > 10 && !unlockedBonus.final_25) candidates.push('final_25');
     if (total - completed <= 50 && total - completed > 25 && !unlockedBonus.final_50) candidates.push('final_50');
     if (pct >= 50 && !unlockedBonus.halfway) candidates.push('halfway');
 
     // Study hours watched milestones
-    [900, 800, 650, 500, 400, 300, 200, 150, 100, 75, 50, 35, 20, 10, 5, 1].forEach(h => {
-      if (completedHours >= h && !unlockedBonus[`hours_${h}`]) candidates.push(`hours_${h}`);
-    });
+    checkTieredMilestone([900, 800, 650, 500, 400, 300, 200, 150, 100, 75, 50, 35, 20, 10, 5, 1], completedHours, h => `hours_${h}`);
 
     // Streak & active days milestones
-    [200, 180, 150, 120, 100, 75, 50, 45, 30, 21, 14, 10, 7, 5, 3, 2].forEach(s => {
-      if (streak >= s && !unlockedBonus[`streak_${s}`]) candidates.push(`streak_${s}`);
-    });
-    [150, 120, 90, 60, 45, 30, 21, 14, 7, 3].forEach(ad => {
-      if (activeDaysCount >= ad && !unlockedBonus[`active_days_${ad}`]) candidates.push(`active_days_${ad}`);
-    });
+    checkTieredMilestone([200, 180, 150, 120, 100, 75, 50, 45, 30, 21, 14, 10, 7, 5, 3, 2], streak, s => `streak_${s}`);
+    checkTieredMilestone([150, 120, 90, 60, 45, 30, 21, 14, 7, 3], activeDaysCount, ad => `active_days_${ad}`);
 
     // Daily, rolling weekly, comeback & weekend volume
-    [12, 10, 8, 6, 5, 4, 3, 2].forEach(dc => {
-      if (todayCount >= dc && !unlockedBonus[`day_${dc}`]) candidates.push(`day_${dc}`);
-    });
-    [25, 20, 15, 10].forEach(wc => {
-      if (weekLecs >= wc && !unlockedBonus[`week_${wc}_lecs`]) candidates.push(`week_${wc}_lecs`);
-    });
+    checkTieredMilestone([12, 10, 8, 6, 5, 4, 3, 2], todayCount, dc => `day_${dc}`);
+    checkTieredMilestone([25, 20, 15, 10], weekLecs, wc => `week_${wc}_lecs`);
     if (todayCount >= 2 && (dailyCounts[yesterdayKey] || 0) >= 2) {
       if ((dailyCounts[twoDaysAgoKey] || 0) >= 2 && !unlockedBonus.three_days_2plus) candidates.push('three_days_2plus');
       if (!unlockedBonus.two_days_2plus) candidates.push('two_days_2plus');
@@ -325,11 +326,13 @@
   }
 
   function formatBodyParagraphHtml(p) {
-    const escaped = esc(p);
-    return escaped.replace(/&quot;([^&]{3,48})&quot;|“([^”]{3,48})”/g, (full, a, b) => {
+    let html = esc(p);
+    html = html.replace(/==([^=]{3,140})==/g, '<mark class="mtv-accent-hi">$1</mark>');
+    html = html.replace(/&quot;([^&]{3,48})&quot;|“([^”]{3,48})”/g, (full, a, b) => {
       const inner = a || b;
       return `<span class="mtv-emph">“${inner}”</span>`;
     });
+    return html;
   }
 
   function computeRingPercent(entry, cp, overall, streak) {
@@ -811,9 +814,7 @@
       }
 
       const bonusKey = detectBonusKey(detail, mtvState);
-      let chosenEntry = lecEntry;
-      let chosenAnimId = lecRecord.animId;
-
+      let bonusPayload = null;
       if (bonusKey) {
         const bonusEntry = root.MotivationBank.getBonusEntry(bonusKey);
         if (bonusEntry) {
@@ -826,14 +827,16 @@
             };
             mtvState.bonus[bonusKey] = bRec;
           }
-          chosenEntry = bonusEntry;
-          chosenAnimId = bRec.animId;
+          bonusPayload = { entry: bonusEntry, animId: bRec.animId, lectureId: vid };
         }
       }
 
       writeState(mtvState);
       if (drawerState.open) renderDrawer();
-      enqueueOrShow({ entry: chosenEntry, animId: chosenAnimId, lectureId: vid });
+      if (bonusPayload) {
+        enqueueOrShow(bonusPayload);
+      }
+      enqueueOrShow({ entry: lecEntry, animId: lecRecord.animId, lectureId: vid });
     }, 260);
 
     pendingDebounceTimers.set(vid, timer);
