@@ -615,11 +615,11 @@
             <span class="course-title-text">Maths Practice</span>
           </span>
           ${(() => {
-            const aptStats = (store && typeof store.getAptitudePracticeStats === 'function') ? store.getAptitudePracticeStats(getAppDayDateStr()) : null;
-            return (aptStats && aptStats.totalSolved > 0)
-              ? `<span class="course-item-right"><span class="course-pct tabular" style="white-space:nowrap;">${aptStats.todaySolved > 0 ? `${aptStats.todaySolved} Q` : `${aptStats.totalSolved} Q`}</span></span>`
-              : '';
-          })()}
+        const aptStats = (store && typeof store.getAptitudePracticeStats === 'function') ? store.getAptitudePracticeStats(getAppDayDateStr()) : null;
+        return (aptStats && aptStats.totalSolved > 0)
+          ? `<span class="course-item-right"><span class="course-pct tabular" style="white-space:nowrap;">${aptStats.todaySolved > 0 ? `${aptStats.todaySolved} Q` : `${aptStats.totalSolved} Q`}</span></span>`
+          : '';
+      })()}
         </button>
 
         <button class="nav-item dg-nav-daily ${store.activeCourseId === 'daily' ? 'active' : ''}" data-action="select-course" data-course-id="daily" aria-label="Daily Log" title="Daily study calendar &amp; tasks">
@@ -1187,8 +1187,8 @@
             <path d="M115 47 Q120 51 125 47" stroke-width="1.45"/>
           </g>
           ${isIdle
-            ? `<circle class="prep-beacon-ring" cx="62" cy="54" r="9" opacity="0.45"/><circle cx="62" cy="54" r="2.8" fill="var(--home-pri, #5eead4)" stroke="none"/>`
-            : `<path class="prep-crab-note n1" d="M68 29 V19 L74 17 V26 M68 29 A2.2 2.2 0 1 1 64 29 A2.2 2.2 0 1 1 68 29"/>`}
+        ? `<circle class="prep-beacon-ring" cx="62" cy="54" r="9" opacity="0.45"/><circle cx="62" cy="54" r="2.8" fill="var(--home-pri, #5eead4)" stroke="none"/>`
+        : `<path class="prep-crab-note n1" d="M68 29 V19 L74 17 V26 M68 29 A2.2 2.2 0 1 1 64 29 A2.2 2.2 0 1 1 68 29"/>`}
           <path class="prep-subj-star" d="M174 20 L175.6 23.2 L179 24.8 L175.6 26.4 L174 29.6 L172.4 26.4 L169 24.8 L172.4 23.2 Z" fill="var(--home-pri, #5eead4)" stroke="none"/>
         </svg>
       </div>
@@ -1672,13 +1672,13 @@
         <div class="prep-wins-batch-page" data-batch-idx="${bIdx}">
           <div class="prep-wins-10x5">
             ${Array.from({ length: countInBatch }, (__, j) => {
-              const globalIdx = start + j;
-              const w = orderedWins[globalIdx] || null;
-              const on = w ? Boolean(winsMap[w.id]) : globalIdx < unlockedCount;
-              const wTitle = w ? w.title : `Win #${globalIdx + 1}`;
-              const wIdAttr = w ? ` data-win-id="${escapeHtml(w.id)}"` : '';
-              return `<button type="button" class="prep-win-dot ${on ? 'is-on' : ''}" data-action="inspect-home-win"${wIdAttr} data-win-idx="${globalIdx}" title="${escapeHtml(`${wTitle} (${on ? 'Unlocked' : 'Locked'})`)}" aria-label="${escapeHtml(wTitle)}">${on ? '★' : '•'}</button>`;
-            }).join('')}
+        const globalIdx = start + j;
+        const w = orderedWins[globalIdx] || null;
+        const on = w ? Boolean(winsMap[w.id]) : globalIdx < unlockedCount;
+        const wTitle = w ? w.title : `Win #${globalIdx + 1}`;
+        const wIdAttr = w ? ` data-win-id="${escapeHtml(w.id)}"` : '';
+        return `<button type="button" class="prep-win-dot ${on ? 'is-on' : ''}" data-action="inspect-home-win"${wIdAttr} data-win-idx="${globalIdx}" title="${escapeHtml(`${wTitle} (${on ? 'Unlocked' : 'Locked'})`)}" aria-label="${escapeHtml(wTitle)}">${on ? '★' : '•'}</button>`;
+      }).join('')}
           </div>
         </div>
       `;
@@ -1741,15 +1741,16 @@
           ${recentThreeWins.length > 0 ? `
             <div class="wins-recent-list">
               ${recentThreeWins.map(w => {
-                const wDate = (!w.unlockedAt || w.unlockedAt === 'retroactive') ? 'Earned' : formatShortDate(w.unlockedAt);
-                return `
+      const wDate = (!w.unlockedAt || w.unlockedAt === 'retroactive') ? 'Earned' : formatShortDate(w.unlockedAt);
+      return `
                 <div class="win-recent-badge tier-${w.tier}" data-action="${w.tier === 'legendary' ? 'open-legendary-win' : 'open-wins-gallery'}" data-win-id="${w.id}" role="button" tabindex="0" title="${escapeHtml(w.desc)} · ${wDate}">
                   <span class="win-tier-dot tier-dot-${w.tier}"></span>
                   <span class="win-recent-title">${escapeHtml(w.title)}</span>
                   <span class="win-recent-xp">+${w.xp} XP</span>
                   <span class="win-recent-date">${escapeHtml(wDate)}</span>
                 </div>
-              `; }).join('')}
+              `;
+    }).join('')}
             </div>
           ` : ''}
         </div>
@@ -2142,19 +2143,19 @@
         <div class="npf-card__footer">
           <div class="npf-footer-line tabular">
             ${(() => {
-              const todayActNpf = (store && typeof store.getTodayActivity === 'function') ? store.getTodayActivity(todayStr) : null;
-              const todayLecs = (todayActNpf && todayActNpf.lectures) ? todayActNpf.lectures.length : 0;
-              const todayHrs = ((todayActNpf && todayActNpf.totalDurationSecs ? todayActNpf.totalDurationSecs : 0) / 3600);
-              return `<span><span style="color:var(--home-pri);font-weight:600;">Today: ${todayHrs.toFixed(2)}h (${todayLecs} ${todayLecs === 1 ? 'lec' : 'lecs'})</span> · ${rollingStats.recentHours.toFixed(1)}h (${rollingStats.recentCount} lecs) in last ${rollingStats.windowLen}d · All-time ${allTimePace.toFixed(2)}h/d (${rollingStats.completedHours.toFixed(1)}h in ${fDaysSince}d) · ${remainingHours.toFixed(1)}h left</span>`;
-            })()}
+        const todayActNpf = (store && typeof store.getTodayActivity === 'function') ? store.getTodayActivity(todayStr) : null;
+        const todayLecs = (todayActNpf && todayActNpf.lectures) ? todayActNpf.lectures.length : 0;
+        const todayHrs = ((todayActNpf && todayActNpf.totalDurationSecs ? todayActNpf.totalDurationSecs : 0) / 3600);
+        return `<span><span style="color:var(--home-pri);font-weight:600;">Today: ${todayHrs.toFixed(2)}h (${todayLecs} ${todayLecs === 1 ? 'lec' : 'lecs'})</span> · ${rollingStats.recentHours.toFixed(1)}h (${rollingStats.recentCount} lecs) in last ${rollingStats.windowLen}d · All-time ${allTimePace.toFixed(2)}h/d (${rollingStats.completedHours.toFixed(1)}h in ${fDaysSince}d) · ${remainingHours.toFixed(1)}h left</span>`;
+      })()}
             <button type="button" class="npf-icon-btn" data-action="toggle-npf-info" aria-label="Deadline details" aria-expanded="false">${ICONS.help}</button>
             <div class="npf-popover" id="npf-live-info-pop" hidden>
               ${(() => {
-                const todayActNpf = (store && typeof store.getTodayActivity === 'function') ? store.getTodayActivity(todayStr) : null;
-                const todayLecs = (todayActNpf && todayActNpf.lectures) ? todayActNpf.lectures.length : 0;
-                const todayHrs = ((todayActNpf && todayActNpf.totalDurationSecs ? todayActNpf.totalDurationSecs : 0) / 3600);
-                return `Today: <strong>${todayHrs.toFixed(2)}h</strong> (${todayLecs} ${todayLecs === 1 ? 'lecture' : 'lectures'}). `;
-              })()}Your rolling 7-day pace is <strong>${paceActual.toFixed(2)}/day</strong> (${rollingStats.recentCount} lectures in ${rollingStats.windowLen} days), projecting finish on <strong>${escapeHtml(fProjStr)}</strong>. All-time avg: <strong>${allTimePace.toFixed(2)}/day</strong> (${activeRatioPct}% active days). Watch <strong>${paceReq.toFixed(2)}/day</strong> everyday to hit <strong>${escapeHtml(targetFinishStr)}</strong>.
+        const todayActNpf = (store && typeof store.getTodayActivity === 'function') ? store.getTodayActivity(todayStr) : null;
+        const todayLecs = (todayActNpf && todayActNpf.lectures) ? todayActNpf.lectures.length : 0;
+        const todayHrs = ((todayActNpf && todayActNpf.totalDurationSecs ? todayActNpf.totalDurationSecs : 0) / 3600);
+        return `Today: <strong>${todayHrs.toFixed(2)}h</strong> (${todayLecs} ${todayLecs === 1 ? 'lecture' : 'lectures'}). `;
+      })()}Your rolling 7-day pace is <strong>${paceActual.toFixed(2)}/day</strong> (${rollingStats.recentCount} lectures in ${rollingStats.windowLen} days), projecting finish on <strong>${escapeHtml(fProjStr)}</strong>. All-time avg: <strong>${allTimePace.toFixed(2)}/day</strong> (${activeRatioPct}% active days). Watch <strong>${paceReq.toFixed(2)}/day</strong> everyday to hit <strong>${escapeHtml(targetFinishStr)}</strong>.
             </div>
           </div>
         </div>
@@ -2642,12 +2643,12 @@
               </header>
               <blockquote class="dm-quote-body" id="goal-why-text">“${escapeHtml(currentReasonText)}”</blockquote>
               <p class="dm-quote-sub" id="goal-daily-quote-text">${(() => {
-                const raw = String(dailyTopicQuote && dailyTopicQuote.text || '');
-                const m = raw.match(/^(.*?)\s+(Tip(?:\s+to\s+master\s+it)?:)\s*([\s\S]*)$/i);
-                if (!m) return escapeHtml(raw);
-                const rest = m[3] ? (m[3].charAt(0).toUpperCase() + m[3].slice(1)) : '';
-                return `${escapeHtml(m[1])}<span class="dm-quote-tip"><span class="dm-quote-tip-label">${escapeHtml(m[2])}</span> ${escapeHtml(rest)}</span>`;
-              })()}</p>
+        const raw = String(dailyTopicQuote && dailyTopicQuote.text || '');
+        const m = raw.match(/^(.*?)\s+(Tip(?:\s+to\s+master\s+it)?:)\s*([\s\S]*)$/i);
+        if (!m) return escapeHtml(raw);
+        const rest = m[3] ? (m[3].charAt(0).toUpperCase() + m[3].slice(1)) : '';
+        return `${escapeHtml(m[1])}<span class="dm-quote-tip"><span class="dm-quote-tip-label">${escapeHtml(m[2])}</span> ${escapeHtml(rest)}</span>`;
+      })()}</p>
             </article>
           </section>
         </div>
@@ -3467,7 +3468,7 @@
           const ratio = Math.min(1, val / p.target);
           return { value: val, target: p.target, pct: Math.round(ratio * 100), ratio };
         }
-      } catch (e) {}
+      } catch (e) { }
       return { value: 0, target: 0, pct: 0, ratio: 0 };
     };
 
@@ -3583,10 +3584,10 @@
           <div class="ach-card-footer">
             <span class="ach-cat-pill">${svgIcon(meta.icon)}<span>${escapeHtml(meta.label)}</span></span>
             ${isUnlocked
-              ? `<span class="ach-unlocked-date" title="${escapeHtml(dateLabel)}">${svgIcon('check', 'ach-svg-icon')}<span>${escapeHtml(dateLabel)}</span></span>
+          ? `<span class="ach-unlocked-date" title="${escapeHtml(dateLabel)}">${svgIcon('check', 'ach-svg-icon')}<span>${escapeHtml(dateLabel)}</span></span>
                  <button type="button" class="ach-preview-icon-btn" data-action="preview-win-celebration" data-win-id="${escapeHtml(w.id)}" title="Preview celebration" aria-label="Preview celebration for ${escapeHtml(w.title)}">${svgIcon('sparkles')}</button>`
-              : `<span>+${w.xp} XP</span>`
-            }
+          : `<span>+${w.xp} XP</span>`
+        }
           </div>
         </article>
       `;
@@ -3726,10 +3727,10 @@
                 <span class="ach-section-kicker">All Levels &amp; Titles (1–${winsEngine.LEVEL_CONFIG.length})</span>
                 <div class="ach-levels-scroll" role="list" aria-label="All levels and titles">
                   ${winsEngine.LEVEL_CONFIG.map(lvl => {
-                    const isCurrent = lvl.level === levelInfo.level;
-                    const isReached = lvl.level < levelInfo.level;
-                    const cls = isCurrent ? 'is-current' : (isReached ? 'is-reached' : 'is-locked');
-                    return `
+      const isCurrent = lvl.level === levelInfo.level;
+      const isReached = lvl.level < levelInfo.level;
+      const cls = isCurrent ? 'is-current' : (isReached ? 'is-reached' : 'is-locked');
+      return `
                       <div class="ach-level-node ${cls}" role="listitem" title="Level ${lvl.level}: ${escapeHtml(lvl.title)} (${lvl.minXp} XP)">
                         <div class="ach-level-node-top">
                           <span class="ach-level-num">Lv ${lvl.level}</span>
@@ -3738,7 +3739,7 @@
                         <div class="ach-level-node-title">${escapeHtml(lvl.title)}</div>
                       </div>
                     `;
-                  }).join('')}
+    }).join('')}
                 </div>
               </div>
             ` : ''}
@@ -3787,9 +3788,9 @@
                 <span class="ach-section-kicker">Next Up · Closest to Unlocking</span>
                 <div class="ach-next-scroll">
                   ${nextUpWins.map(({ w, prog }) => {
-                    const rem = Math.max(0, prog.target - prog.value);
-                    const remFmt = Number.isInteger(rem) ? rem : rem.toFixed(1);
-                    return `
+      const rem = Math.max(0, prog.target - prog.value);
+      const remFmt = Number.isInteger(rem) ? rem : rem.toFixed(1);
+      return `
                       <button type="button" class="ach-next-card" data-action="scroll-to-win" data-win-id="${escapeHtml(w.id)}">
                         ${svgIcon(iconKeyFor(w))}
                         <div class="ach-next-info">
@@ -3798,7 +3799,7 @@
                         </div>
                       </button>
                     `;
-                  }).join('')}
+    }).join('')}
                 </div>
               </div>
             ` : ''}
@@ -5104,7 +5105,11 @@
         ? `${formatShortDate(dStr)}: ${cnt} question${cnt === 1 ? '' : 's'}${topic ? ` (${topic})` : ''} — click to edit`
         : `${formatShortDate(dStr)}: No questions logged yet — click to add`;
 
-      const motifSvg = APT_DAY_MOTIFS[d % APT_DAY_MOTIFS.length];
+      const topics = topic ? topic.split(/[,;|]+/).map(s => s.trim()).filter(Boolean) : [];
+      const topicMidHtml = (cnt > 0 && topics.length > 0)
+        ? `<div class="apt-cal-topic-mid" title="${escapeHtml(topic)}">${escapeHtml(topics[0])}${topics.length > 1 ? ` +${topics.length - 1}` : ''}</div>`
+        : '';
+
       calCells.push(`
         <button type="button"
                 class="apt-cal-cell l${level}${isToday ? ' is-today' : ''}${isFuture ? ' is-future' : ''}${isGoalMet ? ' is-goal' : ''}${cnt > 0 ? ' has-log' : ''}"
@@ -5113,12 +5118,17 @@
                 data-date="${dStr}"
                 title="${escapeHtml(tipText)}"
                 aria-label="${escapeHtml(tipText)}">
-          <span class="apt-cal-day tabular">${d}</span>
-          ${isGoalMet ? `<span class="apt-cal-goal-star" aria-hidden="true">✦</span>` : ''}
+          <div class="apt-cal-cell-head">
+            <span class="apt-cal-day tabular">${d}</span>
+            <span class="apt-cal-cell-status" aria-hidden="true">
+              ${isGoalMet ? `<span class="apt-cal-goal-star">✦</span>` : ''}
+              ${cnt > 0 ? `<span class="apt-cal-topic-dot"></span>` : ''}
+            </span>
+          </div>
+          ${topicMidHtml}
           <div class="apt-cal-cell-foot">
-            <span class="apt-day-anim m${d % 5}" aria-hidden="true">${motifSvg}</span>
             ${cnt > 0
-              ? `<span class="apt-cal-q-badge tabular">${cnt} Q</span>${topic ? `<span class="apt-cal-topic-dot" aria-hidden="true"></span>` : ''}`
+              ? `<span class="apt-cal-q-badge tabular">${cnt} Q</span>`
               : `<span class="apt-cal-add-hint" aria-hidden="true">+</span>`}
           </div>
         </button>
@@ -5172,8 +5182,8 @@
               <h1 class="apt-hero-title">Quantitative &amp; Maths Arena</h1>
               <p class="apt-hero-sub">
                 ${stats.todaySolved > 0
-                  ? `You have solved <strong>${stats.todaySolved} question${stats.todaySolved === 1 ? '' : 's'}</strong> today (${stats.todayPct}%).<br>Daily goal: <strong>${stats.dailyTarget} Q/day</strong>.`
-                  : `Click any day below to log how many maths questions you solved.<br>Daily goal: <strong>${stats.dailyTarget} Q/day</strong>.`}
+        ? `You have solved <strong>${stats.todaySolved} question${stats.todaySolved === 1 ? '' : 's'}</strong> today (${stats.todayPct}%).<br>Daily goal: <strong>${stats.dailyTarget} Q/day</strong>.`
+        : `Click any day below to log how many maths questions you solved.<br>Daily goal: <strong>${stats.dailyTarget} Q/day</strong>.`}
               </p>
 
               <div class="apt-quick-bar">
