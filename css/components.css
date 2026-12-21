@@ -14316,9 +14316,9 @@ button.dm-pill {
 }
 
 .apt-cal-cell.has-log {
-  background: linear-gradient(145deg, rgba(110, 231, 183, 0.18), rgba(110, 231, 183, 0.06));
-  border: 1px solid rgba(110, 231, 183, 0.35);
-  box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.12);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--home-pri, #6ee7b7) 18%, transparent), color-mix(in srgb, var(--home-pri, #6ee7b7) 6%, transparent));
+  border: 1px solid color-mix(in srgb, var(--home-pri, #6ee7b7) 35%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--home-pri, #6ee7b7) 12%, transparent);
 }
 
 .apt-cal-cell-head {
@@ -14353,33 +14353,33 @@ button.dm-pill {
 
 .apt-cal-cell:not(.has-log):hover {
   transform: translateY(-1px);
-  border-color: rgba(110, 231, 183, 0.32);
+  border-color: color-mix(in srgb, var(--home-pri, #6ee7b7) 48%, transparent);
   background: rgba(148, 163, 184, 0.05);
 }
 
 .apt-cal-cell.has-log:hover {
   transform: translateY(-1px);
-  border-color: rgba(110, 231, 183, 0.58);
-  box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.2);
+  border-color: color-mix(in srgb, var(--home-pri, #6ee7b7) 58%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--home-pri, #6ee7b7) 20%, transparent);
 }
 
 .apt-cal-goal-star {
   font-size: 11px;
   line-height: 1;
-  color: #6ee7b7;
+  color: var(--home-pri, #6ee7b7);
   pointer-events: none;
 }
 
 .apt-cal-cell.is-today:not(.has-log) {
-  outline: 1.5px solid #6ee7b7;
+  outline: 1.5px solid var(--home-pri, #6ee7b7);
   outline-offset: -1px;
   box-shadow: none;
 }
 
 .apt-cal-cell.is-today.has-log {
-  outline: 1.5px solid #6ee7b7;
+  outline: 1.5px solid var(--home-pri, #6ee7b7);
   outline-offset: -1px;
-  box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.16);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--home-pri, #6ee7b7) 16%, transparent);
 }
 
 .apt-cal-day {
@@ -14437,7 +14437,7 @@ button.dm-pill {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #6ee7b7;
+  background: var(--home-pri, #6ee7b7);
 }
 
 .apt-cal-add-hint {
@@ -14445,7 +14445,7 @@ button.dm-pill {
   font-size: 14px;
   font-weight: 600;
   opacity: 0;
-  color: #6ee7b7;
+  color: var(--home-pri, #6ee7b7);
   transition: opacity 150ms ease;
 }
 
