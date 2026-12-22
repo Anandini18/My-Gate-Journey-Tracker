@@ -1964,8 +1964,7 @@
       const chTotal = Math.max(1, primaryMission.kind === 'chapter-in-progress' ? primaryMission.chTotal : 5);
       const curIdx = Math.min(chTotal - 1, chDone);
       const pathP = chTotal > 1 ? chDone / (chTotal - 1) : 1;
-      const lecNumMatch = String(missionLecture.title || '').match(/\b(\d+)\b/);
-      const curLecBadge = lecNumMatch ? lecNumMatch[1] : String(curIdx + 1);
+      const curLecBadge = String(curIdx + 1);
       const pathNodesHtml = Array.from({ length: chTotal }, (_, i) => {
         if (i < chDone) return '<span class="npf-path__node is-done" title="Completed"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
         if (i === curIdx) return `<span class="npf-path__node is-current tabular" title="Current lecture">${curLecBadge}</span>`;
@@ -1981,8 +1980,8 @@
         const upDone = nextItem.kind === 'chapter-in-progress' ? nextItem.chDone : 0;
         const upTot = Math.max(1, nextItem.kind === 'chapter-in-progress' ? nextItem.chTotal : 5);
         const upSegs = Array.from({ length: Math.min(5, upTot) }, (_, i) => `<span class="npf-mini-seg ${i < upDone ? 'is-on' : ''}"></span>`).join('');
-        const m = String(nextItem.lecture.title || '').match(/\b(\d+)\b/);
-        const badgeNum = m ? m[1] : '→';
+        const m = String(nextItem.lecture.title || '').match(/lecture\s*(\d+)/i);
+        const badgeNum = m ? m[1] : String(upDone + 1);
         return `
               <button type="button" class="npf-upnext-btn" data-action="select-course" data-course-id="${nextItem.course.id}" data-subject="${nextItem.course.id}">
                 <div class="npf-upnext-left">
@@ -5128,8 +5127,8 @@
           ${topicMidHtml}
           <div class="apt-cal-cell-foot">
             ${cnt > 0
-              ? `<span class="apt-cal-q-badge tabular">${cnt} Q</span>`
-              : `<span class="apt-cal-add-hint" aria-hidden="true">+</span>`}
+          ? `<span class="apt-cal-q-badge tabular">${cnt} Q</span>`
+          : `<span class="apt-cal-add-hint" aria-hidden="true">+</span>`}
           </div>
         </button>
       `);
