@@ -47,7 +47,8 @@
       quote: "You do not rise to the level of your goals. You fall to the level of your systems.",
       core: "winners and losers share the same goal, so outcomes are decided by tiny 1% daily systems rather than one-day bursts",
       story: "British Cycling under Dave Brailsford turned a century of mediocrity into Olympic gold by hunting 1% improvements in bike seats, tires, sleep pillows, and handwashing",
-      tactic: "make starting obvious on your desk and use the Two-Minute Rule whenever resistance tries to stall your session"
+      tactic: "make starting obvious on your desk and use the Two-Minute Rule whenever resistance tries to stall your session",
+      bookLesson: "James Clear explains that habits run on a four-step loop: cue, craving, response, and reward, and that tiny 1% gains stay invisible until you cross what he calls the 'Plateau of Latent Potential'. Instead of relying on willpower, he teaches 'habit stacking' (attaching a new habit to an existing daily routine) and making the first two minutes ridiculously easy so starting requires almost zero friction."
     },
     {
       source: "Grit · Angela Duckworth",
@@ -55,7 +56,8 @@
       quote: "Enthusiasm is common. Endurance is rare.",
       core: "effort counts twice, talent times effort builds skill, and skill times effort produces real achievement",
       story: "at West Point's grueling Beast Barracks initiation, high-school ranks and SAT scores failed to predict survival while perseverance over time predicted who stayed",
-      tactic: "follow the Hard Thing Rule by refusing to quit a tough subject on a random bad Tuesday"
+      tactic: "follow the Hard Thing Rule by refusing to quit a tough subject on a random bad Tuesday",
+      bookLesson: "Angela Duckworth breaks achievement down into two simple equations: Talent x Effort = Skill, and Skill x Effort = Achievement, showing that effort literally counts twice. In her research, she found that 'passion' is not an instant firework but a steady compass you build over years by sticking with one hard craft even when novelty wears off."
     },
     {
       source: "Mindset · Carol S. Dweck",
@@ -63,7 +65,8 @@
       quote: "Becoming is better than being.",
       core: "treating struggle as 'not yet' rather than a fixed verdict on your intelligence keeps your brain engaged when problems get hard",
       story: "in Dweck's puzzle experiments, growth-mindset learners leaned forward into errors, talked through new strategies, and showed stronger brain engagement during correction",
-      tactic: "treat every wrong numerical in your error log as diagnostic telemetry rather than a personal label"
+      tactic: "treat every wrong numerical in your error log as diagnostic telemetry rather than a personal label",
+      bookLesson: "Carol Dweck's decades of research distinguish between a fixed mindset (believing intelligence is a static score) and a growth mindset (treating your brain like a muscle that rewires through effort). She showed that simply adding the word 'yet' when you fail at a problem keeps your prefrontal cortex active and searching for better strategies instead of shutting down."
     },
     {
       source: "Deep Work · Cal Newport",
@@ -71,7 +74,8 @@
       quote: "Human beings, it seems, are at their best when immersed deeply in something challenging.",
       core: "uninterrupted concentration builds denser neural insulation around hard technical circuits while shallow tab-switching leaves attention residue",
       story: "Sophie Leroy's attention-residue research proved even a ten-second notification check leaves working memory stuck on the old tab for twenty minutes",
-      tactic: "guard distraction-free 60-minute blocks and end with a clean Shutdown Ritual noting tomorrow's first problem"
+      tactic: "guard distraction-free 60-minute blocks and end with a clean Shutdown Ritual noting tomorrow's first problem",
+      bookLesson: "Cal Newport defines deep work as distraction-free concentration that pushes your cognitive abilities to their limit, creating new value and hard-to-replicate skills. He cites Sophie Leroy's 'attention residue' discovery: every time you glance at a phone or chat tab, part of your working memory stays stuck on that interruption for up to 20 minutes, slashing your reasoning power."
     },
     {
       source: "A Mind for Numbers · Barbara Oakley",
@@ -79,7 +83,8 @@
       quote: "Practice makes permanent.",
       core: "mathematical fluency grows by alternating focused problem-solving with relaxed diffuse-mode breaks that let your subconscious connect patterns",
       story: "Barbara Oakley hated math until age 26, then retrained herself from remedial algebra to an engineering PhD by chunking core ideas and respecting sleep",
-      tactic: "work a tough derivation until you hit a wall, then take a brief walk so diffuse mode can untangle the knot"
+      tactic: "work a tough derivation until you hit a wall, then take a brief walk so diffuse mode can untangle the knot",
+      bookLesson: "Engineering professor Barbara Oakley explains that the brain switches between two distinct networks: 'Focused Mode' (tight, analytical step-by-step thinking) and 'Diffuse Mode' (relaxed, big-picture background processing). When you get stuck on a tough problem, forcing Focused Mode harder creates the 'Einstellung effect' (tunnel vision), whereas stepping away for a short walk lets Diffuse Mode unlock the insight."
     },
     {
       source: "Learning How to Learn · Barbara Oakley & Terrence Sejnowski",
@@ -87,7 +92,8 @@
       quote: "Testing yourself is worth far more than re-reading.",
       core: "neural chunks strengthen when you recall ideas from scratch instead of passively staring at highlighted notes",
       story: "neuroscience imaging shows that active recall fires and wires long-range memory networks while passive re-reading barely activates retrieval pathways",
-      tactic: "close the screen after each lecture and write down the key chain of reasoning on blank paper"
+      tactic: "close the screen after each lecture and write down the key chain of reasoning on blank paper",
+      bookLesson: "Oakley and neuroscientist Terrence Sejnowski show that 'illusions of competence' happen when you stare at a solved solution or highlight a textbook, mistaking recognition for actual recall. True 'chunking' happens only when you close the book and force your brain to retrieve the steps from scratch, strengthening the neural trace every time."
     },
     {
       source: "Make It Stick · Brown, Roediger & McDaniel",
@@ -95,7 +101,8 @@
       quote: "Learning is deeper and more durable when it is effortful.",
       core: "desirable difficulty, struggling to retrieve and interleaving mixed topics, produces far stronger exam recall than smooth re-watching",
       story: "students who quizzed themselves once outperformed students who re-read chapters four times when tested a week later, even though re-reading felt easier",
-      tactic: "space your revisions across days and mix numericals from two chapters in the same practice set"
+      tactic: "space your revisions across days and mix numericals from two chapters in the same practice set",
+      bookLesson: "Cognitive scientists Brown, Roediger, and McDaniel prove that when learning feels smooth and effortless (like re-reading notes), the memory fades almost immediately. By contrast, 'desirable difficulties' like spaced retrieval, self-testing before you feel ready, and interleaving different problem types force your brain to reconstruct knowledge and make it stick for months."
     },
     {
       source: "Ultralearning · Scott H. Young",
@@ -103,7 +110,8 @@
       quote: "Directness is learning by directly doing the thing you want to become good at.",
       core: "aggressive direct practice, rapid feedback, and isolating weak bottlenecks compress years of study into months",
       story: "Scott Young completed MIT's four-year computer science curriculum in twelve months by pairing lectures with real problem sets and closed-book exams",
-      tactic: "drill your single weakest micro-skill, like pointer arithmetic or state minimization, directly until it feels routine"
+      tactic: "drill your single weakest micro-skill, like pointer arithmetic or state minimization, directly until it feels routine",
+      bookLesson: "Scott Young identifies 'directness' and 'drilling' as the fastest engines of hard skill acquisition: instead of hiding behind passive summaries, you practice the exact skill you will be tested on. Whenever you hit a bottleneck, you isolate that single weak sub-step, drill it intensely with fast feedback, and then plug it back into the whole problem."
     },
     {
       source: "The Art of Learning · Josh Waitzkin",
@@ -111,7 +119,8 @@
       quote: "The key to pursuing excellence is to embrace an organic, long-term learning process.",
       core: "making smaller circles, studying tiny fundamental positions deeply, unlocks mastery faster than memorizing giant disconnected rules",
       story: "chess prodigy and martial arts world champion Josh Waitzkin started chess by studying endgames with just three pieces on the board before ever memorizing openings",
-      tactic: "test every abstract theorem on a tiny 2-node or 3-element example before scaling up"
+      tactic: "test every abstract theorem on a tiny 2-node or 3-element example before scaling up",
+      bookLesson: "Chess master and martial arts champion Josh Waitzkin teaches 'making smaller circles': instead of trying to memorize a hundred complex variations, you study the simplest fundamental position (like two pawns and a king) until you feel every subtle nuance. Once you own the core principle deeply, you can improvise cleanly under high-pressure conditions."
     },
     {
       source: "Peak · Anders Ericsson & Robert Pool",
@@ -119,7 +128,8 @@
       quote: "The right sort of practice carried out over a sufficient period of time leads to improvement.",
       core: "deliberate practice targets the exact knot just beyond comfort, pairs it with immediate feedback, and builds sharper mental representations",
       story: "at Berlin's elite music academy, top violinists isolated two-bar mistakes slowly and slept an hour more per night than peers who played pieces passively",
-      tactic: "pause before the derivation's next line, attempt it yourself, and inspect where your reasoning diverged"
+      tactic: "pause before the derivation's next line, attempt it yourself, and inspect where your reasoning diverged",
+      bookLesson: "Psychologist Anders Ericsson spent thirty years studying world-class performers and found that 'naive practice' (repeating what you already know) leads to zero growth. Real 'deliberate practice' requires working right at the edge of your current ability, getting immediate feedback on errors, and building sharper 'mental representations' of how problems work."
     },
     {
       source: "The Only Study Guide You'll Ever Need · Jade Bowler",
@@ -127,7 +137,8 @@
       quote: "Smart studying is about active engagement, not hours spent staring at a page.",
       core: "structured blurting, past-paper analysis, and honest self-care prevent burnout while keeping recall sharp",
       story: "Jade Bowler turned overwhelming exam syllabi into visual blurting sheets, writing everything from memory in black pen and filling gaps in red",
-      tactic: "do a two-minute blurt of yesterday's subtopic in a second pen color to expose hidden blind spots"
+      tactic: "do a two-minute blurt of yesterday's subtopic in a second pen color to expose hidden blind spots",
+      bookLesson: "Jade Bowler breaks down why 'blurting' and active recall beat pretty color-coded notes every time: your brain only remembers what it has to work to pull out. She also emphasizes realistic time-blocking and guilt-free rest, showing that knowing when to stop studying is what keeps multi-month exam prep sustainable."
     },
     {
       source: "How to Become a Straight-A Student · Cal Newport",
@@ -135,7 +146,8 @@
       quote: "Work accomplished equals time spent multiplied by intensity of focus.",
       core: "high-intensity focused blocks paired with morning planning outperform marathon late-night cramming with low focus",
       story: "Newport interviewed top university scorers and found they studied fewer total hours than anxious peers because they eliminated pseudo-work",
-      tactic: "batch technical problem sets into fixed 50-minute high-intensity sprints with zero phone proximity"
+      tactic: "batch technical problem sets into fixed 50-minute high-intensity sprints with zero phone proximity",
+      bookLesson: "Cal Newport interviewed top students and found they rarely pulled all-nighters; instead, they used 'pseudo-work' elimination: Work Accomplished = Time Spent x Intensity of Focus. He recommends doing technical problem sets in isolated 50-minute blocks during daylight hours and using the 'quiz-and-recall' method rather than passive re-reading."
     },
     {
       source: "How to Win at College · Cal Newport",
@@ -143,7 +155,8 @@
       quote: "Build systems that make great work your default routine.",
       core: "treating study blocks like fixed daytime appointments protects evenings for rest and keeps backlogs from piling up",
       story: "top students Newport profiled finished problem sets days early in quiet morning library slots instead of pulling panic all-nighters",
-      tactic: "complete your hardest technical lecture before midday fatigue arrives whenever your schedule allows"
+      tactic: "complete your hardest technical lecture before midday fatigue arrives whenever your schedule allows",
+      bookLesson: "In this book, Newport emphasizes starting assignments and problem sets early in small, calm chunks before panic sets in, and treating every lecture as an active dialogue rather than a transcription exercise. Writing down the big question behind each topic during class cuts later revision time in half."
     },
     {
       source: "The Productivity Project · Chris Bailey",
@@ -151,7 +164,8 @@
       quote: "Productivity is about managing your time, attention, and energy together.",
       core: "matching your hardest cognitive work to your biological peak energy hours multiplies output without adding extra clock hours",
       story: "Chris Bailey spent a year testing productivity experiments and found that guarding his prime two energy hours beat working 90-hour weeks",
-      tactic: "reserve your sharpest energy window for dense proofs and save routine organizing for low-energy hours"
+      tactic: "reserve your sharpest energy window for dense proofs and save routine organizing for low-energy hours",
+      bookLesson: "Chris Bailey spent a year running productivity experiments on himself and discovered that managing your time, attention, and energy together matters far more than cramming more hours into the clock. He highlights the 'Rule of 3' (picking just three meaningful wins for the day) and matching your hardest analytical work to your biological peak energy window."
     },
     {
       source: "Getting Things Done · David Allen",
@@ -159,7 +173,8 @@
       quote: "Your mind is for having ideas, not holding them.",
       core: "capturing open loops into a trusted external system frees working memory for deep reasoning",
       story: "David Allen showed executives that anxiety drops the instant every vague obligation is written as a concrete next physical action",
-      tactic: "write down the exact next problem number to solve tomorrow so your brain stops cycling unfinished loops overnight"
+      tactic: "write down the exact next problem number to solve tomorrow so your brain stops cycling unfinished loops overnight",
+      bookLesson: "David Allen's core insight is that 'your mind is for having ideas, not holding them': every unfinished task or vague worry sitting in your head steals working memory. By capturing every to-do into a trusted external system and defining the exact 'next physical action', mental overwhelm drops immediately."
     },
     {
       source: "Eat That Frog! · Brian Tracy",
@@ -167,7 +182,8 @@
       quote: "If it is your job to eat a frog, it is best to do it first thing in the morning.",
       core: "tackling your most challenging, high-leverage topic first creates immediate momentum and silences procrastination",
       story: "Brian Tracy observed that learners who clear their hardest analytical task early coast through the rest of the day with calm confidence",
-      tactic: "pick the single toughest concept on today's list and finish it before touching any easy review task"
+      tactic: "pick the single toughest concept on today's list and finish it before touching any easy review task",
+      bookLesson: "Brian Tracy's 'frog' is your hardest, most important task of the day, the one you are most tempted to procrastinate on. Doing that single intimidating task first thing in the morning triggers a release of confidence and momentum that makes the rest of your day feel lighter."
     },
     {
       source: "The 7 Habits of Highly Effective People · Stephen R. Covey",
@@ -175,7 +191,8 @@
       quote: "The key is not to prioritize what is on your schedule, but to schedule your priorities.",
       core: "living in Quadrant II, important, non-urgent deep preparation, prevents last-minute exam-week crises",
       story: "Covey's big-rocks demonstration proved that if you put sand and gravel into a jar first, the big stones never fit afterward",
-      tactic: "place core syllabus lectures and PYQ analysis into your calendar before low-priority chores fill the day"
+      tactic: "place core syllabus lectures and PYQ analysis into your calendar before low-priority chores fill the day",
+      bookLesson: "Stephen Covey introduces the Time Management Matrix and stresses living in 'Quadrant II' (Important, Not Urgent): planning, deep learning, and preventive revision before crises hit. He also teaches the 'Circle of Influence', focusing your energy purely on what you can control today rather than worrying about external noise."
     },
     {
       source: "The ONE Thing · Gary Keller & Jay Papasan",
@@ -183,7 +200,8 @@
       quote: "Extraordinary results are directly determined by how narrow you can make your focus.",
       core: "lining up dominoes sequentially, mastering one foundational concept cleanly, knocks down harder chapters automatically",
       story: "physicist Lorne Whitehead showed a single two-inch domino can topple a domino 50% larger, creating exponential chain reactions",
-      tactic: "ask what single lecture or PYQ set makes everything else in this chapter easier, and finish that first"
+      tactic: "ask what single lecture or PYQ set makes everything else in this chapter easier, and finish that first",
+      bookLesson: "Gary Keller asks one focusing question: 'What is the ONE thing I can do such that by doing it everything else will be easier or unnecessary?' He explains the 'domino effect', where knocking down the single right foundational domino in sequence builds unstoppable momentum across much larger targets."
     },
     {
       source: "Essentialism · Greg McKeown",
@@ -191,7 +209,8 @@
       quote: "Less, but better.",
       core: "making a one-millimeter move in twenty directions achieves less than pushing one vital curriculum all the way through",
       story: "Greg McKeown contrasts scattered multi-resource hoarding with disciplined focus on the vital few materials that actually move mastery",
-      tactic: "commit to one primary lecture series and one PYQ bank instead of fragmenting your attention across ten PDFs"
+      tactic: "commit to one primary lecture series and one PYQ bank instead of fragmenting your attention across ten PDFs",
+      bookLesson: "Greg McKeown contrasts the non-essentialist (who tries to do everything and makes 1 millimeter of progress in 100 directions) with the essentialist (who says no to clutter and makes deep progress in the few things that truly matter). Protecting 'buffer' time and cutting low-value distractions gives your core work room to breathe."
     },
     {
       source: "Four Thousand Weeks · Oliver Burkeman",
@@ -199,7 +218,8 @@
       quote: "You cannot finish everything, so choose what matters most right now.",
       core: "accepting finite time frees you from perfectionist paralysis and lets you invest deeply in today's single study block",
       story: "Burkeman notes that trying to clear an infinite to-do list only creates anxiety, whereas choosing three realistic priorities brings peace",
-      tactic: "set a realistic daily boundary you can genuinely finish today without borrowing tomorrow's sleep"
+      tactic: "set a realistic daily boundary you can genuinely finish today without borrowing tomorrow's sleep",
+      bookLesson: "Oliver Burkeman reminds us that an average human life is only about four thousand weeks, so trying to 'clear the entire to-do list' before you feel calm is a trap. Peace and high quality come from accepting your limits, picking a small number of things that matter, and giving them your full, unhurried presence."
     },
     {
       source: "Indistractable · Nir Eyal",
@@ -207,7 +227,8 @@
       quote: "The antidote to impulsiveness is forethought.",
       core: "most distractions begin as an internal discomfort, boredom or confusion, that you can surf for ten minutes without fleeing",
       story: "Nir Eyal shows that surfing a distraction urge for just ten minutes with a '10-minute rule' dissolves most phone-checking impulses",
-      tactic: "when confusion tempts you to switch tabs, wait ten calm minutes with the problem before touching another window"
+      tactic: "when confusion tempts you to switch tabs, wait ten calm minutes with the problem before touching another window",
+      bookLesson: "Nir Eyal reveals that distraction rarely starts with your phone; it starts with an 'internal trigger' like boredom, confusion, or self-doubt that your brain tries to escape. Using his '10-Minute Rule', when you feel the urge to check a distraction, you tell yourself you can give in after ten focused minutes, and by then the urge usually vanishes."
     },
     {
       source: "The Power of Habit · Charles Duhigg",
@@ -215,7 +236,8 @@
       quote: "Champions do not do extraordinary things. They do ordinary things without thinking.",
       core: "keystone habits, like a fixed study start cue and a clean desk, trigger positive cascades across sleep, focus, and confidence",
       story: "Charles Duhigg documented how Michael Phelps's coach built an automatic pre-race mental tape so calm execution became involuntary",
-      tactic: "keep the exact same 60-second desk setup cue every day so your brain shifts into study mode automatically"
+      tactic: "keep the exact same 60-second desk setup cue every day so your brain shifts into study mode automatically",
+      bookLesson: "Charles Duhigg explains the 'Golden Rule of Habit Change': you cannot easily delete a bad habit, but you can keep the same cue and reward while swapping in a healthier routine. He also introduces 'keystone habits', single small routines like tracking daily study that naturally trigger better sleep, focus, and discipline."
     },
     {
       source: "The Compound Effect · Darren Hardy",
@@ -223,7 +245,8 @@
       quote: "Small, smart choices plus consistency plus time equal radical difference.",
       core: "seemingly insignificant daily choices compound invisibly at first and then create an uncatchable gap after months",
       story: "Darren Hardy illustrates compounding with a penny doubled daily for 31 days, worth pennies in week one and over ten million by day 31",
-      tactic: "never underestimate one honest extra lecture or five PYQs on an ordinary evening"
+      tactic: "never underestimate one honest extra lecture or five PYQs on an ordinary evening",
+      bookLesson: "Darren Hardy illustrates compounding with the 'magic penny' example: a penny that doubles every day becomes over ten million dollars by day 31, even though it looks tiny in week one. Small, unremarkable daily choices look meaningless in the moment, yet over months they create an enormous gap."
     },
     {
       source: "Discipline Equals Freedom · Jocko Willink",
@@ -231,7 +254,8 @@
       quote: "Discipline is the root of all good qualities.",
       core: "consistent daily discipline buys you freedom from exam-month panic, guilt, and last-minute cramming",
       story: "Jocko Willink emphasizes that when you don't feel motivated, starting anyway with zero negotiation is what builds real self-respect",
-      tactic: "don't wait to feel inspired, sit down at your scheduled minute and execute the first step calmly"
+      tactic: "don't wait to feel inspired, sit down at your scheduled minute and execute the first step calmly",
+      bookLesson: "Former Navy SEAL Jocko Willink teaches that waiting for 'motivation' is unreliable because motivation is a fleeting emotion, whereas discipline is a decision you execute regardless of mood. When you handle your hard tasks early with structure, you buy yourself real freedom and zero guilt for the rest of the day."
     },
     {
       source: "Can't Hurt Me · David Goggins",
@@ -239,7 +263,8 @@
       quote: "When your mind tells you that you are done, you are only 40% done.",
       core: "callousing your mind through small voluntary discomforts expands what you can endure when chapters get tough",
       story: "David Goggins kept a 'Cookie Jar' of past hardships he survived so he could draw fuel from his own track record on brutal days",
-      tactic: "remember the hardest chapters you already conquered whenever a dense new topic tries to intimidate you"
+      tactic: "remember the hardest chapters you already conquered whenever a dense new topic tries to intimidate you",
+      bookLesson: "David Goggins introduces the '40% Rule': when your mind screams that you are exhausted and done, you have usually only tapped about 40% of your actual capacity. He also uses the 'Cookie Jar' method, keeping a mental list of past hard moments you survived so you can draw strength when today feels tough."
     },
     {
       source: "The Willpower Instinct · Kelly McGonigal",
@@ -247,7 +272,8 @@
       quote: "Self-compassion, not self-criticism, restores willpower after a slip.",
       core: "self-criticism triggers stress and makes procrastination worse, while forgiving a missed day gets you back to the desk faster",
       story: "Stanford psychologist Kelly McGonigal found students who forgave themselves after procrastinating once studied harder on the next test than guilt-ridden peers",
-      tactic: "if you miss a block, drop the guilt immediately and simply win the very next scheduled session"
+      tactic: "if you miss a block, drop the guilt immediately and simply win the very next scheduled session",
+      bookLesson: "Stanford psychologist Kelly McGonigal explains that willpower works like a muscle that gets fatigued by stress and sleep deprivation, and that beating yourself up after a slip actually triggers more procrastination. Self-compassion and pausing to notice 'I want' vs. 'I will' restore prefrontal control fast."
     },
     {
       source: "The War of Art · Steven Pressfield",
@@ -255,7 +281,8 @@
       quote: "The amateur plays for fun. The professional plays for keeps.",
       core: "Resistance grows loudest right before meaningful work, and 'turning pro' means showing up on schedule regardless of mood",
       story: "Steven Pressfield describes Resistance disguising itself as harmless chores, cleaning folders or tweaking schedules, to keep you from real work",
-      tactic: "win the first five minutes at your desk without negotiating with excuses"
+      tactic: "win the first five minutes at your desk without negotiating with excuses",
+      bookLesson: "Steven Pressfield gives a name to that invisible wall you feel right before opening a hard chapter: 'Resistance'. He observes that Resistance is always strongest right before a real breakthrough, and the difference between an amateur and a pro is simple: the pro sits down and works even when Resistance shows up."
     },
     {
       source: "Goals! · Brian Tracy",
@@ -263,7 +290,8 @@
       quote: "Clarity is perhaps the most important single concept in personal productivity.",
       core: "writing specific, measurable targets with clear deadlines turns vague wishes into daily executable steps",
       story: "Brian Tracy shows that breaking a multi-month exam target into weekly chapter milestones removes overwhelm and sharpens daily focus",
-      tactic: "keep your next chapter target written in plain numbers right beside your study timer"
+      tactic: "keep your next chapter target written in plain numbers right beside your study timer",
+      bookLesson: "Brian Tracy emphasizes writing goals down with crystal clarity and breaking every big target into concrete daily steps and deadlines. When your brain has an exact target on paper, it stops wasting energy on indecision and starts spotting solutions automatically."
     },
     {
       source: "The Obstacle Is the Way · Ryan Holiday",
@@ -271,7 +299,8 @@
       quote: "What stands in the way becomes the way.",
       core: "every hard derivation or disappointing mock score is raw training material for composure and skill",
       story: "Ryan Holiday recounts how Thomas Edison saw his laboratory burn down and immediately turned to rebuilding a cleaner, better facility the next morning",
-      tactic: "convert every tricky topic into a structured checklist instead of treating it as a wall"
+      tactic: "convert every tricky topic into a structured checklist instead of treating it as a wall",
+      bookLesson: "Drawing on Stoic philosophy, Ryan Holiday teaches that every frustration or difficult problem contains the raw material for growth if you separate objective reality from emotional panic. By controlling your perception, taking steady action, and accepting what you cannot change, obstacles literally become the training ground."
     },
     {
       source: "Endure · Alex Hutchinson",
@@ -279,7 +308,8 @@
       quote: "The limits we hit are often set by perception long before true capacity.",
       core: "mental fatigue is partly a pacing signal from the brain that eases when you break big efforts into calm checkpoints",
       story: "Alex Hutchinson's research on Breaking2 marathoners showed pacing precision and steady mental framing unlock endurance far past old limits",
-      tactic: "measure long study days by clean 45-minute checkpoints rather than staring at a 10-hour mountain"
+      tactic: "measure long study days by clean 45-minute checkpoints rather than staring at a 10-hour mountain",
+      bookLesson: "Science journalist Alex Hutchinson explores the 'central governor' model of endurance, showing that the brain limits effort long before the body or mind is truly out of fuel. Learning to reinterpret discomfort as normal effort rather than danger unlocks surprising reserves of stamina."
     },
     {
       source: "Man's Search for Meaning · Viktor E. Frankl",
@@ -287,7 +317,8 @@
       quote: "Between stimulus and response there is a space.",
       core: "your power lives in the calm pause between a tough day and your chosen next action",
       story: "Viktor Frankl observed that anchoring yourself to a clear personal 'why' sustains dignity and effort even in the hardest seasons",
-      tactic: "keep your dream campus and personal why visible when motivation dips"
+      tactic: "keep your dream campus and personal why visible when motivation dips",
+      bookLesson: "Psychiatrist Viktor Frankl wrote that between stimulus and response there is a space, and in that space lies our power to choose our attitude. When you anchor your daily effort to a clear, meaningful 'why', you can endure almost any difficult 'how'."
     },
     {
       source: "The Practicing Mind · Thomas M. Sterner",
@@ -295,7 +326,8 @@
       quote: "When you focus on the process, the desired product takes care of itself.",
       core: "patience, non-judgment, and presence inside the process eliminate frustration and accelerate real skill",
       story: "pianist and technician Thomas Sterner learned that watching the process of each rep, not judging how far away perfection is, makes hard practice calm",
-      tactic: "judge today only by the honesty of your attention in this lecture, not by February's rank"
+      tactic: "judge today only by the honesty of your attention in this lecture, not by February's rank",
+      bookLesson: "Thomas Sterner explains that impatience comes from staring at the final finished product while ignoring the present step, which turns learning into frustration. When you treat practice itself as the goal and gently return your focus to the current rep without judgment, learning becomes calm and surprisingly fast."
     },
     {
       source: "The 5 AM Club · Robin Sharma",
@@ -303,7 +335,8 @@
       quote: "Own your morning, elevate your life.",
       core: "protecting quiet early hours before the world's noise wakes up gives your mind an uncluttered runway",
       story: "Robin Sharma's 20/20/20 framework pairs brisk movement, quiet reflection, and focused learning to build calm momentum before noon",
-      tactic: "use your quietest morning hour for your single highest-focus subject"
+      tactic: "use your quietest morning hour for your single highest-focus subject",
+      bookLesson: "Robin Sharma highlights the 'Victory Hour' in the quiet morning before the world wakes up and notifications start firing. Protecting that first uninterrupted hour for your highest-priority learning sets a calm, proactive tone for the rest of the day."
     },
     {
       source: "The Magic of Thinking Big · David J. Schwartz",
@@ -311,7 +344,8 @@
       quote: "Action cures fear.",
       core: "hesitation feeds self-doubt, whereas taking one concrete step forward shrinks intimidation immediately",
       story: "David Schwartz noticed that confident performers aren't born fearless, they cure doubt by preparing thoroughly and acting decisively",
-      tactic: "replace worrying about syllabus size with solving the next three concrete problems"
+      tactic: "replace worrying about syllabus size with solving the next three concrete problems",
+      bookLesson: "David Schwartz shows that disbelief and 'excusitis' shrink your effort before you even begin, while believing a goal is achievable pushes your brain to invent practical ways to get there. Confidence isn't arrogance; it is built through action and preparation."
     },
     {
       source: "Think and Grow Rich · Napoleon Hill",
@@ -319,7 +353,8 @@
       quote: "Definiteness of purpose is the starting point of all achievement.",
       core: "backing a clear target with organized daily plans and persistence turns ambition into measurable reality",
       story: "Napoleon Hill studied hundreds of builders and found persistence through temporary defeat separated finishers from dreamers",
-      tactic: "pair your big GATE target with a concrete daily lecture and revision quota"
+      tactic: "pair your big GATE target with a concrete daily lecture and revision quota",
+      bookLesson: "Napoleon Hill stresses 'definiteness of purpose' backed by persistence: knowing exactly what you want and refusing to quit after temporary setbacks. Most people give up just one step short of turning their accumulated effort into real results."
     },
     {
       source: "The Psychology of Money · Morgan Housel",
@@ -327,7 +362,8 @@
       quote: "Compounding does not rely on earning huge returns; it relies on never interrupting the process.",
       core: "reasonable daily habits you can sustain for years crush extreme unsustainable bursts that end in burnout",
       story: "Morgan Housel notes that Warren Buffett's true edge wasn't one lucky year, it was steady compounding across decades without blowing up",
-      tactic: "choose a sustainable daily pace you can repeat for months instead of a fragile 14-hour sprint"
+      tactic: "choose a sustainable daily pace you can repeat for months instead of a fragile 14-hour sprint",
+      bookLesson: "Morgan Housel explains that extraordinary long-term outcomes rarely come from one brilliant move; they come from 'staying in the game' long enough for compounding to work. Avoiding catastrophic burnout matters more than chasing unsustainable bursts."
     },
     {
       source: "The Success Principles · Jack Canfield",
@@ -335,7 +371,8 @@
       quote: "Take 100% responsibility for your results.",
       core: "owning your schedule, error analysis, and environment puts every lever of improvement in your hands",
       story: "Jack Canfield's E + R = O formula (Event + Response = Outcome) reminds learners that changing your response changes the outcome",
-      tactic: "audit one study bottleneck this week, noise, sleep, or skipped revision, and fix it directly"
+      tactic: "audit one study bottleneck this week, noise, sleep, or skipped revision, and fix it directly",
+      bookLesson: "Jack Canfield's core formula is E + R = O (Event + Response = Outcome): you cannot always control the events around you, but you always own your response. Taking 100% responsibility and breaking big aims into the 'Rule of 5' daily actions creates steady progress."
     },
     {
       source: "Peak Mind · Amishi P. Jha",
@@ -343,7 +380,8 @@
       quote: "Attention is the currency of performance.",
       core: "training your attention back to the task every time it wanders builds measurable cognitive resilience under stress",
       story: "neuroscientist Amishi Jha trained high-stress teams with 12 minutes of daily attention practice and stopped stress-induced focus decay",
-      tactic: "notice mind-wandering gently without annoyance and return your eyes straight to the current derivation"
+      tactic: "notice mind-wandering gently without annoyance and return your eyes straight to the current derivation",
+      bookLesson: "Neuroscientist Amishi Jha compares attention to a 'flashlight' that naturally wanders whenever stress or fatigue hits, and shows that 12 minutes of daily focus training acts like mental push-ups to keep that beam steady. She emphasizes 'finding your anchor' and gently noticing when your mind drifts without self-criticism."
     },
     {
       source: "The Talent Code · Daniel Coyle",
@@ -351,7 +389,8 @@
       quote: "Deep practice is built on a paradox: struggling in targeted ways makes you smarter.",
       core: "firing circuits at the edge of your ability wraps nerve pathways in thicker myelin, speeding up recall and accuracy",
       story: "Daniel Coyle visited tiny talent hotbeds worldwide and found one common engine: intense, error-rich deep practice paired with patient coaching",
-      tactic: "slow down whenever you catch yourself guessing, trace the exact step, and fire the circuit cleanly"
+      tactic: "slow down whenever you catch yourself guessing, trace the exact step, and fire the circuit cleanly",
+      bookLesson: "Daniel Coyle explains the neuroscience of 'myelin', the insulation wrapped around neural circuits every time you fire them through 'deep practice'. When you struggle at the edge of your ability, pause, and fix an error immediately, your brain wraps thicker myelin around that skill, making future recall faster and automatic."
     },
     {
       source: "How We Learn · Benedict Carey",
@@ -359,7 +398,8 @@
       quote: "Forgetting is not the enemy of memory; it is the filter that makes retrieval stronger.",
       core: "spaced review, varied study contexts, and proper sleep consolidate technical concepts far better than single-day cramming",
       story: "Benedict Carey reviewed decades of memory labs showing that sleeping on a tough problem actively reorganizes overnight neural connections",
-      tactic: "review tricky formulas across two or three spaced days and protect 7+ hours of sleep after heavy math"
+      tactic: "review tricky formulas across two or three spaced days and protect 7+ hours of sleep after heavy math",
+      bookLesson: "Science writer Benedict Carey reveals that forgetting is actually a feature, not a bug: letting a memory fade slightly before recalling it makes the re-encoded trace much stronger. He also shows that varying your study routines and spacing sessions beats marathon cramming every time."
     },
     // 16 Famous Interviews & Talks Online
     {
@@ -368,7 +408,8 @@
       quote: "Does it make sense? Always test theorems on the simplest nontrivial case.",
       core: "true mathematical maturity comes from checking boundary cases, questioning assumptions, and playing with small concrete examples",
       story: "Fields Medalist Terence Tao shared in interviews that he often understands hard proofs by stripping away notation until a 2x2 case reveals the mechanism",
-      tactic: "whenever a theorem feels abstract, plug in n = 1, 2, 3 by hand until the pattern clicks"
+      tactic: "whenever a theorem feels abstract, plug in n = 1, 2, 3 by hand until the pattern clicks",
+      bookLesson: "Fields Medalist Terence Tao notes that solving hard math isn't about magical genius; it is about breaking a scary problem into smaller, concrete sub-cases, testing small values, and asking 'what happens if I drop one assumption?' He emphasizes building a large library of simple examples so abstract theorems feel tangible."
     },
     {
       source: "Maryam Mirzakhani · Clay Math & Stanford Interviews",
@@ -376,7 +417,8 @@
       quote: "The beauty of mathematics only shows itself to more patient followers.",
       core: "slow, unhurried persistence with confusing problems reveals deep structure that rushed problem-solvers miss",
       story: "Fields Medalist Maryam Mirzakhani famously sketched huge diagrams on the floor for hours, saying math felt like climbing a mountain with no clear trail at first",
-      tactic: "draw clean state diagrams and memory layouts instead of keeping messy algebra only in your head"
+      tactic: "draw clean state diagrams and memory layouts instead of keeping messy algebra only in your head",
+      bookLesson: "Fields Medalist Maryam Mirzakhani described mathematical discovery as 'like being lost in a jungle and trying to use all the knowledge you can gather to come up with some new tricks'. She emphasized drawing diagrams, doodling structures on paper, and staying patient when a problem takes slow, quiet thinking."
     },
     {
       source: "Grant Sanderson (3Blue1Brown) · Talks on Math Intuition",
@@ -384,7 +426,8 @@
       quote: "Visualizing what an equation does turns formulas from symbols into common sense.",
       core: "asking what an expression means geometrically or structurally makes math formulas effortless to reconstruct in an exam",
       story: "3Blue1Brown creator Grant Sanderson showed millions of engineers that linear algebra and calculus click fast when you picture transformations",
-      tactic: "connect every matrix, probability, or graph formula to a mental picture before memorizing symbols"
+      tactic: "connect every matrix, probability, or graph formula to a mental picture before memorizing symbols",
+      bookLesson: "Grant Sanderson teaches that formulas are just compact shorthand for visual or geometric ideas underneath. When you pause to ask 'what is this equation actually doing visually?' before plugging in numbers, tough topics click deeply and stay memorable."
     },
     {
       source: "Richard Feynman · BBC & Caltech Interviews",
@@ -392,7 +435,8 @@
       quote: "If you cannot explain something in simple terms, you do not understand it.",
       core: "testing yourself without jargon exposes fragile understanding early and builds genuine exam confidence",
       story: "in 'The Pleasure of Finding Things Out', Feynman described keeping a notebook of things he didn't know and rebuilding derivations from scratch",
-      tactic: "explain today's core concept in plain everyday language in two sentences before closing your notebook"
+      tactic: "explain today's core concept in plain everyday language in two sentences before closing your notebook",
+      bookLesson: "Nobel laureate Richard Feynman championed the 'Feynman Technique': if you cannot explain a concept in simple, everyday words without hiding behind jargon, you don't truly understand it yet. Finding the exact spot where your explanation breaks down shows you precisely what to review."
     },
     {
       source: "Donald Knuth · Stanford Interviews on Algorithm Craft",
@@ -400,7 +444,8 @@
       quote: "Beware of bugs in the above code; I have only proved it correct, not tried it.",
       core: "patient trace-by-trace verification and deep offline focus produce rare algorithmic clarity",
       story: "Turing Award winner Donald Knuth stepped away from email in 1990 so he could give uninterrupted depth to The Art of Computer Programming",
-      tactic: "hand-trace edge cases, empty input, size 1, overflow, on every algorithm you study"
+      tactic: "hand-trace edge cases, empty input, size 1, overflow, on every algorithm you study",
+      bookLesson: "Computer science pioneer Donald Knuth famously stepped away from email to protect uninterrupted thinking time, insisting that clarity comes from tracing algorithms by hand on concrete inputs. Checking boundary cases like empty inputs or size 1 catches subtle bugs before they ever hurt you."
     },
     {
       source: "Linus Torvalds · TED & Engineering Interviews",
@@ -408,7 +453,8 @@
       quote: "Talk is cheap. Show me the code.",
       core: "good engineering taste comes from caring about clean data structures, simple invariants, and steady incremental commits",
       story: "Linus Torvalds emphasized in interviews that Linux grew not from one grand overnight leap, but from thousands of small, clean daily improvements",
-      tactic: "focus on clean fundamentals and invariants rather than memorizing fragile trick shortcuts"
+      tactic: "focus on clean fundamentals and invariants rather than memorizing fragile trick shortcuts",
+      bookLesson: "Linus Torvalds emphasizes 'good taste' in engineering: designing clean data structures and simple invariants so edge cases disappear naturally instead of piling up messy patches. Great systems grow from small, reliable daily commits rather than overnight rewrites."
     },
     {
       source: "GATE CSE AIR-1 Topper Interviews · Strategy & PYQs",
@@ -416,7 +462,8 @@
       quote: "Past-year GATE questions are the clearest blueprint of what mastery looks like.",
       core: "toppers pair conceptual lectures immediately with 20+ years of PYQs and maintain a strict mistake notebook",
       story: "across dozens of AIR-1 interviews, rankers consistently credited multiple honest revision passes and error-log reviews over studying extra books",
-      tactic: "solve at least five related GATE PYQs right after finishing each chapter module"
+      tactic: "solve at least five related GATE PYQs right after finishing each chapter module",
+      bookLesson: "Across AIR-1 interviews, toppers consistently share that watching lectures is only 30% of the job; the real rank is built by solving 20+ years of GATE PYQs and keeping a dedicated mistake notebook. Reviewing why an option was a trap turns every past error into guaranteed exam marks."
     },
     {
       source: "Ranker Interviews · Time Management & Revision",
@@ -424,7 +471,8 @@
       quote: "Revision turns syllabus coverage into exam-hall speed.",
       core: "protecting a weekly revision slot prevents early subjects from fading while you learn new subjects",
       story: "top scorers in competitive engineering exams schedule 20% of every week solely for spaced recall and short-notes refinement",
-      tactic: "keep a crisp one-page formula & trap-case sheet per chapter for rapid weekend recall"
+      tactic: "keep a crisp one-page formula & trap-case sheet per chapter for rapid weekend recall",
+      bookLesson: "Top GATE rankers protect a dedicated weekly revision slot (about 20% of their week) so early subjects never go cold while new ones are added. Keeping crisp one-page formula and trap-case sheets turns overwhelming syllabus volume into fast, calm recall."
     },
     {
       source: "Steve Jobs · Stanford Commencement & Interviews",
@@ -432,7 +480,8 @@
       quote: "You cannot connect the dots looking forward; you can only connect them looking backwards.",
       core: "foundational topics you study today interlock months later across compilers, OS, architecture, and algorithms",
       story: "Steve Jobs audited calligraphy with zero immediate payoff, only to discover ten years later it shaped Macintosh typography",
-      tactic: "trust every clean foundational lecture, Computer Science subjects reinforce each other deeply"
+      tactic: "trust every clean foundational lecture, Computer Science subjects reinforce each other deeply",
+      bookLesson: "Steve Jobs shared how auditing a seemingly unrelated calligraphy class later shaped the typography of the first Macintosh, reminding us that 'you can only connect the dots looking backwards'. Trusting foundational learning pays off in unexpected ways later."
     },
     {
       source: "Satya Nadella · Interviews on Learn-It-All Mindset",
@@ -440,7 +489,8 @@
       quote: "The learn-it-all does better than the know-it-all.",
       core: "staying humble enough to fix weak basics beats pretending you already know a topic",
       story: "Satya Nadella transformed engineering culture by rewarding curiosity, honest feedback, and continuous learning over ego",
-      tactic: "revisit any shaky prerequisite calmly instead of rushing past it out of pride"
+      tactic: "revisit any shaky prerequisite calmly instead of rushing past it out of pride",
+      bookLesson: "Satya Nadella popularized the shift from a 'know-it-all' culture (protecting ego) to a 'learn-it-all' culture (staying curious and fixing weak spots early). Being humble enough to revisit a shaky basic today saves you from major stumbling blocks later."
     },
     {
       source: "Sundar Pichai · Interviews on Calm Under Stakes",
@@ -448,7 +498,8 @@
       quote: "Keep your head calm and focus on solving the problem cleanly.",
       core: "steady composure under pressure keeps working memory clear when others panic",
       story: "in interviews, Sundar Pichai credited calm, methodical preparation for helping him navigate high-stakes technical milestones without noise",
-      tactic: "practice timed questions with calm breathing so exam pressure feels familiar rather than alarming"
+      tactic: "practice timed questions with calm breathing so exam pressure feels familiar rather than alarming",
+      bookLesson: "Sundar Pichai often highlights that staying calm and methodical under high stakes keeps your thinking clear when noise around you spikes. Steady preparation and practicing under realistic conditions make big exam moments feel familiar rather than scary."
     },
     {
       source: "Kobe Bryant · Mamba Mentality Interviews",
@@ -456,7 +507,8 @@
       quote: "Rest at the end, not in the middle.",
       core: "loving the boring daily fundamentals, footwork, repetition, film study, separates consistent winners from bursts",
       story: "Kobe Bryant showed up hours before team practice solely to drill basic footwork until high-pressure execution felt automatic",
-      tactic: "respect the unglamorous basic drills today; they buy calm execution on exam day"
+      tactic: "respect the unglamorous basic drills today; they buy calm execution on exam day",
+      bookLesson: "Kobe Bryant's 'Mamba Mentality' wasn't about flashy highlights; it was an obsession with boring fundamentals, footwork, and studying film to fix tiny flaws before anyone else woke up. Respecting unglamorous daily reps is what makes high-pressure execution automatic."
     },
     {
       source: "Eliud Kipchoge · Interviews on Pacing & Discipline",
@@ -464,7 +516,8 @@
       quote: "Only the disciplined ones in life are free.",
       core: "steady, unhurried pacing across months beats erratic sprinting and keeps joy in the journey",
       story: "Olympic marathoner Eliud Kipchoge logged every training kilometer in handwritten notebooks for twenty years with serene consistency",
-      tactic: "track your daily effort honestly in your log and celebrate steady pacing"
+      tactic: "track your daily effort honestly in your log and celebrate steady pacing",
+      bookLesson: "Marathon legend Eliud Kipchoge logged every single training run in handwritten notebooks for twenty years, believing that 'only the disciplined ones in life are free'. Steady, sustainable pacing over months beats erratic sprinting every single time."
     },
     {
       source: "Barbara Oakley · Talks on Focused vs Diffuse Mode",
@@ -472,7 +525,8 @@
       quote: "Your brain works on hard problems quietly even while you rest.",
       core: "alternating deep focus with genuine rest lets your brain consolidate tough concepts overnight",
       story: "Oakley's global talks showed millions of learners that cramming without sleep erases the very neural links you worked to build",
-      tactic: "wrap up intense study cleanly at night so sleep cements today's derivations"
+      tactic: "wrap up intense study cleanly at night so sleep cements today's derivations",
+      bookLesson: "In her global talks, Barbara Oakley explains that cramming without sleep prevents your brain from clearing metabolic toxins and locking in new synaptic links. Alternating intense focus with real rest lets your brain quietly solve hard concepts overnight."
     },
     {
       source: "Cal Newport · Podcast Talks on Time-Blocking",
@@ -480,7 +534,8 @@
       quote: "A forty-hour time-blocked week produces more than sixty unscheduled hours.",
       core: "giving every hour a clear assignment eliminates decision fatigue and doubles deep output",
       story: "Newport's time-block planner method helps engineers finish demanding work in calm daytime blocks without late-night panic",
-      tactic: "assign tomorrow's top two study blocks a concrete start time before you finish today"
+      tactic: "assign tomorrow's top two study blocks a concrete start time before you finish today",
+      bookLesson: "Cal Newport's time-blocking method assigns every study hour a specific job in advance, eliminating the mental friction of 'what should I do next?'. A calm, planned 40-hour week routinely outperforms 60 hours of reactive, unfocused studying."
     },
     {
       source: "Naval Ravikant · Interviews on Compounding Knowledge",
@@ -488,32 +543,33 @@
       quote: "All returns in life come from compound interest.",
       core: "first-principles knowledge in algorithms, systems, and math pays compounding returns across your entire career",
       story: "Naval Ravikant notes that true foundations never expire, while surface shortcuts force you to start over every few years",
-      tactic: "study for deep first-principles ownership, not just tonight's checkbox"
+      tactic: "study for deep first-principles ownership, not just tonight's checkbox",
+      bookLesson: "Naval Ravikant emphasizes 'foundational knowledge' over trendy shortcuts: deeply understanding math, logic, and systems compounds across your entire career and never expires. When your fundamentals are solid, learning any new layer on top becomes effortless."
     }
   ];
 
-  // 20+ warm, layman book/interview framing templates
+  // 20+ warm, book-first framing templates that explain the book's actual lesson then relate it to GATE
   const BOOK_FRAMES = [
-    (b, ctx) => `Here is a simple way to look at ${ctx.concept} from ${b.source}: ${b.core}. ==In ${ctx.subjectName}, this means your slow, careful work today will save you hours during revision later.==`,
-    (b, ctx) => `Think of ${b.source} like a mentor sitting next to you during ${ctx.moduleName}. ${b.author} points out that ${b.core}, which is what turns "${ctx.title}" from just another video into real problem-solving skill.`,
-    (b, ctx) => `One super practical takeaway from ${b.source} for ${ctx.concept} is this: ${b.core}. ==When you apply that right here in ${ctx.moduleName}, tough GATE questions stop feeling like guesswork.==`,
-    (b, ctx) => `In ${b.source}, ${b.author} shares a grounded truth: ${b.core}. Carrying that mindset through lecture ${ctx.lecInMod} of ${ctx.totalInMod} in ${ctx.moduleName} keeps your ${ctx.subjectName} base solid.`,
-    (b, ctx) => `Whenever ${ctx.moduleName} feels a bit heavy, connect ${ctx.concept} with ${b.source}: ${b.core}. ==Every honest session in ${ctx.subjectName} is proof that you are building real skill, not just ticking boxes.==`,
-    (b, ctx) => `${b.source} puts ${ctx.concept} in plain words: ${b.core}. That is why taking your time with "${ctx.title}" beats rushing through at 2x speed and forgetting everything next week.`,
-    (b, ctx) => `If a senior could give you one piece of advice from ${b.source} while you study ${ctx.moduleName}, it would be this: ${b.core}. Keep that steady standard across your remaining ${ctx.remaining} lectures.`,
-    (b, ctx) => `At ${ctx.pct}% of the syllabus, ${b.source} fits your ${ctx.subjectName} journey well: ${b.core}. ==You don't need magic talent, just a daily rhythm you can actually stick to.==`,
-    (b, ctx) => `Keep ${b.source} in mind while "${ctx.title}" settles in: ${b.core}. Practicing ${ctx.concept} here turns ordinary desk hours into calm confidence on exam day.`,
-    (b, ctx) => `A big lesson from ${b.source} is that ${b.core}. Whenever ${ctx.moduleName} feels confusing at first, pause, take a breath, and build up one small step at a time.`,
-    (b, ctx) => `${b.author}'s point in ${b.source} cuts straight through the noise: ${b.core}. ==That one habit is what separates memorizing formulas from actually understanding ${ctx.subjectName}.==`,
-    (b, ctx) => `In ${ctx.subjectName}, ${ctx.concept} clicks much faster when you use ${b.source}: ${b.core}. You just practiced that on lecture ${ctx.lecInMod} of ${ctx.totalInMod}.`,
-    (b, ctx) => `Look at how ${b.source} talks about steady progress: ${b.core}. Bringing that patience to "${ctx.title}" takes the pressure off and helps you learn ${ctx.moduleName} cleanly.`,
-    (b, ctx) => `Most toppers eventually realize what ${b.source} teaches: ${b.core}. ==At ${ctx.pct}% done, your ${ctx.concept} is quietly stacking up in your favor.==`,
-    (b, ctx) => `${b.source} has a timely reminder for ${ctx.moduleName}: ${b.core}. Trust ${ctx.concept} today instead of panicking about how much is left.`,
-    (b, ctx) => `Why does ${b.source} matter so much for GATE CSE? Because ${b.core}. Finishing "${ctx.title}" is another solid brick in your ${ctx.subjectName} preparation.`,
-    (b, ctx) => `Pairing ${ctx.concept} with ${b.author}'s idea in ${b.source} gives you a simple rule: ${b.core}. ==Use that rule calmly across the next ${ctx.remaining} lectures and watch your confidence grow.==`,
-    (b, ctx) => `In ${b.source}, the secret behind lasting performance is clear: ${b.core}. That exact habit turns ${ctx.moduleName} into reliable marks when it counts.`,
-    (b, ctx) => `Hold onto this thought from ${b.source} as you wrap up "${ctx.title}": ${b.core}. A calm, steady hour in ${ctx.subjectName} always beats a stressed all-nighter.`,
-    (b, ctx) => `${b.author} explains in ${b.source} that ${b.core}. Practicing ${ctx.concept} inside ${ctx.moduleName} makes sure what you learned today stays fresh months from now.`
+    (b, ctx) => `From ${b.source}: ${b.bookLesson} ==Relating this to ${ctx.subjectName}: your slow, careful work on "${ctx.title}" today saves you hours during GATE revision later.==`,
+    (b, ctx) => `In ${b.source}, ${b.bookLesson} When you bring that exact idea into ${ctx.moduleName}, "${ctx.title}" stops being just a video and becomes real problem-solving skill.`,
+    (b, ctx) => `Here is the core idea from ${b.source}: ${b.bookLesson} ==In your GATE prep for ${ctx.moduleName}, this is how tough 2-mark questions stop feeling like guesswork.==`,
+    (b, ctx) => `${b.source} teaches something super practical: ${b.bookLesson} Carrying that mindset through lecture ${ctx.lecInMod} of ${ctx.totalInMod} in ${ctx.moduleName} keeps your ${ctx.subjectName} base solid.`,
+    (b, ctx) => `Take a page out of ${b.source}: ${b.bookLesson} ==Every honest session in ${ctx.subjectName} proves you are building real GATE skill, not just ticking boxes.==`,
+    (b, ctx) => `${b.source} puts it in plain words: ${b.bookLesson} That is why taking your time with "${ctx.title}" beats rushing at 2x speed and forgetting everything next week.`,
+    (b, ctx) => `If a mentor handed you ${b.source} while you study ${ctx.moduleName}, here is what they would point to: ${b.bookLesson} Keep that steady standard across your remaining ${ctx.remaining} lectures.`,
+    (b, ctx) => `At ${ctx.pct}% of the GATE syllabus, ${b.source} fits right in: ${b.bookLesson} ==You don't need magic talent for ${ctx.subjectName}, just a daily system you can actually stick to.==`,
+    (b, ctx) => `Keep this lesson from ${b.source} in mind while "${ctx.title}" settles in: ${b.bookLesson} Practicing ${ctx.concept} here turns ordinary desk hours into calm exam-hall confidence.`,
+    (b, ctx) => `A big takeaway from ${b.source}: ${b.bookLesson} Whenever ${ctx.moduleName} feels confusing at first, pause, breathe, and build up one small step at a time.`,
+    (b, ctx) => `${b.author}'s framework in ${b.source} cuts straight through study noise: ${b.bookLesson} ==That exact shift is what separates memorizing formulas from actually understanding ${ctx.subjectName}.==`,
+    (b, ctx) => `In ${ctx.subjectName}, things click much faster when you apply ${b.source}: ${b.bookLesson} You just reinforced that habit on lecture ${ctx.lecInMod} of ${ctx.totalInMod}.`,
+    (b, ctx) => `Look at what ${b.source} actually says about growth: ${b.bookLesson} Bringing that patience to "${ctx.title}" takes the pressure off and helps you master ${ctx.moduleName} cleanly.`,
+    (b, ctx) => `Most toppers eventually live by what ${b.source} teaches: ${b.bookLesson} ==At ${ctx.pct}% done, your ${ctx.concept} is quietly stacking up in your favor for February.==`,
+    (b, ctx) => `${b.source} has a timely reminder for ${ctx.moduleName}: ${b.bookLesson} Trust ${ctx.concept} today instead of panicking about how many GATE chapters are left.`,
+    (b, ctx) => `Why does ${b.source} apply so well to GATE CSE? Because: ${b.bookLesson} Finishing "${ctx.title}" is another solid brick in your ${ctx.subjectName} preparation.`,
+    (b, ctx) => `Pairing ${ctx.concept} with ${b.source} gives you a clear edge: ${b.bookLesson} ==Use that calmly across the next ${ctx.remaining} lectures and watch your mock scores climb.==`,
+    (b, ctx) => `In ${b.source}, the secret behind lasting performance is clear: ${b.bookLesson} That exact habit turns ${ctx.moduleName} into reliable marks when it counts.`,
+    (b, ctx) => `Hold onto this insight from ${b.source} as you wrap up "${ctx.title}": ${b.bookLesson} One calm, focused hour in ${ctx.subjectName} always beats a stressed all-nighter.`,
+    (b, ctx) => `Here is what ${b.author} explains in ${b.source}: ${b.bookLesson} Applying it inside ${ctx.moduleName} makes sure what you learned today stays sharp months from now.`
   ];
 
   const STORY_FRAMES = [
