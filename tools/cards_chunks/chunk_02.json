@@ -20,7 +20,35 @@
     "courseIds": [
       "38",
       "67"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "linkedList",
+      "pointer": "ptr ->",
+      "nodes": [
+        "Base case",
+        "Next step",
+        "End"
+      ],
+      "alt": "Linked structure showing Making Smaller Circles"
+    },
+    "gateDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Pick 1 topic",
+        "Solve 3 basics",
+        "Build momentum"
+      ],
+      "alt": "Flow for starting an avoided subject with 3 basic questions"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_art_of_learning_2",
@@ -42,7 +70,39 @@
     "tip": "If interrupted during {chapterName} today, take one breath and resume from your last line in {lectureName}.",
     "courseIds": [
       "all"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Spot friction",
+        "Using Adversity as",
+        "Steady gain"
+      ],
+      "alt": "Flow of Using Adversity as Training"
+    },
+    "gateDiagram": {
+      "type": "compare",
+      "left": [
+        "Open tabs",
+        "Phone nearby",
+        "Split RAM"
+      ],
+      "right": [
+        "One tab",
+        "Phone away",
+        "Clean 45m"
+      ],
+      "alt": "Comparing distracted multi-tab study with a clean 45-minute block"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_peak_1",
@@ -66,7 +126,52 @@
       "36",
       "37",
       "118"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Trigger cue",
+        "Small action",
+        "Keep chain"
+      ],
+      "alt": "Habit loop for Deliberate Practice vs. Naive Practice"
+    },
+    "gateDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "Concept gap",
+          "items": [
+            "Re-study rule"
+          ]
+        },
+        {
+          "label": "Careless slip",
+          "items": [
+            "Check units/signs"
+          ]
+        }
+      ],
+      "alt": "Sorting mock or NAT errors into concept gaps and careless slips"
+    },
+    "seniorDiagram": {
+      "type": "timeline",
+      "steps": [
+        {
+          "day": "Today",
+          "label": "1 clean block"
+        },
+        {
+          "day": "This week",
+          "label": "Steady reps"
+        },
+        {
+          "day": "Exam day",
+          "label": "Calm recall"
+        }
+      ],
+      "alt": "Timeline from one clean block today to calm recall on exam day"
+    }
   },
   {
     "id": "card_peak_2",
@@ -88,7 +193,44 @@
     "tip": "Sketch one visual diagram or invariant for the core concept in {lectureName}.",
     "courseIds": [
       "45"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "Noise",
+          "items": [
+            "Low-value tasks"
+          ]
+        },
+        {
+          "label": "Core",
+          "items": [
+            "Building Mental Representations"
+          ]
+        }
+      ],
+      "alt": "Grouping focus for Building Mental Representations"
+    },
+    "gateDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Pause video",
+        "Try 2 min",
+        "Check gap",
+        "Re-solve cold"
+      ],
+      "alt": "Flow from pausing the lecture to solving the PYQ cold"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_only_study_guide_1",
@@ -111,7 +253,54 @@
     "courseIds": [
       "38",
       "67"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Trigger cue",
+        "Small action",
+        "Keep chain"
+      ],
+      "alt": "Habit loop for Blurting for Honest Recall"
+    },
+    "gateDiagram": {
+      "type": "timeline",
+      "steps": [
+        {
+          "day": "Month 1",
+          "label": "Finish chapter"
+        },
+        {
+          "day": "Weekends",
+          "label": "15m recall"
+        },
+        {
+          "day": "Exam",
+          "label": "Stays warm"
+        }
+      ],
+      "alt": "Timeline showing short weekend recalls keeping old chapters warm"
+    },
+    "seniorDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "Drop",
+          "items": [
+            "Self-doubt",
+            "Comparison"
+          ]
+        },
+        {
+          "label": "Keep",
+          "items": [
+            "Next question",
+            "Clean notes"
+          ]
+        }
+      ],
+      "alt": "Dropping self-doubt and keeping focus on the next question"
+    }
   },
   {
     "id": "card_only_study_guide_2",
@@ -134,7 +323,50 @@
     "courseIds": [
       "45",
       "38"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "compare",
+      "left": [
+        "Passive habit",
+        "Feels smooth",
+        "Hides gaps"
+      ],
+      "right": [
+        "Deliberate",
+        "Tests recall",
+        "Builds skill"
+      ],
+      "alt": "Comparing Passive habit against Deliberate"
+    },
+    "gateDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "Fresh morning",
+          "items": [
+            "Hard concepts",
+            "New PYQs"
+          ]
+        },
+        {
+          "label": "Tired night",
+          "items": [
+            "Light review",
+            "Error log"
+          ]
+        }
+      ],
+      "alt": "Matching hard GATE topics to fresh hours and light review to tired hours"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_straight_a_1",
@@ -156,7 +388,44 @@
     "tip": "Run one strict 45-minute zero-tab block for {subject} right after {lectureName}.",
     "courseIds": [
       "45"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "Noise",
+          "items": [
+            "Low-value tasks"
+          ]
+        },
+        {
+          "label": "Core",
+          "items": [
+            "Pseudo-Work Elimination"
+          ]
+        }
+      ],
+      "alt": "Grouping focus for Pseudo-Work Elimination"
+    },
+    "gateDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Pick 1 module",
+        "Watch 1 lec",
+        "Solve 5 PYQs",
+        "Repeat daily"
+      ],
+      "alt": "Flow for clearing backlog one module at a time"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_straight_a_2",
@@ -178,7 +447,44 @@
     "tip": "Write two 'why' questions in the margin of your {lectureName} notes for tomorrow's recall.",
     "courseIds": [
       "37"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "timeline",
+      "steps": [
+        {
+          "day": "Day 1",
+          "label": "Start small"
+        },
+        {
+          "day": "Week 2",
+          "label": "Quiet buildup"
+        },
+        {
+          "day": "Later",
+          "label": "Clear payoff"
+        }
+      ],
+      "alt": "Timeline of The Quiz-and-Recall Method"
+    },
+    "gateDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Pause video",
+        "Try 2 min",
+        "Check gap",
+        "Re-solve cold"
+      ],
+      "alt": "Flow from pausing the lecture to solving the PYQ cold"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_win_at_college_1",
@@ -200,7 +506,52 @@
     "tip": "Write the one central problem solved by {lectureName} at the top of your {chapterName} page.",
     "courseIds": [
       "38"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "timeline",
+      "steps": [
+        {
+          "day": "Day 1",
+          "label": "Start small"
+        },
+        {
+          "day": "Week 2",
+          "label": "Quiet buildup"
+        },
+        {
+          "day": "Later",
+          "label": "Clear payoff"
+        }
+      ],
+      "alt": "Timeline of Ask the Big Question in Notes"
+    },
+    "gateDiagram": {
+      "type": "timeline",
+      "steps": [
+        {
+          "day": "Month 1",
+          "label": "Finish chapter"
+        },
+        {
+          "day": "Weekends",
+          "label": "15m recall"
+        },
+        {
+          "day": "Exam",
+          "label": "Stays warm"
+        }
+      ],
+      "alt": "Timeline showing short weekend recalls keeping old chapters warm"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_productivity_project_1",
@@ -223,7 +574,54 @@
     "courseIds": [
       "45",
       "35"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "Noise",
+          "items": [
+            "Low-value tasks"
+          ]
+        },
+        {
+          "label": "Core",
+          "items": [
+            "Matching Hard Work"
+          ]
+        }
+      ],
+      "alt": "Grouping focus for Matching Hard Work to Peak Energy"
+    },
+    "gateDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "Fresh morning",
+          "items": [
+            "Hard concepts",
+            "New PYQs"
+          ]
+        },
+        {
+          "label": "Tired night",
+          "items": [
+            "Light review",
+            "Error log"
+          ]
+        }
+      ],
+      "alt": "Matching hard GATE topics to fresh hours and light review to tired hours"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_productivity_project_2",
@@ -248,7 +646,44 @@
       "37",
       "38",
       "67"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "Noise",
+          "items": [
+            "Low-value tasks"
+          ]
+        },
+        {
+          "label": "Core",
+          "items": [
+            "The Rule of"
+          ]
+        }
+      ],
+      "alt": "Grouping focus for The Rule of Three"
+    },
+    "gateDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Pick 1 module",
+        "Watch 1 lec",
+        "Solve 5 PYQs",
+        "Repeat daily"
+      ],
+      "alt": "Flow for clearing backlog one module at a time"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_gtd_1",
@@ -336,7 +771,34 @@
     "courseIds": [
       "86",
       "118"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Spot friction",
+        "Tackling the Hardest",
+        "Steady gain"
+      ],
+      "alt": "Flow of Tackling the Hardest Task First"
+    },
+    "gateDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Pick 1 topic",
+        "Solve 3 basics",
+        "Build momentum"
+      ],
+      "alt": "Flow for starting an avoided subject with 3 basic questions"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_7_habits_1",
@@ -358,7 +820,48 @@
     "tip": "Block 20 minutes this weekend strictly for revising an earlier {subject} chapter.",
     "courseIds": [
       "all"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "Noise",
+          "items": [
+            "Low-value tasks"
+          ]
+        },
+        {
+          "label": "Core",
+          "items": [
+            "Quadrant II Important"
+          ]
+        }
+      ],
+      "alt": "Grouping focus for Quadrant II: Important, Not Urgent"
+    },
+    "gateDiagram": {
+      "type": "compare",
+      "left": [
+        "New fringe topic",
+        "Wet mortar",
+        "Shaky recall"
+      ],
+      "right": [
+        "Core short notes",
+        "Mixed PYQs",
+        "Solid marks"
+      ],
+      "alt": "Comparing late new topics against polishing core subjects"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   },
   {
     "id": "card_7_habits_2",
@@ -381,6 +884,38 @@
     "courseIds": [
       "45",
       "67"
-    ]
+    ],
+    "ideaDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Spot friction",
+        "Circle of Influence",
+        "Steady gain"
+      ],
+      "alt": "Flow of Circle of Influence vs. Circle of Concern"
+    },
+    "gateDiagram": {
+      "type": "compare",
+      "left": [
+        "Group chat noise",
+        "Moved goalposts",
+        "Anxious"
+      ],
+      "right": [
+        "Own study log",
+        "Weekly target",
+        "Calm focus"
+      ],
+      "alt": "Comparing peer comparison against tracking your own weekly plan"
+    },
+    "seniorDiagram": {
+      "type": "cycle",
+      "nodes": [
+        "Honest attempt",
+        "Spot the gap",
+        "Fix & repeat"
+      ],
+      "alt": "Cycle of honest attempt, spotting the gap, and fixing it"
+    }
   }
 ]
