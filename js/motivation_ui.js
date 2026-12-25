@@ -337,6 +337,226 @@
     }
   }
 
+  function wrapDiagramLabel(text, maxChars) {
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      if (!cur) { cur = w; }
+      else if ((cur + ' ' + w).length <= maxChars) { cur += ' ' + w; }
+      else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    return lines.length > 0 ? lines : [''];
+  }
+
+  function svgTextLines(lines, cx, startY, lineH, extraAttrs) {
+    return `<text x="${cx}" y="${startY}" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="500" ${extraAttrs || ''}>${
+      lines.map((ln, idx) => `<tspan x="${cx}" dy="${idx === 0 ? 0 : lineH}">${esc(ln)}</tspan>`).join('')
+    }</text>`;
+  }
+
+  function renderDiagram(data) {
+    if (!data || !data.type) return '';
+    const alt = esc(data.alt || 'Diagram');
+    const W = 360;
+    const lineH = 14;
+    let body = '';
+    let H = 90;
+
+    if (data.type === 'flow') {
+      const nodes = (data.nodes || []).slice(0, 5);
+      const n = nodes.length;
+      if (n === 0) return '';
+      const cols = n <= 3 ? n : 2;
+      const gapX = 18;
+      const gapY = 22;
+      const padX = 10;
+      const boxW = Math.floor((W - padX * 2 - gapX * (cols - 1)) / cols);
+      const maxChars = Math.max(10, Math.floor(boxW / 7.2));
+      const wrapped = nodes.map(t => wrapDiagramLabel(t, maxChars));
+      const rows = Math.ceil(n / cols);
+      const rowHeights = [];
+      for (let r = 0; r < rows; r++) {
+        let maxL = 1;
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          if (idx < n) maxL = Math.max(maxL, wrapped[idx].length);
+        }
+        rowHeights.push(18 + maxL * lineH);
+      }
+      let curY = 10;
+      const coords = [];
+      for (let r = 0; r < rows; r++) {
+        const bh = rowHeights[r];
+        const itemsInRow = (r === rows - 1 && n % cols !== 0) ? (n % cols) : cols;
+        const rowW = itemsInRow * boxW + (itemsInRow - 1) * gapX;
+        const startX = Math.floor((W - rowW) / 2);
+        for (let c = 0; c < itemsInRow; c++) {
+          const idx = r * cols + c;
+          const bx = startX + c * (boxW + gapX);
+          coords.push({ x: bx, y: curY, w: boxW, h: bh, lines: wrapped[idx] });
+        }
+        curY += bh + gapY;
+      }
+      H = curY - gapY + 10;
+      coords.forEach((b, idx) => {
+        body += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        const textH = b.lines.length * lineH;
+        const ty = b.y + (b.h - textH) / 2 + 11;
+        body += svgTextLines(b.lines, b.x + b.w / 2, ty, lineH);
+        if (idx < coords.length - 1) {
+          const next = coords[idx + 1];
+          if (Math.abs(b.y - next.y) < 4) {
+            const x1 = b.x + b.w + 2, x2 = next.x - 3, cy = b.y + b.h / 2;
+            body += `<path d="M${x1} ${cy} L${x2} ${cy} M${x2 - 5} ${cy - 4} L${x2} ${cy} L${x2 - 5} ${cy + 4}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+          } else {
+            const cx1 = b.x + b.w / 2, y1 = b.y + b.h + 2, cx2 = next.x + next.w / 2, y2 = next.y - 3;
+            const midY = (y1 + y2) / 2;
+            body += `<path d="M${cx1} ${y1} L${cx1} ${midY} L${cx2} ${midY} L${cx2} ${y2} M${cx2 - 4} ${y2 - 5} L${cx2} ${y2} L${cx2 + 4} ${y2 - 5}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+          }
+        }
+      });
+    } else if (data.type === 'compare') {
+      const leftLines = (data.left || []).slice(0, 3).map(s => wrapDiagramLabel(s, 20));
+      const rightLines = (data.right || []).slice(0, 3).map(s => wrapDiagramLabel(s, 20));
+      const boxW = 162;
+      const calcH = arr => 18 + arr.reduce((sum, ls) => sum + ls.length * lineH + 4, 0);
+      const bh = Math.max(calcH(leftLines), calcH(rightLines), 56);
+      H = bh + 20;
+      const drawCol = (x, groups) => {
+        body += `<rect x="${x}" y="10" width="${boxW}" height="${bh}" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        let y = 26;
+        groups.forEach((ls, gi) => {
+          body += svgTextLines(ls, x + boxW / 2, y, lineH, gi === 0 ? 'font-weight="700"' : 'opacity="0.86"');
+          y += ls.length * lineH + 4;
+        });
+      };
+      drawCol(10, leftLines);
+      body += `<path d="M175 ${10 + bh / 2} L184 ${10 + bh / 2} M180 ${6 + bh / 2} L185 ${10 + bh / 2} L180 ${14 + bh / 2}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      drawCol(188, rightLines);
+    } else if (data.type === 'cycle') {
+      const nodes = (data.nodes || []).slice(0, 4);
+      const n = nodes.length;
+      if (n === 0) return '';
+      const boxW = 132;
+      const wrapped = nodes.map(t => wrapDiagramLabel(t, 17));
+      const heights = wrapped.map(ls => 16 + ls.length * lineH);
+      const topH = heights[0];
+      const midH = n >= 3 ? Math.max(heights[1], heights[2]) : (heights[1] || 34);
+      H = 12 + topH + 26 + midH + (n === 4 ? 26 + heights[3] : 22) + 12;
+      const positions = [];
+      positions.push({ x: (W - boxW) / 2, y: 12, w: boxW, h: topH, lines: wrapped[0] });
+      if (n === 2) {
+        positions.push({ x: (W - boxW) / 2, y: 12 + topH + 26, w: boxW, h: heights[1], lines: wrapped[1] });
+      } else {
+        const y2 = 12 + topH + 26;
+        positions.push({ x: 188 + 20, y: y2, w: boxW, h: heights[1], lines: wrapped[1] });
+        positions.push({ x: 20, y: y2, w: boxW, h: heights[2], lines: wrapped[2] });
+        if (n === 4) {
+          positions.push({ x: (W - boxW) / 2, y: y2 + midH + 26, w: boxW, h: heights[3], lines: wrapped[3] });
+        }
+      }
+      positions.forEach(b => {
+        body += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        const ty = b.y + (b.h - b.lines.length * lineH) / 2 + 11;
+        body += svgTextLines(b.lines, b.x + b.w / 2, ty, lineH);
+      });
+      if (n === 3) {
+        const [a, b, c] = positions;
+        body += `<path d="M${a.x + a.w} ${a.y + a.h / 2} Q${b.x + b.w / 2} ${a.y + a.h / 2} ${b.x + b.w / 2} ${b.y - 3}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        body += `<path d="M${b.x - 2} ${b.y + b.h / 2} L${c.x + c.w + 3} ${c.y + c.h / 2} M${c.x + c.w + 8} ${c.y + c.h / 2 - 4} L${c.x + c.w + 3} ${c.y + c.h / 2} L${c.x + c.w + 8} ${c.y + c.h / 2 + 4}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        body += `<path d="M${c.x + c.w / 2} ${c.y - 2} Q${c.x + c.w / 2} ${a.y + a.h / 2} ${a.x - 3} ${a.y + a.h / 2} M${a.x - 8} ${a.y + a.h / 2 - 4} L${a.x - 3} ${a.y + a.h / 2} L${a.x - 8} ${a.y + a.h / 2 + 4}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else if (n === 4) {
+        const [a, b, c, d] = positions;
+        body += `<path d="M${a.x + a.w} ${a.y + a.h / 2} Q${b.x + b.w / 2} ${a.y + a.h / 2} ${b.x + b.w / 2} ${b.y - 3}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        body += `<path d="M${b.x + b.w / 2} ${b.y + b.h} Q${b.x + b.w / 2} ${d.y + d.h / 2} ${d.x + d.w + 3} ${d.y + d.h / 2}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        body += `<path d="M${d.x} ${d.y + d.h / 2} Q${c.x + c.w / 2} ${d.y + d.h / 2} ${c.x + c.w / 2} ${c.y + c.h + 3}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        body += `<path d="M${c.x + c.w / 2} ${c.y} Q${c.x + c.w / 2} ${a.y + a.h / 2} ${a.x - 3} ${a.y + a.h / 2} M${a.x - 8} ${a.y + a.h / 2 - 4} L${a.x - 3} ${a.y + a.h / 2} L${a.x - 8} ${a.y + a.h / 2 + 4}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+    } else if (data.type === 'buckets') {
+      const groups = (data.groups || []).slice(0, 3);
+      const n = groups.length;
+      if (n === 0) return '';
+      const gap = 10;
+      const boxW = Math.floor((W - 20 - gap * (n - 1)) / n);
+      const maxC = Math.max(9, Math.floor(boxW / 7.2));
+      const parsed = groups.map(g => ({
+        title: wrapDiagramLabel(g.label || '', maxC),
+        items: (g.items || []).slice(0, 2).map(it => wrapDiagramLabel(it, maxC))
+      }));
+      const maxH = Math.max(...parsed.map(p => 20 + p.title.length * lineH + p.items.reduce((s, it) => s + it.length * lineH + 4, 0)), 62);
+      H = maxH + 20;
+      parsed.forEach((p, idx) => {
+        const x = 10 + idx * (boxW + gap);
+        body += `<rect x="${x}" y="10" width="${boxW}" height="${maxH}" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        let y = 26;
+        body += svgTextLines(p.title, x + boxW / 2, y, lineH, 'font-weight="700"');
+        y += p.title.length * lineH;
+        body += `<line x1="${x + 10}" y1="${y - 6}" x2="${x + boxW - 10}" y2="${y - 6}" stroke="currentColor" stroke-width="1" opacity="0.45"/>`;
+        y += 6;
+        p.items.forEach(it => {
+          body += svgTextLines(it, x + boxW / 2, y, lineH, 'opacity="0.88"');
+          y += it.length * lineH + 4;
+        });
+      });
+    } else if (data.type === 'timeline') {
+      const steps = (data.steps || []).slice(0, 4);
+      const n = steps.length;
+      if (n === 0) return '';
+      const gap = 10;
+      const boxW = Math.floor((W - 20 - gap * (n - 1)) / n);
+      const maxC = Math.max(8, Math.floor(boxW / 7.2));
+      const parsed = steps.map(s => ({
+        day: wrapDiagramLabel(s.day || '', maxC),
+        lbl: wrapDiagramLabel(s.label || '', maxC)
+      }));
+      const maxH = Math.max(...parsed.map(p => 18 + (p.day.length + p.lbl.length) * lineH), 56);
+      H = maxH + 34;
+      body += `<line x1="24" y1="16" x2="${W - 24}" y2="16" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>`;
+      parsed.forEach((p, idx) => {
+        const x = 10 + idx * (boxW + gap);
+        const cx = x + boxW / 2;
+        body += `<circle cx="${cx}" cy="16" r="4" fill="var(--surface, #111)" stroke="currentColor" stroke-width="1.5"/>`;
+        body += `<rect x="${x}" y="26" width="${boxW}" height="${maxH}" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        let y = 42;
+        body += svgTextLines(p.day, cx, y, lineH, 'font-weight="700"');
+        y += p.day.length * lineH + 4;
+        body += svgTextLines(p.lbl, cx, y, lineH, 'opacity="0.88"');
+      });
+    } else if (data.type === 'linkedList') {
+      const nodes = (data.nodes || []).slice(0, 4);
+      const n = nodes.length;
+      if (n === 0) return '';
+      const ptrText = data.pointer ? String(data.pointer) : '';
+      const startX = ptrText ? 58 : 14;
+      const gap = 18;
+      const boxW = Math.floor((W - startX - 14 - gap * (n - 1)) / n);
+      const maxC = Math.max(7, Math.floor(boxW / 7.5));
+      const wrapped = nodes.map(t => wrapDiagramLabel(t, maxC));
+      const bh = Math.max(...wrapped.map(ls => 18 + ls.length * lineH), 42);
+      H = bh + 24;
+      const cy = 12 + bh / 2;
+      if (ptrText) {
+        body += `<text x="8" y="${cy + 4}" fill="var(--text)" font-size="11" font-weight="600">${esc(ptrText)}</text>`;
+        body += `<path d="M42 ${cy} L${startX - 3} ${cy} M${startX - 8} ${cy - 4} L${startX - 3} ${cy} L${startX - 8} ${cy + 4}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      wrapped.forEach((ls, idx) => {
+        const x = startX + idx * (boxW + gap);
+        body += `<rect x="${x}" y="12" width="${boxW}" height="${bh}" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+        const ty = 12 + (bh - ls.length * lineH) / 2 + 11;
+        body += svgTextLines(ls, x + boxW / 2, ty, lineH);
+        if (idx < n - 1) {
+          const x1 = x + boxW + 1, x2 = x + boxW + gap - 3;
+          body += `<path d="M${x1} ${cy} L${x2} ${cy} M${x2 - 5} ${cy - 4} L${x2} ${cy} L${x2 - 5} ${cy + 4}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        }
+      });
+    } else {
+      return '';
+    }
+
+    return `<div class="mtv-diagram-wrap"><svg class="mtv-diagram-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}">${body}</svg></div>`;
+  }
   function formatBodyParagraphHtml(p) {
     let html = esc(p);
     html = html.replace(/==([^=]{3,140})==/g, '<mark class="mtv-accent-hi">$1</mark>');
@@ -487,12 +707,12 @@
         : '';
       const resolvedTip = resolvePlaceholders(cardObj.tip);
       bodySectionsHtml = `
-        <div class="mtv-sec-block"><span class="mtv-sec-lbl">The Idea</span><p class="mtv-body">${formatBodyParagraphHtml(cardObj.idea)}</p></div>
-        <div class="mtv-sec-block"><span class="mtv-sec-lbl">In Your GATE Prep</span><p class="mtv-body">${formatBodyParagraphHtml(cardObj.gateApply)}</p></div>
-        <div class="mtv-sec-block"><span class="mtv-sec-lbl">Senior Talk</span><p class="mtv-body">${formatBodyParagraphHtml(cardObj.seniorTalk)}</p></div>
+        <div class="mtv-sec-block"><span class="mtv-sec-lbl">Core Lesson</span><p class="mtv-body">${formatBodyParagraphHtml(cardObj.idea)}</p>${cardObj.ideaDiagram ? renderDiagram(cardObj.ideaDiagram) : ''}</div>
+        <div class="mtv-sec-block"><span class="mtv-sec-lbl">GATE Application</span><p class="mtv-body">${formatBodyParagraphHtml(cardObj.gateApply)}</p>${cardObj.gateDiagram ? renderDiagram(cardObj.gateDiagram) : ''}</div>
+        <div class="mtv-sec-block"><span class="mtv-sec-lbl">Real Talk</span><p class="mtv-body">${formatBodyParagraphHtml(cardObj.seniorTalk)}</p>${cardObj.seniorDiagram ? renderDiagram(cardObj.seniorDiagram) : ''}</div>
         ${cardObj.highlight ? `<p class="mtv-body mtv-body-pull">${formatBodyParagraphHtml(cardObj.highlight)}</p>` : ''}
         ${cardObj.quote ? `<blockquote class="mtv-quote-line"><p class="mtv-quote-text">${esc(cardObj.quote)}</p></blockquote>` : ''}
-        ${takeawaysHtml ? `<div class="mtv-sec-block"><span class="mtv-sec-lbl">Takeaways</span>${takeawaysHtml}</div>` : ''}
+        ${takeawaysHtml ? `<div class="mtv-sec-block"><span class="mtv-sec-lbl">Key Takeaways</span>${takeawaysHtml}</div>` : ''}
         ${resolvedTip ? `<div class="mtv-body-action"><span class="mtv-tip-label">${tipSparkSvg}TIP</span><p class="mtv-body">${formatBodyParagraphHtml(resolvedTip)}</p></div>` : ''}
       `;
     } else {
@@ -826,10 +1046,14 @@
       let lecRecord = mtvState.lectures[vid];
       let drawnCard = null;
       if (lecRecord && lecRecord.cardId && root.MotivationBank.getCardById) {
-        drawnCard = root.MotivationBank.getCardById(lecRecord.cardId);
+        const prev = root.MotivationBank.getCardById(lecRecord.cardId);
+        const cIds = prev && Array.isArray(prev.courseIds) ? prev.courseIds : ['all'];
+        if (prev && !prev.needsCheck && (cIds.includes('all') || cIds.includes(String(lecEntry.courseId)))) {
+          drawnCard = prev;
+        }
       }
       if (!drawnCard && root.MotivationBank.drawNextCardForLecture) {
-        drawnCard = root.MotivationBank.drawNextCardForLecture(vid);
+        drawnCard = root.MotivationBank.drawNextCardForLecture(vid, lecEntry.courseId);
       }
       if (!lecRecord) {
         const animId = root.MotivationAnim.drawNextAnimationId();

@@ -539,15 +539,33 @@
 .mtv-sec-block {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--mtv-pri) 14%, transparent);
 }
 
 .mtv-sec-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mtv-pri) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mtv-pri) 22%, transparent);
   font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--mtv-pri) 85%, var(--text-muted));
+  color: color-mix(in srgb, var(--mtv-pri) 88%, var(--text));
+}
+
+.mtv-sec-lbl::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--mtv-pri);
 }
 
 .mtv-takeaways {
@@ -559,6 +577,21 @@
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--text);
+}
+
+.mtv-diagram-wrap {
+  margin-top: 8px;
+  width: 100%;
+  max-width: 100%;
+  color: var(--mtv-pri);
+  overflow: hidden;
+}
+
+.mtv-diagram-svg {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
 }
 
 /* Progressive disclosure */

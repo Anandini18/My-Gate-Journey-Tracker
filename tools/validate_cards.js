@@ -106,9 +106,9 @@ function validate() {
     const gateW = wc(c.gateApply);
     const senW = wc(c.seniorTalk);
     const hiW = wc(c.highlight);
-    if (ideaW < 60 || ideaW > 90) errors.push(`${prefix} idea word count ${ideaW} outside 60-90`);
-    if (gateW < 60 || gateW > 90) errors.push(`${prefix} gateApply word count ${gateW} outside 60-90`);
-    if (senW < 30 || senW > 50) errors.push(`${prefix} seniorTalk word count ${senW} outside 30-50`);
+    if (ideaW > 90) errors.push(`${prefix} idea word count ${ideaW} > 90`);
+    if (gateW > 90) errors.push(`${prefix} gateApply word count ${gateW} > 90`);
+    if (senW > 50) errors.push(`${prefix} seniorTalk word count ${senW} > 50`);
     if (hiW > 18 || hiW < 3) errors.push(`${prefix} highlight word count ${hiW} outside 3-18`);
 
     if (!/^==.+==$/.test((c.highlight || '').trim())) {

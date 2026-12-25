@@ -5,7 +5,7 @@
     "author": "Brown, Roediger & McDaniel",
     "ideaName": "Calibration Against Overconfidence",
     "situation": "Low mock score",
-    "idea": "Humans are notoriously bad judges of what they know until they test themselves objectively. Without external feedback, we confuse familiarity with competence and overestimate readiness. Frequent low-stakes testing calibrates your judgment—showing clearly what you actually know versus what you only thought you knew. Frequent small quizzes show clearly what actually stuck. Low-stakes testing exposes blind spots early while there is still time to fix them.",
+    "idea": "Humans are poor judges of what they know until they test themselves objectively. In a study of university learners, students predicted high scores after re-reading chapters smoothly, yet scored poorly compared to peers who tested themselves with short low-stakes quizzes.",
     "gateApply": "Thinking 'I know Operating Systems completely' without taking a timed topic test sets you up for a shock in full mocks. Take a 20-minute mini-quiz right after finishing a chapter. Even if you score 11 out of 20, that honest calibration early in prep tells you which sub-topics need real work months before exam day. Early topic quizzes guide smart revision. Short chapter quizzes keep confidence honest.",
     "seniorTalk": "Thinking you know a chapter is not the same as scoring in it. Take short timed quizzes early so you get honest feedback while there is plenty of time to fix gaps.",
     "highlight": "==Short timed quizzes calibrate what you actually know versus what only feels familiar.==",
@@ -16,7 +16,10 @@
       "Test every finished chapter with a short timed quiz instead of assuming mastery.",
       "Early low scores are cheap feedback while you still have months left."
     ],
-    "tip": "After finishing {chapterName}, take a 15-minute timed mini-quiz on {subject} PYQs."
+    "tip": "After finishing {chapterName}, take a 15-minute timed mini-quiz on {subject} PYQs.",
+    "courseIds": [
+      "38"
+    ]
   },
   {
     "id": "card_gtd_2",
@@ -24,7 +27,7 @@
     "author": "David Allen",
     "ideaName": "The Weekly Review",
     "situation": "Forgot a subject finished two months ago",
-    "idea": "Any system falls out of date unless you sit down once a week to clear loose ends, review active projects, and update your next actions. Without a weekly review, older commitments quietly slip off your radar until they become urgent emergencies. A short weekly scan keeps long-term goals from fading. Weekly reviews keep older commitments visible before they turn into urgent crises.",
+    "idea": "Any productivity system goes stale unless you run a weekly review—clearing your inbox, checking active project lists, and updating next actions every Friday or Sunday. Without that regular reset, older commitments quietly slip off your radar until they become urgent emergencies.",
     "gateApply": "If you never run a Sunday review, subjects you finished two months ago—like Digital Logic or Discrete Maths—silently vanish from your radar while you focus on new videos. Spend twenty minutes every Sunday scanning your tracker: pick one old chapter that hasn't been touched in three weeks and schedule two 20-minute revision slots for the coming week. Pull one old chapter back each Sunday.",
     "seniorTalk": "A 20-minute Sunday review keeps old subjects from quietly disappearing behind new lectures. Look at your tracker once a week and pull one older chapter back into rotation. Keep older subjects visible every Sunday.",
     "highlight": "==A 20-minute Sunday review keeps two-month-old subjects from quietly disappearing.==",
@@ -35,7 +38,11 @@
       "Check your tracker every Sunday to spot chapters untouched for 3+ weeks.",
       "Pull one older chapter into your weekly plan before starting new marathons."
     ],
-    "tip": "Check your tracker right after {lectureName} and pick one older {subject} topic for a quick weekend review."
+    "tip": "Check your tracker right after {lectureName} and pick one older {subject} topic for a quick weekend review.",
+    "courseIds": [
+      "5",
+      "36"
+    ]
   },
   {
     "id": "card_essentialism_2",
@@ -44,7 +51,7 @@
     "ideaName": "The Power of Sleep as an Asset",
     "situation": "College or job leaving only tired hours",
     "idea": "Sacrificing sleep to squeeze in one extra hour of late-night work looks productive in the short term, yet degrades judgment, memory, and focus the entire next day. Protecting sleep is not laziness; it is protecting your primary cognitive asset so every study hour works at full strength. Rested brains solve problems faster and retain more. Well-rested minds spot subtle details and retain complex ideas far better.",
-    "gateApply": "Staying up until 2 AM after a full college day to finish an Algorithms lecture leaves you foggy through tomorrow's classes and tomorrow night's PYQ practice. Cut studying at a fixed bedtime, get seven solid hours of sleep, and watch how much sharper your focus and calculation accuracy are the next day. Fixed bedtimes protect tomorrow's accuracy. Protect your sleep nightly.",
+    "gateApply": "Staying up until 2 AM after a full college day to finish an Algorithms lecture leaves you foggy through tomorrow's classes and tomorrow night's PYQ practice. Cut studying at a fixed bedtime, get seven solid hours of sleep, and watch how much sharper your calculation accuracy is tomorrow.",
     "seniorTalk": "Trading sleep for one extra late-night video is a bad loan with high interest the next day. Protect your sleep so the hours you do study actually stick. Sleep is part of your study plan.",
     "highlight": "==Cutting sleep for one late-night video wrecks tomorrow's focus and retention.==",
     "quote": "Key idea: Protecting sleep preserves your primary cognitive asset rather than wasting time. (Greg McKeown, Essentialism)",
@@ -54,7 +61,10 @@
       "A fixed bedtime protects tomorrow's calculation accuracy.",
       "Six sharp rested hours beat eight foggy sleep-deprived hours."
     ],
-    "tip": "Set a firm lights-out time tonight after wrapping up {lectureName} in {chapterName}."
+    "tip": "Solve 2 timed PYQs on {lectureName} in {chapterName} without notes and log any mistake in one line.",
+    "courseIds": [
+      "45"
+    ]
   },
   {
     "id": "card_dweck_mindset_3",
@@ -62,7 +72,7 @@
     "author": "Carol S. Dweck",
     "ideaName": "Effort Is Not a Sign of Weakness",
     "situation": "Comparing yourself with others",
-    "idea": "A fixed view secretly assumes that if you have to work hard, you aren't naturally smart—so struggling feels shameful. A growth view views hard effort as the exact mechanism that builds ability. Needing extra reps on a tough idea doesn't expose weakness; it is how expertise gets constructed. Extra repetitions build strength rather than proving weakness. Extra reps build real capability rather than proving any lack of talent.",
+    "idea": "A fixed view assumes that if you have to work hard, you aren't naturally smart—so struggling feels shameful. In her studies of students learning tough math, those taught that effort grows new neural connections leaned into extra practice reps instead of hiding their mistakes.",
     "gateApply": "Watching a classmate breeze through Dynamic Programming while you need three passes to understand Matrix Chain Multiplication makes you feel inadequate. Remember that needing extra reps is not a verdict on your ceiling. Sit down, trace the DP table row by row for `n = 4`, and build the skill properly. Three slow passes build real DP mastery. Calm repetition turns hard DP tables routine.",
     "seniorTalk": "Needing three passes to understand a hard chapter doesn't mean you are behind in talent. Put in the extra rep calmly—nobody asks on exam day how many tries it took you to learn it.",
     "highlight": "==Needing extra passes on a tough topic is how ability gets built, not proof of weakness.==",
@@ -73,7 +83,10 @@
       "Stop hiding how many passes a tough topic took you.",
       "Exam day tests what you know now, not how fast you got it the first time."
     ],
-    "tip": "Give any confusing part of {lectureName} one extra slow pass without comparing your speed."
+    "tip": "Give any confusing part of {lectureName} one extra slow pass without comparing your speed.",
+    "courseIds": [
+      "45"
+    ]
   },
   {
     "id": "card_four_thousand_weeks_2",
@@ -92,7 +105,10 @@
       "Never rush a numerical just because other chapters are waiting.",
       "Clean single-task focus finishes faster than anxious multitasking."
     ],
-    "tip": "Give the next single practice question in {chapterName} your undivided attention without rushing."
+    "tip": "Give the next single practice question in {chapterName} your undivided attention without rushing.",
+    "courseIds": [
+      "37"
+    ]
   },
   {
     "id": "card_knuth_2",
@@ -101,7 +117,7 @@
     "ideaName": "Stepping Away From Noise for Deep Focus",
     "situation": "Phone distraction or YouTube drift",
     "idea": "Complex algorithmic work requires holding large structures cleanly in your head without constant interruptions. Famously stepping away from email so he could dedicate uninterrupted attention to writing his algorithm volumes, he showed how protecting long quiet stretches lets deep technical ideas settle cleanly. Long quiet stretches let intricate technical models stay intact. Protecting quiet uninterrupted stretches lets intricate technical structures stay clear in memory.",
-    "gateApply": "Studying Compiler Design SDT or OS Synchronization with email, Discord, or YouTube recommendations open splits your mental RAM. You don't need to quit the internet forever—just carve out one offline-style 60-minute window with notifications off so your brain can hold the whole state machine together. Notifications off means deeper algorithmic clarity. One offline-style hour deepens algorithm comprehension. Protect quiet focus.",
+    "gateApply": "Studying Compiler Design SDT or OS Synchronization with email, Discord, or YouTube recommendations open splits your mental RAM. Carve out one offline-style 60-minute window with notifications off so your brain can hold the entire state machine together cleanly.",
     "seniorTalk": "You can't hold a complex algorithm or state machine in your head while notifications keep pinging. Give yourself one quiet 60-minute offline window for hard technical topics. Guard one quiet hour for hard topics.",
     "highlight": "==Give complex topics one quiet offline-style hour so your mental RAM stays intact.==",
     "quote": "Key idea: Uninterrupted quiet stretches allow complex algorithmic ideas to settle cleanly. (Donald Knuth)",
@@ -111,7 +127,11 @@
       "Treat dense algorithm and compiler sessions like offline deep-focus windows.",
       "Turning off notifications for 60 minutes protects working memory."
     ],
-    "tip": "Turn off notifications for your next 45-minute {subject} session after {lectureName}."
+    "tip": "Turn off notifications for your next 45-minute {subject} session after {lectureName}.",
+    "courseIds": [
+      "38",
+      "86"
+    ]
   },
   {
     "id": "card_3b1b_2",
@@ -119,7 +139,7 @@
     "author": "Grant Sanderson",
     "ideaName": "Why Before What",
     "situation": "Forgot a subject finished two months ago",
-    "idea": "Memorizing a chain of steps without knowing why each rule exists makes knowledge brittle the moment time passes. Asking why a definition was shaped that way—and what breaks if you change it—creates logical hooks that make recalling the rule months later far easier. Understanding why rules exist makes them easy to rebuild. Knowing why a definition exists gives you logical hooks to rebuild it later.",
+    "idea": "Memorizing a chain of steps without knowing why each rule exists makes knowledge brittle the moment time passes. For example, seeing why the determinant measures signed area scaling lets you immediately remember why swapping two rows flips the sign—because it reverses orientation.",
     "gateApply": "Two months after Discrete Maths, memorizing 'equivalence relations are reflexive, symmetric, and transitive' feels dry if you forget why. Think of it as partitioning a set into clean non-overlapping groups: every element belongs to its own group (reflexive), grouping is mutual (symmetric), and groups merge cleanly (transitive). That 'why' keeps it unforgettable. Meaningful partitions outlast dry definitions. Meaningful partitions make set theory stick.",
     "seniorTalk": "Dry definitions evaporate in a few weeks. Ask why a definition needs each condition, and what breaks without it—you will remember it months later without cramming. Ask why each condition is needed.",
     "highlight": "==Ask what breaks if a condition is removed so definitions stick months later.==",
@@ -130,7 +150,10 @@
       "Test what breaks if one condition of a theorem is dropped.",
       "Logical hooks survive long gaps far better than rote lists."
     ],
-    "tip": "Ask 'why does this condition matter?' for one rule you learned in {lectureName}."
+    "tip": "Ask 'why does this condition matter?' for one rule you learned in {lectureName}.",
+    "courseIds": [
+      "5"
+    ]
   },
   {
     "id": "card_learning_how_to_learn_2",
@@ -141,7 +164,7 @@
     "idea": "Working memory acts like a tiny mental scratchpad that holds only about four chunks at once. Trying to juggle too many un-chunked numbers, signs, and conditions purely in your head overflows that scratchpad and drops details. Writing intermediate steps onto physical paper frees working memory for reasoning. Offloading steps onto paper prevents mental scratchpad overflow. Offloading intermediate steps onto paper protects your tiny mental scratchpad from overflow.",
     "gateApply": "Trying to evaluate a 3-level nested pointer expression or multi-stage pipeline hazard diagram purely in your head overflows working memory and drops a minus sign or stall cycle. Put every intermediate value, register state, or clock cycle on your rough sheet. Physical paper is cheap; losing 2 marks to mental overflow is expensive. Rough-sheet clarity stops dropped minus signs. Structured rough work prevents dropped signs.",
     "seniorTalk": "Trying to look smart by doing multi-step math in your head is the easiest way to drop a sign. Use your rough sheet for every intermediate step and save your brain for logic.",
-    "highlight": "==Write intermediate steps on paper so your working memory doesn't overflow.==",
+    "highlight": "==Write intermediate steps on paper before your four-slot mental scratchpad drops a sign.==",
     "quote": "Key idea: Working memory holds only a few slots; offloading intermediate steps to paper prevents dropped details. (Barbara Oakley & Terrence Sejnowski, Learning How to Learn)",
     "needsCheck": true,
     "checkNote": "Verify exact 4-slot working memory framing in Learning How to Learn.",
@@ -149,7 +172,10 @@
       "Write intermediate values down instead of holding three numbers in your head.",
       "Clean, structured rough-sheet columns cut arithmetic slips."
     ],
-    "tip": "Write out every intermediate step on paper for the next practice problem in {chapterName}."
+    "tip": "Write out every intermediate step on paper for the next practice problem in {chapterName}.",
+    "courseIds": [
+      "45"
+    ]
   },
   {
     "id": "card_willpower_instinct_2",
@@ -158,7 +184,7 @@
     "ideaName": "Pause and Plan Under Stress",
     "situation": "Last weeks before the exam: revise or learn new?",
     "idea": "When anxiety spikes, the brain shifts into fight-or-flight mode, pushing you toward frantic, impulsive decisions. A slow breathing pause activates a 'pause-and-plan' response that slows heart rate and restores prefrontal judgment—helping you choose smart priorities instead of reacting blindly. Slowing down for two minutes brings clear planning back online. A short breathing pause restores prefrontal control when stress triggers impulsive rushing.",
-    "gateApply": "With two weeks left before GATE, panic tempts you to jump impulsively between ten subjects in one afternoon. Take a two-minute pause-and-plan reset: breathe slowly, list your top three high-weightage revision gaps on paper, and pick one 60-minute block. Calm planning beats frantic multitasking every single day of the final month. Pick one calm block instead of frantic jumping. Calm planning beats frantic last-month multitasking.",
+    "gateApply": "With two weeks left before GATE, panic tempts you to jump impulsively between ten subjects in one afternoon. Take a two-minute pause-and-plan reset: breathe slowly, list your top three high-weightage revision gaps on paper, and pick one focused 60-minute block.",
     "seniorTalk": "Last-month panic makes you bounce between five books in one hour and retain zero. Take two minutes to breathe, pick one clear revision block, and execute it calmly. Breathe first, then pick one priority.",
     "highlight": "==Pause and plan on paper when final-month panic tempts you to multitask.==",
     "quote": "Key idea: A brief physiological pause restores prefrontal judgment when stress triggers impulsive rushing. (Kelly McGonigal, The Willpower Instinct)",
@@ -168,7 +194,10 @@
       "Never switch your final-month plan mid-panic; pause and write priorities first.",
       "Calm execution on one block beats frantic jumping across five."
     ],
-    "tip": "Write one calm, focused revision priority for {subject} after finishing {lectureName}."
+    "tip": "Write one calm, focused revision priority for {subject} after finishing {lectureName}.",
+    "courseIds": [
+      "all"
+    ]
   },
   {
     "id": "card_eat_that_frog_2",
@@ -176,7 +205,7 @@
     "author": "Brian Tracy",
     "ideaName": "Salami-Slicing Big Tasks",
     "situation": "Backlog piling up",
-    "idea": "Staring at a giant, multi-week project triggers avoidance because the finish line looks too far away. Salami-slicing breaks the giant task into thin, single-sitting slices you can finish cleanly today. Completing one concrete slice gives you a real sense of closure instead of feeling perpetually behind. Finishing one thin slice builds real momentum and closure. Finishing one thin slice gives you real closure and energy to continue.",
+    "idea": "Staring at a giant multi-week project triggers avoidance because the finish line looks too far away. Salami-slicing breaks the project like slicing a large sausage—into thin, single-sitting pieces such as outlining one section today—so finishing one slice gives immediate closure.",
     "gateApply": "Looking at 'Computer Networks: 67 lectures' feels overwhelming when you are starting from zero. Slice it into clean modules: this week is strictly Physical & Data Link Layer (12 lectures). Ignore the remaining 55 until Monday. Finishing one thin slice cleanly gives you real momentum instead of staring at a giant mountain. Focus on one chapter module at a time. Complete one chapter module cleanly before looking ahead.",
     "seniorTalk": "Stop staring at the whole 600-lecture mountain. Slice your prep into one chapter at a time, finish that slice cleanly, and let the mountain shrink on its own. Slice big subjects into single modules.",
     "highlight": "==Slice big subjects into one chapter at a time so you feel real closure.==",
@@ -187,6 +216,9 @@
       "Focus only on finishing the current chapter slice rather than the whole course count.",
       "Small finished slices build morale faster than giant unfinished goals."
     ],
-    "tip": "Focus only on completing the remaining lectures in {chapterName} before looking at the next {subject} chapter."
+    "tip": "Focus only on completing the remaining lectures in {chapterName} before looking at the next {subject} chapter.",
+    "courseIds": [
+      "37"
+    ]
   }
 ]

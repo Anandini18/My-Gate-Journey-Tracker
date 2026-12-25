@@ -16,7 +16,11 @@
       "Shrink intimidating topics down to the smallest non-trivial example first.",
       "Deeply understanding one base mechanism beats skimming ten variations."
     ],
-    "tip": "Draw the smallest possible 2-step example for the main idea in {lectureName}."
+    "tip": "Draw the smallest possible 2-step example for the main idea in {lectureName}.",
+    "courseIds": [
+      "38",
+      "67"
+    ]
   },
   {
     "id": "card_art_of_learning_2",
@@ -24,7 +28,7 @@
     "author": "Josh Waitzkin",
     "ideaName": "Using Adversity as Training",
     "situation": "Phone distraction or YouTube drift",
-    "idea": "Waiting for silent, ideal conditions makes you fragile the moment real life gets noisy. Learning to stay composed when distractions or unexpected disturbances hit builds genuine mental control. Turning imperfect conditions into part of your training ensures small disruptions don't knock you off balance when stakes are high. Practicing under mild noise trains your focus to hold steady anywhere. Staying composed under mild friction keeps your reasoning steady.",
+    "idea": "Waiting for silent, ideal conditions makes you fragile when real life gets noisy. During chess tournaments, when opponents tapped pens or noisy heaters rattled, he trained himself to use those disruptions as triggers to sharpen focus rather than excuses to lose composure. Turning imperfect conditions into training keeps you steady under pressure.",
     "gateApply": "In a real exam hall, someone coughs, an invigilator walks by, or the mouse feels stiff. If you only ever study in dead silence with zero friction, small annoyances will rattle you. When household noise or a slow afternoon hits during your study block, practice returning your eyes to the rough sheet calmly instead of throwing away the whole hour.",
     "seniorTalk": "Perfect study conditions are rare, and the exam center won't be a silent library either. Learning to refocus after a small interruption is a real skill you can practice today.",
     "highlight": "==Practice returning calmly to your rough sheet when conditions aren't ideal.==",
@@ -35,7 +39,10 @@
       "Don't scrap a whole study hour just because the first ten minutes got interrupted.",
       "Calm recovery after a distraction is a skill you will use on exam day."
     ],
-    "tip": "If interrupted during {chapterName} today, take one breath and resume from your last line in {lectureName}."
+    "tip": "If interrupted during {chapterName} today, take one breath and resume from your last line in {lectureName}.",
+    "courseIds": [
+      "all"
+    ]
   },
   {
     "id": "card_peak_1",
@@ -43,7 +50,7 @@
     "author": "Anders Ericsson & Robert Pool",
     "ideaName": "Deliberate Practice vs. Naive Practice",
     "situation": "Low mock score",
-    "idea": "Simply logging hours repeating what you already know—called naive practice—leads to a plateau where extra time stops producing growth. Deliberate practice targets specific weaknesses just outside your comfort zone, uses immediate feedback, and forces you to adjust your method. That targeted stretch is what builds sharper mental representations over time. True growth demands stepping past what already feels comfortable and easy.",
+    "idea": "Repeating what you already know—called naive practice—leads to a quick plateau, like an experienced driver whose skill stops improving after year two despite thousands of miles. Deliberate practice targets specific weaknesses just outside your comfort zone, uses immediate feedback, and adjusts your method so mental representations keep sharpening.",
     "gateApply": "Solving fifty easy Digital Logic K-Map questions you already get right feels good, yet your mock score stays stuck at 32. Switch to deliberate practice: pick the ten Computer Networks IPv4 subnetting or Pipelining hazard questions you keep missing, check the exact step where your logic broke, and re-solve similar problems until your mental model is clear. Fixing ten missed problems beats fifty easy ones.",
     "seniorTalk": "Comfortable practice protects your ego, not your score. If your mock marks haven't budged in a month, stop repeating easy chapters and spend thirty minutes on the exact questions you hate.",
     "highlight": "==Repeating what you already know feels productive, yet only targeted struggle raises your score.==",
@@ -54,7 +61,12 @@
       "Count how many uncomfortable problems you fixed, not just total questions solved.",
       "Immediate feedback on errors is essential for building sharper mental models."
     ],
-    "tip": "Pick one weak question type from your last mock or PYQ set and solve three examples carefully."
+    "tip": "Pick one weak question type from your last mock or PYQ set and solve three examples carefully.",
+    "courseIds": [
+      "36",
+      "37",
+      "118"
+    ]
   },
   {
     "id": "card_peak_2",
@@ -73,7 +85,10 @@
       "Ask what property stays true after every step of an algorithm.",
       "Sketching the state diagram builds stronger recall than reading text alone."
     ],
-    "tip": "Sketch one visual diagram or invariant for the core concept in {lectureName}."
+    "tip": "Sketch one visual diagram or invariant for the core concept in {lectureName}.",
+    "courseIds": [
+      "45"
+    ]
   },
   {
     "id": "card_only_study_guide_1",
@@ -81,7 +96,7 @@
     "author": "Jade Bowler",
     "ideaName": "Blurting for Honest Recall",
     "situation": "Forgot a subject finished two months ago",
-    "idea": "Reading over neat notes tricks you into thinking you remember everything on the page. Blurting flips that around: you close your notes, write down everything you recall on a blank sheet, and then open the notes in a different color pen to fill in what you missed. The second color shows your exact blind spots. Seeing your actual gaps in color makes the next review session effortless.",
+    "idea": "Reading over neat notes tricks you into thinking you remember everything on the page. With blurting, you close your notebook, write every fact you recall on a blank sheet—say, all cell organelles from memory—and then open the book with a second pen color to fill in what you missed.",
     "gateApply": "When revising DBMS Normalization or OS Page Replacement two months later, don't read your notebook from page one. Grab a blank sheet, set a five-minute timer, and blurt out 2NF, 3NF, BCNF definitions and lossless-join rules. Open your notes with a red pen to add what you forgot. Next week, you only need to review the red ink. Focus only on what you missed.",
     "seniorTalk": "Re-reading old notebooks puts you to sleep and hides what you forgot. Spend five minutes dumping everything onto blank paper first. Seeing the gaps in red ink makes revision twice as fast.",
     "highlight": "==Blurt on blank paper first, then use a second pen to expose what you forgot.==",
@@ -92,7 +107,11 @@
       "Five minutes of blank-paper recall beats thirty minutes of passive reading.",
       "Reviewing only the missed parts cuts revision time down sharply."
     ],
-    "tip": "Take a blank sheet after {lectureName} and blurt the key points of {chapterName} in three minutes."
+    "tip": "Take a blank sheet after {lectureName} and blurt the key points of {chapterName} in three minutes.",
+    "courseIds": [
+      "38",
+      "67"
+    ]
   },
   {
     "id": "card_only_study_guide_2",
@@ -111,7 +130,11 @@
       "A sharp 90-minute block beats four distracted, exhausted hours.",
       "Schedule your off-hours deliberately so breaks don't feel like failure."
     ],
-    "tip": "After finishing {lectureName}, decide your exact stop time tonight so your rest stays guilt-free."
+    "tip": "After finishing {lectureName}, decide your exact stop time tonight so your rest stays guilt-free.",
+    "courseIds": [
+      "45",
+      "38"
+    ]
   },
   {
     "id": "card_straight_a_1",
@@ -119,10 +142,10 @@
     "author": "Cal Newport",
     "ideaName": "Pseudo-Work Elimination",
     "situation": "Backlog piling up",
-    "idea": "Total hours spent at a desk mean little if focus is low. The book frames output as Time Spent multiplied by Intensity of Focus. Studying for four hours at low intensity produces less real learning than ninety minutes of high-intensity, distraction-free work—and leaves far less room for procrastination. Cutting distractions lets you finish the same work in half the clock time.",
+    "idea": "Total hours spent at a desk mean little if focus is low. The book frames output as Time Spent multiplied by Intensity of Focus—so one focused library hour without chat tabs produces more real problem-set progress than three distracted dorm hours with a TV running in the background.",
     "gateApply": "Suppose you sit at your desk for five hours trying to clear a C Programming and Data Structures backlog, yet keep switching tabs and chatting. Your intensity is near zero, so the backlog barely moves. Cut the target to two crisp 50-minute high-intensity blocks—one for watching, one for solving five PYQs—and watch how much faster the backlog shrinks. Clean blocks beat long, scattered evenings.",
     "seniorTalk": "Ten hours of half-awake desk time is just pseudo-work. It makes you feel tired without moving the needle. Two sharp 50-minute blocks with zero tabs open will clear more backlog than a whole sloppy evening.",
-    "highlight": "==Output equals time multiplied by focus intensity, not raw hours at the desk.==",
+    "highlight": "==Cut distracted tabs so ninety intense minutes replace four sloppy evening hours.==",
     "quote": "Key idea: Work accomplished equals time spent multiplied by intensity of focus. (Cal Newport, How to Become a Straight-A Student)",
     "needsCheck": true,
     "checkNote": "Verify exact formula wording in How to Become a Straight-A Student Part 1.",
@@ -130,7 +153,10 @@
       "Short high-intensity blocks clear backlogs faster than long unfocused marathons.",
       "Measure your day by focused blocks completed, not desk-clock hours."
     ],
-    "tip": "Run one strict 45-minute zero-tab block for {subject} right after {lectureName}."
+    "tip": "Run one strict 45-minute zero-tab block for {subject} right after {lectureName}.",
+    "courseIds": [
+      "45"
+    ]
   },
   {
     "id": "card_straight_a_2",
@@ -149,7 +175,10 @@
       "Write question prompts in your note margins instead of copying every word.",
       "Explaining 'why' a condition exists prevents formula mix-ups in MCQs."
     ],
-    "tip": "Write two 'why' questions in the margin of your {lectureName} notes for tomorrow's recall."
+    "tip": "Write two 'why' questions in the margin of your {lectureName} notes for tomorrow's recall.",
+    "courseIds": [
+      "37"
+    ]
   },
   {
     "id": "card_win_at_college_1",
@@ -157,7 +186,7 @@
     "author": "Cal Newport",
     "ideaName": "Ask the Big Question in Notes",
     "situation": "Forgot a subject finished two months ago",
-    "idea": "Students often transcribe every slide and formula without capturing the central problem a topic solves. Writing down the main question behind each session keeps the forest visible through the trees. Weeks later, seeing that big question immediately brings back the context for all the smaller details underneath. Purpose-driven notes stay readable long after the lecture ends. Capturing the core question early saves hours when you revise months later.",
+    "idea": "Students often copy every slide and formula without capturing the central problem a topic solves. In technical classes, writing the big question—such as 'Why does this algorithm beat brute force?'—at the top of the page keeps the forest visible through the trees when you revise weeks later.",
     "gateApply": "Two months after studying OS Virtual Memory, seeing a page full of TLB formulas feels alien if you forgot what problem they solve. Put one big question at the top of the page: 'How do we translate virtual addresses fast without blowing up memory size?'. That single line anchors page tables, multi-level paging, and effective access time together. One clear question anchors the entire page.",
     "seniorTalk": "When you forget an old chapter, it is usually because you lost the big question it was answering. Anchor each topic to the problem it solves, and the details come back much easier.",
     "highlight": "==Anchor every chapter to the one big problem it was invented to solve.==",
@@ -168,7 +197,10 @@
       "Start each chapter's notes with a one-sentence problem statement.",
       "Context makes formulas easier to reconstruct if you forget a detail."
     ],
-    "tip": "Write the one central problem solved by {lectureName} at the top of your {chapterName} page."
+    "tip": "Write the one central problem solved by {lectureName} at the top of your {chapterName} page.",
+    "courseIds": [
+      "38"
+    ]
   },
   {
     "id": "card_productivity_project_1",
@@ -187,7 +219,11 @@
       "Do new derivations and tough PYQs when your mind is freshest.",
       "Save tired evening slots for note cleanup, flashcards, or revising easy formulas."
     ],
-    "tip": "Notice your energy level right now after {lectureName} and plan tomorrow's hardest {subject} block at peak hours."
+    "tip": "Solve 2 timed PYQs on {lectureName} in {chapterName} without notes and log any mistake in one line.",
+    "courseIds": [
+      "45",
+      "35"
+    ]
   },
   {
     "id": "card_productivity_project_2",
@@ -206,7 +242,13 @@
       "Cap your daily study plan at three concrete, finishable tasks.",
       "Finishing a smaller plan builds far more momentum than failing a huge one."
     ],
-    "tip": "Write down just three realistic study wins for tomorrow, starting with {chapterName}."
+    "tip": "Write down just three realistic study wins for tomorrow, starting with {chapterName}.",
+    "courseIds": [
+      "5",
+      "37",
+      "38",
+      "67"
+    ]
   },
   {
     "id": "card_gtd_1",
@@ -214,7 +256,7 @@
     "author": "David Allen",
     "ideaName": "Closing Open Loops",
     "situation": "Backlog piling up",
-    "idea": "Unfinished tasks become open loops that keep tugging at your attention even while you try to focus elsewhere. Writing each one down in a trusted system and defining the very next physical action stops that mental noise. 'Sort out taxes' stays vague and gets avoided; 'find last year's form' is concrete enough to start right away. Clear next actions remove the friction that causes constant postponement.",
+    "idea": "Unfinished tasks become open loops that keep tugging at your attention even while you try to focus elsewhere. Writing each one down in a trusted system and defining the next physical action stops that noise: 'Sort out taxes' stays vague and avoided, while 'Find last year's tax form' is concrete enough to start.",
     "gateApply": "'Revise OS' is an open loop, not an action, which is why you keep postponing it every week. Replace it with 'solve 5 PYQs on Round Robin and draw each Gantt chart'. Now your brain knows exactly when you have started and when you are done, freeing up working memory for the lecture in front of you. Concrete steps get started right away.",
     "seniorTalk": "That heavy feeling at night is often not the syllabus itself. It is twenty half-decisions you are carrying in your head. Put them on paper as concrete actions so you stop juggling them.",
     "highlight": "==If you can't picture yourself doing it, it isn't a next action yet.==",
@@ -224,7 +266,54 @@
       "Write concrete actions with a question count, not broad subject names.",
       "Keep one trusted task list instead of scattering reminders across five places."
     ],
-    "tip": "Before closing {lectureName}, write the exact next physical action for {chapterName} on your rough sheet."
+    "tip": "Before closing {lectureName}, write tomorrow's exact starting task: 'Solve 5 PYQs on {chapterName}' on your rough sheet.",
+    "courseIds": [
+      "38"
+    ],
+    "ideaDiagram": {
+      "type": "compare",
+      "left": [
+        "Vague task",
+        "Sort out taxes",
+        "Stays avoided"
+      ],
+      "right": [
+        "Next action",
+        "Find last form",
+        "Easy to start"
+      ],
+      "alt": "Comparing a vague task like sort out taxes against a concrete next action"
+    },
+    "gateDiagram": {
+      "type": "flow",
+      "nodes": [
+        "Revise OS (vague)",
+        "Solve 5 Round Robin",
+        "Draw Gantt charts",
+        "Clear finish"
+      ],
+      "alt": "Turning Revise OS into solving 5 Round Robin PYQs and drawing Gantt charts"
+    },
+    "seniorDiagram": {
+      "type": "buckets",
+      "groups": [
+        {
+          "label": "In your head",
+          "items": [
+            "20 half-decisions",
+            "Nighttime stress"
+          ]
+        },
+        {
+          "label": "On paper",
+          "items": [
+            "Next actions",
+            "Calm focus"
+          ]
+        }
+      ],
+      "alt": "Sorting half-decisions out of your head onto paper"
+    }
   },
   {
     "id": "card_eat_that_frog_1",
@@ -232,7 +321,7 @@
     "author": "Brian Tracy",
     "ideaName": "Tackling the Hardest Task First",
     "situation": "Skipping a subject out of fear",
-    "idea": "Procrastination feeds on leaving your most intimidating task for later in the day, because dreading it drains energy all morning. Completing that single hardest task first thing creates a burst of relief and momentum. Every smaller task afterward feels lighter once the biggest obstacle is already behind you. Getting the toughest job done early frees up your entire afternoon. One early win sets a calm, confident tone.",
+    "idea": "Leaving your hardest task for later drains energy all morning because you keep dreading it. Eating that 'frog' first thing—like drafting a tough report before opening email—creates immediate relief and momentum, making every smaller task afterward feel much lighter.",
     "gateApply": "If you dread Computer Architecture Pipelining or Compiler Design SDT, pushing it to 9 PM guarantees you will find an excuse to skip it. Start your day with thirty minutes on that exact scary chapter before touching your favorite subject. Once the hardest thirty minutes are done, the rest of your study day flows with zero dread. Start your weakest topic first thing.",
     "seniorTalk": "Putting off the subject you fear makes it grow bigger in your head all day. Knock out thirty minutes of it first thing, and watch how fast the dread disappears.",
     "highlight": "==Do thirty minutes of your most dreaded topic first so it stops hanging over your day.==",
@@ -243,7 +332,11 @@
       "Dreading a task for hours costs more energy than actually starting it.",
       "Move your weakest subject to your first study slot of the day."
     ],
-    "tip": "Schedule your next tough {subject} topic as the very first block tomorrow morning."
+    "tip": "Schedule your next tough {subject} topic as the very first block tomorrow morning.",
+    "courseIds": [
+      "86",
+      "118"
+    ]
   },
   {
     "id": "card_7_habits_1",
@@ -262,7 +355,10 @@
       "Schedule revision before it becomes an emergency.",
       "In the final weeks, consolidating core marks beats chasing unfamiliar fringe topics."
     ],
-    "tip": "Block 20 minutes this weekend strictly for revising an earlier {subject} chapter."
+    "tip": "Block 20 minutes this weekend strictly for revising an earlier {subject} chapter.",
+    "courseIds": [
+      "all"
+    ]
   },
   {
     "id": "card_7_habits_2",
@@ -281,6 +377,10 @@
       "Mute noisy rank-prediction threads during heavy study weeks.",
       "Measure progress only against your own log from last week."
     ],
-    "tip": "Mute one noisy study chat or comparison trigger before starting your next {subject} session."
+    "tip": "Solve 2 timed PYQs on {lectureName} in {chapterName} without notes and log any mistake in one line.",
+    "courseIds": [
+      "45",
+      "67"
+    ]
   }
 ]
