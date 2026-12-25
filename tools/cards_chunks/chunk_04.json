@@ -1,0 +1,284 @@
+[
+  {
+    "id": "card_5am_club_1",
+    "source": "The 5 AM Club",
+    "author": "Robin Sharma",
+    "ideaName": "Protecting the Quiet Morning Hour",
+    "situation": "College or job leaving only tired hours",
+    "idea": "Before the rest of the household wakes up and messages start arriving, there is a quiet window with zero social friction. Using that first hour for your highest-priority learning—split into movement, reflection, and study—gives you a calm win before daily obligations hijack your schedule. Winning that early window protects your focus before distractions pile up. Quiet early hours give your best thinking room before the day gets noisy.",
+    "gateApply": "If college labs or office shifts eat your entire afternoon and evening, trying to learn new Digital Logic Counters or Probability distributions at 10 PM leaves you nodding off. Wake up fifty minutes earlier, skip checking your phone, and finish one crisp lecture or ten PYQs before breakfast. Even if the rest of the day explodes, your main GATE block is already banked.",
+    "seniorTalk": "Once the day starts, everyone else's schedule hijacks yours. Stealing fifty quiet minutes in the morning guarantees your GATE prep gets done before college or work can touch it. Own the first fifty minutes of your morning.",
+    "highlight": "==Bank one quiet morning study block before the day's obligations begin.==",
+    "quote": "Key idea: Protecting the quiet first hour of the morning secures your most important work before distractions start. (Robin Sharma, The 5 AM Club)",
+    "needsCheck": true,
+    "checkNote": "Verify 20/20/20 Victory Hour framing in The 5 AM Club.",
+    "takeaways": [
+      "Banking one morning block removes evening guilt on busy college or work days.",
+      "Keep your phone untouched during that first quiet morning hour."
+    ],
+    "tip": "Set out your {subject} notebook tonight so tomorrow's first 40-minute block starts in seconds."
+  },
+  {
+    "id": "card_magic_thinking_big_1",
+    "source": "The Magic of Thinking Big",
+    "author": "David J. Schwartz",
+    "ideaName": "Action Cures Fear & Excusitis",
+    "situation": "Skipping a subject out of fear",
+    "idea": "Putting off a task because you feel anxious gives fear room to grow, and the mind starts inventing polished excuses—called excusitis—to justify staying away. Taking even a small concrete action breaks that spell immediately. Confidence does not arrive before you act; it grows out of doing the work. Action shrinks exaggerated fears down to their real manageable size. Small steps dismantle exaggerated fear.",
+    "gateApply": "Students often tell themselves 'I'm bad at Computer Architecture' or 'I don't have a math background for Discrete Logic' without even solving ten basic problems. Those are excuses protecting you from initial confusion. Open the first lecture of that dreaded chapter, solve three easy 1-mark PYQs, and watch the exaggerated fear shrink down to normal size. Three solved basics break the mental block.",
+    "seniorTalk": "Waiting until you feel confident to start a scary subject means you will never open it. Start nervous, solve three basic questions, and let action cure the fear. Start small and let action build confidence.",
+    "highlight": "==Fear of a tough subject shrinks the moment you solve three basic questions.==",
+    "quote": "Key idea: Concrete action cures fear, while hesitation feeds excuses. (David J. Schwartz, The Magic of Thinking Big)",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote vs paraphrase in The Magic of Thinking Big.",
+    "takeaways": [
+      "Challenge any 'I am not a math person' excuse with three basic problems.",
+      "Confidence comes after taking action, not before."
+    ],
+    "tip": "Pick one topic you've been avoiding in {subject} and solve two basic 1-mark questions on it."
+  },
+  {
+    "id": "card_think_grow_rich_1",
+    "source": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "ideaName": "Definiteness of Purpose & Persistence",
+    "situation": "Backlog piling up",
+    "idea": "Many people abandon a long-term goal right after their first big setback, assuming temporary defeat means the plan failed. Persistence backed by a definite written goal keeps you adjusting your approach until the obstacle gives way. Most quitting happens not from inability, but from stopping too soon. Refusing to quit after a rough patch separates finishers from drifters. Adjusting your plan keeps setbacks temporary.",
+    "gateApply": "Halfway through GATE prep, a two-week illness or semester exams can leave a thirty-lecture backlog across DBMS and CN. That temporary setback does not ruin your attempt unless you quit out of frustration. Recalculate your weekly target, trim low-priority extras, and clear two backlog videos a day until the gap closes. Keep adjusting until the backlog clears. Steady daily progress closes even ugly gaps.",
+    "seniorTalk": "Every serious aspirant hits at least one ugly week of semester exams or sickness. The difference isn't who never falls behind—it is who adjusts the plan and keeps going. Adjust the plan instead of abandoning it.",
+    "highlight": "==A temporary backlog from exams or sickness is a detour, not a failed attempt.==",
+    "quote": "Key idea: Persistence backed by a clear purpose outlasts temporary setbacks. (Napoleon Hill, Think and Grow Rich)",
+    "needsCheck": true,
+    "checkNote": "Verify phrasing in Think and Grow Rich Chapter 8 (Persistence).",
+    "takeaways": [
+      "Adjust your weekly plan after an interruption instead of abandoning the goal.",
+      "Temporary setbacks only become permanent if you stop."
+    ],
+    "tip": "Adjust your remaining weekly targets for {chapterName} so any backlog clears steadily."
+  },
+  {
+    "id": "card_psychology_of_money_1",
+    "source": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "ideaName": "Room for Error & Staying in the Game",
+    "situation": "Last weeks before the exam: revise or learn new?",
+    "idea": "Extraordinary long-term outcomes rarely come from one risky all-in bet; they come from avoiding catastrophic blowups and staying in the game long enough for compounding to work. Building a margin of safety into your plan ensures one unexpected surprise doesn't wipe out months of steady progress. A margin of safety keeps one bad week from breaking your momentum. Building a buffer keeps unexpected delays from ruining everything.",
+    "gateApply": "Packing your final three weeks with zero buffer—planning ten new lectures a day with no revision time—leaves zero room for error. If one topic takes longer, the whole house collapses into panic. Leave a 20% buffer in your final-month calendar for revision, mock analysis, and sleep so your existing marks stay protected. Buffer slots keep your core subjects protected. Margin in your calendar protects core revision.",
+    "seniorTalk": "Plans with zero buffer look impressive on paper and fall apart the moment one chapter runs long. Leave breathing room in your final weeks so your main subjects stay sharp.",
+    "highlight": "==Leave a 20% buffer in your schedule so one surprise doesn't derail your week.==",
+    "quote": "Key idea: Long-term compounding depends on staying in the game with room for error. (Morgan Housel, The Psychology of Money)",
+    "needsCheck": true,
+    "checkNote": "Verify Room for Error chapter framing in The Psychology of Money.",
+    "takeaways": [
+      "Never schedule 100% of your waking hours; keep buffer slots for spillover.",
+      "Protecting existing core marks beats gambling on risky last-minute marathons."
+    ],
+    "tip": "Leave one open catch-up slot in your {subject} plan this week after {lectureName}."
+  },
+  {
+    "id": "card_success_principles_1",
+    "source": "The Success Principles",
+    "author": "Jack Canfield",
+    "ideaName": "E + R = O (Event + Response = Outcome)",
+    "situation": "Low mock score",
+    "idea": "Results follow a simple equation: Event plus Response equals Outcome. You rarely control external events—like an unexpected question pattern or a noisy morning—yet you completely own your response. Blaming the event leaves your outcome unchanged; changing your response is the only lever that improves the next result. Owning your response keeps bad luck from deciding your trajectory. Focusing on your next response puts control back in your hands.",
+    "gateApply": "Suppose a mock test throws three unexpected multi-select MSQs in Operating Systems and your score drops by eight marks. Complaining that the test series was unfair won't add marks in the real exam. Change your response: study how MSQs test boundary conditions, practice five MSQs from that chapter, and adjust your time budget for tricky questions. Turn surprises into concrete drill targets.",
+    "seniorTalk": "Unfair or weird mock papers happen. You can spend the evening venting about the test maker, or spend thirty minutes learning how to handle weird MSQs. Only one of those helps you.",
+    "highlight": "==You cannot control tough paper surprises, only how you respond and adapt afterward.==",
+    "quote": "Key idea: Event + Response = Outcome; changing your response is what changes future results. (Jack Canfield, The Success Principles)",
+    "needsCheck": true,
+    "checkNote": "Verify E+R=O framing in The Success Principles Principle 1.",
+    "takeaways": [
+      "Replace complaints about tough mock papers with one concrete adjustment.",
+      "Practice handling unexpected MSQs so surprises don't rattle you."
+    ],
+    "tip": "Write one concrete adjustment you will make in {chapterName} based on {lectureName}."
+  },
+  {
+    "id": "card_peak_mind_1",
+    "source": "Peak Mind",
+    "author": "Amishi P. Jha",
+    "ideaName": "The Flashlight of Attention",
+    "situation": "Phone distraction or YouTube drift",
+    "idea": "Attention works like a flashlight beam: wherever you point it, your brain processes deeply, yet stress and fatigue naturally pull that beam off target. Neuroscientist research in the book highlights that short daily focus training—even twelve minutes of noticing drift and gently returning your beam—builds resilience without needing hours of meditation. Returning your attention gently trains focus far better than frustration.",
+    "gateApply": "Halfway through a long Engineering Maths Linear Algebra derivation, your mind drifts to dinner, mock ranks, or checking notifications. Don't get angry at yourself for drifting. Notice where your attention flashlight wandered, gently aim it back onto the current matrix row operation, and finish the step. Returning calmly is the mental rep. Calmly bring your eyes back to the equation.",
+    "seniorTalk": "Everyone's mind wanders during dense math lectures. Losing focus for five seconds isn't the problem; getting frustrated or grabbing your phone is. Just steer your attention back to the notebook.",
+    "highlight": "==Noticing your mind drift and steering it back calmly is the real focus rep.==",
+    "quote": "Key idea: Attention is a trainable flashlight; gently returning it when it wanders builds focus resilience. (Amishi P. Jha, Peak Mind)",
+    "needsCheck": true,
+    "checkNote": "Verify exact 12-minute training framing in Peak Mind.",
+    "takeaways": [
+      "Expect your mind to wander during dense derivations; just steer it back calmly.",
+      "Short daily attention resets work better than forcing marathon focus."
+    ],
+    "tip": "Before your next {subject} block, take two quiet minutes to clear tabs and aim your focus."
+  },
+  {
+    "id": "card_talent_code_1",
+    "source": "The Talent Code",
+    "author": "Daniel Coyle",
+    "ideaName": "Deep Practice & Myelin",
+    "situation": "Understood the lecture but blanked on the PYQ",
+    "idea": "Every skill relies on neural circuits wrapped in myelin, an insulating layer that speeds up signals the more cleanly those circuits fire. Smooth, effortless repetition adds very little insulation. Struggling right at the edge of your ability—making an error, pausing to notice what went wrong, and correcting it immediately—is what wraps thicker myelin around the skill. Immediate error correction makes neural pathways faster and cleaner.",
+    "gateApply": "If you only solve GATE PYQs with the formula sheet open beside you, the circuit never fires hard enough to grow. Try solving five Digital Logic Sequential Counter questions closed-book. When you miss a JK flip-flop excitation state, pause, see why your next-state table broke, and re-run it cleanly. That struggle-and-fix cycle is what wires exam-ready speed. Closed-book checks build exam-ready speed.",
+    "seniorTalk": "Feeling clumsy while solving your first few closed-book PYQs is actually the exact feeling of your brain wiring the skill. Smooth reading feels nicer, but struggle-and-fix builds speed. Embrace that clumsy closed-book feeling.",
+    "highlight": "==Struggling, catching your mistake, and fixing it immediately wires faster recall.==",
+    "quote": "Key idea: Deep practice at the edge of error wraps neural circuits in stronger insulation. (Daniel Coyle, The Talent Code)",
+    "needsCheck": true,
+    "checkNote": "Verify myelin / deep practice explanation in The Talent Code Chapter 1-2.",
+    "takeaways": [
+      "Solve PYQs closed-book so your brain actually fires the retrieval circuit.",
+      "Pause and correct errors right away instead of skipping to the next problem."
+    ],
+    "tip": "Attempt two closed-book questions from {lectureName} and fix any error immediately."
+  },
+  {
+    "id": "card_how_we_learn_1",
+    "source": "How We Learn",
+    "author": "Benedict Carey",
+    "ideaName": "Forgetting as a Feature & Interleaving",
+    "situation": "Forgot a subject finished two months ago",
+    "idea": "Forgetting is not a defect in memory; it acts like a filter that clears clutter while making re-encoded memories stronger. Letting a topic cool slightly before retrieving it forces harder recall, which strengthens retention. Mixing different problem types in one practice session—called interleaving—also trains your brain to pick the right method rather than repeating one template blindly. Mixed practice builds stronger discrimination than repeating one topic.",
+    "gateApply": "Solving twenty BFS questions in a row is easy because you already know BFS is the answer before reading. Mix five BFS, five Dijkstra, and five Dynamic Programming PYQs into one practice set two weeks after finishing the chapters. Having to decide which algorithm fits each problem trains the exact skill GATE tests. Cold recognition prepares you for mixed papers.",
+    "seniorTalk": "Chapter-wise practice feels safe because you already know which formula to use. Mix questions from two or three old chapters together so your brain practices recognizing the method cold. Mix chapters so your brain learns to choose.",
+    "highlight": "==Mix questions from different chapters so you practice choosing the right method cold.==",
+    "quote": "Key idea: Slight forgetting before spaced recall and mixing problem types strengthen exam discrimination. (Benedict Carey, How We Learn)",
+    "needsCheck": true,
+    "checkNote": "Verify interleaving / forgetting theory framing in How We Learn.",
+    "takeaways": [
+      "Mix 2-3 chapters in one practice set instead of solving 20 identical problems.",
+      "Slight forgetting before a revision check makes the memory stronger afterward."
+    ],
+    "tip": "Pair two questions from {lectureName} with two older questions from {subject} in your next practice."
+  },
+  {
+    "id": "card_feynman_1",
+    "source": "Richard Feynman · Interviews & Lectures",
+    "author": "Richard Feynman",
+    "ideaName": "Plain-Language Explanation Test",
+    "situation": "Understood the lecture but blanked on the PYQ",
+    "idea": "Knowing the technical name of a concept is completely different from understanding how it works. In interviews, he stressed translating jargon into plain, everyday words. When you try to explain a mechanism simply and suddenly get stuck or fall back on vague buzzwords, you have found the exact spot where your understanding is hollow. Plain words expose every hidden gap disguised by memorized terms.",
+    "gateApply": "Suppose you can recite 'thrashing occurs when working set exceeds frames' yet miss a GATE OS question on page-fault frequency. Try explaining thrashing to a first-year student in three plain sentences without using jargon. The moment you struggle to explain why CPU utilization drops while disk I/O spikes, you know exactly what to re-check. Simple explanations reveal what needs review.",
+    "seniorTalk": "Technical words can fool you into thinking you know a chapter. Try explaining the idea in plain language out loud; wherever you stumble is the exact gap to fix. Translate jargon into simple language today.",
+    "highlight": "==If you can't explain a topic in plain words, you found the gap to fix.==",
+    "quote": "Key idea: Knowing the name of something is not the same as understanding how it works. (Richard Feynman)",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote wording from BBC/Feynman 'What's in a Name' anecdote.",
+    "takeaways": [
+      "Test your grasp of a topic by explaining it in 3 plain sentences without jargon.",
+      "Stumbling during a simple explanation pinpoints what to review."
+    ],
+    "tip": "Explain the core mechanism of {lectureName} in three plain sentences on your rough sheet."
+  },
+  {
+    "id": "card_knuth_1",
+    "source": "Donald Knuth · Interviews on Algorithm Craft",
+    "author": "Donald Knuth",
+    "ideaName": "Hand-Tracing Boundary Cases",
+    "situation": "Silly mistakes, negative marking, NAT errors",
+    "idea": "Proving an algorithm works on paper in the abstract can still hide subtle bugs when real edge inputs arrive. Careful programmers hand-trace concrete boundary values—empty lists, single elements, duplicates, or integer limits—to verify behavior step by step. Catching edge-case failures on paper before trusting intuition prevents silent errors. Concrete hand-traces catch edge bugs that abstract proofs miss. Step-by-step paper traces expose subtle off-by-one bugs early.",
+    "gateApply": "In C Programming and Data Structures, a GATE question gives a recursive function or linked-list pointer swap and asks for the output or return value. Never eyeball it in your head. Draw the activation stack boxes on rough paper and trace a 1-node list and a 2-node list step by step. Hand-tracing catches off-by-one and null-pointer traps reliably. Paper traces protect easy C marks.",
+    "seniorTalk": "Mental tracing of recursion and pointers is where most silly negative marks come from. Draw the boxes on paper for a 2-element input and save yourself two easy marks. Trust paper traces over mental guesswork.",
+    "highlight": "==Draw the stack boxes on paper for a 2-element input instead of tracing in your head.==",
+    "quote": "\"Beware of bugs in the above code; I have only proved it correct, not tried it.\" — Donald Knuth",
+    "needsCheck": false,
+    "takeaways": [
+      "Trace C recursion and pointer code on paper with tiny inputs.",
+      "Check empty, size-1, and duplicate edge cases before locking an answer."
+    ],
+    "tip": "Hand-trace one example from {lectureName} on paper using a tiny boundary input."
+  },
+  {
+    "id": "card_3b1b_1",
+    "source": "Grant Sanderson (3Blue1Brown) · Talks on Math Intuition",
+    "author": "Grant Sanderson",
+    "ideaName": "Visualizing Before Computing",
+    "situation": "Skipping a subject out of fear",
+    "idea": "Symbolic formulas are compact shorthand, not the starting point of understanding. When learners memorize symbol manipulation without seeing the visual or geometric picture underneath, every new problem looks like an arbitrary rule. Asking what an equation is doing visually turns dry algebra into an intuitive picture you can reason with. Visual intuition turns dry equations into clear mental models. Geometric intuition makes abstract algebra memorable.",
+    "gateApply": "Eigenvalues, determinants, and rank in Linear Algebra feel like dry matrix arithmetic if you only grind formulas. Picture a 2x2 matrix as stretching and rotating space: determinant is area scaling, null space is what gets squashed to zero, and eigenvectors are directions that don't rotate. Once that picture clicks, GATE Linear Algebra questions become visual. Pictures make matrix properties intuitive.",
+    "seniorTalk": "Math feels dry and intimidating only when it is pure symbol pushing. Spend five minutes picturing what the matrix or probability tree looks like visually, and the formulas make sense. See the geometry before grinding algebra.",
+    "highlight": "==Picture what a formula is doing visually before memorizing symbol steps.==",
+    "quote": "Key idea: Symbols are shorthand for geometric and visual ideas; seeing the picture makes formulas stick. (Grant Sanderson)",
+    "needsCheck": true,
+    "checkNote": "Verify exact talk attribution for 3Blue1Brown Essence of Linear Algebra.",
+    "takeaways": [
+      "Ask what a math formula means geometrically or visually before memorizing it.",
+      "Visual intuition helps you spot impossible MCQ options fast."
+    ],
+    "tip": "Sketch a quick visual picture or graph for the main concept in {lectureName}."
+  },
+  {
+    "id": "card_mirzakhani_1",
+    "source": "Maryam Mirzakhani · Clay Math & Stanford Interviews",
+    "author": "Maryam Mirzakhani",
+    "ideaName": "Slow Thinking & Drawing on Paper",
+    "situation": "Spending too long on one question",
+    "idea": "Deep mathematical thinking is rarely fast or tidy; in interviews, she compared doing math to being lost in a jungle and drawing diagrams on large sheets of paper to piece together new connections. Giving yourself permission to sketch, explore dead ends, and think slowly without panicking is part of real problem solving. Patient sketching opens paths that staring at equations hides.",
+    "gateApply": "When a Theory of Computation DFA minimization or Graph Theory chromatic-number PYQ doesn't yield an answer in thirty seconds, don't freeze and stare at the screen. Grab your rough sheet and start drawing: sketch a 4-vertex counterexample, label degrees, or draw the transition table. Moving your pen uncovers patterns that staring at the monitor hides. Rough diagrams unlock stuck graph problems.",
+    "seniorTalk": "Staring at a tough screen question freezes your brain. Put pen to paper and draw the graph or state diagram—even a messy sketch gets your thinking moving again. Put pen to paper and explore.",
+    "highlight": "==When stuck staring at the screen, start sketching small diagrams on rough paper.==",
+    "quote": "\"It is like being lost in a jungle and trying to use all the knowledge that you can gather to come up with some new tricks.\" — Maryam Mirzakhani",
+    "needsCheck": true,
+    "checkNote": "Verify exact Clay Mathematics Institute / Stanford interview quote wording.",
+    "takeaways": [
+      "Never stare at a blank screen for two minutes; sketch something on paper immediately.",
+      "Slow exploration on rough paper often reveals a clean shortcut."
+    ],
+    "tip": "Draw a rough diagram or state sketch for {lectureName} in {chapterName} before closing your notes."
+  },
+  {
+    "id": "card_torvalds_1",
+    "source": "Linus Torvalds · TED & Engineering Interviews",
+    "author": "Linus Torvalds",
+    "ideaName": "Clean Invariants Over Clever Hacks",
+    "situation": "Silly mistakes, negative marking, NAT errors",
+    "idea": "Good engineering taste means structuring data and invariants cleanly so special edge cases disappear naturally, rather than piling on messy patches. Complex, brittle tricks break the moment an unexpected input arrives; simple, rock-solid fundamentals hold steady and scale cleanly across thousands of small daily improvements. Clean structure prevents whole categories of tricky edge bugs. Simple invariants eliminate whole classes of messy special-case bugs.",
+    "gateApply": "In DBMS SQL queries or C linked-list questions, trying to rely on memorized 'special tricks' for every edge case leads to silly mistakes when a NULL value or empty table appears. Anchor yourself in clean invariants: know how SQL three-valued logic handles NULL in `WHERE` vs `COUNT(*)`, and handle head-node updates cleanly. Fundamentals beat fragile shortcuts. Solid rules handle NULL and empty cases.",
+    "seniorTalk": "Fancy shortcuts look clever until a single NULL value or edge case flips the answer. Stick to clean, solid fundamentals and you won't fall for cheap exam traps. Rely on clean rules, not fragile tricks.",
+    "highlight": "==Clean fundamentals beat fragile shortcuts when an edge case shows up.==",
+    "quote": "\"Talk is cheap. Show me the code.\" — Linus Torvalds",
+    "needsCheck": false,
+    "takeaways": [
+      "Check how NULL, zero, or empty cases behave in your fundamental rules.",
+      "Avoid memorizing brittle shortcuts that break under slight twists."
+    ],
+    "tip": "Note one edge case where a shortcut fails in {chapterName} and write the clean rule instead."
+  },
+  {
+    "id": "card_jobs_1",
+    "source": "Steve Jobs · Stanford Commencement Address",
+    "author": "Steve Jobs",
+    "ideaName": "Connecting the Dots Backward",
+    "situation": "Skipping a subject out of fear",
+    "idea": "You rarely see how a seemingly disconnected skill will pay off while you are learning it. In his Stanford address, he recalled auditing a calligraphy class with zero practical career plan, only to find ten years later that it shaped typography on the first Macintosh. Foundational skills connect backward in ways you only recognize later. Patiently learning basics builds tools you will reuse unexpectedly.",
+    "gateApply": "When studying Digital Logic Boolean minimization or Discrete Maths Relations feels disconnected from 'real software', it is tempting to skim it. Months later, you suddenly see Boolean logic inside CPU control units, and Equivalence Relations inside Myhill-Nerode theorem in TOC. Trusting every foundational subject now makes later chapters click twice as fast. Strong fundamentals in early subjects quietly power your later chapters too.",
+    "seniorTalk": "Every GATE CSE subject quietly feeds into two others later. Don't skip early foundations because they look isolated—you will connect those dots when you reach OS, Compilers, and TOC. Trust foundational subjects even early on.",
+    "highlight": "==Early foundations you learn today make two later CSE subjects click faster.==",
+    "quote": "\"You can't connect the dots looking forward; you can only connect them looking backwards.\" — Steve Jobs",
+    "needsCheck": false,
+    "takeaways": [
+      "Notice how Discrete Maths and Digital Logic show up inside TOC and COA.",
+      "Give foundational chapters proper respect even before seeing their payoff."
+    ],
+    "tip": "Write down one connection between {lectureName} and another {subject} topic you already studied."
+  },
+  {
+    "id": "card_nadella_1",
+    "source": "Satya Nadella · Interviews on Culture & Learning",
+    "author": "Satya Nadella",
+    "ideaName": "Learn-It-All Over Know-It-All",
+    "situation": "Comparing yourself with others",
+    "idea": "Organizations and individuals stall when they care more about looking smart—the know-it-all posture—than staying curious enough to fix what they don't know. A learn-it-all mindset drops ego, asks basic questions openly, and updates weak assumptions early before they turn into expensive blind spots. Curiosity to repair gaps beats pretending to know everything. Staying curious enough to ask basic questions prevents expensive blind spots later.",
+    "gateApply": "In peer study groups, pretending you already understand Cache Set-Associative mapping or Bayes' Theorem just to avoid looking slow guarantees you carry that gap all the way to exam day. Drop the ego: go back to the basic 15-minute video, ask the naive question, and fix the shaky prerequisite now while nobody is grading you. Fix weak basics while nobody is grading.",
+    "seniorTalk": "Nobody gets extra marks for pretending they already know a topic. Be humble enough to re-watch a basic concept today so you don't pay for it on exam day. Drop ego and patch shaky prerequisites.",
+    "highlight": "==Drop the ego and fix shaky basics early before they cost you marks.==",
+    "quote": "Key idea: The learn-it-all outgrows the know-it-all by staying curious enough to fix weak spots. (Satya Nadella)",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote attribution ('The learn-it-all does better than the know-it-all') from Satya Nadella / Hit Refresh.",
+    "takeaways": [
+      "Never hide a weak prerequisite out of embarrassment in front of peers.",
+      "Fixing one basic gap today prevents five confused questions later."
+    ],
+    "tip": "Pick one basic prerequisite in {chapterName} you felt unsure about and review it for five minutes."
+  }
+]

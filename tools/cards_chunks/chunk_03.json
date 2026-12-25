@@ -1,0 +1,286 @@
+[
+  {
+    "id": "card_one_thing_1",
+    "source": "The ONE Thing",
+    "author": "Gary Keller & Jay Papasan",
+    "ideaName": "The Domino Effect",
+    "situation": "Backlog piling up",
+    "idea": "A single domino can knock down another domino that is fifty percent larger, and in a short sequence that chain reaction topples something massive. Trying to push ten big targets forward at once scatters your force and moves none of them. Lining up the single most important domino first lets each finished step make the next one easier. Sequential focus compounds faster than scattered effort across ten fronts.",
+    "gateApply": "When your GATE backlog spans C, DS, OS, and CN, jumping between all four subjects in one day leaves every chapter half-done. Line up one domino first: finish your remaining C Pointers and Recursion lectures, because that exact skill unlocks Linked Lists, Trees, and Graph traversals right after. One finished foundation makes the next three chapters much lighter. Finish one dependency before opening another.",
+    "seniorTalk": "Trying to fix four backlogs in one afternoon just leaves you exhausted with nothing finished. Pick the one foundational chapter that unlocks the rest, knock it down first, and then move on.",
+    "highlight": "==Knock down the one foundational chapter first so the rest become easier.==",
+    "quote": "Key idea: Extraordinary results come from lining up the right first domino in sequence rather than multitasking. (Gary Keller, The ONE Thing)",
+    "needsCheck": true,
+    "checkNote": "Verify domino chain framing in The ONE Thing Chapter 2.",
+    "takeaways": [
+      "Finish one foundational dependency before splitting attention across multiple subjects.",
+      "Sequential focus beats juggling four partial chapters."
+    ],
+    "tip": "Identify the single next chapter in {subject} after {chapterName} that will unlock the most topics."
+  },
+  {
+    "id": "card_essentialism_1",
+    "source": "Essentialism",
+    "author": "Greg McKeown",
+    "ideaName": "Less But Better",
+    "situation": "Last weeks before the exam: revise or learn new?",
+    "idea": "The non-essentialist tries to say yes to everything and makes a millimeter of progress in a hundred directions. The essentialist deliberately says no to low-value clutter to make deep progress on the vital few. Trading wide, shallow coverage for focused depth on what matters most yields far stronger outcomes. Choosing depth over breadth protects your energy and attention. Cutting low-value clutter gives your best work room to breathe.",
+    "gateApply": "With three weeks left before GATE, trying to start a brand-new reference textbook or watch ten extra marathon playlists spreads your memory thin. Say no to extra sources. Focus strictly on your core short notes, your mistake notebook, and the highest-weightage chapters across OS, DBMS, CN, Algo, and Maths. Protecting depth in the vital few beats shallow panic. Stick to your core notes and PYQs.",
+    "seniorTalk": "In the final weeks, saying no to new resources feels scary, like you are missing out. In reality, knowing 80% of the syllabus deeply scores way higher than half-remembering 100%.",
+    "highlight": "==Say no to extra resources late in prep so your core subjects stay sharp.==",
+    "quote": "Key idea: Deliberately cutting non-essential clutter creates room for deep mastery of the vital few. (Greg McKeown, Essentialism)",
+    "needsCheck": true,
+    "checkNote": "Verify Essentialism phrasing.",
+    "takeaways": [
+      "Stick to one trusted note set and PYQs instead of hunting new playlists late.",
+      "Depth on high-weightage subjects protects your score under exam stress."
+    ],
+    "tip": "Close any extra unused PDFs for {subject} and stick to your primary notes for {lectureName}."
+  },
+  {
+    "id": "card_four_thousand_weeks_1",
+    "source": "Four Thousand Weeks",
+    "author": "Oliver Burkeman",
+    "ideaName": "Embracing Finitude",
+    "situation": "Comparing yourself with others",
+    "idea": "Trying to clear every single possible task before letting yourself feel calm is an endless trap, because new demands keep arriving. Accepting that your time is finite forces honest choices about what actually deserves your attention today. Once you stop chasing impossible perfection, you can settle into deep, unhurried work on what is right in front of you. Letting go of impossible completeness frees your attention for real work.",
+    "gateApply": "Someone online will have solved more test series, watched a different coaching batch, or read extra textbooks. You have finite hours before exam day, and you cannot do every resource on the internet. Accept that limit calmly, commit to finishing your chosen syllabus and PYQs well, and give today's study block your full presence without FOMO. Choosing depth in your own plan beats endless comparison.",
+    "seniorTalk": "The fear of missing some secret resource never ends if you let it run your schedule. You don't need to do everything. You just need to do your own plan properly.",
+    "highlight": "==Accepting finite time frees you from chasing every resource on the internet.==",
+    "quote": "Key idea: Accepting your finite limits lets you focus calmly on what actually matters today. (Oliver Burkeman, Four Thousand Weeks)",
+    "needsCheck": true,
+    "checkNote": "Verify Four Thousand Weeks phrasing.",
+    "takeaways": [
+      "One completed syllabus with PYQs beats three half-watched coaching courses.",
+      "Letting go of FOMO frees up energy for actual learning."
+    ],
+    "tip": "Commit to your current notes for {chapterName} without searching for another source today."
+  },
+  {
+    "id": "card_indistractable_1",
+    "source": "Indistractable",
+    "author": "Nir Eyal",
+    "ideaName": "Internal Triggers & the 10-Minute Rule",
+    "situation": "Phone distraction or YouTube drift",
+    "idea": "Most distraction does not start with an external ping; it starts with an internal trigger like boredom, confusion, or self-doubt that your brain tries to escape. Using the ten-minute rule, when you feel the urge to check your phone or switch tabs, you tell yourself you can give in after ten more minutes of focus. Usually, the urge passes before the timer ends.",
+    "gateApply": "Midway through a dense Theory of Computation Turing Machine reduction or DBMS B+ Tree deletion case, confusion hits and your hand reaches for your phone. Notice that internal discomfort without judging it. Set a ten-minute timer and promise yourself you can check your phone only when it rings. By minute six, the mental fog usually clears and the urge is gone.",
+    "seniorTalk": "You rarely pick up your phone because something urgent happened. You pick it up because a tough concept made you uncomfortable for ten seconds. Wait ten minutes before giving in.",
+    "highlight": "==Wait ten focused minutes before giving in to any distraction urge.==",
+    "quote": "Key idea: Distraction starts with internal discomfort; surfing the urge for ten minutes lets it pass. (Nir Eyal, Indistractable)",
+    "needsCheck": true,
+    "checkNote": "Verify 10-Minute Rule phrasing in Indistractable Chapter 4.",
+    "takeaways": [
+      "Name the feeling—boredom or confusion—when your hand reaches for your phone.",
+      "Surfing a ten-minute timer trains your brain to stay with hard problems."
+    ],
+    "tip": "Use the 10-minute rule if you feel stuck during your next {subject} practice after {lectureName}."
+  },
+  {
+    "id": "card_power_of_habit_1",
+    "source": "The Power of Habit",
+    "author": "Charles Duhigg",
+    "ideaName": "Keystone Habits",
+    "situation": "College or job leaving only tired hours",
+    "idea": "Not every habit carries equal weight. A keystone habit is one small, steady routine that quietly triggers positive chain reactions across sleep, focus, and daily structure. Tracking one simple daily behavior—like logging meals or making your bed—often spills over into better discipline in unrelated parts of the day. One reliable daily anchor makes surrounding habits easier to maintain. Small daily anchors stabilize your energy even during unpredictable weeks.",
+    "gateApply": "When college or work makes your days unpredictable, trying to overhaul your entire 24-hour routine at once collapses in three days. Pick one keystone habit: solving five Maths or Aptitude questions at the exact same morning time before checking messages. That single anchor stabilizes your morning rhythm and makes sitting down for evening core CS blocks far easier. Keep one small morning anchor steady.",
+    "seniorTalk": "You don't need to fix your whole life in one weekend. Lock in one small daily anchor—like five morning questions—and let the rest of your schedule organize around it. One tiny anchor steadies the whole week.",
+    "highlight": "==One small daily keystone habit quietly stabilizes the rest of your study routine.==",
+    "quote": "Key idea: A single keystone habit creates positive ripple effects across unrelated parts of your day. (Charles Duhigg, The Power of Habit)",
+    "needsCheck": true,
+    "checkNote": "Verify keystone habits framing in The Power of Habit Chapter 4.",
+    "takeaways": [
+      "Start with one fixed daily anchor instead of a rigid hour-by-hour timetable.",
+      "A small morning win lowers friction for evening study blocks."
+    ],
+    "tip": "Pick one fixed 15-minute daily anchor in {subject} that survives even your busiest day."
+  },
+  {
+    "id": "card_compound_effect_1",
+    "source": "The Compound Effect",
+    "author": "Darren Hardy",
+    "ideaName": "The Magic Penny Principle",
+    "situation": "Backlog piling up",
+    "idea": "If offered three million dollars today or a single penny that doubles every day for thirty-one days, the penny looks laughable for the first two weeks. By day twenty-one it is still small, yet by day thirty-one it crosses ten million dollars. Small daily choices look meaningless in week one, then pull dramatically ahead over months. Consistent tiny edges beat dramatic bursts over any long stretch.",
+    "gateApply": "Watching one extra lecture and solving five extra PYQs a day looks tiny when you still have a hundred videos left. Over ninety days, that quiet margin equals ninety lectures and 450 PYQs—easily two full GATE subjects. Don't dismiss a 45-minute session just because it feels small tonight; let the calendar do the multiplying. Forty-five clean minutes add up fast.",
+    "seniorTalk": "People overestimate what they can cram in one weekend and underestimate what one clean hour a day builds over three months. Keep stacking the small blocks even when they feel tiny.",
+    "highlight": "==Small daily study margins look tiny in week one and massive after ninety days.==",
+    "quote": "Key idea: Small, smart choices repeated steadily compound into dramatic long-term separation. (Darren Hardy, The Compound Effect)",
+    "needsCheck": true,
+    "checkNote": "Verify Magic Penny example details in The Compound Effect Chapter 1.",
+    "takeaways": [
+      "Never skip a 45-minute session just because you don't have three free hours.",
+      "Track daily counts over months rather than expecting instant leaps."
+    ],
+    "tip": "Log today's {lectureName} progress and add five quick questions in {subject} to keep the streak alive."
+  },
+  {
+    "id": "card_discipline_equals_freedom_1",
+    "source": "Discipline Equals Freedom",
+    "author": "Jocko Willink",
+    "ideaName": "Action Before Motivation",
+    "situation": "College or job leaving only tired hours",
+    "idea": "Motivation is an emotion that comes and goes with weather, sleep, and mood. Waiting until you feel inspired guarantees erratic output. Discipline means executing the planned step regardless of mood—and paradoxically, starting the work creates the very energy and pride you were waiting for. Acting on schedule removes endless internal debate and frees up your evening. Consistent action builds real freedom from late-night guilt and hesitation.",
+    "gateApply": "After a long day of lectures or work, waiting until you 'feel motivated' to open Computer Networks Subnetting means your notebook stays shut until bedtime. Start anyway with a low commitment: open the rough pad, draw one CIDR mask table, and solve two questions. Nine times out of ten, momentum shows up five minutes after you begin. Open the rough pad and start.",
+    "seniorTalk": "If you wait to feel inspired before studying, you will study twice a week. Start tired, start slow, and let the act of solving the first question wake your brain up.",
+    "highlight": "==Don't wait to feel motivated; start the first question and momentum will follow.==",
+    "quote": "Key idea: Discipline relies on action rather than fleeting emotion, creating freedom afterward. (Jocko Willink, Discipline Equals Freedom)",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote vs paraphrase in Discipline Equals Freedom.",
+    "takeaways": [
+      "Treat study start times like appointments, not mood-based choices.",
+      "Getting the first problem onto paper beats waiting for energy."
+    ],
+    "tip": "Set a fixed start time for your next {chapterName} block and begin before checking your mood."
+  },
+  {
+    "id": "card_cant_hurt_me_1",
+    "source": "Can't Hurt Me",
+    "author": "David Goggins",
+    "ideaName": "The Cookie Jar",
+    "situation": "Low mock score",
+    "idea": "When self-doubt hits after a setback, your mind tends to replay only the current failure and forget everything you survived before. Keeping a mental 'Cookie Jar' of past hard challenges you pushed through reminds you what you are capable of. Reaching into that jar during a rough moment restores perspective and keeps you moving. Concrete evidence of past grit silences temporary self-doubt quickly.",
+    "gateApply": "When a mock score drops to 26 and your brain whispers that GATE CSE is out of reach, reach into your Cookie Jar. Remember the week you finally understood C pointers, the 60-hour OS module you finished, or the tough Discrete Maths proof you cracked after three tries. You already have proof of hard work in your own tracker. Remember the hard chapters behind you.",
+    "seniorTalk": "One low mock score has a way of erasing months of hard work from your memory. Look back at the tough chapters you already conquered—you are stronger than today's scorecard makes you feel.",
+    "highlight": "==When a mock stings, remember the hard chapters you already conquered.==",
+    "quote": "Key idea: Drawing on past obstacles you overcame builds resilience when new setbacks hit. (David Goggins, Can't Hurt Me)",
+    "needsCheck": true,
+    "checkNote": "Verify Cookie Jar concept framing in Can't Hurt Me.",
+    "takeaways": [
+      "Keep a small list of tough topics you mastered for low-confidence days.",
+      "One bad test does not erase months of completed chapters."
+    ],
+    "tip": "Look back at one completed subject in your tracker after {lectureName} to remind yourself how far you have come."
+  },
+  {
+    "id": "card_willpower_instinct_1",
+    "source": "The Willpower Instinct",
+    "author": "Kelly McGonigal",
+    "ideaName": "Self-Compassion Beats Guilt",
+    "situation": "Backlog piling up",
+    "idea": "People assume harsh self-criticism keeps them disciplined, yet psychology research discussed in the book suggests the opposite. Beating yourself up after a slip spikes stress and shame, which triggers another round of avoidance and procrastination. Speaking to yourself like a supportive friend after a setback lowers stress and helps you restart faster. Treating slips with calm realism keeps small setbacks from spiraling.",
+    "gateApply": "If you wasted two days and your DBMS backlog grew, spending an hour hating yourself for being lazy only pushes you back onto YouTube to numb the guilt. Treat the slip neutrally: 'I missed two days, today is Thursday, let's clear one lecture and six PYQs.' Drop the drama and restart cleanly. Drop the guilt and start today's block. A calm reset today beats an hour of guilt.",
+    "seniorTalk": "Self-hatred never cleared a single GATE backlog. All it does is make opening the book feel even heavier. Forgive the missed day in ten seconds and just start today's block.",
+    "highlight": "==Guilt fuels more procrastination; neutral self-kindness gets you back to the desk faster.==",
+    "quote": "Key idea: Self-compassion after a setback lowers stress and speeds up recovery better than guilt. (Kelly McGonigal, The Willpower Instinct)",
+    "needsCheck": true,
+    "checkNote": "Verify exact self-compassion study framing in The Willpower Instinct Chapter 7.",
+    "takeaways": [
+      "Drop the guilt spiral after missed days; it only delays restarting.",
+      "Talk to yourself about missed targets the way you would advise a friend."
+    ],
+    "tip": "If you missed a target this week, write a calm reset plan for {chapterName} right after {lectureName}."
+  },
+  {
+    "id": "card_war_of_art_1",
+    "source": "The War of Art",
+    "author": "Steven Pressfield",
+    "ideaName": "Showing Up Like a Pro",
+    "situation": "Skipping a subject out of fear",
+    "idea": "An invisible force called Resistance pushes back hardest right before you do meaningful work—showing up as sudden tiredness, tidying your desk, or hunting for better tools. Amateurs wait for Resistance to vanish before starting. Professionals recognize Resistance as a normal signal that the work matters, sit down anyway, and start. Treating work like a daily appointment weakens procrastination's grip. Starting despite hesitation weakens procrastination.",
+    "gateApply": "Notice how right before opening TOC Pumping Lemma or COA Cache Coherence, you suddenly feel like reorganizing folders, cleaning your keyboard, or searching for 'best GATE strategy' videos. That is Resistance, not a schedule problem. Recognize the stall tactic, close the browser, and force yourself to write the first line of notes. Write the first line and push through. Once the first line is written, focus settles quickly.",
+    "seniorTalk": "The urge to reorganize your study table right before a tough chapter is universal. Laugh at the stall tactic, open the tough chapter anyway, and the resistance fades in ten minutes.",
+    "highlight": "==Sudden urges to clean or plan right before a tough topic are just stall tactics.==",
+    "quote": "\"The amateur waits for inspiration. The professional shows up every day.\" — Steven Pressfield, The War of Art",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote wording in The War of Art Part 2.",
+    "takeaways": [
+      "Spot procrastination disguised as 'organizing' or 'planning' before hard subjects.",
+      "Sitting down for ten minutes breaks the invisible resistance."
+    ],
+    "tip": "Spot any stall tactic right now and start one concrete question in {subject} after {lectureName}."
+  },
+  {
+    "id": "card_goals_1",
+    "source": "Goals!",
+    "author": "Brian Tracy",
+    "ideaName": "Clarity & Written Deadlines",
+    "situation": "Last weeks before the exam: revise or learn new?",
+    "idea": "Vague wishes stay in the background while specific, written targets with deadlines guide daily choices. Putting a clear target and date on paper forces you to break a giant goal into weekly steps and check whether your current pace actually fits the calendar. Specific dates turn distant ambitions into manageable weekly checkpoints. Written plans keep daily choices aligned with your real timeline and priorities.",
+    "gateApply": "In the final weeks, saying 'I will revise everything and maybe finish Compiler Design' leaves you drifting between topics. Write an exact two-week ledger: 'Days 1-4: revise OS + 30 PYQs; Days 5-8: revise DBMS + 30 PYQs; skip low-yield extra topics.' Written limits protect your highest-return subjects before exam day. Follow your written sheet instead of mood. Clear dates remove guesswork on busy evenings.",
+    "seniorTalk": "A vague wish in the last month creates daily panic. Put exact dates against each subject's revision on one sheet of paper, and follow the sheet instead of your morning mood.",
+    "highlight": "==Put exact dates on each subject's revision so you stop guessing every morning.==",
+    "quote": "Key idea: Written goals with concrete deadlines turn vague wishes into actionable daily steps. (Brian Tracy, Goals!)",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote vs paraphrase in Goals!.",
+    "takeaways": [
+      "Write your remaining weeks down as subject-by-subject revision blocks.",
+      "Deadlines expose quickly whether a new topic is worth starting late."
+    ],
+    "tip": "Write a target completion date for {chapterName} in {subject} at the top of your notes."
+  },
+  {
+    "id": "card_obstacle_1",
+    "source": "The Obstacle Is the Way",
+    "author": "Ryan Holiday",
+    "ideaName": "Perception Before Action",
+    "situation": "Low mock score",
+    "idea": "When something goes wrong, the first wave of frustration adds a story on top of the event—making it feel catastrophic. Separating objective facts from emotional panic clears your vision. Once you see the obstacle calmly for what it is, you can turn that exact difficulty into the training ground that strengthens your weakest skill. Calmly inspecting what broke shows you where to train next.",
+    "gateApply": "Suppose a sectional test in Algorithms gives you 9 out of 25 because Dynamic Programming state transitions threw you off. Panic says 'I'm doomed in Algo'. Objective perception says 'I missed three DP state definitions and ran out of time on one graph question'. Now the obstacle itself points straight to your next two study sessions. Use missed topics as your study guide.",
+    "seniorTalk": "A bad test hurts only as much as the panic story you attach to it. Strip out the drama, look at the three topics you missed, and let that test tell you what to practice next.",
+    "highlight": "==Strip out the panic story and let the obstacle point to your next practice step.==",
+    "quote": "\"The impediment to action advances action. What stands in the way becomes the way.\" — Marcus Aurelius (via Ryan Holiday, The Obstacle Is the Way)",
+    "needsCheck": false,
+    "takeaways": [
+      "Separate the raw score from emotional stories about your future.",
+      "Treat your lowest-scoring sectional topic as your clearest roadmap."
+    ],
+    "tip": "List one specific obstacle you noticed in {lectureName} and write how you will drill it."
+  },
+  {
+    "id": "card_endure_1",
+    "source": "Endure",
+    "author": "Alex Hutchinson",
+    "ideaName": "The Brain's Safety Governor",
+    "situation": "Spending too long on one question",
+    "idea": "Endurance research suggests the brain acts like a conservative safety governor, sending signals of fatigue or 'I can't do this' well before your actual physical or mental capacity is exhausted. Learning to recognize that early alarm without immediately stopping lets you stay steady through demanding stretches of effort. Staying calm during early fatigue lets you access deeper reserves. Recognizing that early fatigue signal helps you stay composed.",
+    "gateApply": "Around the two-hour mark of a full GATE mock test, your brain often starts sending heavy fog signals—making even straightforward SQL joins or Boolean simplifications feel exhausting. Recognize that two-hour wall as normal mental fatigue, take three slow breaths, sip water, and read the next 1-mark question word by word. You still have plenty of focus left. Read carefully through the final hour.",
+    "seniorTalk": "Feeling fried at hour two of a mock doesn't mean your brain is empty. It is just your internal governor asking for a break. Slow your breathing for ten seconds and keep reading carefully.",
+    "highlight": "==Mental fatigue at hour two is an early alarm, not an empty tank.==",
+    "quote": "Key idea: The brain signals fatigue well before true capacity runs out; steady composure unlocks more endurance. (Alex Hutchinson, Endure)",
+    "needsCheck": true,
+    "checkNote": "Verify Central Governor framing in Endure.",
+    "takeaways": [
+      "Practice full 3-hour mock sittings so the two-hour fog feels familiar.",
+      "Use a ten-second breathing reset instead of rushing through the final hour."
+    ],
+    "tip": "When tired near the end of {lectureName}, pause for three slow breaths before wrapping up {chapterName}."
+  },
+  {
+    "id": "card_mans_search_1",
+    "source": "Man's Search for Meaning",
+    "author": "Viktor E. Frankl",
+    "ideaName": "The Space Between Stimulus and Response",
+    "situation": "Silly mistakes, negative marking, NAT errors",
+    "idea": "Between what happens to us and how we react lies a small space, and inside that space lives our power to choose a deliberate response. Reacting impulsively locks us into old habits; pausing for even a brief moment lets reason take the wheel before we commit. Using that brief gap keeps careless impulses from steering you. Pausing briefly turns reactive habits into deliberate choices.",
+    "gateApply": "In GATE, rushing to click option B the instant a number matches your rough calculation is an impulsive reaction—and a classic trap for negative marks. Build a tiny two-second pause between finishing a calculation and clicking Save & Next. Ask: 'Did they ask for minimum or maximum? Bytes or bits? Inclusive or exclusive?' That pause saves 4 to 6 marks per paper.",
+    "seniorTalk": "Most negative marks happen in the half-second between finishing the math and clicking the option. Buy yourself two extra seconds to re-read the last line of the question. Two seconds of patience saves real marks.",
+    "highlight": "==A two-second pause before clicking Save & Next catches most negative-marking traps.==",
+    "quote": "Key idea: Between stimulus and response there is a space to choose your reaction. (Attributed/paraphrased in Viktor E. Frankl tradition, Man's Search for Meaning)",
+    "needsCheck": true,
+    "checkNote": "Note: The exact quote 'Between stimulus and response...' is famously popularized by Stephen Covey summarizing Frankl, not verbatim in Man's Search for Meaning.",
+    "takeaways": [
+      "Re-read the final question line (units, sign, min/max) before locking any answer.",
+      "Two extra seconds per question costs under two minutes across the whole paper."
+    ],
+    "tip": "Check one unit or boundary detail in {lectureName} that could trick a rushed reader."
+  },
+  {
+    "id": "card_practicing_mind_1",
+    "source": "The Practicing Mind",
+    "author": "Thomas M. Sterner",
+    "ideaName": "Process Over Finished Product",
+    "situation": "Comparing yourself with others",
+    "idea": "Impatience arises when your mind stares at the finished end goal while treating the current practice step as an annoying obstacle. When you shift your attention to the quality of the present repetition itself, frustration drops and learning speeds up naturally. Enjoying the craft of the rep keeps you steady. Calm attention on each rep makes steady progress feel natural.",
+    "gateApply": "Staring at AIR-1 rank lists every night makes today's Operating Systems Page Replacement trace feel painfully slow and pointless. Pull your eyes off the final rank and focus on making today's Belady's anomaly trace clean, accurate, and error-free. Paradoxically, caring about the quality of today's rep is what produces high scores later. Keep your rough work clean and unhurried. Focused rough work today builds reliable accuracy later.",
+    "seniorTalk": "Obsessing over your final rank every day doesn't make it arrive faster—it just makes studying miserable. Care about making today's rough work clean, and let the score take care of itself.",
+    "highlight": "==Care about the quality of today's rough work instead of staring at final ranks.==",
+    "quote": "Key idea: Focusing on the present rep rather than impatiently staring at the end goal removes frustration. (Thomas M. Sterner, The Practicing Mind)",
+    "needsCheck": true,
+    "checkNote": "Verify phrasing in The Practicing Mind.",
+    "takeaways": [
+      "Treat neat rough work and accurate tracing as wins on their own.",
+      "Checking rank predictors daily drains focus from actual preparation."
+    ],
+    "tip": "Focus purely on doing clean, unhurried notes for this single {chapterName} block after {lectureName}."
+  }
+]

@@ -1,0 +1,287 @@
+[
+  {
+    "id": "card_pichai_1",
+    "source": "Sundar Pichai · Interviews on High-Stakes Calm",
+    "author": "Sundar Pichai",
+    "ideaName": "Methodical Calm Under Stakes",
+    "situation": "Low mock score",
+    "idea": "High-pressure moments amplify panic when you react emotionally to every swing. Staying calm and methodical—breaking a tense situation into small, clear checks—keeps your working memory clear when others rush. Composure under stakes is built beforehand through steady, repeatable routines. Practicing calm routines beforehand keeps panic from spreading mid-test. Keeping a steady routine under pressure protects your clearest thinking when stakes rise.",
+    "gateApply": "When a mock test starts badly—say your first three questions in TOC or Maths look unfamiliar and your heart rate spikes—panicking ruins the next thirty questions too. Use a calm reset: skip the unfamiliar cluster, mark them for review, and lock onto two straightforward 1-mark questions in DBMS or Aptitude to steady your rhythm. Steady starts protect your entire mock.",
+    "seniorTalk": "A tough opening five minutes in a mock doesn't mean the whole paper is ruined. Skip the scary cluster, bag two clean 1-mark questions, and let your pulse settle. Reset calmly and bag two easy questions.",
+    "highlight": "==When the opening questions rattle you, skip calmly and bank two easy ones first.==",
+    "quote": "Key idea: Methodical calm keeps your reasoning clear when high stakes cause others to rush. (Sundar Pichai)",
+    "needsCheck": true,
+    "checkNote": "Verify exact interview attribution for Sundar Pichai calm under pressure.",
+    "takeaways": [
+      "Never judge an entire 3-hour paper by its first three questions.",
+      "Have a calm skip-and-reset routine practiced in your mocks."
+    ],
+    "tip": "Practice skipping any confusing question within 60 seconds in your next {subject} mock."
+  },
+  {
+    "id": "card_kobe_1",
+    "source": "Kobe Bryant · Mamba Mentality Interviews",
+    "author": "Kobe Bryant",
+    "ideaName": "Respecting Boring Fundamentals",
+    "situation": "Silly mistakes, negative marking, NAT errors",
+    "idea": "Elite performance looks flashy on TV, yet in interviews he credited unglamorous basic drills—footwork, film study, and repeating simple mechanics before anyone else arrived. Because fundamentals were drilled until automatic, high-pressure execution stayed clean without needing extra thought. Automatic fundamentals leave more mental room for tough decisions. Relentless attention to simple mechanics makes high-pressure execution feel smooth and reliable. Small details compound.",
+    "gateApply": "Nobody posts proud updates about drilling 2's complement overflow, unit conversions (KB vs KiB), or SQL `GROUP BY` rules. Yet those exact unglamorous fundamentals decide whether you get 55 or 68 in GATE. Spend twenty minutes drilling basic conversions and sign conventions so you execute them cleanly under clock pressure. Clean conversions prevent careless exam slips. Drilling basics removes careless exam-hall slips.",
+    "seniorTalk": "Top ranks aren't built on exotic tricks. They are built on boring basics—unit conversions, sign rules, and clean rough work—done so well that you don't slip when the clock ticks.",
+    "highlight": "==Boring basics drilled cleanly protect you from silly slips under the exam clock.==",
+    "quote": "\"Rest at the end, not in the middle.\" — Kobe Bryant",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote attribution and Mamba Mentality interview context.",
+    "takeaways": [
+      "Drill basic unit conversions (bits/bytes, KiB/KB) until they take zero effort.",
+      "Clean fundamentals free up brainpower for the hard 2-mark twists."
+    ],
+    "tip": "Double-check one basic unit or sign convention from {lectureName} in {chapterName}."
+  },
+  {
+    "id": "card_kipchoge_1",
+    "source": "Eliud Kipchoge · Interviews on Pacing & Discipline",
+    "author": "Eliud Kipchoge",
+    "ideaName": "Sustainable Marathon Pacing",
+    "situation": "College or job leaving only tired hours",
+    "idea": "Long-distance runners who sprint the first five kilometers burn out before halfway. In interviews, the marathon champion emphasized logging every training run in handwritten notebooks for twenty years with calm, sustainable pacing. Respecting steady pace over months beats erratic all-out bursts. Respecting long-term rhythm keeps both body and mind durable. Patient, sustainable daily effort outlasts dramatic bursts over any long preparation.",
+    "gateApply": "Trying to study 12 hours a day in week one alongside college or a job ends in total exhaustion by week three. Pick a pace you can sustain for six straight months—say, 2.5 focused hours on weekdays and 6 hours on weekends. Logging steady, honest hours every week beats one heroic weekend followed by five dead days. Consistent weekly hours win over months.",
+    "seniorTalk": "GATE is a multi-month marathon, not a 48-hour hackathon. Find a daily pace you can actually keep on busy weeks, and let steady months do the heavy lifting. Choose a pace you can keep all season.",
+    "highlight": "==Pick a daily pace you can sustain for six months, not one dramatic weekend.==",
+    "quote": "\"Only the disciplined ones in life are free.\" — Eliud Kipchoge",
+    "needsCheck": true,
+    "checkNote": "Verify exact Eliud Kipchoge quote and notebook-logging interview reference.",
+    "takeaways": [
+      "Sustainable weekday hours beat erratic 12-hour weekend binges.",
+      "Consistent logging reveals your true sustainable pace."
+    ],
+    "tip": "Check if your current daily target for {subject} is realistic for a full busy week."
+  },
+  {
+    "id": "card_naval_1",
+    "source": "Naval Ravikant · Interviews on Compounding Knowledge",
+    "author": "Naval Ravikant",
+    "ideaName": "First-Principles Foundations",
+    "situation": "Forgot a subject finished two months ago",
+    "idea": "Surface-level memorization expires quickly and forces you to re-learn from scratch every few months. Foundational principles—math, logic, and core systems thinking—compound over years because new layers snap naturally onto solid roots. Investing time in understanding why something is true pays lasting returns. Deep roots let you derive answers whenever surface memory fades. Investing in timeless fundamentals pays compounding returns across every layer you add.",
+    "gateApply": "If you memorized twenty separate probability formulas for Binomial, Poisson, and Bayes' rule, two months later they all blur together. Instead, re-derive conditional probability from a simple Venn-diagram ratio and understand expectation as a weighted average. First-principles roots let you rebuild forgotten formulas right inside the exam hall. Understanding why beats memorizing twenty formulas. Strong roots keep forgotten formulas easy to rebuild.",
+    "seniorTalk": "Memorized formulas vanish the moment you get nervous. Understanding why a rule works takes ten extra minutes today and lets you rebuild it from scratch months later. Invest ten minutes in why the rule holds.",
+    "highlight": "==First-principles understanding lets you rebuild forgotten formulas right in the exam hall.==",
+    "quote": "\"All the returns in life, whether in wealth, relationships, or knowledge, come from compound interest.\" — Naval Ravikant",
+    "needsCheck": true,
+    "checkNote": "Verify exact Naval Ravikant quote wording from Almanack / Twitter thread.",
+    "takeaways": [
+      "Re-derive key formulas from their base definition once instead of just memorizing.",
+      "Strong roots make two-month-old subjects easy to revive."
+    ],
+    "tip": "Write down why the main rule in {lectureName} works in one short line."
+  },
+  {
+    "id": "card_atomic_habits_4",
+    "source": "Atomic Habits",
+    "author": "James Clear",
+    "ideaName": "Never Miss Twice",
+    "situation": "Backlog piling up",
+    "idea": "Missing a single day because of travel, illness, or an unexpected crisis rarely ruins a long-term habit. What breaks momentum is missing a second day in a row, which quietly starts a new habit of skipping. Treating 'never miss twice' as a firm guardrail keeps small slips from snowballs. A fast recovery keeps a single off day from turning into a slump. Returning immediately protects your identity.",
+    "gateApply": "Suppose college fest duties or a migraine wiped out your study plan yesterday. Don't panic and write off the whole week. Show up today—even if it is just thirty minutes to solve four Automata or Aptitude PYQs—so the chain doesn't break twice. Protecting the restart matters more than yesterday's lost hours. Thirty focused minutes protects the habit chain. Keep moving forward.",
+    "seniorTalk": "One missed day happens to everyone. Two missed days in a row is how a one-day break turns into a two-week slump. Do even twenty minutes today just to stay in motion.",
+    "highlight": "==One missed day is a blip; never miss twice in a row.==",
+    "quote": "Key idea: Missing once is an accident, missing twice is the start of a new habit. (James Clear, Atomic Habits)",
+    "needsCheck": true,
+    "checkNote": "Verify exact 'Never Miss Twice' phrasing in Atomic Habits Chapter 16.",
+    "takeaways": [
+      "Use a 20-minute minimum session on rough days to avoid two missed days.",
+      "Recovering immediately after a skip keeps backlogs small."
+    ],
+    "tip": "If yesterday was skipped, do just 15 minutes of {chapterName} recall right after {lectureName}."
+  },
+  {
+    "id": "card_grit_3",
+    "source": "Grit",
+    "author": "Angela Duckworth",
+    "ideaName": "Interest + Practice + Purpose",
+    "situation": "Comparing yourself with others",
+    "idea": "Endurance across years does not come from blind willpower alone; it grows when curiosity meets deliberate daily practice and a sense of purpose. Focusing on why your craft matters to you personally—rather than chasing external applause—keeps your effort steady long after short-term hype fades. Intrinsic interest keeps effort alive through dry middle months. Connecting daily practice to genuine curiosity sustains effort across long middle months.",
+    "gateApply": "When friends around you post flashy internship offers or boast about mock percentiles, chasing GATE purely to beat someone else feels hollow fast. Connect your daily study in OS, Compilers, or Algorithms to genuine curiosity about how computers actually work and the career doors a strong rank opens for you personally. Stay curious about how real systems work. Curiosity sustains effort.",
+    "seniorTalk": "Studying just to beat someone else's mock score burns you out fast. Remember why you chose this exam for your own future, and stay curious about the CS you are learning.",
+    "highlight": "==Personal curiosity and purpose outlast trying to beat someone else's mock score.==",
+    "quote": "Key idea: Lasting perseverance grows from curiosity, deliberate practice, and personal purpose. (Angela Duckworth, Grit)",
+    "needsCheck": true,
+    "checkNote": "Verify four psychological assets of grit in Grit Part 2.",
+    "takeaways": [
+      "Anchor your prep to your own career goals, not peer bragging rights.",
+      "Genuine curiosity about how systems work makes long chapters lighter."
+    ],
+    "tip": "Note one thing in {lectureName} that actually explains how real {subject} systems work."
+  },
+  {
+    "id": "card_make_it_stick_2",
+    "source": "Make It Stick",
+    "author": "Brown, Roediger & McDaniel",
+    "ideaName": "Generation Before Explanation",
+    "situation": "Understood the lecture but blanked on the PYQ",
+    "idea": "Trying to solve a problem before being shown the formula—called generation—primes your brain to notice what is missing. Even when your first guess is wrong, wrestling with the question first makes the real explanation stick far deeper afterward than passively receiving the answer up front. Struggling first makes the real explanation stick much longer. Wrestling with a question first makes the real explanation stick far deeper afterward.",
+    "gateApply": "Before hitting play on the solution part of a GATE PYQ walkthrough in Algorithms or DBMS, pause the video for two minutes and attempt the question yourself—even if you only write half an approach. When you resume the video, your brain immediately locks onto the exact step you couldn't see, making the lesson memorable. Two minutes of effort transforms video watching. Pause first, then check the solution.",
+    "seniorTalk": "Don't watch solution videos like Netflix. Pause for two minutes and try the question first, even badly. That brief struggle makes the teacher's solution stick twice as well. Attempt first, watch second.",
+    "highlight": "==Try the problem for two minutes before watching the solution, even if you get stuck.==",
+    "quote": "Key idea: Attempting to generate an answer before seeing the solution deepens memory encoding. (Brown, Roediger & McDaniel, Make It Stick)",
+    "needsCheck": true,
+    "checkNote": "Verify Generation effect chapter framing in Make It Stick.",
+    "takeaways": [
+      "Pause worked-example videos for two minutes to sketch your own attempt first.",
+      "Wrong attempts prime your brain to remember the real fix."
+    ],
+    "tip": "On the next worked example in {chapterName}, pause for two minutes before viewing the answer."
+  },
+  {
+    "id": "card_indistractable_2",
+    "source": "Indistractable",
+    "author": "Nir Eyal",
+    "ideaName": "Timeboxing Your Calendar",
+    "situation": "Phone distraction or YouTube drift",
+    "idea": "Without a clear schedule, any unplanned moment turns into default scrolling because your brain doesn't know what it is supposed to be doing. Timeboxing assigns every hour a concrete activity—including planned breaks—so you know at a glance whether you are on track or drifting into distraction. Planned boundaries keep drifting tabs out of your study hours. Clear time boundaries show immediately when you are drifting off track.",
+    "gateApply": "Opening your laptop at 4 PM with 'I'll study for a while' invites twenty minutes of YouTube drift before you even pick a subject. Assign exact blocks: '4:00–4:50 PM: COA Cache Mapping PYQs; 4:50–5:00 PM: break; 5:00–5:50 PM: OS lecture.' Clear boundaries keep drift out and protect your breaks too. Clear block plans stop afternoon drift. Planned blocks keep afternoon YouTube drift away.",
+    "seniorTalk": "Unplanned study hours often leak into YouTube or scrolling. Give each 50-minute block a specific subject and task before you open your laptop. Give every block a concrete job. Stay focused.",
+    "highlight": "==Assign each study block a specific subject and task before opening your laptop.==",
+    "quote": "Key idea: You cannot call something a distraction unless you know what it is distracting you from. (Nir Eyal, Indistractable)",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote attribution in Indistractable.",
+    "takeaways": [
+      "Decide your block's exact topic and end time before sitting down.",
+      "Put planned breaks on the schedule so you don't steal break time mid-lecture."
+    ],
+    "tip": "Write the exact start and end time for your next {subject} block after {lectureName}."
+  },
+  {
+    "id": "card_tao_2",
+    "source": "Terence Tao · Problem Solving Blog",
+    "author": "Terence Tao",
+    "ideaName": "Sanity-Checking Your Answer",
+    "situation": "Silly mistakes, negative marking, NAT errors",
+    "idea": "Even after deriving a clean expression, experienced problem solvers run quick sanity checks: testing symmetry, checking dimensions or extreme limits, and verifying whether the result makes physical or combinatorial sense. Catching an impossible sign or scaling factor in ten seconds saves an otherwise wasted derivation. Quick limit checks catch hidden sign or scaling mistakes. Running quick boundary checks catches algebra slips before they cost you.",
+    "gateApply": "In Probability or Combinatorics NAT questions, suppose your final formula gives a probability of 1.25 or an arrangement count smaller than a single subset. Run a 10-second sanity check: does the answer lie in [0, 1]? Does `n = 1` match manual counting? Checking extreme limits catches algebra slips before you lock the NAT box. Ten seconds of checking saves NAT marks.",
+    "seniorTalk": "Finishing a long calculation feels great until a missing factor of 2 costs you the NAT mark. Spend ten seconds checking if your answer makes sense at `n = 1` or `[0, 1]`.",
+    "highlight": "==Run a ten-second sanity check on limits and units before locking any NAT answer.==",
+    "quote": "Key idea: Testing extreme cases and dimensions catches algebra errors before they cost you. (Terence Tao)",
+    "needsCheck": true,
+    "checkNote": "Verify paraphrase of Terence Tao's problem-solving sanity check advice.",
+    "takeaways": [
+      "Verify probabilities lie in [0, 1] and counts are non-negative integers.",
+      "Plug in a trivial case like n = 1 to sanity-check closed-form formulas."
+    ],
+    "tip": "Take one formula from {lectureName} and sanity-check its units or behavior at n = 1."
+  },
+  {
+    "id": "card_feynman_2",
+    "source": "Richard Feynman · Interviews & Lectures",
+    "author": "Richard Feynman",
+    "ideaName": "Refusing to Fool Yourself",
+    "situation": "Low mock score",
+    "idea": "The first principle of honest science is that you must not fool yourself—and you are the easiest person to fool. Glossing over a lucky guess or blaming a 'silly mistake' hides real gaps. Looking honestly at why an error happened is uncomfortable, yet it is the only way real progress happens. Honest self-grading uncovers the exact flaws you need to fix. Honest self-review hurts briefly and saves you from repeating hidden mistakes.",
+    "gateApply": "After a mock test, it is tempting to count three lucky MCQ guesses as 'known' and dismiss four conceptual errors as 'just silly slips'. Be brutally honest in your review: mark lucky guesses as wrong in your personal log, and check whether a 'silly slip' was actually a shaky formula. Honest grading fixes real leaks fast. Honest review builds real marks.",
+    "seniorTalk": "Nobody else sees your mock review sheet, so there is zero reason to inflate it. Mark lucky guesses as wrong and fix them—your real exam score will thank you. Be strictly honest on your own review sheet.",
+    "highlight": "==Count lucky guesses as wrong in your review so real gaps don't hide.==",
+    "quote": "\"The first principle is that you must not fool yourself — and you are the easiest person to fool.\" — Richard Feynman",
+    "needsCheck": true,
+    "checkNote": "Verify exact Caltech 1974 commencement quote wording.",
+    "takeaways": [
+      "Review lucky guesses with the same strictness as wrong answers.",
+      "Stop calling conceptual confusion a 'silly mistake' in your error log."
+    ],
+    "tip": "Check your last mock or PYQ set for one lucky guess and verify why the right option holds."
+  },
+  {
+    "id": "card_oakley_talk_1",
+    "source": "Barbara Oakley · Talks on Learning",
+    "author": "Barbara Oakley",
+    "ideaName": "Start Early, Avoid Cramming",
+    "situation": "Last weeks before the exam: revise or learn new?",
+    "idea": "Learning technical material works like building a brick wall: you have to let the mortar dry between layers. If you stack all the bricks in one frantic final week, the wall collapses because synapses have not had sleep cycles to solidify. Steady layering ahead of time makes final review calm and solid. Rushed cramming leaves connections fragile under stress. Allowing time between sessions lets neural links solidify properly.",
+    "gateApply": "Trying to cram two brand-new subjects in the final ten days before GATE leaves your mortar wet—concepts blur together under exam stress and pull down recall on older subjects too. In the final weeks, prioritize drying and polishing the walls you already built: revise core short notes, formulas, and your mistake log. Polishing existing walls protects core marks. Calm spaced review protects your core subjects.",
+    "seniorTalk": "In the last two weeks, cramming a brand-new heavy subject usually hurts more than it helps. Let the mortar dry on your core subjects through calm revision and PYQs. Give your revision layers time to set.",
+    "highlight": "==In the final weeks, polish the walls you built instead of stacking wet bricks.==",
+    "quote": "Key idea: Knowledge needs time and sleep between layers like mortar drying on a brick wall. (Barbara Oakley)",
+    "needsCheck": true,
+    "checkNote": "Verify brick-wall metaphor from Learning How to Learn / Barbara Oakley TEDx talk.",
+    "takeaways": [
+      "Respect sleep and spacing between revision passes in the final weeks.",
+      "Solidifying 80% of the syllabus beats cramming an extra 15% with wet mortar."
+    ],
+    "tip": "Review one short formula sheet from an earlier {subject} chapter after finishing {lectureName}."
+  },
+  {
+    "id": "card_newport_timeblock_1",
+    "source": "Cal Newport · Talks on Time-Blocking",
+    "author": "Cal Newport",
+    "ideaName": "Giving Every Hour a Job",
+    "situation": "Backlog piling up",
+    "idea": "Reactive days—checking what feels urgent every twenty minutes—burn mental energy on constant micro-decisions. Assigning every block of your day a clear job in advance removes that decision fatigue. Even when an unexpected interruption forces you to adjust the blocks, re-planning takes thirty seconds instead of losing the whole afternoon. Pre-planned blocks let you start quickly without debating priorities. Planning blocks ahead frees mental energy for actual problem solving.",
+    "gateApply": "When your GATE backlog grows, waking up and wondering 'Should I do CN, OS, or Maths right now?' wastes forty minutes before you open a book. Sketch your day on half a notebook page the night before: Block 1 (Maths), Block 2 (CN lecture + 5 PYQs), Block 3 (OS revision). Zero morning friction. Night-before planning removes morning friction. Written blocks eliminate morning indecision.",
+    "seniorTalk": "Decision fatigue kills more study hours than laziness. Decide tomorrow's exact blocks tonight on paper so you can sit down and start immediately. Decide tomorrow's blocks before sleeping. Start fast tomorrow.",
+    "highlight": "==Plan tomorrow's blocks on paper tonight so morning starts with zero friction.==",
+    "quote": "Key idea: A planned time-blocked schedule removes decision fatigue and protects deep output. (Cal Newport)",
+    "needsCheck": true,
+    "checkNote": "Verify Time-Block Planner framing from Cal Newport talks/blog.",
+    "takeaways": [
+      "Write tomorrow's block schedule in two minutes before sleeping.",
+      "If an interruption hits, redraw the remaining blocks instead of scrapping the day."
+    ],
+    "tip": "Sketch tomorrow's two main study blocks—including {chapterName}—before closing {lectureName}."
+  },
+  {
+    "id": "card_compound_effect_2",
+    "source": "The Compound Effect",
+    "author": "Darren Hardy",
+    "ideaName": "Tracking Exposes Hidden Leaks",
+    "situation": "Phone distraction or YouTube drift",
+    "idea": "Most people have no idea where their day actually goes until they track it honestly for a week. Writing down every distracted check or wasted block creates immediate awareness. You don't need a complicated system; simply tracking your real habits makes tiny leaks visible so you can plug them. Simple daily logs turn invisible time leaks into obvious fixes. Simple daily tracking makes invisible leaks obvious enough to fix.",
+    "gateApply": "If you feel like you studied all week yet only finished three lectures, track every distraction check for just two days on a sticky note. Seeing 'YouTube: 35m, Phone: 25m, Tab-switching: 20m' in ink is eye-opening. Once you see the exact leak, closing that one tab recovers an extra lecture every day. Two days of tracking recovers lost hours. Plug leaks early.",
+    "seniorTalk": "It is easy to feel busy all day and wonder why the syllabus didn't move. Track your actual distractions for two days on paper—you can't fix a leak you won't measure.",
+    "highlight": "==Track your actual distractions for two days on paper so hidden leaks become obvious.==",
+    "quote": "Key idea: Tracking small daily behaviors reveals the hidden leaks holding back your progress. (Darren Hardy, The Compound Effect)",
+    "needsCheck": true,
+    "checkNote": "Verify tracking habit chapter framing in The Compound Effect.",
+    "takeaways": [
+      "Log distracting breaks for 48 hours to see where study time leaks.",
+      "Awareness alone cuts casual phone checks sharply."
+    ],
+    "tip": "Keep a tally mark on your rough sheet whenever you feel tempted to switch tabs during {subject}."
+  },
+  {
+    "id": "card_psychology_of_money_2",
+    "source": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "ideaName": "Moving the Goalposts Trap",
+    "situation": "Comparing yourself with others",
+    "idea": "Social comparison is a race with no finish line because there is usually someone ahead on the next rung. Comparing your current progress to people further along shifts your goalposts every week and steals satisfaction from real milestones. Knowing what 'enough' looks like for your own goal keeps your head steady. Defining enough protects your peace and focus over months. Knowing what enough looks like protects calm focus over long stretches.",
+    "gateApply": "At 30% syllabus coverage, comparing yourself to someone posting 75% completion in a study group makes your 30% feel worthless. Then at 75%, you compare against someone scoring 80 in mocks. Define your own target—say, steady 85% coverage with solid PYQs and clean revision—and judge yourself strictly against your own plan. Own your weekly plan without chat noise. Stick to your own weekly checklist.",
+    "seniorTalk": "There will usually be someone ahead of you in a group chat. If you let them set your mood, you will never feel good about your own progress. Stick to your own lane.",
+    "highlight": "==Judge your prep against your own weekly plan, not someone else's highlight reel.==",
+    "quote": "Key idea: Social comparison moves the goalposts endlessly; knowing your own target brings steady focus. (Morgan Housel, The Psychology of Money)",
+    "needsCheck": true,
+    "checkNote": "Verify 'Never Enough' chapter framing in The Psychology of Money.",
+    "takeaways": [
+      "Define your own completion and accuracy targets instead of chasing group-chat benchmarks.",
+      "Celebrate your own weekly wins without comparing them to strangers."
+    ],
+    "tip": "Write down one personal target for {chapterName} this week and ignore external rank noise."
+  },
+  {
+    "id": "card_peak_mind_2",
+    "source": "Peak Mind",
+    "author": "Amishi P. Jha",
+    "ideaName": "Notice, Name, and Return",
+    "situation": "Silly mistakes, negative marking, NAT errors",
+    "idea": "Under stress, working memory shrinks and your attention gets hijacked by worry about outcomes—causing careless slips right in the middle of routine steps. Practicing a quick reset—noticing the distraction, naming it silently, and returning your focus to the immediate sensory task—restores working memory capacity. Returning eyes to the immediate task clears outcome anxiety. Stepping back to the immediate sensory task clears anxious outcome thoughts fast.",
+    "gateApply": "During a mock test, worrying about your final percentile mid-paper steals working memory from the question on screen—so you misread 'NOT' in a DBMS MCQ or drop a minus sign in COA. When you catch your mind jumping to score predictions mid-test, name it ('worrying'), look straight at the question text, and read the next word slowly. Read the next word slowly instead of predicting.",
+    "seniorTalk": "Thinking about your final rank while solving question #34 is how silly mistakes happen. Notice the worry, drop it, and put 100% of your eyes back on the question in front of you.",
+    "highlight": "==Worrying about your rank mid-test steals working memory and causes silly slips.==",
+    "quote": "Key idea: Stress hijacks working memory; noticing the drift and returning to the task restores clarity. (Amishi P. Jha, Peak Mind)",
+    "needsCheck": true,
+    "checkNote": "Verify working memory / stress degradation framing in Peak Mind.",
+    "takeaways": [
+      "Catch score-prediction thoughts mid-mock and return eyes to the question text.",
+      "Calm focus protects working memory for multi-step calculations."
+    ],
+    "tip": "Next time your mind wanders during {lectureName}, name the thought and return to {chapterName}."
+  }
+]

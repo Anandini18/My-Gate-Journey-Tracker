@@ -71,7 +71,10 @@
     const bag = root.MotivationAnim && typeof root.MotivationAnim.readBagState === 'function'
       ? root.MotivationAnim.readBagState()
       : null;
-    return { data, bag };
+    const deck = root.MotivationBank && typeof root.MotivationBank.readDeckState === 'function'
+      ? root.MotivationBank.readDeckState()
+      : null;
+    return { data, bag, deck };
   }
 
   function importSyncState(cloudObj) {
@@ -91,6 +94,15 @@
     }
     if (cloudObj.bag && root.MotivationAnim && typeof root.MotivationAnim.saveBagState === 'function') {
       root.MotivationAnim.saveBagState(cloudObj.bag);
+    }
+    if (cloudObj.deck && root.MotivationBank && typeof root.MotivationBank.writeDeckState === 'function') {
+      const localDeck = root.MotivationBank.readDeckState();
+      const mergedDeck = {
+        shownIds: Array.from(new Set([...(localDeck.shownIds || []), ...(cloudObj.deck.shownIds || [])])),
+        recentSources: (cloudObj.deck.recentSources && cloudObj.deck.recentSources.length) ? cloudObj.deck.recentSources : (localDeck.recentSources || []),
+        lectureCards: Object.assign({}, localDeck.lectureCards || {}, cloudObj.deck.lectureCards || {})
+      };
+      root.MotivationBank.writeDeckState(mergedDeck);
     }
   }
 
@@ -452,29 +464,54 @@
     const circ = 2 * Math.PI * r;
     const initFrac = 0;
     const initOffset = circ;
+    const lecName = (!entry.isBonus && entry.title) ? entry.title : 'this lecture';
+    const chapName = (cp && cp.name) ? cp.name : (entry.moduleName || 'this chapter');
+    const subjName = entry.subjectName || 'this subject';
+    const resolvePlaceholders = (s) => String(s || '')
+      .replace(/\{lectureName\}/g, lecName)
+      .replace(/\{chapterName\}/g, chapName)
+      .replace(/\{subject\}/g, subjName)
+      .replace(/\{[^}]+\}/g, '');
+
+    const cardObj = !entry.isBonus ? (payload.card || entry.card || null) : null;
     const lecNumDisplay = entry.isBonus
       ? `${entry.title}`
-      : `Lecture ${(entry.index || 0) + 1} of ${overall.totalLectures || 657}`;
-
-    const paras = String(entry.text || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
-    const pullPara = paras[0] || '';
-    const firstBodyPara = paras.length > 2 ? paras[1] : '';
-    const tipPara = paras.length > 1 ? paras[paras.length - 1] : '';
-    const extraParas = paras.length > 3 ? paras.slice(2, -1) : [];
-    const hasCollapsible = extraParas.length > 0 || Boolean(entry.quoteLine);
-
-    const pullHtml = (() => {
-      if (!pullPara) return '';
-      if (entry.isBonus) {
-        const m = pullPara.match(/^([^!.?]+[!.?])\s+([\s\S]+)$/);
-        if (m) {
-          return `<p class="mtv-body mtv-body-pull"><span class="mtv-lead-line">${esc(m[1])}</span>${formatBodyParagraphHtml(m[2])}</p>`;
-        }
-      }
-      return `<p class="mtv-body mtv-body-pull">${formatBodyParagraphHtml(pullPara)}</p>`;
-    })();
+      : `${lecName} · ${cp ? `${cp.done}/${cp.total} in ${chapName}` : chapName}`;
 
     const tipSparkSvg = '<svg class="mtv-tip-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h4M6.5 14h3M5.5 9.5C4.5 8.6 4 7.5 4 6.2a4 4 0 1 1 8 0c0 1.3-.5 2.4-1.5 3.3-.4.4-.7 1-.8 1.5H6.3c-.1-.5-.4-1.1-.8-1.5z"/></svg>';
+
+    let bodySectionsHtml = '';
+    if (cardObj) {
+      const takeawaysHtml = Array.isArray(cardObj.takeaways) && cardObj.takeaways.length
+        ? `<ul class="mtv-takeaways">${cardObj.takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`
+        : '';
+      const resolvedTip = resolvePlaceholders(cardObj.tip);
+      bodySectionsHtml = `
+        <div class="mtv-sec-block"><span class="mtv-sec-lbl">The Idea</span><p class="mtv-body">${formatBodyParagraphHtml(cardObj.idea)}</p></div>
+        <div class="mtv-sec-block"><span class="mtv-sec-lbl">In Your GATE Prep</span><p class="mtv-body">${formatBodyParagraphHtml(cardObj.gateApply)}</p></div>
+        <div class="mtv-sec-block"><span class="mtv-sec-lbl">Senior Talk</span><p class="mtv-body">${formatBodyParagraphHtml(cardObj.seniorTalk)}</p></div>
+        ${cardObj.highlight ? `<p class="mtv-body mtv-body-pull">${formatBodyParagraphHtml(cardObj.highlight)}</p>` : ''}
+        ${cardObj.quote ? `<blockquote class="mtv-quote-line"><p class="mtv-quote-text">${esc(cardObj.quote)}</p></blockquote>` : ''}
+        ${takeawaysHtml ? `<div class="mtv-sec-block"><span class="mtv-sec-lbl">Takeaways</span>${takeawaysHtml}</div>` : ''}
+        ${resolvedTip ? `<div class="mtv-body-action"><span class="mtv-tip-label">${tipSparkSvg}TIP</span><p class="mtv-body">${formatBodyParagraphHtml(resolvedTip)}</p></div>` : ''}
+      `;
+    } else {
+      const paras = String(entry.text || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+      const pullPara = paras[0] || '';
+      const restParas = paras.slice(1);
+      bodySectionsHtml = `
+        ${pullPara ? `<p class="mtv-body mtv-body-pull">${formatBodyParagraphHtml(pullPara)}</p>` : ''}
+        ${restParas.map(p => `<p class="mtv-body">${formatBodyParagraphHtml(p)}</p>`).join('')}
+      `;
+    }
+
+    const chip1 = cardObj ? cardObj.ideaName : entry.concept;
+    const chip2 = cardObj ? cardObj.situation : entry.collection;
+    const sourceBadgeText = cardObj
+      ? (cardObj.author && cardObj.source && !cardObj.source.includes(cardObj.author)
+          ? `${cardObj.source} · ${cardObj.author}`
+          : cardObj.source)
+      : (entry.sourceTitle || '');
 
     let titleHtml = esc(entry.title);
     let streakTargetNum = null;
@@ -507,8 +544,8 @@
           <div class="mtv-grab-handle" aria-hidden="true"></div>
           <header class="mtv-card-top">
             <div class="mtv-chips">
-              <span class="mtv-concept-chip">${esc(entry.concept)}</span>
-              ${entry.collection ? `<span class="mtv-collection-chip">${esc(entry.collection)}</span>` : ''}
+              <span class="mtv-concept-chip">${esc(chip1)}</span>
+              ${chip2 ? `<span class="mtv-collection-chip">${esc(chip2)}</span>` : ''}
               ${streak >= 2 ? `<span class="mtv-streak-chip"><span class="mtv-streak-flame" aria-hidden="true">🔥</span>${streak}d</span>` : ''}
             </div>
             <button type="button" class="mtv-close-btn" data-mtv-action="close" aria-label="Close motivation card">×</button>
@@ -530,29 +567,13 @@
               </div>
               <div class="mtv-hero-head">
                 <h3 class="mtv-title" id="mtv-card-title">${titleHtml}</h3>
-                ${entry.sourceTitle ? `<div class="mtv-source-pill"><span class="mtv-source-dot" aria-hidden="true"></span>Inspired by ${esc(entry.sourceTitle)}</div>` : ''}
+                ${sourceBadgeText ? `<div class="mtv-source-pill"><span class="mtv-source-dot" aria-hidden="true"></span>${esc(sourceBadgeText)}</div>` : ''}
               </div>
             </aside>
 
             <div class="mtv-card-scroll">
               <div class="mtv-body-wrap">
-                ${pullHtml}
-                ${firstBodyPara ? `<p class="mtv-body">${formatBodyParagraphHtml(firstBodyPara)}</p>` : ''}
-                ${hasCollapsible ? `
-                  <button type="button" class="mtv-more-btn" data-mtv-action="toggle-more" aria-expanded="false" aria-controls="mtv-more-panel"><span class="mtv-more-label">Read the full insight</span><span class="mtv-more-chev" aria-hidden="true">▾</span></button>
-                  <div class="mtv-more-wrap" id="mtv-more-panel" aria-hidden="true">
-                    <div class="mtv-more-inner">
-                      ${extraParas.map(p => `<p class="mtv-body">${formatBodyParagraphHtml(p)}</p>`).join('')}
-                      ${entry.quoteLine ? `
-                        <blockquote class="mtv-quote-line">
-                          <p class="mtv-quote-text">${esc(entry.quoteLine.quote)}</p>
-                          <cite class="mtv-quote-author">— ${esc(entry.quoteLine.author)}</cite>
-                        </blockquote>
-                      ` : ''}
-                    </div>
-                  </div>
-                ` : ''}
-                ${tipPara ? `<div class="mtv-body-action"><span class="mtv-tip-label">${tipSparkSvg}TIP</span><p class="mtv-body">${formatBodyParagraphHtml(tipPara)}</p></div>` : ''}
+                ${bodySectionsHtml}
               </div>
             </div>
           </div>
@@ -803,14 +824,24 @@
       if (!lecEntry) return;
 
       let lecRecord = mtvState.lectures[vid];
+      let drawnCard = null;
+      if (lecRecord && lecRecord.cardId && root.MotivationBank.getCardById) {
+        drawnCard = root.MotivationBank.getCardById(lecRecord.cardId);
+      }
+      if (!drawnCard && root.MotivationBank.drawNextCardForLecture) {
+        drawnCard = root.MotivationBank.drawNextCardForLecture(vid);
+      }
       if (!lecRecord) {
         const animId = root.MotivationAnim.drawNextAnimationId();
         lecRecord = {
           entryIndex: lecEntry.index,
+          cardId: drawnCard ? drawnCard.id : null,
           animId,
           seenAt: new Date().toISOString()
         };
         mtvState.lectures[vid] = lecRecord;
+      } else if (!lecRecord.cardId && drawnCard) {
+        lecRecord.cardId = drawnCard.id;
       }
 
       const bonusKey = detectBonusKey(detail, mtvState);
@@ -836,7 +867,7 @@
       if (bonusPayload) {
         enqueueOrShow(bonusPayload);
       }
-      enqueueOrShow({ entry: lecEntry, animId: lecRecord.animId, lectureId: vid });
+      enqueueOrShow({ entry: lecEntry, card: drawnCard || lecEntry.card, animId: lecRecord.animId, lectureId: vid });
     }, 260);
 
     pendingDebounceTimers.set(vid, timer);
@@ -1021,7 +1052,8 @@
         const mtvState = readState();
         const rec = mtvState.lectures[lid];
         const entry = root.MotivationBank && root.MotivationBank.getEntryForLecture(lid);
-        if (entry && rec) renderCardModal({ entry, animId: rec.animId });
+        const card = (rec && rec.cardId && root.MotivationBank.getCardById) ? root.MotivationBank.getCardById(rec.cardId) : (entry && entry.card);
+        if (entry && rec) renderCardModal({ entry, card, animId: rec.animId, lectureId: lid });
         return;
       }
 
@@ -1066,7 +1098,8 @@
           const pickId = ids[Math.floor(Math.random() * ids.length)];
           const rec = mtvState.lectures[pickId];
           const entry = root.MotivationBank && root.MotivationBank.getEntryForLecture(pickId);
-          if (entry && rec) renderCardModal({ entry, animId: rec.animId });
+          const card = (rec && rec.cardId && root.MotivationBank.getCardById) ? root.MotivationBank.getCardById(rec.cardId) : (entry && entry.card);
+          if (entry && rec) renderCardModal({ entry, card, animId: rec.animId, lectureId: pickId });
         }
       }
     });

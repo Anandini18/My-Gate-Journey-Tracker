@@ -1,0 +1,286 @@
+[
+  {
+    "id": "card_art_of_learning_1",
+    "source": "The Art of Learning",
+    "author": "Josh Waitzkin",
+    "ideaName": "Making Smaller Circles",
+    "situation": "Skipping a subject out of fear",
+    "idea": "Beginners often try to memorize dozens of complex scenarios at once and end up overwhelmed. Studying a tiny fundamental position—like a chess endgame with just three pieces—reveals the core principles clearly. Once you feel how those few pieces interact, you can scale up to full complexity without feeling lost. Depth on a tiny model beats skimming dozens of complex variations.",
+    "gateApply": "Operating Systems Deadlocks or DBMS Concurrency Control looks huge when you try to memorize every theorem together. Shrink the circle: take a two-transaction schedule with two data items, and trace conflict serializability and view serializability by hand. Once that tiny 2x2 schedule makes total sense, 4-transaction GATE schedules become routine. Small traces make big schedules feel straightforward. That habit turns intimidating system topics into simple, manageable building blocks.",
+    "seniorTalk": "Big chapters only look scary from the outside. Shrink the problem down to two variables or two states, master that tiny case completely, and the full chapter opens up. Start tiny and build up cleanly.",
+    "highlight": "==Master a tiny 2-element example first, and the full chapter stops looking scary.==",
+    "quote": "\"The key to pursuing excellence is to embrace an organic, long-term learning process.\" — Josh Waitzkin, The Art of Learning",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote wording in The Art of Learning.",
+    "takeaways": [
+      "Shrink intimidating topics down to the smallest non-trivial example first.",
+      "Deeply understanding one base mechanism beats skimming ten variations."
+    ],
+    "tip": "Draw the smallest possible 2-step example for the main idea in {lectureName}."
+  },
+  {
+    "id": "card_art_of_learning_2",
+    "source": "The Art of Learning",
+    "author": "Josh Waitzkin",
+    "ideaName": "Using Adversity as Training",
+    "situation": "Phone distraction or YouTube drift",
+    "idea": "Waiting for silent, ideal conditions makes you fragile the moment real life gets noisy. Learning to stay composed when distractions or unexpected disturbances hit builds genuine mental control. Turning imperfect conditions into part of your training ensures small disruptions don't knock you off balance when stakes are high. Practicing under mild noise trains your focus to hold steady anywhere. Staying composed under mild friction keeps your reasoning steady.",
+    "gateApply": "In a real exam hall, someone coughs, an invigilator walks by, or the mouse feels stiff. If you only ever study in dead silence with zero friction, small annoyances will rattle you. When household noise or a slow afternoon hits during your study block, practice returning your eyes to the rough sheet calmly instead of throwing away the whole hour.",
+    "seniorTalk": "Perfect study conditions are rare, and the exam center won't be a silent library either. Learning to refocus after a small interruption is a real skill you can practice today.",
+    "highlight": "==Practice returning calmly to your rough sheet when conditions aren't ideal.==",
+    "quote": "Key idea: Using imperfect conditions as training builds composure when stakes are high. (Josh Waitzkin, The Art of Learning)",
+    "needsCheck": true,
+    "checkNote": "Verify framing of 'Making Sandwiches' / adversity training in The Art of Learning.",
+    "takeaways": [
+      "Don't scrap a whole study hour just because the first ten minutes got interrupted.",
+      "Calm recovery after a distraction is a skill you will use on exam day."
+    ],
+    "tip": "If interrupted during {chapterName} today, take one breath and resume from your last line in {lectureName}."
+  },
+  {
+    "id": "card_peak_1",
+    "source": "Peak",
+    "author": "Anders Ericsson & Robert Pool",
+    "ideaName": "Deliberate Practice vs. Naive Practice",
+    "situation": "Low mock score",
+    "idea": "Simply logging hours repeating what you already know—called naive practice—leads to a plateau where extra time stops producing growth. Deliberate practice targets specific weaknesses just outside your comfort zone, uses immediate feedback, and forces you to adjust your method. That targeted stretch is what builds sharper mental representations over time. True growth demands stepping past what already feels comfortable and easy.",
+    "gateApply": "Solving fifty easy Digital Logic K-Map questions you already get right feels good, yet your mock score stays stuck at 32. Switch to deliberate practice: pick the ten Computer Networks IPv4 subnetting or Pipelining hazard questions you keep missing, check the exact step where your logic broke, and re-solve similar problems until your mental model is clear. Fixing ten missed problems beats fifty easy ones.",
+    "seniorTalk": "Comfortable practice protects your ego, not your score. If your mock marks haven't budged in a month, stop repeating easy chapters and spend thirty minutes on the exact questions you hate.",
+    "highlight": "==Repeating what you already know feels productive, yet only targeted struggle raises your score.==",
+    "quote": "\"The right sort of practice carried out over a sufficient period of time leads to improvement.\" — Anders Ericsson, Peak",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote wording in Peak Chapter 1.",
+    "takeaways": [
+      "Count how many uncomfortable problems you fixed, not just total questions solved.",
+      "Immediate feedback on errors is essential for building sharper mental models."
+    ],
+    "tip": "Pick one weak question type from your last mock or PYQ set and solve three examples carefully."
+  },
+  {
+    "id": "card_peak_2",
+    "source": "Peak",
+    "author": "Anders Ericsson & Robert Pool",
+    "ideaName": "Building Mental Representations",
+    "situation": "Understood the lecture but blanked on the PYQ",
+    "idea": "Experts don't just memorize isolated facts; they build structured mental representations that let them see patterns at a glance. A chess master sees relationships between pieces rather than thirty-two separate squares. Building those internal maps takes active comparison between what you expected and what actually happened. Good mental pictures let you spot mistakes before they compound. Those internal maps let experts spot subtle traps before they even finish reading.",
+    "gateApply": "In Trees and Heaps, beginners memorize insert and delete code line by line and still get lost on GATE tree-property questions. Instead, build a visual map of invariants: BST means in-order is sorted; Max-Heap means every parent dominates its children. When a tricky question asks about array indices or worst-case height, you reason straight from the invariant. Strong invariants hold up even on twisted questions.",
+    "seniorTalk": "If you forget code syntax, don't panic. Focus on the visual picture and the rule that never breaks inside the data structure. Clear mental pictures survive exam stress much better than memorized lines.",
+    "highlight": "==Learn the visual invariant of a structure rather than memorizing isolated lines.==",
+    "quote": "Key idea: Experts rely on structured mental representations to spot patterns and catch errors quickly. (Anders Ericsson, Peak)",
+    "needsCheck": true,
+    "checkNote": "Verify exact mental representations phrasing in Peak Chapter 3.",
+    "takeaways": [
+      "Ask what property stays true after every step of an algorithm.",
+      "Sketching the state diagram builds stronger recall than reading text alone."
+    ],
+    "tip": "Sketch one visual diagram or invariant for the core concept in {lectureName}."
+  },
+  {
+    "id": "card_only_study_guide_1",
+    "source": "The Only Study Guide You'll Ever Need",
+    "author": "Jade Bowler",
+    "ideaName": "Blurting for Honest Recall",
+    "situation": "Forgot a subject finished two months ago",
+    "idea": "Reading over neat notes tricks you into thinking you remember everything on the page. Blurting flips that around: you close your notes, write down everything you recall on a blank sheet, and then open the notes in a different color pen to fill in what you missed. The second color shows your exact blind spots. Seeing your actual gaps in color makes the next review session effortless.",
+    "gateApply": "When revising DBMS Normalization or OS Page Replacement two months later, don't read your notebook from page one. Grab a blank sheet, set a five-minute timer, and blurt out 2NF, 3NF, BCNF definitions and lossless-join rules. Open your notes with a red pen to add what you forgot. Next week, you only need to review the red ink. Focus only on what you missed.",
+    "seniorTalk": "Re-reading old notebooks puts you to sleep and hides what you forgot. Spend five minutes dumping everything onto blank paper first. Seeing the gaps in red ink makes revision twice as fast.",
+    "highlight": "==Blurt on blank paper first, then use a second pen to expose what you forgot.==",
+    "quote": "Key idea: Writing everything you remember before checking notes reveals your true blind spots. (Jade Bowler, The Only Study Guide You'll Ever Need)",
+    "needsCheck": true,
+    "checkNote": "Verify blurting method description in The Only Study Guide You'll Ever Need.",
+    "takeaways": [
+      "Five minutes of blank-paper recall beats thirty minutes of passive reading.",
+      "Reviewing only the missed parts cuts revision time down sharply."
+    ],
+    "tip": "Take a blank sheet after {lectureName} and blurt the key points of {chapterName} in three minutes."
+  },
+  {
+    "id": "card_only_study_guide_2",
+    "source": "The Only Study Guide You'll Ever Need",
+    "author": "Jade Bowler",
+    "ideaName": "Guilt-Free Rest & Burnout Prevention",
+    "situation": "College or job leaving only tired hours",
+    "idea": "Studying with constant guilt during breaks means you neither learn well nor rest well. Scheduling deliberate downtime—where you close the books without shame—lets your energy recharge so your actual study blocks stay sharp. Sustainable multi-month prep depends on protecting rest just as seriously as protecting study hours. Rested minds retain complex ideas far better than exhausted ones. Protecting downtime keeps your curiosity alive across demanding multi-month schedules.",
+    "gateApply": "If you work or attend college all day and spend Sunday evening feeling guilty for taking two hours off, Monday's Operating Systems or Algorithms session suffers too. Pick one clean 90-minute evening block on busy days, give it full attention, and then close your desk guilt-free. Rested focus on 90 minutes beats four half-asleep hours. Protect your sleep and recovery every week.",
+    "seniorTalk": "Half-studying while scrolling and half-resting while feeling guilty is the fastest path to burnout. Give your short block honest effort, then close the book and rest without apology. Rest well so tomorrow stays sharp.",
+    "highlight": "==Guilt-free rest keeps multi-month preparation alive when your schedule is tight.==",
+    "quote": "Key idea: Deliberate, guilt-free rest protects the energy needed for sustained study over months. (Jade Bowler, The Only Study Guide You'll Ever Need)",
+    "needsCheck": true,
+    "checkNote": "Verify exact rest/burnout chapter framing in Jade Bowler's book.",
+    "takeaways": [
+      "A sharp 90-minute block beats four distracted, exhausted hours.",
+      "Schedule your off-hours deliberately so breaks don't feel like failure."
+    ],
+    "tip": "After finishing {lectureName}, decide your exact stop time tonight so your rest stays guilt-free."
+  },
+  {
+    "id": "card_straight_a_1",
+    "source": "How to Become a Straight-A Student",
+    "author": "Cal Newport",
+    "ideaName": "Pseudo-Work Elimination",
+    "situation": "Backlog piling up",
+    "idea": "Total hours spent at a desk mean little if focus is low. The book frames output as Time Spent multiplied by Intensity of Focus. Studying for four hours at low intensity produces less real learning than ninety minutes of high-intensity, distraction-free work—and leaves far less room for procrastination. Cutting distractions lets you finish the same work in half the clock time.",
+    "gateApply": "Suppose you sit at your desk for five hours trying to clear a C Programming and Data Structures backlog, yet keep switching tabs and chatting. Your intensity is near zero, so the backlog barely moves. Cut the target to two crisp 50-minute high-intensity blocks—one for watching, one for solving five PYQs—and watch how much faster the backlog shrinks. Clean blocks beat long, scattered evenings.",
+    "seniorTalk": "Ten hours of half-awake desk time is just pseudo-work. It makes you feel tired without moving the needle. Two sharp 50-minute blocks with zero tabs open will clear more backlog than a whole sloppy evening.",
+    "highlight": "==Output equals time multiplied by focus intensity, not raw hours at the desk.==",
+    "quote": "Key idea: Work accomplished equals time spent multiplied by intensity of focus. (Cal Newport, How to Become a Straight-A Student)",
+    "needsCheck": true,
+    "checkNote": "Verify exact formula wording in How to Become a Straight-A Student Part 1.",
+    "takeaways": [
+      "Short high-intensity blocks clear backlogs faster than long unfocused marathons.",
+      "Measure your day by focused blocks completed, not desk-clock hours."
+    ],
+    "tip": "Run one strict 45-minute zero-tab block for {subject} right after {lectureName}."
+  },
+  {
+    "id": "card_straight_a_2",
+    "source": "How to Become a Straight-A Student",
+    "author": "Cal Newport",
+    "ideaName": "The Quiz-and-Recall Method",
+    "situation": "Understood the lecture but blanked on the PYQ",
+    "idea": "Passive review means reading notes until they feel familiar. The quiz-and-recall method turns your notes into question prompts and forces you to explain the answer out loud or on paper without peeking. Struggling to reconstruct the explanation exposes weak spots right away, long before an exam tests them. Testing yourself early turns passive notes into usable knowledge. Prompt-based review turns passive notebooks into fast, reliable recall tools.",
+    "gateApply": "Instead of writing long paragraphs during a Computer Networks lecture on CSMA/CD or Distance Vector Routing, write three questions in the margin: 'Why is minimum frame size 2 * Tp * B?' or 'Why does count-to-infinity happen?'. The next day, answer those three questions on rough paper without opening the notebook, then check only what you missed. Answering cold reveals what actually stuck.",
+    "seniorTalk": "Notes are useless if you only read them like a storybook. Turn every topic into two or three sharp 'why' questions and test yourself before moving on. That is how lectures turn into marks.",
+    "highlight": "==Turn every lecture into two 'why' questions and answer them without peeking.==",
+    "quote": "Key idea: Active self-quizzing exposes gaps far earlier than passive review. (Cal Newport, How to Become a Straight-A Student)",
+    "needsCheck": true,
+    "checkNote": "Verify Quiz-and-Recall terminology in How to Become a Straight-A Student.",
+    "takeaways": [
+      "Write question prompts in your note margins instead of copying every word.",
+      "Explaining 'why' a condition exists prevents formula mix-ups in MCQs."
+    ],
+    "tip": "Write two 'why' questions in the margin of your {lectureName} notes for tomorrow's recall."
+  },
+  {
+    "id": "card_win_at_college_1",
+    "source": "How to Win at College",
+    "author": "Cal Newport",
+    "ideaName": "Ask the Big Question in Notes",
+    "situation": "Forgot a subject finished two months ago",
+    "idea": "Students often transcribe every slide and formula without capturing the central problem a topic solves. Writing down the main question behind each session keeps the forest visible through the trees. Weeks later, seeing that big question immediately brings back the context for all the smaller details underneath. Purpose-driven notes stay readable long after the lecture ends. Capturing the core question early saves hours when you revise months later.",
+    "gateApply": "Two months after studying OS Virtual Memory, seeing a page full of TLB formulas feels alien if you forgot what problem they solve. Put one big question at the top of the page: 'How do we translate virtual addresses fast without blowing up memory size?'. That single line anchors page tables, multi-level paging, and effective access time together. One clear question anchors the entire page.",
+    "seniorTalk": "When you forget an old chapter, it is usually because you lost the big question it was answering. Anchor each topic to the problem it solves, and the details come back much easier.",
+    "highlight": "==Anchor every chapter to the one big problem it was invented to solve.==",
+    "quote": "Key idea: Capturing the central question behind a topic keeps details organized for later recall. (Cal Newport, How to Win at College)",
+    "needsCheck": true,
+    "checkNote": "Verify exact note-taking tip in How to Win at College.",
+    "takeaways": [
+      "Start each chapter's notes with a one-sentence problem statement.",
+      "Context makes formulas easier to reconstruct if you forget a detail."
+    ],
+    "tip": "Write the one central problem solved by {lectureName} at the top of your {chapterName} page."
+  },
+  {
+    "id": "card_productivity_project_1",
+    "source": "The Productivity Project",
+    "author": "Chris Bailey",
+    "ideaName": "Matching Hard Work to Peak Energy",
+    "situation": "College or job leaving only tired hours",
+    "idea": "Time, attention, and energy are three separate resources. Putting your hardest analytical work into your lowest-energy hours wastes both time and morale, even if the clock says you studied for two hours. Tracking when your mind feels sharpest and assigning tough thinking to that window multiplies output without adding extra hours. Protecting your sharpest hours for hard thinking prevents wasted afternoons.",
+    "gateApply": "If you come back drained from college or work at 8 PM, forcing yourself to learn new Dynamic Programming recurrences or Automata proofs at night leads to slow frustration. Instead, protect 45 minutes in the early morning before classes for new heavy concepts, and use tired evening hours for lighter tasks like reviewing flashcards or organizing your mistake log. Match task difficulty to your energy.",
+    "seniorTalk": "You can't fight a dead battery with sheer stubbornness. Save your sharpest 45 minutes of the day for the hardest subject, and use tired hours for lighter review. Use peak hours for heavy thinking.",
+    "highlight": "==Match your hardest GATE concepts to your sharpest energy window, not leftover hours.==",
+    "quote": "Key idea: Managing time, attention, and energy together matters more than working longer hours. (Chris Bailey, The Productivity Project)",
+    "needsCheck": true,
+    "checkNote": "Verify exact framing of time/attention/energy in The Productivity Project.",
+    "takeaways": [
+      "Do new derivations and tough PYQs when your mind is freshest.",
+      "Save tired evening slots for note cleanup, flashcards, or revising easy formulas."
+    ],
+    "tip": "Notice your energy level right now after {lectureName} and plan tomorrow's hardest {subject} block at peak hours."
+  },
+  {
+    "id": "card_productivity_project_2",
+    "source": "The Productivity Project",
+    "author": "Chris Bailey",
+    "ideaName": "The Rule of Three",
+    "situation": "Backlog piling up",
+    "idea": "Writing a twelve-item daily list feels ambitious in the morning and discouraging by night when nine items remain unchecked. Picking just three meaningful wins before the day starts forces clear prioritization. Focusing on three concrete outcomes keeps you moving forward without drowning in an endless checklist. Finishing three concrete priorities builds real momentum by evening. Clear daily limits keep your attention sharp instead of scattering across twelve half-done chores.",
+    "gateApply": "When your GATE backlog spans three subjects, writing 'finish CN, revise DBMS, solve 40 Algo PYQs, watch 4 OS lectures' guarantees failure by dinner. Pick just three realistic wins for the day: finish one OS Scheduling lecture, solve eight PYQs on it, and revise one page of Discrete Logic. Three completed wins beat twelve half-started tasks. Small realistic lists beat giant ones.",
+    "seniorTalk": "An overloaded to-do list creates fake guilt every single night. Cut your daily plan down to three concrete wins you can actually finish, and build momentum from checking all three off.",
+    "highlight": "==Three finished wins today beat twelve half-started tasks on an impossible list.==",
+    "quote": "Key idea: Choosing three clear daily priorities prevents overwhelm and drives real completion. (Chris Bailey, The Productivity Project)",
+    "needsCheck": true,
+    "checkNote": "Verify Rule of 3 framing in The Productivity Project.",
+    "takeaways": [
+      "Cap your daily study plan at three concrete, finishable tasks.",
+      "Finishing a smaller plan builds far more momentum than failing a huge one."
+    ],
+    "tip": "Write down just three realistic study wins for tomorrow, starting with {chapterName}."
+  },
+  {
+    "id": "card_gtd_1",
+    "source": "Getting Things Done",
+    "author": "David Allen",
+    "ideaName": "Closing Open Loops",
+    "situation": "Backlog piling up",
+    "idea": "Unfinished tasks become open loops that keep tugging at your attention even while you try to focus elsewhere. Writing each one down in a trusted system and defining the very next physical action stops that mental noise. 'Sort out taxes' stays vague and gets avoided; 'find last year's form' is concrete enough to start right away. Clear next actions remove the friction that causes constant postponement.",
+    "gateApply": "'Revise OS' is an open loop, not an action, which is why you keep postponing it every week. Replace it with 'solve 5 PYQs on Round Robin and draw each Gantt chart'. Now your brain knows exactly when you have started and when you are done, freeing up working memory for the lecture in front of you. Concrete steps get started right away.",
+    "seniorTalk": "That heavy feeling at night is often not the syllabus itself. It is twenty half-decisions you are carrying in your head. Put them on paper as concrete actions so you stop juggling them.",
+    "highlight": "==If you can't picture yourself doing it, it isn't a next action yet.==",
+    "quote": "\"Your mind is for having ideas, not holding them.\" — David Allen, Getting Things Done",
+    "needsCheck": false,
+    "takeaways": [
+      "Write concrete actions with a question count, not broad subject names.",
+      "Keep one trusted task list instead of scattering reminders across five places."
+    ],
+    "tip": "Before closing {lectureName}, write the exact next physical action for {chapterName} on your rough sheet."
+  },
+  {
+    "id": "card_eat_that_frog_1",
+    "source": "Eat That Frog!",
+    "author": "Brian Tracy",
+    "ideaName": "Tackling the Hardest Task First",
+    "situation": "Skipping a subject out of fear",
+    "idea": "Procrastination feeds on leaving your most intimidating task for later in the day, because dreading it drains energy all morning. Completing that single hardest task first thing creates a burst of relief and momentum. Every smaller task afterward feels lighter once the biggest obstacle is already behind you. Getting the toughest job done early frees up your entire afternoon. One early win sets a calm, confident tone.",
+    "gateApply": "If you dread Computer Architecture Pipelining or Compiler Design SDT, pushing it to 9 PM guarantees you will find an excuse to skip it. Start your day with thirty minutes on that exact scary chapter before touching your favorite subject. Once the hardest thirty minutes are done, the rest of your study day flows with zero dread. Start your weakest topic first thing.",
+    "seniorTalk": "Putting off the subject you fear makes it grow bigger in your head all day. Knock out thirty minutes of it first thing, and watch how fast the dread disappears.",
+    "highlight": "==Do thirty minutes of your most dreaded topic first so it stops hanging over your day.==",
+    "quote": "Key idea: Finishing your hardest, most important task first thing generates momentum for the entire day. (Brian Tracy, Eat That Frog!)",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote vs paraphrase in Eat That Frog!.",
+    "takeaways": [
+      "Dreading a task for hours costs more energy than actually starting it.",
+      "Move your weakest subject to your first study slot of the day."
+    ],
+    "tip": "Schedule your next tough {subject} topic as the very first block tomorrow morning."
+  },
+  {
+    "id": "card_7_habits_1",
+    "source": "The 7 Habits of Highly Effective People",
+    "author": "Stephen R. Covey",
+    "ideaName": "Quadrant II: Important, Not Urgent",
+    "situation": "Last weeks before the exam: revise or learn new?",
+    "idea": "Tasks fall into four quadrants based on urgency and importance. Urgent crises demand immediate attention, while Quadrant II holds important, non-urgent work like planning, preventive maintenance, and deep skill building. Neglecting Quadrant II turns tomorrow's small tasks into last-minute emergencies; protecting it keeps crises from piling up. Planned maintenance keeps small issues from growing into urgent disasters. Consistent upkeep prevents urgent fire-fighting from taking over your week.",
+    "gateApply": "Waiting until three weeks before GATE to revise old subjects turns calm review into a Quadrant I panic emergency. Right now, treat weekly revision and mistake-log checks as non-negotiable Quadrant II work. In the final weeks, focus on revising your core subjects and mock error logs rather than chasing brand-new low-weightage topics at the cost of your main marks. Protect weekly review before crunch time.",
+    "seniorTalk": "Exam-month panic is usually the bill for skipping calm weekly revision earlier. Protect your revision blocks now, and in the final weeks prioritize consolidating what you already know. Calm weekly reviews prevent last-month panic.",
+    "highlight": "==Preventive revision today stops exam-month panic before it ever forms.==",
+    "quote": "Key idea: Investing in important, non-urgent preparation prevents constant last-minute crises. (Stephen R. Covey, The 7 Habits of Highly Effective People)",
+    "needsCheck": true,
+    "checkNote": "Verify Quadrant II framing in The 7 Habits Habit 3.",
+    "takeaways": [
+      "Schedule revision before it becomes an emergency.",
+      "In the final weeks, consolidating core marks beats chasing unfamiliar fringe topics."
+    ],
+    "tip": "Block 20 minutes this weekend strictly for revising an earlier {subject} chapter."
+  },
+  {
+    "id": "card_7_habits_2",
+    "source": "The 7 Habits of Highly Effective People",
+    "author": "Stephen R. Covey",
+    "ideaName": "Circle of Influence vs. Circle of Concern",
+    "situation": "Comparing yourself with others",
+    "idea": "Everyone has a wide Circle of Concern—things you worry about, like weather, rumors, or what other people are doing—and a smaller Circle of Influence containing things you can actually affect. Pouring energy into your Circle of Concern leaves you anxious and drained; focusing on your Circle of Influence steadily expands what you can control. Directing attention toward controllable actions lowers stress and builds agency.",
+    "gateApply": "Worrying about how many mocks toppers have finished, how tough this year's GATE paper might be, or how fast peers post scores in Telegram groups sits inside your Circle of Concern. None of it adds a single mark. Shift your attention back to your Circle of Influence: today's DBMS B+ Tree lecture, five clean PYQs, and reviewing yesterday's mistakes. Stick to your own study log.",
+    "seniorTalk": "You cannot control the paper difficulty or anyone else's rank. Every minute spent comparing yourself in group chats steals focus from the only thing that moves your score: your own next hour.",
+    "highlight": "==Put your energy into your own next hour, not into other people's mock scores.==",
+    "quote": "Key idea: Focusing on what you can directly control expands your effectiveness and reduces anxiety. (Stephen R. Covey, The 7 Habits of Highly Effective People)",
+    "needsCheck": true,
+    "checkNote": "Verify Circle of Influence framing in The 7 Habits Habit 1.",
+    "takeaways": [
+      "Mute noisy rank-prediction threads during heavy study weeks.",
+      "Measure progress only against your own log from last week."
+    ],
+    "tip": "Mute one noisy study chat or comparison trigger before starting your next {subject} session."
+  }
+]

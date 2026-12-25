@@ -1,0 +1,283 @@
+[
+  {
+    "id": "card_atomic_habits_1",
+    "source": "Atomic Habits",
+    "author": "James Clear",
+    "ideaName": "The Two-Minute Rule",
+    "situation": "Backlog piling up",
+    "idea": "Starting a big habit often fails because the opening step feels too heavy. Scaling any routine down to a two-minute gateway action removes that friction. Instead of trying to read for an hour, you commit only to reading one page. Once the starting ritual becomes automatic, you can expand the session later, because a habit must be established before it can be improved.",
+    "gateApply": "When your OS or DBMS backlog hits twenty unwatched lectures, sitting down for a three-hour catch-up block feels exhausting. Shrink the start to two minutes: open the next video, write the lecture title on a blank page, and solve one warmup question from yesterday's notes. Getting past the desk-entry wall is the real hurdle; once the notebook is open, continuing through a full block is much easier.",
+    "seniorTalk": "A massive backlog makes you freeze because you picture all twenty hours at once. Stop negotiating with the whole pile. Just win the first two minutes at your desk and let the session grow from there.",
+    "highlight": "==Shrink the start to two minutes so resistance has nothing to push against.==",
+    "quote": "\"A habit must be established before it can be improved.\" — James Clear, Atomic Habits",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote wording in Atomic Habits Chapter 10/13.",
+    "takeaways": [
+      "Lower the entry barrier on tired days instead of skipping the day altogether.",
+      "Separate the skill of showing up from the goal of finishing a marathon session."
+    ],
+    "tip": "Before closing {lectureName}, write the exact first question number for tomorrow's {chapterName} session."
+  },
+  {
+    "id": "card_atomic_habits_2",
+    "source": "Atomic Habits",
+    "author": "James Clear",
+    "ideaName": "Plateau of Latent Potential",
+    "situation": "Comparing yourself with others",
+    "idea": "Ice sitting in a cold room at twenty-five degrees does not melt as you warm the room to twenty-six, twenty-nine, or thirty-one. Then at thirty-two degrees, it suddenly melts. Results from daily habits behave the same way: early effort looks invisible while work is being stored underneath, until a visible breakthrough arrives much later. Stopping right at thirty-one degrees wastes all the heating work done before the phase change.",
+    "gateApply": "Suppose you spend three weeks drilling Pointer Arithmetic and Recursion in C, yet your friend seems to solve tree problems faster. Your early hours are not wasted; they are warming the room before the melt. Keep logging your trace tables for linked lists and recursion trees. When Dynamic Programming starts, that stored pointer and recursion fluency suddenly pays off across harder problems.",
+    "seniorTalk": "Comparing your chapter two against someone else's chapter eight is unfair to yourself. Early effort feels invisible on purpose. Keep stacking clean days, and give your work enough time to cross its melting point.",
+    "highlight": "==Early effort looks invisible until stored work crosses its melting point.==",
+    "quote": "\"You do not rise to the level of your goals. You fall to the level of your systems.\" — James Clear, Atomic Habits",
+    "needsCheck": false,
+    "takeaways": [
+      "Judge a study week by whether your system ran, not by instant score jumps.",
+      "Quitting during the flat early phase forfeits the compounding waiting right after it."
+    ],
+    "tip": "Write down one tiny concept in {subject} that feels clearer today than it did last week."
+  },
+  {
+    "id": "card_atomic_habits_3",
+    "source": "Atomic Habits",
+    "author": "James Clear",
+    "ideaName": "Environment Design & Cue Removal",
+    "situation": "Phone distraction or YouTube drift",
+    "idea": "Self-control in the moment is unreliable when temptations sit right in your line of sight. Making good cues obvious and bad cues invisible shapes behavior with far less effort. In a hospital cafeteria study cited in the book, moving bottled water to eye level and placing soda in out-of-the-way baskets shifted drink choices without a single lecture. Good habits thrive when the right cue sits directly in front of you and temptations stay hidden.",
+    "gateApply": "If you open YouTube to check one explanation on Deadlocks and end up watching unrelated videos for forty minutes, willpower is not the issue. Your study environment is loaded with distraction cues. Put your phone in another room before starting a Computer Networks or TOC lecture, log out of entertainment accounts in your study browser, and keep only the lecture player and rough notebook open.",
+    "seniorTalk": "Fighting your phone every ten minutes drains focus you need for hard numericals. Don't test your willpower at the desk. Make the distraction annoying to reach and the notebook effortless to open.",
+    "highlight": "==Design your desk so distractions take effort and studying is the easy default.==",
+    "quote": "Key idea: Environment shapes behavior more reliably than in-the-moment willpower. (James Clear, Atomic Habits)",
+    "needsCheck": true,
+    "checkNote": "Verify exact details of the Anne Thorndike Massachusetts General Hospital cafeteria study cited in Atomic Habits.",
+    "takeaways": [
+      "Keep your phone in another room rather than face-down beside your notebook.",
+      "Use a separate browser profile strictly for lectures and PYQ portals."
+    ],
+    "tip": "Right after {lectureName}, remove one distraction cue from your desk before your next {subject} block."
+  },
+  {
+    "id": "card_grit_1",
+    "source": "Grit",
+    "author": "Angela Duckworth",
+    "ideaName": "Effort Counts Twice",
+    "situation": "Skipping a subject out of fear",
+    "idea": "Natural talent helps you pick up early steps, yet effort counts twice in the long run. First, talent multiplied by effort builds actual skill; second, skill multiplied by effort turns that skill into real achievement. Without steady effort over months, raw talent stays potential and never turns into finished output. People who rely on quick talent often stall the moment a subject stops coming easily to them.",
+    "gateApply": "Many students avoid Compiler Design or Computer Architecture because they feel they aren't 'hardware' or 'theory' people. That early discomfort is just unbuilt skill, not a permanent ceiling. If you put steady hours into Pipelining hazards or LR(1) parsing tables, that effort first builds the skill, and then turns it into reliable GATE marks while others leave those chapters blank.",
+    "seniorTalk": "You don't need to be naturally gifted at every CSE subject. Most rankers had one or two subjects they hated at first. Put the reps in on your weakest topic; effort builds the skill you think you lack.",
+    "highlight": "==Effort builds the skill first, then turns that skill into exam marks.==",
+    "quote": "\"Enthusiasm is common. Endurance is rare.\" — Angela Duckworth, Grit",
+    "needsCheck": false,
+    "takeaways": [
+      "Struggling in week one of a new subject means skill hasn't been built yet.",
+      "Avoiding a tough subject guarantees you leave easy 1-mark questions on the table."
+    ],
+    "tip": "Pick one scary sub-topic in {chapterName} and spend ten minutes outlining its basic terms."
+  },
+  {
+    "id": "card_grit_2",
+    "source": "Grit",
+    "author": "Angela Duckworth",
+    "ideaName": "The Hard Thing Rule",
+    "situation": "College or job leaving only tired hours",
+    "idea": "Families in the book use a simple rule for staying committed: everyone picks one hard thing that requires daily practice, nobody quits mid-season on a bad day, and you can only switch after a finished cycle. Quitting on a miserable evening trains you to bail whenever fatigue hits, whereas finishing the cycle builds real staying power. Keeping that boundary protects your self-respect when motivation dips.",
+    "gateApply": "When college labs or office sprints leave you only an hour at night, dropping a tough Digital Logic or TOC chapter mid-way feels tempting. Keep a personal rule: never quit a chapter in the middle of a tired Tuesday. Finish the current module—say, Sequential Circuits up to counters—even if it takes three short nights. You can reassess your schedule once the module is wrapped up.",
+    "seniorTalk": "Tired evenings make every subject look twice as hard as it actually is. Don't make big quitting decisions when you are exhausted. Finish the small block you started, sleep, and judge tomorrow with a fresh head.",
+    "highlight": "==Never quit a tough chapter on a tired night; finish the block first.==",
+    "quote": "Key idea: Commit to finishing one defined cycle before deciding whether to change direction. (Angela Duckworth, Grit)",
+    "needsCheck": true,
+    "checkNote": "Verify exact wording of the Hard Thing Rule description in Grit.",
+    "takeaways": [
+      "Separate bad-mood fatigue from genuine schedule problems.",
+      "Finishing a small module on busy weeks keeps your confidence intact."
+    ],
+    "tip": "Define the exact stopping point for {lectureName} in {chapterName} so tonight stays realistic."
+  },
+  {
+    "id": "card_mindset_2",
+    "source": "Mindset",
+    "author": "Carol S. Dweck",
+    "ideaName": "The Power of Not Yet",
+    "situation": "Understood the lecture but blanked on the PYQ",
+    "idea": "Grading failure as 'not yet' instead of a dead end keeps learners on a growth curve. In a school program described in the book, students who hadn't mastered a unit received 'Not Yet' rather than a failing mark. That small shift signaled they were still on a learning path, rather than hitting a wall that ended their effort. Struggle stops feeling like a permanent verdict.",
+    "gateApply": "When you watch a Graph Algorithms video on Dijkstra or Bellman-Ford and still miss three out of five GATE PYQs, don't label yourself 'bad at Algorithms'. Write 'Not yet' at the top of that page. Check which single step tripped you—relaxation order, negative-weight cycles, or priority-queue updates—and re-solve those three questions two days later without notes. Re-solving it cold proves the gap closed.",
+    "seniorTalk": "Missing PYQs right after finishing a lecture feels discouraging, as if the last two hours were wasted. They weren't. You just found the exact gap between watching and solving. Fix that one step and try again.",
+    "highlight": "==Missing a PYQ after a lecture means not yet, not never.==",
+    "quote": "Key idea: Treating a setback as 'not yet' keeps you on a learning curve instead of quitting. (Carol S. Dweck, Mindset)",
+    "needsCheck": true,
+    "checkNote": "Verify details of the Chicago high school 'Not Yet' grading example in Mindset / TED talk.",
+    "takeaways": [
+      "Pinpoint the exact step where a solution broke instead of blaming your ability.",
+      "Re-attempting missed PYQs 48 hours later turns frustration into real mastery."
+    ],
+    "tip": "Mark one concept from {lectureName} that still feels shaky as 'Not yet' to revisit in 48 hours."
+  },
+  {
+    "id": "card_deep_work_1",
+    "source": "Deep Work",
+    "author": "Cal Newport",
+    "ideaName": "Attention Residue",
+    "situation": "Phone distraction or YouTube drift",
+    "idea": "Switching quickly from a hard task to check a message and then switching back is not free. Research by Sophie Leroy cited in the book shows that part of your attention remains stuck on the previous task, creating attention residue that lowers performance on the next one. Even a ten-second glance at a notification leaves your focus fragmented for minutes afterward.",
+    "gateApply": "Imagine solving a multi-step Probability or Cache Mapping numerical while glancing at Telegram or WhatsApp every few minutes. Even brief checks leave attention residue, so you forget carry-overs, misread cache offset bits, or lose track of conditional cases. Put your phone on airplane mode for a single 45-minute block on one topic and notice how much cleaner your rough work becomes.",
+    "seniorTalk": "You might think checking a message for five seconds costs nothing. In reality, it breaks the mental stack you built for a hard question. Protect one clean 45-minute block and keep your focus intact.",
+    "highlight": "==Every quick glance at a message leaves attention residue on your next question.==",
+    "quote": "\"Human beings, it seems, are at their best when immersed deeply in something challenging.\" — Cal Newport, Deep Work",
+    "needsCheck": false,
+    "takeaways": [
+      "Batch all messages and group chats into breaks between study blocks.",
+      "A single uninterrupted 45-minute block beats two hours of fragmented desk time."
+    ],
+    "tip": "Before your next {subject} block after {lectureName}, put your phone out of reach for 40 minutes."
+  },
+  {
+    "id": "card_deep_work_2",
+    "source": "Deep Work",
+    "author": "Cal Newport",
+    "ideaName": "The Shutdown Ritual",
+    "situation": "College or job leaving only tired hours",
+    "idea": "Working late into the night without a clean stopping boundary blurs rest and study, leaving your brain tired the next morning. A fixed shutdown ritual—reviewing what you finished, writing tomorrow's starting plan, and closing your workspace—signals your mind to stop ruminating. That mental rest lets your cognitive stamina recover for the next day's deep block. Without that closing ritual, unfinished worries follow you into rest and sleep.",
+    "gateApply": "When college or work leaves you studying from 9 PM to 11 PM, stretching past midnight to squeeze in one more DBMS Normalization lecture wrecks tomorrow's focus. End cleanly at 11 PM: jot down the exact slide or PYQ number where you stopped, close all tabs, and go to sleep. Tomorrow night you will start in ten seconds without wasting energy.",
+    "seniorTalk": "Studying until you pass out feels heroic for two days and ruins the rest of the week. Stop on schedule, write tomorrow's first step, and let your brain actually rest overnight.",
+    "highlight": "==A clean shutdown ritual protects tomorrow's focus better than exhausted late-night cramming.==",
+    "quote": "Key idea: Ending work at a fixed time with tomorrow's plan written down restores cognitive stamina. (Cal Newport, Deep Work)",
+    "needsCheck": true,
+    "checkNote": "Verify exact Shutdown Ritual framing in Deep Work Rule #4.",
+    "takeaways": [
+      "Write tomorrow's exact starting point before closing your notebook.",
+      "Guilt-free rest prevents burnout during long multi-month preparation."
+    ],
+    "tip": "Write down the exact next video or PYQ for {chapterName} before closing {lectureName} tonight."
+  },
+  {
+    "id": "card_deep_work_3",
+    "source": "Deep Work",
+    "author": "Cal Newport",
+    "ideaName": "Embrace Boredom",
+    "situation": "Spending too long on one question",
+    "idea": "If your brain is trained to reach for stimulation the second you feel bored, it loses tolerance for slow, sustained thinking. Waiting in line or sitting with a problem without immediately grabbing your phone rebuilds concentration. Learning to stay with mild mental discomfort is what lets you hold complex chains of thought together. Constant phone checks weaken that mental muscle over time.",
+    "gateApply": "Hard GATE questions in Operating Systems synchronization or Theory of Computation decidability often feel dull and slow for the first three minutes while you set up the model. If you jump to the solution PDF the moment your brain gets bored, you never build exam stamina. Sit with a tough question for five quiet minutes, sketch the states or semaphore trace, and let your mind settle.",
+    "seniorTalk": "Most people don't quit a hard question because they can't solve it; they quit because the first three minutes feel boring. Stay with the discomfort a little longer and your brain will engage.",
+    "highlight": "==Don't reach for the solution the second a hard problem feels slow.==",
+    "quote": "Key idea: Resisting instant distraction during dull moments strengthens your capacity for deep concentration. (Cal Newport, Deep Work)",
+    "needsCheck": true,
+    "checkNote": "Verify framing of Rule #2 Embrace Boredom in Deep Work.",
+    "takeaways": [
+      "Wait at least five minutes before opening any hint or solution.",
+      "Practicing boredom tolerance during study carries directly into a 3-hour exam."
+    ],
+    "tip": "During your next practice set for {subject}, wait five full minutes before checking any solution."
+  },
+  {
+    "id": "card_mind_for_numbers_1",
+    "source": "A Mind for Numbers",
+    "author": "Barbara Oakley",
+    "ideaName": "Focused vs. Diffuse Mode",
+    "situation": "Spending too long on one question",
+    "idea": "The brain switches between two modes: Focused Mode for tight, step-by-step analysis, and Diffuse Mode for relaxed, big-picture connections. Pushing Focused Mode harder on a problem where you are stuck triggers the Einstellung effect, trapping you in the wrong approach. Stepping away for a short walk lets Diffuse Mode reset your perspective and spot a fresh angle. Switching modes deliberately solves knots that brute force misses.",
+    "gateApply": "Suppose you are stuck for fifteen minutes on a Probability Bayes' theorem setup or a tricky Linear Algebra rank proof. Staring harder at the same wrong equation keeps you trapped in tunnel vision. Mark the question, stand up for five minutes of water or walking without your phone, and come back with a blank sheet. Often the flaw in your initial assumption jumps out immediately.",
+    "seniorTalk": "Forcing a stuck problem for thirty straight minutes doesn't make you disciplined; it just locks you into the same mistake. Step back for five minutes, clear your head, and look again.",
+    "highlight": "==When tunnel vision hits, a five-minute screen-free break resets your problem-solving angle.==",
+    "quote": "\"Practice makes permanent.\" — Barbara Oakley, A Mind for Numbers",
+    "needsCheck": false,
+    "takeaways": [
+      "Never spend a break scrolling your phone; that blocks Diffuse Mode.",
+      "Switching to a blank sheet after a short walk breaks mental tunnel vision."
+    ],
+    "tip": "After {lectureName}, take a 5-minute screen-free walk if anything in {chapterName} felt tangled."
+  },
+  {
+    "id": "card_mind_for_numbers_2",
+    "source": "A Mind for Numbers",
+    "author": "Barbara Oakley",
+    "ideaName": "Chunking Core Concepts",
+    "situation": "Forgot a subject finished two months ago",
+    "idea": "A chunk is a compact bundle of information bound together by meaning so your working memory can handle it as one unit. Memorizing isolated formulas without understanding how they connect breaks down under load, because working memory holds only a few slots. Understanding the core idea compresses an entire derivation into one reliable mental chunk. Connected ideas take up far less mental space than scattered facts.",
+    "gateApply": "Two months after finishing Computer Networks, trying to remember every TCP congestion window rule separately feels impossible. Instead, chunk the whole mechanism into one story: slow start doubles until ssthresh, congestion avoidance adds one MSS, and triple duplicate ACK halves it. Once you own that single mental chunk, you can reconstruct every TCP numerical without memorizing ten separate cases. One clean story beats ten loose rules.",
+    "seniorTalk": "Forgetting an old subject happens when you stored twenty loose formulas instead of two or three clear ideas. Rebuild the core story of the chapter, and the formulas will follow naturally.",
+    "highlight": "==Compress scattered formulas into one connected story so your memory can hold them.==",
+    "quote": "Key idea: True chunks compress complex steps into single unified ideas that free up working memory. (Barbara Oakley, A Mind for Numbers)",
+    "needsCheck": true,
+    "checkNote": "Verify exact chunking definition wording in A Mind for Numbers Chapter 4.",
+    "takeaways": [
+      "Group related formulas around one underlying physical or algorithmic mechanism.",
+      "One solid mental chunk takes far less effort to revise than ten isolated rules."
+    ],
+    "tip": "Compress {lectureName} into one 2-line 'big picture' summary at the top of your {chapterName} page."
+  },
+  {
+    "id": "card_mind_for_numbers_3",
+    "source": "A Mind for Numbers",
+    "author": "Barbara Oakley",
+    "ideaName": "Illusion of Competence",
+    "situation": "Understood the lecture but blanked on the PYQ",
+    "idea": "Looking at a worked solution or highlighting a page creates a false sense of mastery because the material is right in front of you. Your eyes recognize the steps, so you assume your brain can produce them too. Only solving a problem cold with the book closed tests whether the pathway actually lives inside your own memory. Passive familiarity vanishes the moment the page is turned over.",
+    "gateApply": "Watching an instructor derive Master Theorem cases or K-Map prime implicants feels completely clear on screen. Yet when a GATE question asks you to simplify a 4-variable Boolean expression with don't-cares on your own, you hesitate. Close the video right after a worked example, copy just the question onto rough paper, and solve it from scratch without peeking. Writing it cold exposes every hidden hesitation.",
+    "seniorTalk": "Nodding along with a good teacher is the easiest trap in GATE prep. Understanding someone else's solution is step one. Proving you can write it yourself with the screen off is step two.",
+    "highlight": "==Understanding a teacher's solution is not the same as solving it yourself.==",
+    "quote": "Key idea: Having a solution in front of you tricks your brain into mistaking recognition for mastery. (Barbara Oakley, A Mind for Numbers)",
+    "needsCheck": true,
+    "checkNote": "Verify exact phrasing of Illusion of Competence in A Mind for Numbers.",
+    "takeaways": [
+      "Highlight sparingly; excessive highlighting replaces active thinking.",
+      "Re-solve at least one example from each video with the screen paused."
+    ],
+    "tip": "Pick one solved example from {lectureName} and re-do it on blank paper without looking."
+  },
+  {
+    "id": "card_learning_how_to_learn_1",
+    "source": "Learning How to Learn",
+    "author": "Barbara Oakley & Terrence Sejnowski",
+    "ideaName": "Spaced Repetition & Sleep",
+    "situation": "Forgot a subject finished two months ago",
+    "idea": "Cramming ten hours into a single day builds fragile connections that wash away quickly. Spacing shorter reviews across days gives your brain time between sessions to strengthen synapses during sleep. Overnight rest clears metabolic waste and cements the patterns you practiced while awake, making spaced recall far more durable than marathon cramming. Short sessions spread across days build stronger links than one exhausted sitting.",
+    "gateApply": "If you finished Discrete Maths Set Theory and Group Theory in August and never looked back, October revision feels like starting over. Instead of a 6-hour panic marathon, spend 15 minutes every Saturday morning recalling group axioms and poset properties before starting new topics. Three short spaced touches keep an old subject warm while you move forward. Fifteen focused minutes beats a six-hour panic.",
+    "seniorTalk": "You don't forget old subjects because you have a bad memory. You forget them because you never gave your brain a second or third touch after finishing the chapter. Short weekly recalls fix that.",
+    "highlight": "==Short spaced touches keep an old subject alive far better than one panic marathon.==",
+    "quote": "\"Testing yourself is worth far more than re-reading.\" — Barbara Oakley & Terrence Sejnowski, Learning How to Learn",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote attribution in Learning How to Learn.",
+    "takeaways": [
+      "Schedule 15-minute weekend touchpoints for subjects finished over a month ago.",
+      "Sleeping after a study block helps consolidate what you practiced."
+    ],
+    "tip": "Set a 10-minute recall check for {chapterName} two days from now in your study log."
+  },
+  {
+    "id": "card_ultralearning_1",
+    "source": "Ultralearning",
+    "author": "Scott H. Young",
+    "ideaName": "Directness Over Proxy Work",
+    "situation": "Last weeks before the exam: revise or learn new?",
+    "idea": "Directness means learning by doing the exact thing you want to get good at, rather than comfortable proxy activities. Reading about swimming or summarizing notes feels productive, yet it transfers poorly to the real test. If the target is solving timed problems, your study hours should look as close to timed problem-solving as possible. Real skill grows fastest when practice mirrors the actual test.",
+    "gateApply": "In the final weeks before GATE, rewriting pretty notes or re-watching full 90-minute videos is comfortable proxy work. The actual exam tests solving mixed 1-mark and 2-mark questions under a three-hour clock. Spend your final weeks revising short trap sheets and solving timed PYQ sets across subjects. If you still have a small high-yield topic left, pair a quick read directly with its PYQs.",
+    "seniorTalk": "In the last month, neat notebooks won't write your exam for you. Practicing timed questions feels harder than re-reading notes, which is exactly why it moves your score. Do what the exam actually tests.",
+    "highlight": "==Spend the final weeks doing the exact task the exam tests: timed questions.==",
+    "quote": "\"Directness is learning by directly doing the thing you want to become good at.\" — Scott H. Young, Ultralearning",
+    "needsCheck": true,
+    "checkNote": "Verify exact quote wording in Ultralearning Chapter 4.",
+    "takeaways": [
+      "Measure final-month prep by mixed timed questions solved, not pages re-read.",
+      "Only add a new topic late if you have time to solve its PYQs too."
+    ],
+    "tip": "Solve two timed PYQs related to {lectureName} in {subject} right after this video."
+  },
+  {
+    "id": "card_ultralearning_2",
+    "source": "Ultralearning",
+    "author": "Scott H. Young",
+    "ideaName": "Drilling the Bottleneck",
+    "situation": "Silly mistakes, negative marking, NAT errors",
+    "idea": "When your overall performance stalls, repeating full routines wastes time on steps you already know. Drilling isolates the single weakest link in the chain, practices it intensely with fast feedback, and then plugs it back into the full task. Fixing one bottleneck lifts the entire process without redoing everything from scratch. Targeted feedback turns vague effort into measurable gains. Isolating one weak spot also keeps you from burning hours on familiar steps.",
+    "gateApply": "If you lose six marks per mock to NAT rounding errors, signed-overflow slips in C, or off-by-one indexing in arrays, taking more full mocks alone won't fix the leak. Pull out fifteen NAT and C-output questions, drill only those carefully for thirty minutes, and verify every sign and decimal rule. Once that single bottleneck is clean, your overall mock accuracy climbs immediately.",
+    "seniorTalk": "Losing marks to silly slips hurts more than not knowing the topic. Don't just tell yourself 'I'll be careful next time.' Drill the exact type of slip for thirty minutes until it stops happening.",
+    "highlight": "==Isolate your single biggest mark-leaking mistake and drill just that knot.==",
+    "quote": "Key idea: Breaking a complex skill down to drill its weakest sub-step accelerates mastery. (Scott H. Young, Ultralearning)",
+    "needsCheck": true,
+    "checkNote": "Verify Principle 4 Drill framing in Ultralearning.",
+    "takeaways": [
+      "Practice your most frequent error type in focused 20-minute bursts.",
+      "Targeted drills fix leaks faster than taking back-to-back full mocks."
+    ],
+    "tip": "Check {lectureName} for one boundary condition or sign trap you could misread in a NAT."
+  }
+]
