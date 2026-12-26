@@ -457,9 +457,8 @@
 
     const totalMins = computeDayTotalMinutes(dayView);
     const isFullDay = dayView.assigned >= 5 || totalMins >= 240;
-    const isCompactViewport = typeof window !== 'undefined' && window.innerWidth <= 700;
-    const visibleItems = isCompactViewport ? previewItems.slice(0, 4) : previewItems;
-    const extraCount = Math.max(0, previewItems.length - visibleItems.length);
+    const visibleItems = previewItems;
+    const extraCount = 0;
 
     const statusHtml = dayView.assigned > 0
       ? `
@@ -807,6 +806,7 @@
           <div class="dg-row-sub">
             <span class="dg-dot"${item.subjectId ? ` data-subject="${escapeHtml(item.subjectId)}"` : ''}></span>
             <span>${escapeHtml(subjName)}${item.moduleName ? ` · ${escapeHtml(item.moduleName)}` : ''}</span>
+            ${item.isShiftCopy ? '<span class="dg-shifted-badge">shifted</span>' : ''}
             ${trackerDone ? '<span class="dg-tracker-badge">done in tracker</span>' : ''}
           </div>
         </div>
@@ -954,8 +954,36 @@
       </div>
     `;
 
+    const hasAnyPlanData = (state && ((state.items && state.items.length > 0) || (state.tasks && state.tasks.length > 0)));
+    const shiftLocks = typeof DailyGoals.getShiftLocks === 'function' ? DailyGoals.getShiftLocks() : {};
+    const isBackLocked = shiftLocks[dateStr] === 'back';
+    const isAheadLocked = shiftLocks[dateStr] === 'ahead';
+    const prevPreview = typeof DailyGoals.getShiftPreview === 'function' ? DailyGoals.getShiftPreview(dateStr, -1) : null;
+    const nextPreview = typeof DailyGoals.getShiftPreview === 'function' ? DailyGoals.getShiftPreview(dateStr, 1) : null;
+    const backHint = isBackLocked
+      ? 'Already shifted 1 day back from this day'
+      : `Shift 1 study day back → ${prevPreview ? formatShortDayMonth(prevPreview.targetDate) : 'previous day'}${prevPreview && prevPreview.skipped.length ? ` (skips ${prevPreview.skipped.map(formatShortDayMonth).join(', ')})` : ''}`;
+    const aheadHint = isAheadLocked
+      ? 'Already shifted 1 day ahead from this day'
+      : `Keep this day & shift future → ${nextPreview ? formatShortDayMonth(nextPreview.targetDate) : 'next day'}${nextPreview && nextPreview.skipped.length ? ` (skips ${nextPreview.skipped.map(formatShortDayMonth).join(', ')})` : ''}`;
+    const shiftBarHtml = hasAnyPlanData ? `
+      <div class="dg-shift-bar" role="group" aria-label="Shift entire plan from this day">
+        <span class="dg-shift-lbl">${iconHtml('calendar', 14)}<span>Shift plan from ${escapeHtml(formatShortDayMonth(dateStr))}</span></span>
+        <div class="dg-shift-btns">
+          <button type="button" class="dg-shift-btn${isBackLocked ? ' is-locked' : ''}" data-dg-action="shift-plan-day" data-dg-dir="-1" data-dg-date="${escapeHtml(dateStr)}" ${isBackLocked ? 'disabled aria-disabled="true"' : ''} title="${escapeHtml(backHint)}">
+            ${iconHtml('chevron-left', 14)}<span>1 day back</span>
+          </button>
+          <button type="button" class="dg-shift-btn${isAheadLocked ? ' is-locked' : ''}" data-dg-action="shift-plan-day" data-dg-dir="1" data-dg-date="${escapeHtml(dateStr)}" ${isAheadLocked ? 'disabled aria-disabled="true"' : ''} title="${escapeHtml(aheadHint)}">
+            <span>1 day ahead</span>${iconHtml('chevron-right', 14)}
+          </button>
+          ${(isBackLocked || isAheadLocked) ? `<button type="button" class="dg-shift-reset-btn" data-dg-action="clear-shift-locks" title="Clear all shift locks so dates can be shifted again">Reset locks</button>` : ''}
+        </div>
+      </div>
+    ` : '';
+
     if (dayView.assigned === 0) {
       return `
+        ${shiftBarHtml}
         <div class="dg-row-empty">
           ${renderEmptyDialogCritterSvg()}
           <span>Nothing planned. Add a task below.</span>
@@ -965,6 +993,7 @@
     }
 
     const parts = [];
+    if (shiftBarHtml) parts.push(shiftBarHtml);
     if (lectures.length > 0) {
       parts.push('<div class="dg-caption">Lectures</div>');
       lectures.forEach(it => {
@@ -2915,6 +2944,22 @@
       DailyGoals.moveItem(info.id, info.prevDate);
     } else if (info.kind === 'task-once') {
       DailyGoals.updateTask(info.id, { startDate: info.prevDate, endDate: info.prevDate });
+    } else if (info.kind === 'shift-plan' && info.snapshot && typeof DailyGoals.restorePlanSnapshot === 'function') {
+      const prevY = typeof window !== 'undefined' ? window.scrollY : 0;
+      DailyGoals.restorePlanSnapshot(info.snapshot);
+      if (uiState.lastContainer && uiState.lastStore) render(uiState.lastContainer, uiState.lastStore);
+      if (typeof window !== 'undefined' && typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => window.scrollTo(0, prevY));
+      }
+      if (uiState.activeModalMode === 'detail' && uiState.activeModalDate) {
+        const state = DailyGoals.getAll();
+        const d = uiState.activeModalDate;
+        const body = document.getElementById('dg-dialog-body');
+        if (body) body.innerHTML = buildDialogBodyHtml(d, DailyGoals.getDayView(d, state), state, null);
+        patchDialogHeaderInPlace(d);
+      }
+      showToastMessage('Plan shift undone.');
+      return;
     } else if (info.kind === 'task-repeat') {
       DailyGoals.updateTask(info.id, { skippedDates: info.prevSkipped });
       if (info.createdId) DailyGoals.removeTask(info.createdId);
@@ -4161,6 +4206,50 @@
           const taskId = actionEl.getAttribute('data-dg-task-id');
           const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
           if (taskId) openEditTaskModal(taskId, dateStr);
+          return;
+        }
+
+        if (action === 'clear-shift-locks') {
+          if (typeof DailyGoals.clearShiftLocks === 'function') {
+            DailyGoals.clearShiftLocks();
+            if (uiState.activeModalMode === 'detail' && uiState.activeModalDate) {
+              const stNow = DailyGoals.getAll();
+              const d = uiState.activeModalDate;
+              const body = document.getElementById('dg-dialog-body');
+              if (body) body.innerHTML = buildDialogBodyHtml(d, DailyGoals.getDayView(d, stNow), stNow, null);
+              patchDialogHeaderInPlace(d);
+            }
+            showToastMessage('All shift locks cleared.');
+          }
+          return;
+        }
+
+        if (action === 'shift-plan-day') {
+          const dir = Number(actionEl.getAttribute('data-dg-dir')) < 0 ? -1 : 1;
+          const dateStr = actionEl.getAttribute('data-dg-date') || curDate;
+          if (dateStr && typeof DailyGoals.shiftPlanFromDate === 'function') {
+            const prevY = typeof window !== 'undefined' ? window.scrollY : 0;
+            const res = DailyGoals.shiftPlanFromDate(dateStr, dir);
+            if (res && res.blocked) {
+              showToastMessage(`Already shifted 1 day ${dir > 0 ? 'ahead' : 'back'} from ${formatShortDayMonth(dateStr)}.`);
+              return;
+            }
+            if (uiState.lastContainer && uiState.lastStore) render(uiState.lastContainer, uiState.lastStore);
+            if (typeof window !== 'undefined' && typeof requestAnimationFrame === 'function') {
+              requestAnimationFrame(() => window.scrollTo(0, prevY));
+            }
+            if (uiState.activeModalMode === 'detail' && uiState.activeModalDate) {
+              const stNow = DailyGoals.getAll();
+              const d = uiState.activeModalDate;
+              const body = document.getElementById('dg-dialog-body');
+              if (body) body.innerHTML = buildDialogBodyHtml(d, DailyGoals.getDayView(d, stNow), stNow, null);
+              patchDialogHeaderInPlace(d);
+            }
+            const msg = dir > 0
+              ? `Shifted plan 1 study day ahead from ${formatShortDayMonth(dateStr)} (kept ${formatShortDayMonth(dateStr)} as is).`
+              : `Shifted plan 1 study day back from ${formatShortDayMonth(dateStr)}.`;
+            showToastMessage(msg, null, { kind: 'shift-plan', snapshot: res && res.snapshot });
+          }
           return;
         }
 

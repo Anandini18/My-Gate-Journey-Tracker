@@ -154,6 +154,7 @@
       normalized.sliceEndSecs = Math.max(0, Math.round(Number(it.sliceEndSecs) || validDurSecs));
       normalized.fullDurationSecs = Math.max(0, Math.round(Number(it.fullDurationSecs) || validDurSecs));
     }
+    if (it.isShiftCopy) normalized.isShiftCopy = true;
     return normalized;
   }
 
@@ -395,6 +396,7 @@
     for (let i = 0; i < builtItems.length; i++) {
       state.items.push(builtItems[i]);
     }
+    writeShiftLocks({});
     writeState(state, { action: 'addPlan', planId: plan.id, itemCount: builtItems.length });
     return Object.assign({}, plan, { itemsCount: builtItems.length });
   }
@@ -450,6 +452,7 @@
     const normalizedRebalanced = rebalanced.map(it => normalizeItem(Object.assign({}, it, { planId: idStr })));
     const otherItems = state.items.filter(it => it.planId !== idStr);
     state.items = otherItems.concat(normalizedRebalanced);
+    writeShiftLocks({});
     writeState(state, { action: 'rebalancePlan', planId: idStr, fromDate: effectiveFrom, opts: options });
     return normalizedRebalanced;
   }
@@ -769,7 +772,8 @@
           NOTES_KEY,
           'gt_daily_badges',
           'gt_daily_garden',
-          'gt_daily_recent_titles'
+          'gt_daily_recent_titles',
+          SHIFT_LOCK_KEY
         ].forEach(k => storage.removeItem(k));
       } catch (_) {
         // Ignore
@@ -782,10 +786,299 @@
 
   function exportJSON() {
     try {
-      return JSON.stringify(readState(), null, 2);
+      const payload = Object.assign({}, readState(), { shiftLocks: readShiftLocks() });
+      return JSON.stringify(payload, null, 2);
     } catch (_) {
       return JSON.stringify(createEmptyState(), null, 2);
     }
+  }
+
+  function addDaysISO(dateStr, delta) {
+    const parts = String(dateStr || '').split('-').map(Number);
+    if (parts.length !== 3) return dateStr;
+    const dt = new Date(parts[0], parts[1] - 1, parts[2] + delta);
+    return formatLocalDate(dt);
+  }
+
+  function isSkipOrFunDate(dateStr, state, planId) {
+    const parts = String(dateStr || '').split('-').map(Number);
+    if (parts.length !== 3) return false;
+    const dow = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+    const plans = state && Array.isArray(state.plans) ? state.plans : [];
+    if (planId) {
+      const targetPlan = plans.find(p => p && p.id === planId);
+      if (targetPlan) {
+        if (Array.isArray(targetPlan.skipDates) && targetPlan.skipDates.indexOf(dateStr) !== -1) return true;
+        if (Array.isArray(targetPlan.skipWeekdays) && targetPlan.skipWeekdays.indexOf(dow) !== -1) return true;
+        return false;
+      }
+    }
+    const activePlans = plans.filter(p => {
+      if (!p) return false;
+      if (p.startDate && dateStr < p.startDate) return false;
+      if (p.endDate && dateStr > p.endDate) return false;
+      return true;
+    });
+    const checkList = activePlans.length > 0 ? activePlans : plans;
+    for (let i = 0; i < checkList.length; i++) {
+      const p = checkList[i];
+      if (!p) continue;
+      if (Array.isArray(p.skipDates) && p.skipDates.indexOf(dateStr) !== -1) return true;
+      if (Array.isArray(p.skipWeekdays) && p.skipWeekdays.indexOf(dow) !== -1) return true;
+    }
+    if (plans.length === 0 && dow === 0) return true;
+    return false;
+  }
+
+  function stepActiveStudyDate(dateStr, dir, state, planId) {
+    let cur = addDaysISO(dateStr, dir);
+    for (let guard = 0; guard < 60; guard++) {
+      if (!isSkipOrFunDate(cur, state, planId)) return cur;
+      cur = addDaysISO(cur, dir);
+    }
+    return cur;
+  }
+
+  const SHIFT_LOCK_KEY = 'dg_shift_locks_v1';
+
+  function readShiftLocks() {
+    try {
+      const s = getStorage();
+      if (!s) return {};
+      const raw = s.getItem(SHIFT_LOCK_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeShiftLocks(locks) {
+    try {
+      const s = getStorage();
+      if (s) s.setItem(SHIFT_LOCK_KEY, JSON.stringify(locks || {}));
+    } catch (_) {}
+  }
+
+  function shiftPlanFromDate(fromDate, direction) {
+    const dir = direction < 0 ? -1 : 1;
+    const baseDate = /^\d{4}-\d{2}-\d{2}$/.test(String(fromDate || '')) ? String(fromDate) : getTodayISO();
+    const state = readState();
+    const locks = readShiftLocks();
+    const lockTag = dir > 0 ? 'ahead' : 'back';
+    if (locks[baseDate] === lockTag) {
+      return { fromDate: baseDate, direction: dir, targetDate: stepActiveStudyDate(baseDate, dir, state, null), blocked: true, snapshot: null };
+    }
+    const snapshot = {
+      plans: JSON.parse(JSON.stringify(state.plans || [])),
+      items: JSON.parse(JSON.stringify(state.items || [])),
+      tasks: JSON.parse(JSON.stringify(state.tasks || [])),
+      shiftLocks: Object.assign({}, locks)
+    };
+
+    const nextFrom = stepActiveStudyDate(baseDate, dir, state, null);
+    const maxDateByPlan = {};
+    const minDateByPlan = {};
+    const recordPlanBounds = (pid, d) => {
+      if (!pid || !d) return;
+      if (!maxDateByPlan[pid] || d > maxDateByPlan[pid]) maxDateByPlan[pid] = d;
+      if (!minDateByPlan[pid] || d < minDateByPlan[pid]) minDateByPlan[pid] = d;
+    };
+
+    if (dir > 0) {
+      // Guard: if nextFrom already has baseDate's shifted items/tasks, do not shift a second time
+      const baseKeys = [];
+      for (let i = 0; i < state.items.length; i++) {
+        const it = state.items[i];
+        if (it && it.date === baseDate) {
+          baseKeys.push(`item|${it.planId || ''}|${it.lectureId || ''}|${it.splitPart || ''}|${it.title || ''}`);
+        }
+      }
+      for (let i = 0; i < state.tasks.length; i++) {
+        const t = state.tasks[i];
+        if (t && t.repeat === 'once' && t.startDate === baseDate) {
+          baseKeys.push(`task|${t.subjectId || ''}|${t.title}`);
+        }
+      }
+      if (baseKeys.length > 0) {
+        const nextKeys = new Set();
+        for (let i = 0; i < state.items.length; i++) {
+          const it = state.items[i];
+          if (it && it.date === nextFrom) {
+            nextKeys.add(`item|${it.planId || ''}|${it.lectureId || ''}|${it.splitPart || ''}|${it.title || ''}`);
+          }
+        }
+        for (let i = 0; i < state.tasks.length; i++) {
+          const t = state.tasks[i];
+          if (t && t.repeat === 'once' && t.startDate === nextFrom) {
+            nextKeys.add(`task|${t.subjectId || ''}|${t.title}`);
+          }
+        }
+        if (baseKeys.every(k => nextKeys.has(k))) {
+          return { fromDate: baseDate, direction: dir, targetDate: nextFrom, blocked: true, snapshot: null };
+        }
+      }
+
+      const copiedItems = [];
+      for (let i = 0; i < state.items.length; i++) {
+        const it = state.items[i];
+        if (!it || !it.date) continue;
+        if (it.date > baseDate) {
+          it.date = stepActiveStudyDate(it.date, 1, state, it.planId);
+          recordPlanBounds(it.planId, it.date);
+        } else if (it.date === baseDate) {
+          const targetD = stepActiveStudyDate(baseDate, 1, state, it.planId);
+          copiedItems.push(normalizeItem(Object.assign({}, it, {
+            id: genId('item'),
+            date: targetD,
+            done: false,
+            doneAt: null,
+            isShiftCopy: true
+          })));
+          recordPlanBounds(it.planId, targetD);
+        }
+      }
+      state.items = state.items.concat(copiedItems);
+
+      const newTasks = [];
+      for (let i = 0; i < state.tasks.length; i++) {
+        const t = state.tasks[i];
+        if (!t || t.repeat !== 'once' || !t.startDate) continue;
+        if (t.startDate > baseDate) {
+          const oldD = t.startDate;
+          const newD = stepActiveStudyDate(oldD, 1, state, null);
+          t.startDate = newD;
+          t.endDate = newD;
+          if (t.progressByDate && t.progressByDate[oldD] !== undefined) {
+            t.progressByDate[newD] = t.progressByDate[oldD];
+            delete t.progressByDate[oldD];
+          }
+        } else if (t.startDate === baseDate) {
+          newTasks.push(normalizeTask(Object.assign({}, t, {
+            id: genId('task'),
+            startDate: nextFrom,
+            endDate: nextFrom,
+            progressByDate: {}
+          })));
+        }
+      }
+      state.tasks = state.tasks.concat(newTasks);
+      if (locks[nextFrom] === 'back') delete locks[nextFrom];
+    } else {
+      // Track which dates < baseDate will receive shifted items so stale isShiftCopy items on those dates are replaced cleanly
+      const incomingDates = new Set();
+      for (let i = 0; i < state.items.length; i++) {
+        const it = state.items[i];
+        if (it && it.date && it.date >= baseDate) {
+          incomingDates.add(stepActiveStudyDate(it.date, -1, state, it.planId));
+        }
+      }
+      const itemKey = (it, d) => `${d}|${it.planId || ''}|${it.lectureId || ''}|${it.splitPart || ''}|${it.title || ''}`;
+      const keptItemKeys = new Set();
+      const filteredPreItems = [];
+      for (let i = 0; i < state.items.length; i++) {
+        const it = state.items[i];
+        if (!it || !it.date) continue;
+        if (it.date < baseDate) {
+          if (it.isShiftCopy && incomingDates.has(it.date)) continue;
+          keptItemKeys.add(itemKey(it, it.date));
+          filteredPreItems.push(it);
+        }
+      }
+      const nextItems = filteredPreItems;
+      for (let i = 0; i < state.items.length; i++) {
+        const it = state.items[i];
+        if (!it || !it.date) continue;
+        if (it.date >= baseDate) {
+          const newD = stepActiveStudyDate(it.date, -1, state, it.planId);
+          const k = itemKey(it, newD);
+          if (keptItemKeys.has(k)) continue;
+          keptItemKeys.add(k);
+          it.date = newD;
+          recordPlanBounds(it.planId, it.date);
+          nextItems.push(it);
+        }
+      }
+      state.items = nextItems;
+
+      const taskKey = (t, d) => `${d}|${t.subjectId || ''}|${t.title || ''}`;
+      const keptTaskKeys = new Set();
+      for (let i = 0; i < state.tasks.length; i++) {
+        const t = state.tasks[i];
+        if (t && t.repeat === 'once' && t.startDate && t.startDate < baseDate) {
+          keptTaskKeys.add(taskKey(t, t.startDate));
+        }
+      }
+      const nextTasks = [];
+      for (let i = 0; i < state.tasks.length; i++) {
+        const t = state.tasks[i];
+        if (!t) continue;
+        if (t.repeat === 'once' && t.startDate && t.startDate >= baseDate) {
+          const oldD = t.startDate;
+          const newD = stepActiveStudyDate(oldD, -1, state, null);
+          const k = taskKey(t, newD);
+          if (keptTaskKeys.has(k)) continue;
+          keptTaskKeys.add(k);
+          t.startDate = newD;
+          t.endDate = newD;
+          if (t.progressByDate && t.progressByDate[oldD] !== undefined) {
+            t.progressByDate[newD] = t.progressByDate[oldD];
+            delete t.progressByDate[oldD];
+          }
+        }
+        nextTasks.push(t);
+      }
+      state.tasks = nextTasks;
+      if (locks[nextFrom] === 'ahead') delete locks[nextFrom];
+    }
+
+    state.plans.forEach(p => {
+      if (!p || !p.id) return;
+      if (maxDateByPlan[p.id] && p.endDate && maxDateByPlan[p.id] > p.endDate) {
+        p.endDate = maxDateByPlan[p.id];
+      }
+      if (minDateByPlan[p.id] && p.startDate && minDateByPlan[p.id] < p.startDate) {
+        p.startDate = minDateByPlan[p.id];
+      }
+    });
+
+    locks[baseDate] = lockTag;
+    writeShiftLocks(locks);
+    writeState(state, { action: 'shiftPlanFromDate', fromDate: baseDate, direction: dir });
+    return { fromDate: baseDate, direction: dir, targetDate: nextFrom, snapshot };
+  }
+
+  function getShiftPreview(fromDate, direction) {
+    const dir = direction < 0 ? -1 : 1;
+    const baseDate = /^\d{4}-\d{2}-\d{2}$/.test(String(fromDate || '')) ? String(fromDate) : getTodayISO();
+    const state = readState();
+    const targetDate = stepActiveStudyDate(baseDate, dir, state, null);
+    const skipped = [];
+    let cur = addDaysISO(baseDate, dir);
+    for (let g = 0; g < 60 && cur !== targetDate; g++) {
+      skipped.push(cur);
+      cur = addDaysISO(cur, dir);
+    }
+    return { targetDate, skipped };
+  }
+
+  function clearShiftLocks() {
+    writeShiftLocks({});
+    dispatchChanged({ action: 'clearShiftLocks' });
+    return true;
+  }
+
+  function restorePlanSnapshot(snapshot) {
+    if (!snapshot || typeof snapshot !== 'object') return false;
+    const state = readState();
+    if (Array.isArray(snapshot.plans)) state.plans = snapshot.plans.map(normalizePlan);
+    if (Array.isArray(snapshot.items)) state.items = snapshot.items.map(normalizeItem);
+    if (Array.isArray(snapshot.tasks)) state.tasks = snapshot.tasks.map(normalizeTask);
+    if (snapshot.shiftLocks && typeof snapshot.shiftLocks === 'object') {
+      writeShiftLocks(snapshot.shiftLocks);
+    }
+    writeState(state, { action: 'restorePlanSnapshot' });
+    return true;
   }
 
   function importJSON(input) {
@@ -801,6 +1094,7 @@
         return null;
       }
       const migrated = migrateState(parsed);
+      writeShiftLocks(parsed.shiftLocks && typeof parsed.shiftLocks === 'object' ? parsed.shiftLocks : {});
       return writeState(migrated, { action: 'importJSON' });
     } catch (_) {
       return null;
@@ -813,6 +1107,11 @@
     addPlan,
     removePlan,
     rebalancePlan,
+    shiftPlanFromDate,
+    restorePlanSnapshot,
+    getShiftLocks: readShiftLocks,
+    getShiftPreview,
+    clearShiftLocks,
     toggleItem,
     removeItem,
     moveItem,

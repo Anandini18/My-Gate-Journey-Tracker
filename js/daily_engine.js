@@ -534,7 +534,7 @@
     if (!plan) return [];
 
     const options = opts && typeof opts === 'object' ? opts : {};
-    const planItems = items.filter(it => it && it.planId === idStr);
+    const planItems = items.filter(it => it && it.planId === idStr && !it.isShiftCopy);
     if (planItems.length === 0) return [];
 
     const baseFrom = parseLocalDate(fromDate) ? fromDate : getTodayISO();
@@ -884,7 +884,7 @@
           if (itMins > 0) minutesDone += itMins;
         }
       }
-      if (it.date < todayStr && !it.done) {
+      if (it.date < todayStr && !it.done && !it.isShiftCopy) {
         overdueItems++;
       }
     }
@@ -1027,7 +1027,7 @@
     for (let p = 0; p < plans.length; p++) {
       const plan = plans[p];
       if (!plan || !plan.id) continue;
-      const pItems = items.filter(it => it && it.planId === plan.id);
+      const pItems = items.filter(it => it && it.planId === plan.id && !it.isShiftCopy);
       const total = pItems.length;
       const sDt = parseLocalDate(plan.startDate);
       const eDt = parseLocalDate(plan.endDate);

@@ -373,7 +373,8 @@
     store: 'gt_daily_v1',
     settings: 'gt_daily_settings',
     notes: 'gt_daily_notes_v1',
-    badges: 'gt_daily_badges'
+    badges: 'gt_daily_badges',
+    shiftLocks: 'dg_shift_locks_v1'
   };
 
   function readJsonLS(key) {
@@ -398,8 +399,9 @@
     const settings = readJsonLS(DAILY_KEYS.settings);
     const notes = readJsonLS(DAILY_KEYS.notes);
     const badges = readJsonLS(DAILY_KEYS.badges);
-    if (!store && !settings && !notes && !badges) return null;
-    return { store, settings, notes, badges };
+    const shiftLocks = readJsonLS(DAILY_KEYS.shiftLocks);
+    if (!store && !settings && !notes && !badges && !shiftLocks) return null;
+    return { store, settings, notes, badges, shiftLocks };
   }
 
   function hasDailyData(st) {
@@ -446,6 +448,10 @@
     if (cloudDG.badges && typeof cloudDG.badges === 'object') {
       const localBadges = readJsonLS(DAILY_KEYS.badges) || {};
       writeJsonLS(DAILY_KEYS.badges, { ...localBadges, ...cloudDG.badges });
+    }
+    if (cloudDG.shiftLocks && typeof cloudDG.shiftLocks === 'object') {
+      const localLocks = readJsonLS(DAILY_KEYS.shiftLocks) || {};
+      writeJsonLS(DAILY_KEYS.shiftLocks, { ...localLocks, ...cloudDG.shiftLocks });
     }
 
     try {
