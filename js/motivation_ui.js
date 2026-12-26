@@ -719,9 +719,16 @@
       const paras = String(entry.text || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
       const pullPara = paras[0] || '';
       const restParas = paras.slice(1);
+      const milestoneStatsHtml = entry.isBonus ? `
+        <div class="mtv-milestone-stats">
+          <div class="mtv-ms-stat"><span class="mtv-ms-val tabular">${overall.completedLectures}</span><span class="mtv-ms-lbl">Lectures done</span></div>
+          <div class="mtv-ms-stat"><span class="mtv-ms-val tabular">${pct}%</span><span class="mtv-ms-lbl">Syllabus</span></div>
+          <div class="mtv-ms-stat"><span class="mtv-ms-val tabular">${streak}d</span><span class="mtv-ms-lbl">Streak</span></div>
+        </div>` : '';
       bodySectionsHtml = `
         ${pullPara ? `<p class="mtv-body mtv-body-pull">${formatBodyParagraphHtml(pullPara)}</p>` : ''}
         ${restParas.map(p => `<p class="mtv-body">${formatBodyParagraphHtml(p)}</p>`).join('')}
+        ${milestoneStatsHtml}
       `;
     }
 
@@ -760,7 +767,7 @@
 
     rootEl.innerHTML = `
       <div class="mtv-modal-backdrop" data-mtv-action="backdrop">
-        <div class="mtv-card is-variant-${variant}" role="dialog" aria-modal="true" aria-labelledby="mtv-card-title">
+        <div class="mtv-card is-variant-${variant}${entry.isBonus ? ' is-bonus-card' : ''}" role="dialog" aria-modal="true" aria-labelledby="mtv-card-title">
           <div class="mtv-grab-handle" aria-hidden="true"></div>
           <header class="mtv-card-top">
             <div class="mtv-chips">
@@ -884,7 +891,10 @@
           stageEl.style.setProperty('--mtv-ring-glow-alpha', (0.20 + frac * 0.25).toFixed(2));
         }
         const dispPct = Math.round(frac * 100);
-        if (pctEl) pctEl.textContent = `${dispPct}%`;
+        if (pctEl) {
+          pctEl.style.display = maxScroll <= 2 ? 'none' : '';
+          pctEl.textContent = `${dispPct}%`;
+        }
 
         const milestone = dispPct >= 75 ? 75 : (dispPct >= 50 ? 50 : (dispPct >= 25 ? 25 : 0));
         if (milestone > lastMilestone && dispPct < 100) {

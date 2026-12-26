@@ -1420,3 +1420,47 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Compact, balanced layout for short bonus/milestone cards */
+.mtv-card.is-bonus-card {
+  height: auto;
+  min-height: 440px;
+  max-height: min(86dvh, 560px);
+}
+
+.mtv-card.is-bonus-card .mtv-card-scroll {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.mtv-milestone-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.mtv-ms-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--mtv-pri) 7%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--mtv-pri) 20%, var(--border));
+}
+
+.mtv-ms-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--mtv-pri);
+  line-height: 1.2;
+}
+
+.mtv-ms-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+}
