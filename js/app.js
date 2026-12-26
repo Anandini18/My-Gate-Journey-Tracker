@@ -83,7 +83,22 @@
     const paneFocus = document.getElementById('pane-focus');
     const aptPane = paneAptitude || document.getElementById('pane-aptitude');
     const paneDaily = document.getElementById('pane-daily');
-    [paneHome, paneChapters, paneFocus, aptPane, paneDaily].forEach(pane => pane && pane.classList.remove('active'));
+    const paneGrowth = document.getElementById('pane-growth');
+    [paneHome, paneChapters, paneFocus, aptPane, paneDaily, paneGrowth].forEach(pane => pane && pane.classList.remove('active'));
+
+    if (store.activeCourseId === 'growth') {
+      if (window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
+        window.PageCritters.destroyPageCritters();
+      }
+      if (headerContainer) headerContainer.style.display = 'none';
+      if (paneGrowth) {
+        paneGrowth.classList.add('active');
+        if (window.Growth && typeof window.Growth.render === 'function') {
+          window.Growth.render(store, paneGrowth);
+        }
+      }
+      return;
+    }
 
     if (store.activeCourseId === 'daily') {
       if (window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
@@ -879,6 +894,9 @@
       if (Render && typeof Render.getStoredGoal === 'function') {
         stateObj._goal = Render.getStoredGoal();
       }
+      if (window.GrowthStore && typeof window.GrowthStore.exportData === 'function') {
+        stateObj._growth = window.GrowthStore.exportData();
+      }
       const blob = new Blob([JSON.stringify(stateObj, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -911,6 +929,11 @@
         Render.renderHeader(store, headerContainer);
         const paneHome = document.getElementById('pane-home');
         if (paneHome) Render.renderHomeView(store, paneHome);
+      } else if (store.activeCourseId === 'growth') {
+        const paneGrowth = document.getElementById('pane-growth');
+        if (paneGrowth && window.Growth && typeof window.Growth.render === 'function') {
+          window.Growth.render(store, paneGrowth);
+        }
       }
       return;
     }
@@ -1468,7 +1491,7 @@
   });
 
   // Prevent Spacebar from accidentally toggling lecture or Daily Log checkboxes
-  const LECTURE_OR_DAILY_TICK_SELECTOR = '.lecture-check-input, [data-action="toggle-lecture"], [data-action="toggle-stage"], .dg-row-check, .dg-next-tick, [data-dg-action="toggle-item"], [data-dg-action="toggle-task"]';
+  const LECTURE_OR_DAILY_TICK_SELECTOR = '.lecture-check-input, [data-action="toggle-lecture"], [data-action="toggle-stage"], .dg-row-check, .dg-next-tick, [data-dg-action="toggle-item"], [data-dg-action="toggle-task"], .gr-tick';
   const blockSpacebarOnTicks = (e) => {
     if (e.key !== ' ' && e.code !== 'Space') return;
     const t = e.target;
@@ -1480,6 +1503,12 @@
   };
   document.addEventListener('keydown', blockSpacebarOnTicks, true);
   document.addEventListener('keyup', blockSpacebarOnTicks, true);
+
+  window.addEventListener('growth:changed', () => {
+    if (Render && sidebarContainer) {
+      Render.renderSidebar(store, sidebarContainer);
+    }
+  });
 
   // Global Keyboard Shortcuts
   document.addEventListener('keydown', (e) => {
@@ -1792,6 +1821,9 @@
         if (window.AppFocus && typeof window.AppFocus.reloadUserPrefs === 'function') {
           window.AppFocus.reloadUserPrefs();
         }
+      }
+      if (pendingState._growth && window.GrowthStore && typeof window.GrowthStore.importAndMerge === 'function') {
+        window.GrowthStore.importAndMerge(pendingState._growth);
       }
 
       closeModal();

@@ -355,19 +355,22 @@ textarea.input-text {
 
 .nav-item[data-course-id="home"] .icon-svg,
 .nav-item[data-course-id="focus"] .icon-svg,
-.nav-item[data-course-id="aptitude-practice"] .icon-svg {
+.nav-item[data-course-id="aptitude-practice"] .icon-svg,
+.nav-item[data-course-id="growth"] .icon-svg {
   color: var(--home-pri, var(--accent));
 }
 
 .nav-item[data-course-id="home"]:hover,
 .nav-item[data-course-id="focus"]:hover,
-.nav-item[data-course-id="aptitude-practice"]:hover {
+.nav-item[data-course-id="aptitude-practice"]:hover,
+.nav-item[data-course-id="growth"]:hover {
   background-color: var(--home-tint, var(--surface-soft));
 }
 
 .nav-item[data-course-id="home"].active,
 .nav-item[data-course-id="focus"].active,
-.nav-item[data-course-id="aptitude-practice"].active {
+.nav-item[data-course-id="aptitude-practice"].active,
+.nav-item[data-course-id="growth"].active {
   background-color: var(--home-tint, var(--surface-soft));
   color: var(--home-ink, var(--text));
   border-left-color: var(--home-pri, var(--accent));

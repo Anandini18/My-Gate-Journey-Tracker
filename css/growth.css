@@ -1,0 +1,1147 @@
+/* ==========================================================================
+   Nandini's Growth Quest — Aligned with Maths Practice & Daily Log Architecture
+   All selectors prefixed with gr-
+   ========================================================================== */
+
+#pane-growth {
+  position: relative;
+  color: var(--text);
+}
+
+#pane-growth.gr-tab-hidden *,
+#pane-growth.gr-tab-hidden *::before,
+#pane-growth.gr-tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+.gr-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 6px 0 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- 1. Hero (Matches .apt-hero) ---------- */
+.gr-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 24px 26px;
+  background: var(--home-grad, linear-gradient(135deg, var(--home-tint) 0%, transparent 100%));
+  border: 1px solid var(--home-line, var(--border));
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 880px) {
+  .gr-hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+    align-items: center;
+  }
+}
+
+.gr-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.gr-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--home-ink);
+  letter-spacing: 0.01em;
+}
+
+.gr-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--home-pri);
+  animation: gr-dot-pulse 2.2s ease-in-out infinite;
+}
+
+.gr-hero-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.gr-hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.gr-quick-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gr-nudge-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--home-tint);
+  border: 1px solid var(--home-line);
+}
+
+.gr-buddy-svg {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  color: var(--home-pri);
+}
+
+.gr-nudge-text {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text);
+  margin: 0;
+}
+
+.gr-quote-line {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 4px 0 0;
+}
+
+.gr-arc-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--home-pri, var(--accent)) 24%, var(--border));
+}
+
+.gr-arc-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  overflow: visible;
+}
+
+.gr-arc-labels {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gr-alarm-note {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- 2. 4-Card KPI Row (Matches .apt-kpi-grid) ---------- */
+.gr-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .gr-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .gr-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gr-kpi-card {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--home-pri, var(--accent)) 28%, var(--border));
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.gr-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--home-line);
+}
+
+.gr-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gr-kpi-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.gr-kpi-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--home-tint);
+  color: var(--home-pri);
+  border: 1px solid var(--home-line);
+}
+
+.gr-kpi-val {
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.gr-kpi-val small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.gr-kpi-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gr-kpi-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.gr-kpi-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--home-pri);
+  transition: width 320ms ease;
+}
+
+/* ---------- Cards, Buttons, Pills ---------- */
+.gr-card {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--home-pri, var(--accent)) 28%, var(--border));
+  border-radius: 16px;
+  padding: 18px;
+  transition: border-color 180ms ease;
+}
+
+.gr-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.gr-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gr-section-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+.gr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.gr-btn:hover {
+  border-color: var(--home-pri);
+}
+
+.gr-btn:active {
+  transform: scale(0.98);
+}
+
+.gr-btn-pri {
+  background: var(--home-tint);
+  border-color: var(--home-pri);
+  color: var(--home-ink);
+  font-weight: 600;
+}
+
+.gr-btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.gr-btn-danger:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.gr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--home-tint);
+  color: var(--home-ink);
+  border: 1px solid var(--home-line);
+}
+
+.gr-tone-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  background: transparent;
+}
+
+.gr-tone-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.gr-tone-btn.is-active {
+  background: var(--home-tint);
+  color: var(--home-ink);
+  font-weight: 600;
+}
+
+.gr-sleep-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--home-pri);
+  background: var(--home-tint);
+}
+
+/* ---------- 3. Today's Quests ---------- */
+.gr-quests-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 780px) {
+  .gr-quests-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gr-quest-card {
+  border: 1px solid color-mix(in srgb, var(--home-pri, var(--accent)) 22%, var(--border));
+  border-radius: 14px;
+  padding: 14px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.gr-quest-card.is-done {
+  border-color: var(--home-pri);
+  background: var(--home-tint);
+}
+
+.gr-quest-card.is-tiny {
+  border-style: dashed;
+  border-color: var(--home-pri);
+}
+
+.gr-quest-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.gr-tick {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 14px;
+  border: 1.5px solid var(--home-line);
+  background: transparent;
+  color: var(--home-pri);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 140ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.gr-tick:hover {
+  border-color: var(--home-pri);
+}
+
+.gr-tick.is-checked {
+  background: var(--home-tint);
+  border-color: var(--home-pri);
+}
+
+.gr-quest-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gr-quest-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gr-quest-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gr-quest-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gr-quest-cue {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.gr-quest-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gr-suggestions-bar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 4. Monthly Three ---------- */
+.gr-monthly-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 780px) {
+  .gr-monthly-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gr-month-card {
+  border: 1px solid color-mix(in srgb, var(--home-pri, var(--accent)) 22%, var(--border));
+  border-radius: 14px;
+  padding: 14px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.gr-month-card.is-complete {
+  border-color: var(--home-pri);
+  background: var(--home-tint);
+}
+
+.gr-month-card.is-empty-slot {
+  border-style: dashed;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  text-align: center;
+}
+
+.gr-month-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gr-ring-svg {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  color: var(--home-pri);
+}
+
+/* ---------- 5. Calendar & Constellation Layout ---------- */
+.gr-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 960px) {
+  .gr-two-col {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: start;
+  }
+}
+
+.gr-filter-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.gr-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gr-chip.is-active {
+  border-color: var(--home-pri);
+  background: var(--home-tint);
+  color: var(--home-ink);
+  font-weight: 600;
+}
+
+.gr-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.gr-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gr-cal-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--home-line, var(--border));
+  background: var(--home-tint, var(--surface-soft));
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  padding: 2px;
+  font-variant-numeric: tabular-nums;
+  transition: transform 120ms ease, border-color 140ms ease;
+}
+
+.gr-cal-cell:hover:not(.is-future) {
+  transform: translateY(-1px);
+  border-color: var(--home-pri);
+}
+
+.gr-cal-cell.is-empty {
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+.gr-cal-cell.is-future {
+  opacity: 0.35;
+  cursor: default;
+  border-color: var(--border);
+  background: var(--surface-soft);
+}
+
+.gr-cal-cell.is-today {
+  border-width: 1.5px;
+  border-color: var(--home-pri);
+  animation: gr-today-pulse 2.6s ease-in-out infinite;
+}
+
+.gr-cal-num {
+  font-size: 11px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.gr-cal-ring {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  pointer-events: none;
+}
+
+.gr-cal-badge {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 11px;
+  height: 11px;
+  color: var(--home-pri);
+}
+
+/* ---------- 6. Constellation ---------- */
+.gr-constellation-svg {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--home-pri, var(--accent)) 24%, var(--border));
+  background: transparent;
+  color: var(--home-pri);
+}
+
+.gr-gallery-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.gr-gallery-pill {
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--home-line);
+  background: var(--home-tint);
+  color: var(--home-ink);
+}
+
+/* ---------- 7. Insights & Weekly Review ---------- */
+.gr-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.gr-kpi-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+
+.gr-kpi-box-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.gr-kpi-box-val {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gr-habit-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.gr-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.gr-bar-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.gr-bar-fill {
+  height: 100%;
+  background: var(--home-pri);
+  border-radius: 999px;
+}
+
+.gr-badges-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gr-badge-item {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.gr-badge-item.is-earned {
+  border-color: var(--home-pri);
+  background: var(--home-tint);
+  color: var(--home-ink);
+  font-weight: 600;
+}
+
+/* ---------- Modals & Toasts ---------- */
+.gr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.gr-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--home-line, var(--border));
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+}
+
+.gr-input,
+.gr-textarea,
+.gr-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.gr-icon-picker {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.gr-icon-opt {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gr-icon-opt.is-selected {
+  border-color: var(--home-pri);
+  background: var(--home-tint);
+  color: var(--home-pri);
+}
+
+.gr-weekday-picker {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.gr-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1300;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--home-pri);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 340px;
+  animation: gr-toast-in 180ms ease;
+}
+
+/* ---------- Gamified Quest Elements ---------- */
+.gr-boss-bar-wrap {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--home-line);
+  background: var(--home-tint);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gr-boss-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--home-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.gr-shield-slots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.gr-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+}
+
+.gr-badge-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.gr-badge-card.is-earned {
+  border-color: var(--home-pri);
+  background: var(--home-tint);
+  color: var(--home-ink);
+}
+
+.gr-badge-ico {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gr-xp-pop {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--home-pri);
+  color: var(--home-on);
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+  animation: gr-xp-float 900ms ease-out forwards;
+}
+
+.gr-level-ring-burst {
+  animation: gr-ring-expand 650ms ease-out;
+}
+
+.gr-sun-rise {
+  animation: gr-sunrise-anim 750ms ease-out;
+}
+
+.gr-moon-stars {
+  animation: gr-twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes gr-xp-float {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  20% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-14px) scale(1); }
+}
+
+@keyframes gr-ring-expand {
+  0% { transform: scale(0.85); opacity: 0.4; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes gr-sunrise-anim {
+  0% { transform: translateY(8px); opacity: 0.4; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ---------- Outlined SVG Animations (transform, opacity, stroke-dashoffset only) ---------- */
+.gr-arc-draw {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  animation: gr-arc-reveal 900ms ease-out;
+}
+
+.gr-celestial-halo {
+  animation: gr-halo-pulse 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.gr-tick-check {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+}
+
+.gr-tick.is-checked .gr-tick-check {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 280ms ease;
+}
+
+.gr-spark-burst {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.gr-tick.is-just-ticked .gr-spark-burst {
+  animation: gr-spark 480ms ease-out;
+}
+
+.gr-flame-svg {
+  animation: gr-flame-flicker 2.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.gr-buddy-bob {
+  animation: gr-bob 2.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.gr-pushup-char {
+  animation: gr-pushup 650ms ease-in-out 2;
+  transform-origin: center bottom;
+}
+
+.gr-trophy-draw {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 0;
+  animation: gr-draw-path 700ms ease-out;
+}
+
+.gr-constellation-line {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 0;
+  animation: gr-line-draw 800ms ease-out;
+}
+
+.gr-star-twinkle {
+  animation: gr-twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes gr-dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+@keyframes gr-arc-reveal {
+  0% { stroke-dashoffset: 420; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes gr-halo-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes gr-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes gr-today-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes gr-spark {
+  0% { opacity: 0.95; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+@keyframes gr-flame-flicker {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes gr-pushup {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes gr-draw-path {
+  0% { stroke-dashoffset: 120; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes gr-line-draw {
+  0% { stroke-dashoffset: 220; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes gr-twinkle {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes gr-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-eyebrow-dot,
+  .gr-arc-draw,
+  .gr-celestial-halo,
+  .gr-buddy-bob,
+  .gr-cal-cell.is-today,
+  .gr-flame-svg,
+  .gr-pushup-char,
+  .gr-trophy-draw,
+  .gr-constellation-line,
+  .gr-star-twinkle,
+  .gr-xp-pop,
+  .gr-level-ring-burst,
+  .gr-sun-rise,
+  .gr-moon-stars,
+  .gr-tick.is-just-ticked .gr-spark-burst,
+  .gr-toast {
+    animation: none !important;
+  }
+  .gr-tick.is-checked .gr-tick-check,
+  .gr-kpi-bar > span,
+  .gr-btn,
+  .gr-cal-cell {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .gr-shell {
+    padding: 4px 0 44px;
+    gap: 14px;
+  }
+  .gr-card,
+  .gr-hero {
+    padding: 14px;
+  }
+  .gr-cal-grid,
+  .gr-cal-weekdays {
+    gap: 4px;
+  }
+}

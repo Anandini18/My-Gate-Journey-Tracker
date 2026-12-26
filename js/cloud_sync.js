@@ -466,10 +466,14 @@
     const motivations = (typeof window !== 'undefined' && window.Motivation && typeof window.Motivation.exportSyncState === 'function')
       ? window.Motivation.exportSyncState()
       : null;
+    const growth = (typeof window !== 'undefined' && window.GrowthStore && typeof window.GrowthStore.exportData === 'function')
+      ? window.GrowthStore.exportData()
+      : null;
     return {
       goal: goal || null,
       dailyGoals: readDailyGoalsPayload(),
-      motivations: motivations || null
+      motivations: motivations || null,
+      growth: growth || null
     };
   }
 
@@ -477,7 +481,7 @@
     const uid = currentUser.id;
     const email = (currentUser.email || '').trim().toLowerCase();
     const displayName = (typeof storeRef.getUserName === 'function') ? storeRef.getUserName() : '';
-    const sent = new Set(sectionsSet && sectionsSet.size ? sectionsSet : ['progress', 'focus', 'goal', 'dailyGoals']);
+    const sent = new Set(sectionsSet && sectionsSet.size ? sectionsSet : ['progress', 'focus', 'goal', 'dailyGoals', 'growth']);
 
     const payload = {
       user_id: uid,
@@ -486,7 +490,7 @@
     };
     if (sent.has('progress') || sent.has('all')) payload.progress_json = storeRef.exportState();
     if (sent.has('focus') || sent.has('all')) payload.focus_json = buildFocusPayload();
-    if (sent.has('goal') || sent.has('dailyGoals') || sent.has('all')) payload.prefs_json = buildPrefsPayload(uid);
+    if (sent.has('goal') || sent.has('dailyGoals') || sent.has('growth') || sent.has('all')) payload.prefs_json = buildPrefsPayload(uid);
     return { payload, sent: Array.from(sent) };
   }
 
@@ -585,6 +589,14 @@
 
       if (typeof storeRef.reloadForUser === 'function') {
         storeRef.reloadForUser(uid, cloudProgress, resolvedName);
+      }
+
+      if (typeof window !== 'undefined' && window.GrowthStore) {
+        if (typeof window.GrowthStore.reload === 'function') window.GrowthStore.reload();
+        if (typeof window.GrowthStore.applyCloudMerge === 'function') {
+          const res = window.GrowthStore.applyCloudMerge(cloudPrefs && cloudPrefs.growth ? cloudPrefs.growth : null);
+          if (res && res.differsFromCloud) markDirty('growth');
+        }
       }
 
       if (root.AppFocusEngine && typeof root.AppFocusEngine.switchUser === 'function') {
