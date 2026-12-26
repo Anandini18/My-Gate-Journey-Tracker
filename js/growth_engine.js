@@ -1,6 +1,6 @@
 /**
  * growth_engine.js - Pure functions for Nandini's Growth Quest
- * Dates (4:00 AM rollover), day themes, streaks, XP, levels, shields, badges, insights.
+ * Dates (4:00 AM rollover), day themes, time-cutoffs, streaks, XP, levels, shields, badges, insights.
  */
 (function (root, factory) {
   const mod = factory(root);
@@ -20,12 +20,31 @@
   ];
 
   const BADGE_DEFS = [
-    { id: 'first_tick',    title: 'First Sprout',     desc: 'Completed your very first habit tick' },
-    { id: 'complete_7',    title: '7 Complete Days',  desc: 'Closed all scheduled rings on 7 days' },
-    { id: 'complete_30',   title: '30 Complete Days', desc: 'Closed all scheduled rings on 30 days' },
-    { id: 'wake_5_row',    title: '5 Early Mornings', desc: 'Woke up on time 5 scheduled days in a row' },
-    { id: 'first_comeback',title: 'Bounce Back',      desc: 'Returned after a missed day' },
-    { id: 'monthly_all_3', title: 'Monthly Trio',     desc: 'Completed all 3 goals in a month' }
+    { id: 'first_tick',     title: 'First Sprout',     desc: 'Complete your very first quest', target: 1 },
+    { id: 'complete_7',     title: '7 Complete Days',  desc: 'Close all scheduled rings on 7 days', target: 7 },
+    { id: 'complete_30',    title: '30 Complete Days', desc: 'Close all scheduled rings on 30 days', target: 30 },
+    { id: 'wake_5_row',     title: '5 Early Mornings', desc: 'Wake up on time 5 scheduled days in a row', target: 5 },
+    { id: 'first_comeback', title: 'Bounce Back',      desc: 'Return after a missed day', target: 1 },
+    { id: 'monthly_all_3',  title: 'Monthly Trio',     desc: 'Complete all 3 summits in a month', target: 3 }
+  ];
+
+  const MASTERY_RANKS = [
+    { name: 'Novice', min: 0 },
+    { name: 'Bronze', min: 7 },
+    { name: 'Silver', min: 21 },
+    { name: 'Gold',   min: 50 },
+    { name: 'Legend', min: 100 }
+  ];
+
+  const MILESTONES = [
+    { id: 'w1',  label: '1 Week',     days: 7 },
+    { id: 'w2',  label: '2 Weeks',    days: 14 },
+    { id: 'w3',  label: '3 Weeks',    days: 21 },
+    { id: 'm1',  label: '1 Month',    days: 30 },
+    { id: 'm15', label: '1.5 Months', days: 45 },
+    { id: 'm2',  label: '2 Months',   days: 60 },
+    { id: 'm25', label: '2.5 Months', days: 75 },
+    { id: 'm3',  label: '3 Months',   days: 90 }
   ];
 
   function pad2(n) {
@@ -100,6 +119,7 @@
   function isHabitScheduledOnDate(habit, dateStr) {
     if (!habit) return false;
     if (habit.startDate && dateStr < habit.startDate) return false;
+    if (habit.deletedAt && dateStr >= habit.deletedAt) return false;
     if (habit.archivedFrom && dateStr >= habit.archivedFrom) return false;
     if (isDateInPausedRanges(dateStr, habit.pausedRanges)) return false;
     const days = Array.isArray(habit.days) && habit.days.length > 0 ? habit.days : [0, 1, 2, 3, 4, 5, 6];
@@ -112,8 +132,29 @@
     if (!m) return null;
     let h = Number(m[1]);
     const min = Number(m[2]);
-    if (isEveningCutoff && h < 4) h += 24; // 00:00..03:59 belongs to same Growth Day evening
+    if (isEveningCutoff && h < 4) h += 24;
     return h * 60 + min;
+  }
+
+  function computeDefaultGraceTime(targetHHMM) {
+    const mins = parseHHMMToMins(targetHHMM, false);
+    if (mins === null) return '06:00';
+    const next = (mins + 30) % (24 * 60);
+    return `${pad2(Math.floor(next / 60))}:${pad2(next % 60)}`;
+  }
+
+  function isEveningTimeHabit(habit) {
+    if (!habit || habit.type !== 'time') return false;
+    const mins = parseHHMMToMins(habit.target || '', false);
+    return mins !== null && mins >= 18 * 60;
+  }
+
+  function isTimeHabitLocked(habit, nowInput) {
+    if (!isEveningTimeHabit(habit)) return false;
+    const d = nowInput instanceof Date ? nowInput : (nowInput ? new Date(nowInput) : new Date());
+    const h = d.getHours();
+    // Evening bedtime/cutoff logging opens at 7:00 PM (19:00) through 3:59 AM of that Growth day
+    return h >= 4 && h < 19;
   }
 
   function formatTimeFromDate(d) {
@@ -136,7 +177,7 @@
    */
   function evaluateTimeCutoff(habit, hhmm) {
     const targetStr = habit.target || '05:30';
-    const tinyStr = habit.tinyTarget || (habit.id === 'sleep' ? '22:30' : '06:00');
+    const tinyStr = habit.tinyTarget || computeDefaultGraceTime(targetStr);
     const targetRaw = parseHHMMToMins(targetStr, false);
     const isEvening = targetRaw !== null && targetRaw >= 18 * 60;
     const targetMins = parseHHMMToMins(targetStr, isEvening);
@@ -154,10 +195,23 @@
     return Array.isArray(arr) ? arr.length : 0;
   }
 
-  function getEffectiveHabitLog(habit, dateStr, logsMap, lectureDatesMap) {
+  function getAutoMathsCount(dateStr, aptLogsMap) {
+    if (!aptLogsMap || typeof aptLogsMap !== 'object') return 0;
+    const entry = aptLogsMap[dateStr];
+    return entry && Number(entry.count) ? Number(entry.count) : 0;
+  }
+
+  function getEffectiveHabitLog(habit, dateStr, logsMap, lectureDatesMap, aptLogsMap) {
     if (habit && habit.autoType === 'lectures') {
       const target = Number(habit.target) || 2.5;
       const count = getAutoLectureCount(dateStr, lectureDatesMap);
+      if (count >= target) return { status: 'done', value: count, auto: true };
+      if (count >= 1) return { status: 'tiny', value: count, auto: true };
+      return { status: 'none', value: count, auto: true };
+    }
+    if (habit && habit.autoType === 'maths') {
+      const target = Number(habit.target) || 5;
+      const count = getAutoMathsCount(dateStr, aptLogsMap);
       if (count >= target) return { status: 'done', value: count, auto: true };
       if (count >= 1) return { status: 'tiny', value: count, auto: true };
       return { status: 'none', value: count, auto: true };
@@ -175,7 +229,6 @@
   }
 
   function collectAllDates(data, todayStr) {
-    const set = new Set();
     let minDate = todayStr;
     const habits = Array.isArray(data && data.habits) ? data.habits : [];
     for (let i = 0; i < habits.length; i++) {
@@ -185,12 +238,10 @@
     }
     const logs = (data && data.logs) || {};
     Object.keys(logs).forEach((d) => {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(d)) {
-        set.add(d);
-        if (d < minDate) minDate = d;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d < minDate) {
+        minDate = d;
       }
     });
-    // Build continuous range from minDate to todayStr
     const out = [];
     let cur = minDate;
     let guard = 0;
@@ -223,7 +274,24 @@
     };
   }
 
-  function getMonthlyGoalProgress(goal, data, monthKey, lectureDatesMap) {
+  function getMasteryForCount(totalCompletions) {
+    let cur = MASTERY_RANKS[0];
+    let next = MASTERY_RANKS[1] || null;
+    for (let i = 0; i < MASTERY_RANKS.length; i++) {
+      if (totalCompletions >= MASTERY_RANKS[i].min) {
+        cur = MASTERY_RANKS[i];
+        next = MASTERY_RANKS[i + 1] || null;
+      }
+    }
+    return {
+      name: cur.name,
+      count: totalCompletions,
+      nextName: next ? next.name : null,
+      toNext: next ? Math.max(0, next.min - totalCompletions) : 0
+    };
+  }
+
+  function getMonthlyGoalProgress(goal, data, monthKey, lectureDatesMap, aptLogsMap) {
     if (!goal || !goal.title) return { current: 0, target: 1, pct: 0, done: false };
     if (goal.type === 'yesno') {
       const done = Boolean(goal.doneAt);
@@ -237,24 +305,20 @@
         const logs = data.logs || {};
         Object.keys(logs).forEach((d) => {
           if (d.slice(0, 7) !== monthKey) return;
-          const entry = getEffectiveHabitLog(habit, d, logs, lectureDatesMap);
+          const entry = getEffectiveHabitLog(habit, d, logs, lectureDatesMap, aptLogsMap);
           if (isPositiveStatus(entry.status)) count++;
         });
       }
       const done = count >= target;
       return { current: count, target, pct: Math.min(100, Math.round((count / target) * 100)), done };
     }
-    // number
     const target = Math.max(1, Number(goal.target) || 1);
     const current = Math.max(0, Number(goal.progress) || 0);
     const done = current >= target || Boolean(goal.doneAt);
     return { current, target, pct: Math.min(100, Math.round((current / target) * 100)), done };
   }
 
-  /**
-   * Computes all Growth stats from logs & monthly goals (no driftable stored counters).
-   */
-  function computeStats(data, todayStr, lectureDatesMap) {
+  function computeStats(data, todayStr, lectureDatesMap, aptLogsMap) {
     const safeData = data || { habits: [], logs: {}, monthly: {} };
     const habits = Array.isArray(safeData.habits) ? safeData.habits : [];
     const logs = safeData.logs || {};
@@ -272,6 +336,9 @@
     let wakeRow = 0;
     let bestWakeRow = 0;
 
+    const habitTotalCompletions = {};
+    habits.forEach((h) => { if (h) habitTotalCompletions[h.id] = 0; });
+
     const daySummaries = {};
     let prevDayMissed = false;
     let hadAnyActivityBefore = false;
@@ -280,7 +347,7 @@
       const d = dates[i];
       const scheduled = habits.filter((h) => isHabitScheduledOnDate(h, d));
       if (scheduled.length === 0) {
-        daySummaries[d] = { scheduled: 0, positive: 0, done: 0, tiny: 0, late: 0, complete: false, shielded: false };
+        daySummaries[d] = { scheduled: 0, positive: 0, done: 0, tiny: 0, late: 0, complete: false, shielded: false, xp: 0 };
         continue;
       }
 
@@ -292,17 +359,19 @@
 
       for (let j = 0; j < scheduled.length; j++) {
         const h = scheduled[j];
-        const entry = getEffectiveHabitLog(h, d, logs, lectureDatesMap);
+        const entry = getEffectiveHabitLog(h, d, logs, lectureDatesMap, aptLogsMap);
         if (entry.status === 'done') {
           pos++;
           doneCnt++;
           totalTicks++;
           dayXp += 10;
+          habitTotalCompletions[h.id] = (habitTotalCompletions[h.id] || 0) + 1;
         } else if (entry.status === 'tiny') {
           pos++;
           tinyCnt++;
           totalTicks++;
           dayXp += 6;
+          habitTotalCompletions[h.id] = (habitTotalCompletions[h.id] || 0) + 1;
         } else if (entry.status === 'late') {
           lateCnt++;
           totalTicks++;
@@ -340,7 +409,6 @@
           if (currentStreak > 0 && shields > 0) {
             shields--;
             shielded = true;
-            // Streak preserved by shield
           } else {
             currentStreak = 0;
           }
@@ -371,8 +439,8 @@
       };
     }
 
-    // Monthly goal XP
     let anyAllThreeMonth = false;
+    let maxMonthlyDone = 0;
     const monthly = safeData.monthly || {};
     Object.keys(monthly).forEach((mKey) => {
       const slots = Array.isArray(monthly[mKey]) ? monthly[mKey] : [];
@@ -380,23 +448,23 @@
       for (let s = 0; s < 3; s++) {
         const g = slots[s];
         if (!g || !g.title) continue;
-        const prog = getMonthlyGoalProgress(g, safeData, mKey, lectureDatesMap);
+        const prog = getMonthlyGoalProgress(g, safeData, mKey, lectureDatesMap, aptLogsMap);
         if (prog.done) {
           xp += 100;
           doneInMonth++;
         }
       }
+      if (doneInMonth > maxMonthlyDone) maxMonthlyDone = doneInMonth;
       if (doneInMonth === 3) {
         xp += 150;
         anyAllThreeMonth = true;
       }
     });
 
-    const todaySummary = daySummaries[todayStr] || { scheduled: 0, positive: 0, done: 0, tiny: 0, late: 0, complete: false, shielded: false };
+    const todaySummary = daySummaries[todayStr] || { scheduled: 0, positive: 0, done: 0, tiny: 0, late: 0, complete: false, shielded: false, xp: 0 };
     const yesterdayStr = addDays(todayStr, -1);
     const yestSummary = daySummaries[yesterdayStr] || { scheduled: 0, positive: 0 };
 
-    // Consecutive missed days ending yesterday
     let missedDaysBeforeToday = 0;
     let cursor = yesterdayStr;
     for (let k = 0; k < 30; k++) {
@@ -423,6 +491,15 @@
       monthly_all_3: anyAllThreeMonth
     };
 
+    const badgeProgress = {
+      first_tick: Math.min(1, totalTicks),
+      complete_7: Math.min(7, completeDays),
+      complete_30: Math.min(30, completeDays),
+      wake_5_row: Math.min(5, bestWakeRow),
+      first_comeback: Math.min(1, comebacks),
+      monthly_all_3: Math.min(3, maxMonthlyDone)
+    };
+
     const level = getLevelForXp(xp);
 
     return {
@@ -439,16 +516,18 @@
       yestSummary,
       missedDaysBeforeToday,
       daySummaries,
-      badges
+      badges,
+      badgeProgress,
+      habitTotalCompletions
     };
   }
 
-  function computeHabitStreak(habit, data, todayStr, lectureDatesMap) {
+  function computeHabitStreak(habit, data, todayStr, lectureDatesMap, aptLogsMap) {
     if (!habit) return 0;
     const logs = (data && data.logs) || {};
     let streak = 0;
     let cur = todayStr;
-    const todayEntry = getEffectiveHabitLog(habit, todayStr, logs, lectureDatesMap);
+    const todayEntry = getEffectiveHabitLog(habit, todayStr, logs, lectureDatesMap, aptLogsMap);
     if (isHabitScheduledOnDate(habit, todayStr) && isPositiveStatus(todayEntry.status)) {
       streak++;
     }
@@ -459,7 +538,7 @@
         cur = addDays(cur, -1);
         continue;
       }
-      const e = getEffectiveHabitLog(habit, cur, logs, lectureDatesMap);
+      const e = getEffectiveHabitLog(habit, cur, logs, lectureDatesMap, aptLogsMap);
       if (isPositiveStatus(e.status)) {
         streak++;
         cur = addDays(cur, -1);
@@ -470,7 +549,7 @@
     return streak;
   }
 
-  function computeInsights(data, todayStr, lectureDatesMap) {
+  function computeInsights(data, todayStr, lectureDatesMap, aptLogsMap) {
     const habits = (data && data.habits) || [];
     const logs = (data && data.logs) || {};
     const trend30 = [];
@@ -478,6 +557,7 @@
 
     let wakeSum = 0, wakeCnt = 0;
     let sleepSum = 0, sleepCnt = 0;
+    let totalPositive = 0;
 
     for (let i = 29; i >= 0; i--) {
       const d = addDays(todayStr, -i);
@@ -486,8 +566,11 @@
       let pos = 0;
       for (let j = 0; j < sched.length; j++) {
         const h = sched[j];
-        const e = getEffectiveHabitLog(h, d, logs, lectureDatesMap);
-        if (isPositiveStatus(e.status)) pos++;
+        const e = getEffectiveHabitLog(h, d, logs, lectureDatesMap, aptLogsMap);
+        if (isPositiveStatus(e.status)) {
+          pos++;
+          totalPositive++;
+        }
         if (h.id === 'wake' && e.value && /^\d{1,2}:\d{2}$/.test(e.value)) {
           const m = parseHHMMToMins(e.value, false);
           if (m !== null) { wakeSum += m; wakeCnt++; }
@@ -502,25 +585,27 @@
       trend30.push({ date: d, pct: sched.length ? Math.round((pos / sched.length) * 100) : 0, pos, sched: sched.length });
     }
 
-    const byHabit = habits.filter((h) => !h.archivedFrom).map((h) => {
+    const byHabit = habits.filter((h) => !h.archivedFrom && !h.deletedAt).map((h) => {
       let sched = 0, pos = 0;
       for (let i = 29; i >= 0; i--) {
         const d = addDays(todayStr, -i);
         if (!isHabitScheduledOnDate(h, d)) continue;
         sched++;
-        if (isPositiveStatus(getEffectiveHabitLog(h, d, logs, lectureDatesMap).status)) pos++;
+        if (isPositiveStatus(getEffectiveHabitLog(h, d, logs, lectureDatesMap, aptLogsMap).status)) pos++;
       }
-      return { id: h.id, title: h.title, pct: sched ? Math.round((pos / sched) * 100) : 0, pos, sched };
+      return { id: h.id, title: h.title, category: h.category || '', pct: sched ? Math.round((pos / sched) * 100) : 0, pos, sched };
     });
 
     const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     let bestWeekday = null;
     let bestPct = -1;
-    for (let w = 0; w < 7; w++) {
-      const b = weekdayBuckets[w];
-      if (b.sched > 0) {
-        const p = Math.round((b.pos / b.sched) * 100);
-        if (p > bestPct) { bestPct = p; bestWeekday = { name: dayNames[w], pct: p }; }
+    if (totalPositive > 0) {
+      for (let w = 0; w < 7; w++) {
+        const b = weekdayBuckets[w];
+        if (b.sched > 0 && b.pos > 0) {
+          const p = Math.round((b.pos / b.sched) * 100);
+          if (p > bestPct) { bestPct = p; bestWeekday = { name: dayNames[w], pct: p }; }
+        }
       }
     }
 
@@ -530,6 +615,7 @@
     };
 
     return {
+      totalPositive,
       trend30,
       byHabit,
       bestWeekday,
@@ -538,9 +624,134 @@
     };
   }
 
+  /**
+   * Splits [startMins, endMins) across midnight if endMins < startMins.
+   * Rejects zero-length (startMins === endMins).
+   */
+  function splitBlockAcrossMidnight(dateStr, startMins, endMins) {
+    const s = Math.max(0, Math.min(1440, Math.round(Number(startMins) || 0)));
+    const e = Math.max(0, Math.min(1440, Math.round(Number(endMins) || 0)));
+    if (s === e) return [];
+    if (e > s) return [{ date: dateStr, start: s, end: e }];
+    const out = [];
+    if (s < 1440) out.push({ date: dateStr, start: s, end: 1440 });
+    if (e > 0) out.push({ date: addDays(dateStr, 1), start: 0, end: e });
+    return out;
+  }
+
+  function getActiveBlocks(dayObj) {
+    const map = (dayObj && dayObj.blocks) || {};
+    return Object.keys(map)
+      .map((id) => Object.assign({ id }, map[id]))
+      .filter((b) => b && !b.deletedAt && b.end > b.start)
+      .sort((a, b) => a.start - b.start);
+  }
+
+  function findOverlaps(dayObj, startMins, endMins, excludeId) {
+    return getActiveBlocks(dayObj).filter((b) => b.id !== excludeId && b.start < endMins && b.end > startMins);
+  }
+
+  function computeDay24hStats(dayObj) {
+    const blocks = getActiveBlocks(dayObj);
+    let productiveMins = 0;
+    let wastedMins = 0;
+    let importantLostMins = 0;
+    let sleepMins = 0;
+    let screenMins = 0;
+    const byTag = {};
+
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      const dur = Math.max(0, b.end - b.start);
+      if (b.kind === 'productive') productiveMins += dur;
+      else if (b.kind === 'wasted') wastedMins += dur;
+      else if (b.kind === 'important_lost') importantLostMins += dur;
+      else if (b.kind === 'sleep') sleepMins += dur;
+      if (b.screen) screenMins += dur;
+      if (b.tag) byTag[b.tag] = (byTag[b.tag] || 0) + dur;
+    }
+
+    const gaps = [];
+    let cursor = 0;
+    for (let i = 0; i < blocks.length; i++) {
+      if (blocks[i].start > cursor) {
+        gaps.push({ start: cursor, end: blocks[i].start, mins: blocks[i].start - cursor });
+      }
+      cursor = Math.max(cursor, blocks[i].end);
+    }
+    if (cursor < 1440) gaps.push({ start: cursor, end: 1440, mins: 1440 - cursor });
+
+    const loggedMins = productiveMins + wastedMins + importantLostMins + sleepMins;
+    return {
+      blocks,
+      gaps,
+      productiveMins,
+      wastedMins,
+      importantLostMins,
+      sleepMins,
+      screenMins,
+      loggedMins,
+      unloggedMins: Math.max(0, 1440 - loggedMins),
+      byTag
+    };
+  }
+
+  function formatMinsDuration(mins) {
+    const m = Math.max(0, Math.round(mins));
+    const h = Math.floor(m / 60);
+    const rem = m % 60;
+    if (h === 0) return `${rem}m`;
+    if (rem === 0) return `${h}h`;
+    return `${h}h ${rem}m`;
+  }
+
+  function formatMinsHHMM(mins) {
+    const m = Math.max(0, Math.min(1440, Math.round(mins)));
+    const h = Math.floor(m / 60) % 24;
+    const min = m % 60;
+    return `${pad2(h)}:${pad2(min)}`;
+  }
+
+  function findPeakWastedWindow(data, monthKey, daysInMonth) {
+    const hourBuckets = new Array(24).fill(0);
+    const days = (data && data.days) || {};
+    let loggedDaysCount = 0;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dStr = `${monthKey}-${pad2(d)}`;
+      const blocks = getActiveBlocks(days[dStr]);
+      if (blocks.length > 0) loggedDaysCount++;
+      for (let i = 0; i < blocks.length; i++) {
+        const b = blocks[i];
+        if (b.kind !== 'wasted') continue;
+        for (let h = 0; h < 24; h++) {
+          const hs = h * 60;
+          const he = hs + 60;
+          const ov = Math.min(b.end, he) - Math.max(b.start, hs);
+          if (ov > 0) hourBuckets[h] += ov;
+        }
+      }
+    }
+    if (loggedDaysCount < 7) return '';
+    let bestH = -1;
+    let bestVal = 0;
+    for (let h = 0; h < 24; h++) {
+      const pair = hourBuckets[h] + hourBuckets[(h + 1) % 24];
+      if (pair > bestVal) { bestVal = pair; bestH = h; }
+    }
+    if (bestVal === 0 || bestH < 0) return '';
+    const fmtH = (hr) => {
+      const ampm = hr >= 12 ? 'PM' : 'AM';
+      const h12 = hr % 12 === 0 ? 12 : hr % 12;
+      return `${h12} ${ampm}`;
+    };
+    return `Most time slips away between ${fmtH(bestH)} and ${fmtH((bestH + 2) % 24)}.`;
+  }
+
   return {
     LEVELS,
     BADGE_DEFS,
+    MASTERY_RANKS,
+    MILESTONES,
     formatDateLocal,
     parseDateLocal,
     addDays,
@@ -549,13 +760,25 @@
     getDayOfWeek,
     getDayTheme,
     isHabitScheduledOnDate,
+    parseHHMMToMins,
+    computeDefaultGraceTime,
+    isEveningTimeHabit,
+    isTimeHabitLocked,
     evaluateTimeCutoff,
     formatTimeFromDate,
     formatTime12h,
     getEffectiveHabitLog,
+    getMasteryForCount,
     getMonthlyGoalProgress,
     computeStats,
     computeHabitStreak,
-    computeInsights
+    computeInsights,
+    splitBlockAcrossMidnight,
+    getActiveBlocks,
+    findOverlaps,
+    computeDay24hStats,
+    formatMinsDuration,
+    formatMinsHHMM,
+    findPeakWastedWindow
   };
 }));

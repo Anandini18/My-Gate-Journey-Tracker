@@ -1,5 +1,5 @@
 /**
- * growth_view.js - UI rendering and event delegation for Nandini's Growth Quest
+ * growth_view.js - Clean, Compact & Minimal "My Growth Journal"
  * Exposed as window.Growth.render(store, pane)
  */
 (function (root, factory) {
@@ -25,11 +25,10 @@
     target:     '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
     flame:      '<path d="M12 2c.5 4-3 6-3 10a4 4 0 0 0 8 0c0-3-2-5-2-8-1 1-2 2-3-2z"/>',
     shield:     '<path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/>',
-    trophy:     '<path d="M6 4h12v5a6 6 0 0 1-12 0zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3M12 15v5M8 20h8"/>',
-    trash:      '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>'
+    trophy:     '<path d="M6 4h12v5a6 6 0 0 1-12 0zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3M12 15v5M8 20h8"/>'
   };
 
-  const PICKER_ICONS = Object.keys(ICONS).filter((k) => k !== 'trash');
+  const PICKER_ICONS = Object.keys(ICONS);
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -40,24 +39,38 @@
       .replace(/'/g, '&#39;');
   }
 
-  function svgIcon(name, size, extraClass) {
+  function svgIcon(name, size) {
     const body = ICONS[name] || ICONS.spark;
-    const s = size || 18;
-    return `<svg class="gr-ico ${extraClass || ''}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    const s = size || 16;
+    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
   }
 
-  let _calMonthKey = null;
-  let _calFilterHabitId = 'all';
+  let _monthKey = null;
+  let _active24hDate = null;
   let _lastRenderedDate = null;
   let _boundPane = null;
   let _timersBound = false;
+  let _resizeObserver = null;
   let _storeRef = null;
   let _paneRef = null;
-  let _justTickedId = null;
-  let _justTickedXp = 0;
-  let _justPushup = false;
-  let _justLeveledUp = false;
-  let _justCompletedMonthlyId = null;
+  let _suppressAutoRender = false;
+  let _openMenuId = null;
+  let _open24hMenu = false;
+  let _quoteOffset = 0;
+  let _justStampedId = null;
+
+  function getPageThemeDate(growthDate) {
+    if (root.AppState && typeof root.AppState.getAppDayDateString === 'function') {
+      return root.AppState.getAppDayDateString() || growthDate;
+    }
+    return growthDate;
+  }
+
+  function getMaps(store) {
+    const lectureDatesMap = (store && store.state && store.state.lecture_dates) || {};
+    const aptLogsMap = (store && store.state && store.state.aptitude_practice && store.state.aptitude_practice.logs) || {};
+    return { lectureDatesMap, aptLogsMap };
+  }
 
   function applyThemeVars(el, theme) {
     if (!el || !theme) return;
@@ -69,552 +82,742 @@
     el.style.setProperty('--home-grad', theme.grad);
   }
 
-  function showGrowthToast(msg, theme) {
+  function formatReadableDay(dateStr) {
+    const d = root.GrowthEngine.parseDateLocal(dateStr);
+    if (!d) return dateStr;
+    return d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+
+  function showGrowthToast(msg, theme, opts) {
     if (typeof document === 'undefined') return;
-    const existing = document.querySelectorAll('.gr-toast');
-    existing.forEach((n) => n.remove());
+    const o = opts || {};
+    document.querySelectorAll('.gr-toast').forEach((n) => n.remove());
     const toast = document.createElement('div');
     toast.className = 'gr-toast';
     toast.setAttribute('role', 'status');
     applyThemeVars(toast, theme);
-    toast.textContent = msg;
+    const span = document.createElement('span');
+    span.textContent = msg;
+    toast.appendChild(span);
+    if (o.undoLabel && typeof o.onUndo === 'function') {
+      const uBtn = document.createElement('button');
+      uBtn.type = 'button';
+      uBtn.className = 'gr-btn gr-btn-pri';
+      uBtn.textContent = o.undoLabel;
+      uBtn.onclick = () => { toast.remove(); o.onUndo(); };
+      toast.appendChild(uBtn);
+    }
     document.body.appendChild(toast);
-    setTimeout(() => {
-      if (toast.parentNode) toast.parentNode.removeChild(toast);
-    }, 4000);
+    setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, o.duration || 4000);
   }
 
-  function getGreeting(nowDate) {
-    const h = nowDate.getHours();
-    if (h < 12) return 'Good morning, Nandini';
-    if (h < 17) return 'Good afternoon, Nandini';
-    return 'Good evening, Nandini';
+  function closePopover() {
+    const old = document.getElementById('gr-block-popover');
+    if (old) old.remove();
   }
 
-  function getWeekKey(dateStr) {
-    const d = root.GrowthEngine.parseDateLocal(dateStr);
-    if (!d) return dateStr;
-    const day = d.getDay();
-    const diffToMon = day === 0 ? -6 : 1 - day;
-    d.setDate(d.getDate() + diffToMon);
-    return root.GrowthEngine.formatDateLocal(d);
-  }
+  function commit(actionFn, opts) {
+    if (!_storeRef || !_paneRef) return;
+    const o = opts || {};
+    const prevScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
+    closePopover();
 
-  function renderBuddySvg(isIdle, isPushup) {
-    if (isPushup) {
-      return `
-        <svg class="gr-buddy-svg" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="8" y1="64" x2="72" y2="64" opacity="0.4"/>
-          <g class="gr-pushup-char">
-            <circle cx="58" cy="40" r="7" fill="var(--home-tint)"/>
-            <path d="M54 36 Q58 30 62 36"/>
-            <circle cx="60" cy="40" r="1" fill="currentColor" stroke="none"/>
-            <path d="M51 45 L24 52 L14 63"/>
-            <path d="M46 47 L46 63"/>
-          </g>
-        </svg>`;
+    _suppressAutoRender = true;
+    try { actionFn(); } finally { _suppressAutoRender = false; }
+
+    if (o.stampedId) _justStampedId = o.stampedId;
+    render(_storeRef, _paneRef);
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo(0, prevScrollY);
     }
-    if (isIdle) {
-      return `
-        <svg class="gr-buddy-svg" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="66" x2="68" y2="66" opacity="0.35"/>
-          <g class="gr-buddy-bob">
-            <circle cx="40" cy="30" r="10" fill="var(--home-tint)"/>
-            <path d="M34 24 Q40 18 46 24"/>
-            <path d="M35 30 Q37 32 39 30 M41 30 Q43 32 45 30"/>
-            <path d="M38 35 Q40 37 42 35"/>
-            <path d="M33 42 Q40 40 47 42 L48 56 Q40 59 32 56 Z" fill="var(--home-tint)"/>
-            <path d="M33 45 Q28 53 31 58 M47 45 Q52 53 49 58"/>
-            <path d="M36 57 L35 66 M44 57 L45 66"/>
-            <path d="M55 18 h6 l-5 6 h6" opacity="0.7"/>
+  }
+
+  function renderHeader(monthName, monthIdx, stats, nowDate, quote) {
+    const boxerSvg = `
+      <svg class="gr-hero-mascot-svg" viewBox="0 0 250 152" fill="none" stroke="var(--home-pri, currentColor)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="16" y1="134" x2="234" y2="134" stroke-dasharray="3 5" opacity="0.35"/>
+        <line x1="190" y1="8" x2="190" y2="24" opacity="0.7"/>
+        <circle cx="190" cy="24" r="2.2" fill="var(--home-pri, currentColor)" stroke="none"/>
+        <g class="gr-punchbag">
+          <path d="M180 26 L190 22 L200 26" stroke-width="1.4" opacity="0.75"/>
+          <rect x="167" y="28" width="46" height="80" rx="18" fill="var(--home-tint, rgba(94,234,212,0.14))"/>
+          <line x1="167" y1="44" x2="213" y2="44" stroke-width="1.3" opacity="0.5"/>
+          <line x1="167" y1="92" x2="213" y2="92" stroke-width="1.3" opacity="0.5"/>
+          <text x="190" y="64" text-anchor="middle" fill="var(--home-ink, currentColor)" stroke="none" font-size="10.5" font-weight="700">NO</text>
+          <text x="190" y="80" text-anchor="middle" fill="var(--home-ink, currentColor)" stroke="none" font-size="8.5" font-weight="700" opacity="0.9">EXCUSES</text>
+        </g>
+        <g class="gr-impact-sparks">
+          <line x1="154" y1="54" x2="146" y2="46"/>
+          <line x1="158" y1="67" x2="147" y2="67"/>
+          <line x1="154" y1="80" x2="146" y2="88"/>
+          <path d="M161 44 L162.6 48.2 L166.8 49.8 L162.6 51.4 L161 55.6 L159.4 51.4 L155.2 49.8 L159.4 48.2 Z" fill="var(--home-pri, currentColor)" stroke="none"/>
+        </g>
+        <g class="gr-boxer">
+          <g class="gr-boxer-legs">
+            <path d="M68 96 L56 115 L52 133 L62 133"/>
+            <path d="M84 96 L96 114 L102 133 L113 133"/>
           </g>
-        </svg>`;
-    }
-    return `
-      <svg class="gr-buddy-svg" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="12" y1="66" x2="68" y2="66" opacity="0.35"/>
-        <g class="gr-buddy-bob">
-          <circle cx="40" cy="26" r="10" fill="var(--home-tint)"/>
-          <path d="M34 20 Q40 14 46 20"/>
-          <circle cx="37" cy="25" r="1.1" fill="currentColor" stroke="none"/>
-          <circle cx="43" cy="25" r="1.1" fill="currentColor" stroke="none"/>
-          <path d="M37 29 Q40 32 43 29"/>
-          <path d="M33 38 Q40 36 47 38 L48 53 Q40 56 32 53 Z" fill="var(--home-tint)"/>
-          <path d="M33 41 L25 32 M47 41 L55 32"/>
-          <path d="M36 54 L34 66 M44 54 L46 66"/>
+          <path d="M64 62 Q77 56 90 62 L87 96 L65 96 Z" fill="var(--home-tint, rgba(94,234,212,0.12))"/>
+          <line x1="66" y1="83" x2="88" y2="83" stroke-width="1.3" opacity="0.7"/>
+          <g class="gr-boxer-head">
+            <circle cx="79" cy="43" r="13" fill="var(--surface, #0f172a)"/>
+            <path d="M67 39 Q79 35 91 39" stroke-width="2.2"/>
+            <path class="gr-band-tail" d="M67 39 L57 35 M67 41 L58 43" stroke-width="1.4"/>
+            <circle cx="84" cy="43" r="1.4" fill="var(--home-pri, currentColor)" stroke="none"/>
+            <path d="M81 49 Q85 51 89 48" stroke-width="1.4"/>
+          </g>
+          <g class="gr-arm-guard">
+            <path d="M70 67 L62 76 L72 74"/>
+            <circle cx="77" cy="72" r="6.5" fill="var(--home-tint, rgba(94,234,212,0.22))"/>
+          </g>
+          <g class="gr-arm-punch">
+            <path d="M87 68 L138 67"/>
+            <path d="M138 61 C146 59, 154 62, 154 67 C154 73, 146 75, 138 73 Z" fill="var(--home-tint, rgba(94,234,212,0.28))"/>
+            <line x1="138" y1="62" x2="138" y2="72" stroke-width="1.4"/>
+          </g>
         </g>
       </svg>`;
+
+    return `
+      <header class="gr-month-header">
+        <svg class="gr-vine-svg" viewBox="0 0 150 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path class="gr-vine-path" pathLength="1" d="M4 8 Q45 28 96 12 T146 18"/>
+          <circle cx="28" cy="19" r="3" fill="var(--home-tint)"/>
+          <path d="M74 16 Q82 7 90 16 Q82 24 74 16 Z" fill="var(--home-tint)"/>
+        </svg>
+        <div class="gr-header-main">
+          <div class="gr-header-top">
+            <h1 class="gr-month-title">${esc(monthName)}</h1>
+            <button type="button" class="gr-btn" data-gr-action="cal-prev" aria-label="Previous month">&lt;</button>
+            <button type="button" class="gr-btn" data-gr-action="cal-today">Today</button>
+            <button type="button" class="gr-btn" data-gr-action="cal-next" aria-label="Next month">&gt;</button>
+            ${root.GrowthStore && root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode() ? '<button type="button" class="gr-btn gr-btn-pri" data-gr-action="exit-demo">Exit Demo</button>' : ''}
+          </div>
+          <p class="gr-header-quote">“${esc(quote)}” <button type="button" class="gr-btn" style="height:20px;padding:0 6px;font-size:11px;margin-left:4px;" data-gr-action="next-quote">New</button></p>
+        </div>
+        ${boxerSvg}
+      </header>`;
   }
 
-  function renderHeroArc(nowDate, scheduledHabits, logs, todayStr, lectureDatesMap) {
-    const startMins = 5 * 60 + 30;
-    const endMins = 22 * 60;
-    const curMins = nowDate.getHours() * 60 + nowDate.getMinutes();
-    const clamped = Math.max(startMins, Math.min(endMins, curMins < 4 * 60 ? endMins : curMins));
-    const t = (clamped - startMins) / (endMins - startMins);
-    const isEvening = nowDate.getHours() >= 18 || nowDate.getHours() < 5;
-
-    const ptAt = (u) => {
-      const mu = 1 - u;
-      return {
-        x: mu * mu * 30 + 2 * mu * u * 170 + u * u * 310,
-        y: mu * mu * 115 + 2 * mu * u * 10 + u * u * 115
-      };
-    };
-    const bodyPt = ptAt(t);
-
-    const nodesHtml = scheduledHabits.map((h, idx) => {
-      let u = scheduledHabits.length <= 1 ? 0.5 : idx / (scheduledHabits.length - 1);
-      if (h.id === 'wake') u = 0.04;
-      else if (h.id === 'sleep') u = 0.96;
-      else u = Math.min(0.88, Math.max(0.16, 0.22 + (idx * 0.16)));
-      const p = ptAt(u);
-      const entry = root.GrowthEngine.getEffectiveHabitLog(h, todayStr, logs, lectureDatesMap);
-      const filled = entry.status === 'done' || entry.status === 'tiny';
+  function renderTodayStrip(habitsToday, data, stats, todayStr, nowDate, lectureDatesMap, aptLogsMap) {
+    const stamps = habitsToday.map((h) => {
+      const e = root.GrowthEngine.getEffectiveHabitLog(h, todayStr, data.logs, lectureDatesMap, aptLogsMap);
+      const isDone = e.status === 'done';
+      const isTiny = e.status === 'tiny';
+      const isLocked = !h.autoType && root.GrowthEngine.isTimeHabitLocked(h, nowDate);
+      const isJust = _justStampedId === h.id;
       return `
-        <g>
-          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7"
-            fill="${filled ? 'var(--home-pri)' : 'var(--surface)'}"
-            stroke="var(--home-pri)" stroke-width="1.8"
-            ${entry.status === 'tiny' ? 'stroke-dasharray="3 2"' : ''}/>
-          <title>${esc(h.title)}: ${esc(entry.status)}</title>
-        </g>`;
+        <button type="button"
+          class="gr-stamp-btn ${isDone ? 'is-done' : (isTiny ? 'is-tiny' : '')} ${isJust ? 'is-just-stamped' : ''}"
+          data-gr-action="${(h.autoType || isLocked) ? 'noop' : 'stamp-today'}"
+          data-habit-id="${esc(h.id)}"
+          title="${isLocked ? `${esc(h.title)} opens at 7 PM` : esc(h.title)}"
+          ${(h.autoType || isLocked) ? 'disabled' : ''}>
+          ${svgIcon(h.icon, 14)}
+          <span>${isLocked ? `${esc(h.title)} (7 PM)` : esc(h.title)}</span>
+        </button>`;
     }).join('');
 
-    const wakeDone = logs && logs[todayStr] && logs[todayStr].wake && (logs[todayStr].wake.status === 'done' || logs[todayStr].wake.status === 'tiny');
-    const sleepDone = logs && logs[todayStr] && logs[todayStr].sleep && (logs[todayStr].sleep.status === 'done' || logs[todayStr].sleep.status === 'tiny');
-    const celestial = (isEvening || sleepDone)
-      ? `<g class="${sleepDone ? 'gr-moon-stars' : ''}" transform="translate(${bodyPt.x.toFixed(1)}, ${bodyPt.y.toFixed(1)})">
-           <circle class="gr-celestial-halo" r="14" fill="var(--surface)" stroke="var(--home-pri)" stroke-width="1.8"/>
-           <path d="M4 -5 A6 6 0 1 0 4 5 A4.5 4.5 0 1 1 4 -5 Z" fill="var(--home-tint)" stroke="var(--home-pri)" stroke-width="1.5"/>
-           ${sleepDone ? '<circle cx="-18" cy="-12" r="1.5" fill="currentColor" stroke="none"/><circle cx="17" cy="-14" r="1.8" fill="currentColor" stroke="none"/><circle cx="19" cy="6" r="1.2" fill="currentColor" stroke="none"/>' : ''}
-         </g>`
-      : `<g class="${wakeDone ? 'gr-sun-rise' : ''}" transform="translate(${bodyPt.x.toFixed(1)}, ${bodyPt.y.toFixed(1)})">
-           <circle class="gr-celestial-halo" r="13" fill="var(--home-tint)" stroke="var(--home-pri)" stroke-width="1.8"/>
-           <circle r="5" fill="var(--home-pri)" stroke="none"/>
-         </g>`;
-
     return `
-      <div class="gr-arc-wrap">
-        <svg class="gr-arc-svg" viewBox="0 0 340 132" fill="none" stroke="var(--home-pri)" stroke-linecap="round" aria-label="Sunrise to Moonlight timeline">
-          <path d="M30 115 Q170 10 310 115" stroke="var(--home-line)" stroke-width="2" stroke-dasharray="5 4"/>
-          <path class="gr-arc-draw" d="M30 115 Q170 10 310 115" stroke="var(--home-pri)" stroke-width="2" opacity="0.65"/>
-          ${nodesHtml}
-          ${celestial}
-        </svg>
-        <div class="gr-arc-labels">
-          <span>5:30 AM Sunrise</span>
-          <span>Now: ${esc(root.GrowthEngine.formatTime12h(root.GrowthEngine.formatTimeFromDate(nowDate)))}</span>
-          <span>10:00 PM Moonlight</span>
-        </div>
-      </div>`;
+      <section class="gr-today-strip" aria-label="Today's stamps">
+        <div class="gr-stamps-row">${stamps || '<span class="gr-sec-hint">No habits scheduled today.</span>'}</div>
+        <span class="gr-today-meta">${stats.todaySummary.positive} of ${stats.todaySummary.scheduled} inked · ${stats.currentStreak}d streak</span>
+      </section>`;
   }
 
-  function renderQuestCardInner(habit, entry, streak, isReadOnlyAuto) {
-    const isDone = entry.status === 'done';
-    const isTiny = entry.status === 'tiny';
-    const isLate = entry.status === 'late';
-    const isChecked = isDone || isTiny;
-    const isJust = _justTickedId === habit.id;
-    const isCount = habit.type === 'count' && !isReadOnlyAuto;
-    const curVal = Number(entry.value || 0);
-    const targetVal = Math.max(1, Number(habit.target) || 1);
-
-    let primaryLabel = 'Done';
-    if (habit.id === 'wake') primaryLabel = "I'm up";
-    else if (habit.id === 'sleep') primaryLabel = 'Going to bed';
-    else if (habit.type === 'time') primaryLabel = 'Log time';
-
-    let statusBadge = '';
-    if (isDone) statusBadge = `<span class="gr-pill">+10 XP${entry.value && habit.type === 'time' ? ` · ${esc(root.GrowthEngine.formatTime12h(entry.value))}` : ''}</span>`;
-    else if (isTiny) statusBadge = `<span class="gr-pill">+6 XP · Tiny${entry.value && habit.type === 'time' ? ` (${esc(root.GrowthEngine.formatTime12h(entry.value))})` : ''}</span>`;
-    else if (isLate) statusBadge = `<span class="gr-pill">0 XP · Logged honestly${entry.value ? ` (${esc(root.GrowthEngine.formatTime12h(entry.value))})` : ''}</span>`;
-
-    const tinyBtnHtml = (!isReadOnlyAuto && habit.type !== 'time' && !isChecked)
-      ? `<button type="button" class="gr-btn gr-btn-sm" data-gr-action="tick-tiny" data-habit-id="${esc(habit.id)}">Tiny (${esc(habit.tiny)})</button>`
-      : '';
-
-    const timeActionBtn = (!isReadOnlyAuto && habit.type === 'time' && !isChecked && !isLate)
-      ? `<button type="button" class="gr-btn gr-btn-pri gr-btn-sm" data-gr-action="tick-time" data-habit-id="${esc(habit.id)}">${esc(primaryLabel)}</button>`
-      : '';
-
-    const countBtns = isCount
-      ? `<button type="button" class="gr-btn gr-btn-sm gr-btn-pri" data-gr-action="step-count" data-habit-id="${esc(habit.id)}" data-delta="1">+1 (${curVal}/${targetVal})</button>
-         <button type="button" class="gr-btn gr-btn-sm" data-gr-action="step-count" data-habit-id="${esc(habit.id)}" data-delta="-1">-1</button>`
-      : '';
-
-    const undoBtn = (!isReadOnlyAuto && (isChecked || isLate))
-      ? `<button type="button" class="gr-btn gr-btn-sm" data-gr-action="undo-habit" data-habit-id="${esc(habit.id)}">Undo</button>`
-      : '';
-
-    const autoMeta = isReadOnlyAuto
-      ? `<span class="gr-pill">Auto · ${Number(entry.value || 0)} / ${Number(habit.target || 2.5)} lectures today</span>`
-      : '';
-
-    return `
-      ${isJust && _justTickedXp > 0 ? `<span class="gr-xp-pop">+${_justTickedXp} XP</span>` : ''}
-      <div class="gr-quest-main">
-        <button type="button"
-          class="gr-tick ${isChecked ? 'is-checked' : ''} ${isJust ? 'is-just-ticked' : ''}"
-          data-gr-action="${isReadOnlyAuto ? 'noop' : (habit.type === 'time' ? 'tick-time' : 'tick-done')}"
-          data-habit-id="${esc(habit.id)}"
-          aria-label="Mark ${esc(habit.title)}"
-          ${isReadOnlyAuto ? 'disabled' : ''}>
-          ${isChecked
-            ? `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="gr-tick-check" d="M5 13l4 4L19 7"/></svg>`
-            : svgIcon(habit.icon, 22)}
-          <svg class="gr-spark-burst" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="30" y1="2" x2="30" y2="10"/><line x1="30" y1="50" x2="30" y2="58"/>
-            <line x1="2" y1="30" x2="10" y2="30"/><line x1="50" y1="30" x2="58" y2="30"/>
-            <line x1="10" y1="10" x2="16" y2="16"/><line x1="44" y1="44" x2="50" y2="50"/>
-          </svg>
-        </button>
-        <div class="gr-quest-info">
-          <div class="gr-quest-title-row">
-            <span class="gr-quest-title">${esc(habit.title)}</span>
-            <div style="display:flex;gap:4px;">
-              ${!isReadOnlyAuto ? `<button type="button" class="gr-btn gr-btn-sm" data-gr-action="edit-habit" data-habit-id="${esc(habit.id)}" aria-label="Edit ${esc(habit.title)}">Edit</button>` : ''}
-              <button type="button" class="gr-btn gr-btn-sm gr-btn-danger" data-gr-action="remove-habit" data-habit-id="${esc(habit.id)}" title="Remove habit" aria-label="Remove ${esc(habit.title)}">${svgIcon('trash', 13)}</button>
-            </div>
-          </div>
-          <div class="gr-quest-meta">
-            <span>${streak}d streak</span>
-            <span>·</span>
-            <span>+10 XP / tiny +6</span>
-            ${statusBadge}
-            ${autoMeta}
-          </div>
-          ${habit.cue ? `<div class="gr-quest-cue">Cue: ${esc(habit.cue)}</div>` : ''}
-        </div>
-      </div>
-      <div class="gr-quest-actions">
-        ${timeActionBtn}
-        ${countBtns}
-        ${tinyBtnHtml}
-        ${undoBtn}
-      </div>`;
-  }
-
-  function renderMonthlyCard(goal, slotIdx, monthKey, data, lectureDatesMap, daysLeftInMonth) {
-    const hasTitle = Boolean(goal && goal.title);
-    if (!hasTitle) {
-      return `
-        <div class="gr-month-card is-empty-slot">
-          <div style="font-size:13px;color:var(--text-muted);">Monthly Goal Slot #${slotIdx + 1}</div>
-          <button type="button" class="gr-btn gr-btn-pri gr-btn-sm" data-gr-action="edit-monthly" data-slot="${slotIdx}">+ Add Goal</button>
-        </div>`;
-    }
-    const prog = root.GrowthEngine.getMonthlyGoalProgress(goal, data, monthKey, lectureDatesMap);
-    const r = 21;
-    const circ = 2 * Math.PI * r;
-    const dashOffset = circ * (1 - prog.pct / 100);
-    const remaining = Math.max(0, prog.target - prog.current);
-    const weeksLeft = Math.max(1, Math.ceil(daysLeftInMonth / 7));
-    const perWeek = Math.ceil(remaining / weeksLeft);
-
-    const paceText = prog.done
-      ? 'Goal achieved! +100 XP'
-      : goal.type === 'yesno'
-        ? `${daysLeftInMonth} days left this month`
-        : `${perWeek} more this week keeps you on track`;
-
-    const isJustTrophy = prog.done && _justCompletedMonthlyId === (goal.id || String(slotIdx));
-
-    return `
-      <div class="gr-month-card ${prog.done ? 'is-complete' : ''}">
-        <div class="gr-month-top">
-          ${prog.done
-            ? `<svg class="gr-ring-svg ${isJustTrophy ? 'gr-trophy-draw' : ''}" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Completed trophy">
-                 <path d="M16 14h22v10a11 11 0 0 1-22 0z M16 18h-5v4a5 5 0 0 0 5 5 M38 18h5v4a5 5 0 0 1-5 5 M27 35v8 M20 43h14"/>
-               </svg>`
-            : `<svg class="gr-ring-svg" viewBox="0 0 54 54" fill="none">
-                 <circle cx="27" cy="27" r="${r}" stroke="var(--home-line)" stroke-width="4"/>
-                 <circle cx="27" cy="27" r="${r}" stroke="var(--home-pri)" stroke-width="4" stroke-linecap="round"
-                   stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"
-                   transform="rotate(-90 27 27)"/>
-                 <text x="27" y="31" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${prog.pct}%</text>
-               </svg>`}
-          <div style="min-width:0;flex:1;">
-            <div style="font-weight:600;font-size:14px;">${esc(goal.title)}</div>
-            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-              ${prog.current} / ${prog.target} · ${esc(paceText)}
-            </div>
-          </div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${goal.type === 'yesno'
-              ? `<button type="button" class="gr-btn gr-btn-sm ${prog.done ? '' : 'gr-btn-pri'}" data-gr-action="toggle-monthly-yesno" data-slot="${slotIdx}">${prog.done ? 'Undo' : 'Complete'}</button>`
-              : ''}
-            ${goal.type === 'number'
-              ? `<button type="button" class="gr-btn gr-btn-sm gr-btn-pri" data-gr-action="step-monthly" data-slot="${slotIdx}" data-delta="1">+1</button>
-                 <button type="button" class="gr-btn gr-btn-sm" data-gr-action="step-monthly" data-slot="${slotIdx}" data-delta="-1">-1</button>`
-              : ''}
-            <button type="button" class="gr-btn gr-btn-sm" data-gr-action="edit-monthly" data-slot="${slotIdx}">Edit</button>
-          </div>
-          <button type="button" class="gr-btn gr-btn-sm gr-btn-danger" data-gr-action="remove-monthly" data-slot="${slotIdx}" title="Remove goal" aria-label="Remove ${esc(goal.title)}">${svgIcon('trash', 13)}</button>
-        </div>
-      </div>`;
-  }
-
-  function buildCalendarRingSvg(habitsForDay, dateStr, logs, lectureDatesMap) {
-    const n = habitsForDay.length;
-    if (n === 0) return '';
-    const r = 17;
-    const cx = 20;
-    const cy = 20;
-    const circ = 2 * Math.PI * r;
-    const gap = n > 1 ? 3 : 0;
-    const segLen = Math.max(2, (circ / n) - gap);
-    let paths = '';
-    for (let i = 0; i < n; i++) {
-      const h = habitsForDay[i];
-      const entry = root.GrowthEngine.getEffectiveHabitLog(h, dateStr, logs, lectureDatesMap);
-      const offset = -(i * (circ / n));
-      const strokeOpacity = (entry.status === 'done' || entry.status === 'tiny') ? '1' : '0.22';
-      const dashArray = entry.status === 'tiny'
-        ? '3 2'
-        : `${segLen.toFixed(2)} ${(circ - segLen).toFixed(2)}`;
-      paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--home-pri)" stroke-width="2.4"
-        stroke-linecap="round" stroke-opacity="${strokeOpacity}"
-        stroke-dasharray="${dashArray}" stroke-dashoffset="${offset.toFixed(2)}"
-        transform="rotate(-90 ${cx} ${cy})"/>`;
-    }
-    return `<svg class="gr-cal-ring" viewBox="0 0 40 40" aria-hidden="true">${paths}</svg>`;
-  }
-
-  function renderCalendarSection(data, stats, todayStr, monthKey, store, lectureDatesMap) {
+  function renderHabitTracker(data, todayStr, monthKey, lectureDatesMap, aptLogsMap) {
     const [yStr, mStr] = monthKey.split('-');
     const year = Number(yStr);
     const monthIdx = Number(mStr) - 1;
-    const firstDt = new Date(year, monthIdx, 1);
     const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
-    const startDowMonFirst = (firstDt.getDay() + 6) % 7;
-    const monthLabel = firstDt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const viewMode = (data.settings && data.settings.trackerView) === 'cards' ? 'cards' : 'grid';
+    const isDemo = Boolean(root.GrowthStore && root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode());
+    const habits = (data.habits || []).filter((h) => !h.deletedAt && !h.archivedFrom).sort((a, b) => (a.order || 0) - (b.order || 0));
 
-    const habitsForFilter = (data.habits || []).filter((h) => {
-      if (!h.archivedFrom) return true;
-      return Object.keys(data.logs || {}).some((d) => data.logs[d] && data.logs[d][h.id] && data.logs[d][h.id].status !== 'none');
-    });
+    const renderMenu = (h) => _openMenuId === h.id ? `
+      <div class="gr-menu-pop" role="menu">
+        ${!h.autoType ? `<button type="button" class="gr-menu-item" data-gr-action="edit-habit" data-habit-id="${esc(h.id)}">Edit</button>` : ''}
+        <button type="button" class="gr-menu-item" data-gr-action="move-habit" data-habit-id="${esc(h.id)}" data-delta="-1">Move up</button>
+        <button type="button" class="gr-menu-item" data-gr-action="move-habit" data-habit-id="${esc(h.id)}" data-delta="1">Move down</button>
+        ${!h.autoType ? `<button type="button" class="gr-menu-item" data-gr-action="pause-habit" data-habit-id="${esc(h.id)}">Pause 7d</button>` : ''}
+        <button type="button" class="gr-menu-item is-danger" data-gr-action="remove-habit" data-habit-id="${esc(h.id)}">Delete</button>
+      </div>` : '';
 
-    const filterChips = [
-      `<button type="button" class="gr-chip ${_calFilterHabitId === 'all' ? 'is-active' : ''}" data-gr-action="cal-filter" data-habit-id="all">All</button>`,
-      ...habitsForFilter.map((h) => `<button type="button" class="gr-chip ${_calFilterHabitId === h.id ? 'is-active' : ''}" data-gr-action="cal-filter" data-habit-id="${esc(h.id)}">${esc(h.title)}</button>`)
-    ].join('');
+    let bodyHtml = '';
+    if (viewMode === 'grid') {
+      const dayHeaders = Array.from({ length: daysInMonth }, (_, i) => {
+        const d = i + 1;
+        const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
+        const isToday = dStr === todayStr;
+        const weekSep = d % 7 === 0 && d < daysInMonth ? 'gr-grid-week-sep' : '';
+        return `<th class="${weekSep} ${isToday ? 'gr-is-today-col' : ''}" style="font-size:10px;color:var(--text-muted);">${d}</th>`;
+      }).join('');
 
-    let cellsHtml = '';
-    for (let b = 0; b < startDowMonFirst; b++) {
-      cellsHtml += '<div class="gr-cal-cell is-empty" aria-hidden="true"></div>';
-    }
+      const rows = habits.map((h) => {
+        const streak = root.GrowthEngine.computeHabitStreak(h, data, todayStr, lectureDatesMap, aptLogsMap);
+        let schedCnt = 0, doneCnt = 0;
+        const cells = Array.from({ length: daysInMonth }, (_, i) => {
+          const d = i + 1;
+          const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
+          const isFuture = !isDemo && dStr > todayStr;
+          const isToday = dStr === todayStr;
+          const weekSep = d % 7 === 0 && d < daysInMonth ? 'gr-grid-week-sep' : '';
+          const sched = root.GrowthEngine.isHabitScheduledOnDate(h, dStr);
+          if (sched && !isFuture) schedCnt++;
+          const e = root.GrowthEngine.getEffectiveHabitLog(h, dStr, data.logs, lectureDatesMap, aptLogsMap);
+          if (e.status === 'done' || e.status === 'tiny') doneCnt++;
+          let cls = '';
+          if (isFuture) cls = 'is-future';
+          else if (e.status === 'done') cls = 'is-done';
+          else if (e.status === 'tiny') cls = 'is-tiny';
+          else if (sched && dStr < todayStr) cls = 'is-missed';
 
-    const prepStart = (store && store.state && store.state.prep_start_date) || '2026-11-01';
-    const themeMode = (store && store.theme) || 'dark';
+          return `<td class="${weekSep} ${isToday ? 'gr-is-today-col' : ''}">
+            <button type="button" class="gr-dot-btn ${cls}"
+              data-gr-action="${(isFuture || h.autoType) ? 'noop' : 'cycle-cell'}"
+              data-date="${dStr}" data-habit-id="${esc(h.id)}"
+              title="${esc(h.title)} · ${dStr}: ${esc(e.status)}"
+              aria-label="${esc(h.title)} ${dStr}" ${isFuture ? 'disabled' : ''}></button>
+          </td>`;
+        }).join('');
 
-    for (let day = 1; day <= daysInMonth; day++) {
-      const dStr = `${yStr}-${mStr}-${day < 10 ? '0' + day : day}`;
-      const isFuture = dStr > todayStr;
-      const isToday = dStr === todayStr;
-      const cellTheme = root.GrowthEngine.getDayTheme(dStr, prepStart, themeMode);
-      const styleVars = `--home-pri:${cellTheme.pri};--home-on:${cellTheme.on};--home-ink:${cellTheme.ink};--home-tint:${cellTheme.tint};--home-line:${cellTheme.line};--home-grad:${cellTheme.grad};`;
+        return `
+          <tr>
+            <td>
+              <div class="gr-grid-name-cell" title="${esc(h.title)}">
+                <span style="display:inline-flex;align-items:center;gap:6px;min-width:0;">${svgIcon(h.icon, 14)}<span class="gr-grid-name-txt">${esc(h.title)}</span></span>
+                <div class="gr-menu-wrap">
+                  <button type="button" class="gr-btn" style="height:22px;padding:0 5px;" data-gr-action="toggle-menu" data-habit-id="${esc(h.id)}" aria-label="Menu">⋯</button>
+                  ${renderMenu(h)}
+                </div>
+              </div>
+            </td>
+            ${cells}
+            <td class="gr-grid-stat-cell">${doneCnt}/${schedCnt} · ${streak}d</td>
+          </tr>`;
+      }).join('');
 
-      let dayHabits = (data.habits || []).filter((h) => root.GrowthEngine.isHabitScheduledOnDate(h, dStr));
-      if (_calFilterHabitId !== 'all') {
-        dayHabits = dayHabits.filter((h) => h.id === _calFilterHabitId);
-      }
+      bodyHtml = `
+        <div class="gr-grid-scroll">
+          <table class="gr-grid-table">
+            <thead><tr><th class="gr-grid-th-name">Habit</th>${dayHeaders}<th class="gr-grid-stat-cell">Total</th></tr></thead>
+            <tbody>${rows || `<tr><td colspan="${daysInMonth + 2}" style="padding:12px;color:var(--text-muted);font-size:13px;">No habits yet — click + Add habit.</td></tr>`}</tbody>
+          </table>
+        </div>`;
+    } else {
+      const firstDowMon = (new Date(year, monthIdx, 1).getDay() + 6) % 7;
+      const cards = habits.map((h) => {
+        const streak = root.GrowthEngine.computeHabitStreak(h, data, todayStr, lectureDatesMap, aptLogsMap);
+        let blanks = '';
+        for (let b = 0; b < firstDowMon; b++) blanks += '<span></span>';
+        const squares = Array.from({ length: daysInMonth }, (_, i) => {
+          const d = i + 1;
+          const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
+          const isFuture = !isDemo && dStr > todayStr;
+          const isToday = dStr === todayStr;
+          const sched = root.GrowthEngine.isHabitScheduledOnDate(h, dStr);
+          const e = root.GrowthEngine.getEffectiveHabitLog(h, dStr, data.logs, lectureDatesMap, aptLogsMap);
+          let cls = isToday ? 'is-today' : '';
+          if (e.status === 'done') cls += ' is-done';
+          else if (e.status === 'tiny') cls += ' is-tiny';
+          else if (!isFuture && sched && dStr < todayStr) cls += ' is-missed';
+          return `<button type="button" class="gr-sq-cell ${cls}"
+            data-gr-action="${(isFuture || h.autoType) ? 'noop' : 'cycle-cell'}"
+            data-date="${dStr}" data-habit-id="${esc(h.id)}" ${isFuture ? 'disabled' : ''}>${d}</button>`;
+        }).join('');
 
-      const daySum = stats.daySummaries[dStr] || {};
-      const ringSvg = isFuture ? '' : buildCalendarRingSvg(dayHabits, dStr, data.logs, lectureDatesMap);
-      let badgeHtml = '';
-      if (!isFuture && _calFilterHabitId === 'all') {
-        if (daySum.complete) badgeHtml = `<span class="gr-cal-badge" title="Complete day">${svgIcon('spark', 11)}</span>`;
-        else if (daySum.shielded) badgeHtml = `<span class="gr-cal-badge" title="Shielded day">${svgIcon('shield', 11)}</span>`;
-      }
-
-      cellsHtml += `
-        <button type="button"
-          class="gr-cal-cell ${isToday ? 'is-today' : ''} ${isFuture ? 'is-future' : ''}"
-          style="${styleVars}"
-          data-gr-action="${isFuture ? 'noop' : 'open-day'}"
-          data-date="${dStr}"
-          ${isFuture ? 'disabled' : ''}
-          aria-label="${dStr}">
-          ${ringSvg}
-          ${badgeHtml}
-          <span class="gr-cal-num">${day}</span>
-        </button>`;
+        return `
+          <article class="gr-mini-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(h.title)}">${svgIcon(h.icon, 14)} ${esc(h.title)}</span>
+              <div style="display:inline-flex;align-items:center;gap:6px;">
+                <span style="font-size:11px;color:var(--text-muted);">${streak}d</span>
+                <div class="gr-menu-wrap">
+                  <button type="button" class="gr-btn" style="height:22px;padding:0 5px;" data-gr-action="toggle-menu" data-habit-id="${esc(h.id)}">⋯</button>
+                  ${renderMenu(h)}
+                </div>
+              </div>
+            </div>
+            <div class="gr-mini-cal-wd"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <div class="gr-mini-cal-grid">${blanks}${squares}</div>
+          </article>`;
+      }).join('');
+      bodyHtml = `<div class="gr-cards-grid">${cards || '<p class="gr-sec-hint">No habits yet.</p>'}</div>`;
     }
 
     return `
-      <section class="gr-card" aria-label="Growth calendar">
-        <div class="gr-section-head">
-          <div>
-            <h2 class="gr-section-title">Journey Calendar</h2>
-            <p class="gr-section-sub">Each day glows in its own theme · solid = done, dashed = tiny</p>
+      <section class="gr-card" aria-label="Habit Tracker">
+        <div class="gr-sec-head">
+          <div class="gr-sec-left">
+            <h2 class="gr-sec-title">Habit Tracker</h2>
+            <span class="gr-sec-hint">Tap dot: done → tiny → empty</span>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button type="button" class="gr-btn gr-btn-sm" data-gr-action="cal-prev" aria-label="Previous month">&lt;</button>
-            <span style="font-size:13px;font-weight:600;min-width:110px;text-align:center;">${esc(monthLabel)}</span>
-            <button type="button" class="gr-btn gr-btn-sm" data-gr-action="cal-next" aria-label="Next month">&gt;</button>
-            <button type="button" class="gr-btn gr-btn-sm" data-gr-action="cal-today">Today</button>
+          <div class="gr-controls">
+            <div class="gr-seg-toggle" role="group" aria-label="Tracker view">
+              <button type="button" class="gr-seg-btn ${viewMode === 'grid' ? 'is-active' : ''}" data-gr-action="set-tracker-view" data-view="grid">Grid</button>
+              <button type="button" class="gr-seg-btn ${viewMode === 'cards' ? 'is-active' : ''}" data-gr-action="set-tracker-view" data-view="cards">Cards</button>
+            </div>
+            <button type="button" class="gr-btn gr-btn-pri" data-gr-action="add-habit">+ Add habit</button>
           </div>
         </div>
-        <div class="gr-filter-chips">${filterChips}</div>
-        <div class="gr-cal-weekdays">
-          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-        </div>
-        <div class="gr-cal-grid">${cellsHtml}</div>
+        ${bodyHtml}
       </section>`;
   }
 
-  function renderConstellationSection(stats, monthKey) {
+  function renderMy24Hours(data, dateStr) {
+    const dayObj = (data.days && data.days[dateStr]) || { blocks: {}, mood: null };
+    const s24 = root.GrowthEngine.computeDay24hStats(dayObj);
+    const labels = (data.settings && data.settings.kindLabels) || { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' };
+    const dur = root.GrowthEngine.formatMinsDuration;
+    const kindIcon = { productive: 'spark', wasted: 'clock', important_lost: 'target', sleep: 'moon' };
+
+    const pPct = (s24.productiveMins / 1440) * 100;
+    const wPct = (s24.wastedMins / 1440) * 100;
+    const iPct = (s24.importantLostMins / 1440) * 100;
+    const sPct = (s24.sleepMins / 1440) * 100;
+
+    const nodesHtml = s24.blocks.map((b, idx) => `
+      <button type="button" class="gr-flow-node kind-${esc(b.kind)}"
+        data-gr-action="open-block-popover" data-block-id="${esc(b.id)}" data-idx="${idx}">
+        <span class="gr-flow-time">${svgIcon(kindIcon[b.kind] || 'clock', 11)} ${root.GrowthEngine.formatMinsHHMM(b.start)}–${root.GrowthEngine.formatMinsHHMM(b.end)} · ${dur(b.end - b.start)}</span>
+        <span class="gr-flow-label">${esc(b.label || labels[b.kind] || b.kind)}</span>
+      </button>`).join('');
+
+    return `
+      <section class="gr-card" id="gr-24h-sec" aria-label="My 24 Hours">
+        <div class="gr-sec-head">
+          <div class="gr-sec-left">
+            <h2 class="gr-sec-title">My 24 Hours · ${esc(formatReadableDay(dateStr))}</h2>
+            <span class="gr-sec-hint">Click any block for details, or + gap to fill</span>
+          </div>
+          <div class="gr-controls">
+            <button type="button" class="gr-btn" data-gr-action="24h-prev" aria-label="Previous day">&lt;</button>
+            <button type="button" class="gr-btn" data-gr-action="24h-today">Today</button>
+            <button type="button" class="gr-btn" data-gr-action="24h-next" aria-label="Next day">&gt;</button>
+            <button type="button" class="gr-btn gr-btn-pri" data-gr-action="open-block-modal">+ Add block</button>
+            <div class="gr-menu-wrap">
+              <button type="button" class="gr-btn" data-gr-action="toggle-24h-menu" aria-label="24h options">⋯</button>
+              ${_open24hMenu ? `<div class="gr-menu-pop"><button type="button" class="gr-menu-item" data-gr-action="rename-kinds">Rename labels</button></div>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="gr-totals-line">
+          <span><span style="color:var(--cal-active-ink);">●</span> ${dur(s24.productiveMins)} ${esc(labels.productive.toLowerCase())}</span>
+          <span><span style="color:var(--cal-missed-ink);">●</span> ${dur(s24.wastedMins)} ${esc(labels.wasted.toLowerCase())}</span>
+          <span><span style="color:var(--cal-exam-ink);">●</span> ${dur(s24.importantLostMins)} ${esc(labels.important_lost.toLowerCase())}</span>
+          <span>◌ ${dur(s24.sleepMins)} sleep</span>
+          <span style="color:var(--text-muted);">· ${dur(s24.unloggedMins)} unlogged</span>
+        </div>
+
+        <div class="gr-prop-strip" aria-hidden="true">
+          ${pPct > 0 ? `<span style="width:${pPct.toFixed(2)}%;background:var(--cal-active-ink);"></span>` : ''}
+          ${wPct > 0 ? `<span style="width:${wPct.toFixed(2)}%;background:var(--cal-missed-ink);"></span>` : ''}
+          ${iPct > 0 ? `<span style="width:${iPct.toFixed(2)}%;background:var(--cal-exam-ink);"></span>` : ''}
+          ${sPct > 0 ? `<span style="width:${sPct.toFixed(2)}%;background:var(--text-muted);opacity:0.4;"></span>` : ''}
+        </div>
+
+        <div class="gr-flow-stage" id="gr-flow-stage">
+          <div class="gr-flow-inner" id="gr-flow-inner">
+            <svg class="gr-flow-svg" id="gr-flow-svg" aria-hidden="true"></svg>
+            <div class="gr-flow-grid" id="gr-flow-grid">
+              ${nodesHtml || `<button type="button" class="gr-flow-node kind-sleep" data-gr-action="open-block-modal" data-start="0" data-end="360"><span class="gr-flow-time">No blocks yet</span><span class="gr-flow-label">+ Log your first block</span></button>`}
+            </div>
+            <div id="gr-flow-gaps"></div>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function drawFlowArrows() {
+    if (!_paneRef || !_storeRef) return;
+    const stage = _paneRef.querySelector('#gr-flow-inner') || _paneRef.querySelector('#gr-flow-stage');
+    const grid = _paneRef.querySelector('#gr-flow-grid');
+    const svg = _paneRef.querySelector('#gr-flow-svg');
+    const gapsHost = _paneRef.querySelector('#gr-flow-gaps');
+    if (!stage || !grid || !svg || !gapsHost) return;
+
+    const nodes = Array.from(grid.querySelectorAll('[data-block-id]'));
+    svg.innerHTML = '';
+    gapsHost.innerHTML = '';
+    if (nodes.length < 2) return;
+
+    const data = root.GrowthStore.loadData();
+    const dateStr = _active24hDate || root.GrowthEngine.getGrowthDate();
+    const blocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[dateStr]);
+    const sr = stage.getBoundingClientRect();
+    if (!sr.width) return;
+
+    const defs = '<defs><marker id="gr-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 2 L8 5 L2 8" fill="none" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>';
+    let paths = '';
+
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const a = nodes[i].getBoundingClientRect();
+      const b = nodes[i + 1].getBoundingClientRect();
+      const sameRow = Math.abs(a.top - b.top) < 20;
+
+      let mx = 0, my = 0;
+      if (sameRow) {
+        const x1 = a.right - sr.left + 3;
+        const y1 = a.top + a.height / 2 - sr.top;
+        const x2 = b.left - sr.left - 4;
+        const y2 = b.top + b.height / 2 - sr.top;
+        mx = (x1 + x2) / 2;
+        my = y1;
+        paths += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="var(--home-pri)" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#gr-arr)"/>`;
+      } else {
+        // Clean short wrap indicator at end of row & start of next row (no long cross-screen line)
+        const ax = a.right - sr.left + 3;
+        const ay = a.top + a.height / 2 - sr.top;
+        const bx = b.left - sr.left - 4;
+        const by = b.top + b.height / 2 - sr.top;
+        mx = (a.left + a.width / 2 - sr.left);
+        my = (a.bottom + b.top) / 2 - sr.top;
+        paths += `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)} q 8 0 8 10" fill="none" stroke="var(--home-pri)" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+        paths += `<path d="M${(bx - 12).toFixed(1)} ${(by - 8).toFixed(1)} q 0 8 10 8" fill="none" stroke="var(--home-pri)" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#gr-arr)"/>`;
+      }
+
+      const b1 = blocks[i];
+      const b2 = blocks[i + 1];
+      if (b1 && b2 && b2.start > b1.end) {
+        const gapMins = b2.start - b1.end;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'gr-gap-chip';
+        chip.setAttribute('data-gr-action', 'open-block-modal');
+        chip.setAttribute('data-start', String(b1.end));
+        chip.setAttribute('data-end', String(b2.start));
+        chip.style.left = `${mx.toFixed(1)}px`;
+        chip.style.top = `${my.toFixed(1)}px`;
+        chip.textContent = `+${root.GrowthEngine.formatMinsDuration(gapMins)}`;
+        gapsHost.appendChild(chip);
+      }
+    }
+    svg.innerHTML = defs + paths;
+  }
+
+  function renderAnalyticsRow(data, monthKey, daysInMonth, todayStr, active24hDate) {
     const [yStr, mStr] = monthKey.split('-');
-    const daysInMonth = new Date(Number(yStr), Number(mStr), 0).getDate();
-    const stars = [];
+    const tab = (data.settings && data.settings.chartTab) || 'hours';
+    const mode = (data.settings && data.settings.chartHoursMode) === 'subject' ? 'subject' : 'kind';
+    const labels = (data.settings && data.settings.kindLabels) || { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' };
+
+    // Takeaways computed from data
+    const dayBlocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[active24hDate]);
+    const dayStats24 = root.GrowthEngine.computeDay24hStats(data.days && data.days[active24hDate]);
+    let bestHr = -1, bestMins = 0;
+    for (let hr = 0; hr < 24; hr++) {
+      let pm = 0;
+      dayBlocks.forEach((b) => { if (b.kind === 'productive') pm += Math.max(0, Math.min(b.end, (hr + 1) * 60) - Math.max(b.start, hr * 60)); });
+      if (pm > bestMins) { bestMins = pm; bestHr = hr; }
+    }
+    const fmtHr = (h) => `${h % 12 === 0 ? 12 : h % 12} ${h >= 12 ? 'PM' : 'AM'}`;
+    const dayTakeaway = dayBlocks.length === 0
+      ? 'Log a block to see today’s rhythm.'
+      : bestHr >= 0
+        ? `Best stretch: ${fmtHr(bestHr)}–${fmtHr((bestHr + 2) % 24)} · ${root.GrowthEngine.formatMinsDuration(dayStats24.productiveMins)} productive`
+        : `${root.GrowthEngine.formatMinsDuration(dayStats24.loggedMins)} logged today`;
+
+    let totalMonthProd = 0, totalMonthDays = 0;
+    const isDemo = Boolean(root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode());
+    const subjTags = new Set();
     for (let d = 1; d <= daysInMonth; d++) {
       const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
-      if (stats.daySummaries[dStr] && stats.daySummaries[dStr].complete) {
-        const angle = (d / daysInMonth) * Math.PI * 2;
-        const rx = 115 + ((d * 29) % 45) - 22;
-        const ry = 65 + ((d * 17) % 28) - 14;
-        stars.push({
-          day: d,
-          x: 170 + Math.cos(angle) * rx,
-          y: 110 + Math.sin(angle) * ry
-        });
+      if (!isDemo && dStr > todayStr) continue;
+      const s = root.GrowthEngine.computeDay24hStats(data.days && data.days[dStr]);
+      if (s.blocks.length > 0) {
+        totalMonthDays++;
+        totalMonthProd += s.productiveMins;
+        Object.keys(s.byTag).forEach((t) => subjTags.add(t));
       }
     }
+    const avgProdStr = totalMonthDays > 0 ? root.GrowthEngine.formatMinsDuration(Math.round(totalMonthProd / totalMonthDays)) : '0m';
+    const goalH = (data.settings && Number(data.settings.dailyGoalHours)) || 6;
+    const monthTakeaway = totalMonthDays === 0 ? 'Log blocks to see monthly trends.' : `Avg ${avgProdStr} productive/day across ${totalMonthDays} logged day(s)`;
 
-    const guideStars = [
-      { x: 42, y: 38 }, { x: 96, y: 26 }, { x: 252, y: 32 }, { x: 298, y: 54 },
-      { x: 54, y: 184 }, { x: 128, y: 192 }, { x: 244, y: 186 }, { x: 304, y: 168 }
-    ].map((g) => `<circle cx="${g.x}" cy="${g.y}" r="1.2" fill="currentColor" opacity="0.22" stroke="none"/>`).join('');
-
-    let lines = '';
-    for (let i = 1; i < stars.length; i++) {
-      lines += `<line class="gr-constellation-line" x1="${stars[i - 1].x.toFixed(1)}" y1="${stars[i - 1].y.toFixed(1)}" x2="${stars[i].x.toFixed(1)}" y2="${stars[i].y.toFixed(1)}" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>`;
-    }
-    const pts = stars.map((s) => `<g class="gr-star-twinkle"><circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="${s.x.toFixed(1)}" y="${(s.y - 8).toFixed(1)}" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">${s.day}</text></g>`).join('');
-
-    const finishedMonths = {};
-    Object.keys(stats.daySummaries).forEach((dStr) => {
-      if (stats.daySummaries[dStr].complete) {
-        const mk = dStr.slice(0, 7);
-        finishedMonths[mk] = (finishedMonths[mk] || 0) + 1;
+    let monthLegend = '';
+    if (tab === 'hours') {
+      if (mode === 'kind') {
+        monthLegend = `
+          <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-active-ink);"></span>${esc(labels.productive)}</span>
+          <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-exam-ink);"></span>${esc(labels.important_lost)}</span>
+          <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-missed-ink);"></span>${esc(labels.wasted)}</span>
+          <span class="gr-leg-item"><span class="gr-leg-line" style="border-top:2px dashed var(--home-pri);"></span>Goal ${goalH}h (★ met)</span>`;
+      } else {
+        monthLegend = Array.from(subjTags).map((tg, i) => `<span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--home-pri);opacity:${(0.35 + (i % 4) * 0.2).toFixed(2)};"></span>${esc(tg)}</span>`).join('') || '<span>No subject tags</span>';
       }
-    });
-    const galleryPills = Object.keys(finishedMonths)
-      .filter((mk) => {
-        const [yy, mm] = mk.split('-').map(Number);
-        const dim = new Date(yy, mm, 0).getDate();
-        return finishedMonths[mk] >= dim;
-      })
-      .map((mk) => `<span class="gr-gallery-pill">${svgIcon('spark', 12)} ${esc(mk)} Complete</span>`)
-      .join('');
+    } else if (tab === 'sleep_screen') {
+      monthLegend = `
+        <span class="gr-leg-item"><span class="gr-leg-line" style="background:var(--home-pri);"></span>Sleep</span>
+        <span class="gr-leg-item"><span class="gr-leg-line" style="border-top:2px dashed var(--text-muted);"></span>Screen</span>
+        <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--home-tint);border:1px solid var(--home-pri);"></span>7–9h target band</span>`;
+    } else {
+      monthLegend = `
+        <span class="gr-leg-item"><span class="gr-leg-line" style="background:var(--home-pri);"></span>Mood (1–10)</span>
+        <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--home-tint);border:1px solid var(--home-pri);"></span>Sleep hours</span>`;
+    }
+
+    const curMood = (data.days && data.days[active24hDate] && data.days[active24hDate].mood && data.days[active24hDate].mood.value) || 0;
+    const moodPickerHtml = tab === 'mood' ? `
+      <div class="gr-mood-faces">
+        <span class="gr-sec-hint">${esc(formatReadableDay(active24hDate))}:</span>
+        ${Array.from({ length: 10 }, (_, i) => `<button type="button" class="gr-mood-btn ${curMood === i + 1 ? 'is-active' : ''}" data-gr-action="set-mood" data-val="${i + 1}">${i + 1}</button>`).join('')}
+      </div>` : '';
+
+    // My Time Map (7x24 heatmap default, By day tab)
+    const tmTab = (data.settings && data.settings.timeMapTab) === 'byday' ? 'byday' : 'heatmap';
+    const tmKind = (data.settings && data.settings.timeMapKind) === 'wasted' ? 'wasted' : 'productive';
+    let timeMapBody = '';
+    let tmTakeaway = '';
+
+    const monGrid = Array.from({ length: 7 }, () => new Array(24).fill(0));
+    const monCnt = new Array(7).fill(0);
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
+      if (!isDemo && dStr > todayStr) continue;
+      const blocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[dStr]);
+      if (blocks.length === 0) continue;
+      const dowMon = (root.GrowthEngine.getDayOfWeek(dStr) + 6) % 7;
+      monCnt[dowMon]++;
+      blocks.forEach((b) => {
+        if (b.kind !== tmKind) return;
+        for (let hr = 0; hr < 24; hr++) {
+          const ov = Math.min(b.end, (hr + 1) * 60) - Math.max(b.start, hr * 60);
+          if (ov > 0) monGrid[dowMon][hr] += ov;
+        }
+      });
+    }
+
+    const wdNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    let bestDow = -1, bestHrSlot = -1, bestAvg = 0;
+    for (let r = 0; r < 7; r++) {
+      for (let h = 0; h < 24; h++) {
+        const avg = monCnt[r] > 0 ? monGrid[r][h] / monCnt[r] : 0;
+        if (avg > bestAvg) { bestAvg = avg; bestDow = r; bestHrSlot = h; }
+      }
+    }
+    if (bestDow >= 0 && bestAvg > 0) {
+      const part = bestHrSlot < 12 ? 'mornings' : (bestHrSlot < 17 ? 'afternoons' : 'evenings');
+      tmTakeaway = tmKind === 'productive'
+        ? `You focus best on ${wdNames[bestDow]} ${part} (around ${fmtHr(bestHrSlot)}).`
+        : `Time slips most on ${wdNames[bestDow]} around ${fmtHr(bestHrSlot)}.`;
+    } else {
+      tmTakeaway = 'Log blocks to see your weekly pattern.';
+    }
+
+    if (tmTab === 'heatmap') {
+      const col = tmKind === 'productive' ? 'var(--cal-active-ink)' : 'var(--cal-missed-ink)';
+      const hdr = '<span></span>' + Array.from({ length: 24 }, (_, h) => `<span style="font-size:9px;color:var(--text-muted);text-align:center;">${h % 6 === 0 ? (h === 0 ? '12a' : (h === 12 ? '12p' : (h < 12 ? `${h}a` : `${h - 12}p`))) : ''}</span>`).join('');
+      const rows = wdNames.map((nm, r) => {
+        const cells = Array.from({ length: 24 }, (_, h) => {
+          const avg = monCnt[r] > 0 ? monGrid[r][h] / monCnt[r] : 0;
+          const pct = Math.min(1, avg / 60);
+          const bg = pct > 0 ? `color-mix(in srgb, ${col} ${Math.round(15 + pct * 75)}%, transparent)` : 'transparent';
+          return `<span class="gr-hm-cell" style="background:${bg};" title="${nm} ${h}:00 · avg ${Math.round(avg)}m"></span>`;
+        }).join('');
+        return `<span class="gr-hm-lbl">${nm}</span>${cells}`;
+      }).join('');
+      timeMapBody = `
+        <div class="gr-heatmap-grid">${hdr}${rows}</div>
+        <div class="gr-hm-key">
+          <span>less</span>
+          ${[0.15, 0.4, 0.65, 0.9].map((p) => `<span class="gr-hm-key-sq" style="background:color-mix(in srgb, ${col} ${Math.round(p * 100)}%, transparent);"></span>`).join('')}
+          <span>more</span>
+        </div>`;
+    } else {
+      const ribbonRows = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
+        if (!isDemo && dStr > todayStr) continue;
+        const blocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[dStr]);
+        const segs = blocks.map((b) => {
+          const l = (b.start / 1440) * 100;
+          const w = ((b.end - b.start) / 1440) * 100;
+          const bg = b.kind === 'productive' ? 'var(--cal-active-ink)' : (b.kind === 'wasted' ? 'var(--cal-missed-ink)' : (b.kind === 'important_lost' ? 'var(--cal-exam-ink)' : 'var(--text-muted)'));
+          return `<span style="position:absolute;top:0;bottom:0;left:${l.toFixed(1)}%;width:${w.toFixed(1)}%;background:${bg};opacity:${b.kind === 'sleep' ? 0.22 : 0.78};"></span>`;
+        }).join('');
+        ribbonRows.push(`<div class="gr-ribbon-row" data-gr-action="jump-24h" data-date="${dStr}"><span class="gr-ribbon-lbl">${(d === 1 || d % 5 === 0) ? d : ''}</span><div class="gr-ribbon-track" title="${dStr}">${segs}</div></div>`);
+      }
+      timeMapBody = `<div class="gr-ribbon-hdr"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span></span></div><div class="gr-ribbon-rows">${ribbonRows.join('') || '<span class="gr-sec-hint">No days yet.</span>'}</div>`;
+    }
 
     return `
-      <section class="gr-card" aria-label="My constellation">
-        <div class="gr-section-head">
-          <div>
-            <h2 class="gr-section-title">My Constellation</h2>
-            <p class="gr-section-sub">${stars.length} star${stars.length === 1 ? '' : 's'} linked in ${esc(monthKey)}</p>
+      <div class="gr-analytics-row">
+        <section class="gr-card" aria-label="Day Rhythm">
+          <div class="gr-sec-head">
+            <div class="gr-sec-left">
+              <h2 class="gr-sec-title">Day Rhythm</h2>
+              <span class="gr-sec-hint">${esc(formatReadableDay(active24hDate))}</span>
+            </div>
+            <div class="gr-controls">
+              <button type="button" class="gr-btn" data-gr-action="24h-prev" aria-label="Previous day">&lt;</button>
+              <button type="button" class="gr-btn" data-gr-action="24h-today">Today</button>
+              <button type="button" class="gr-btn" data-gr-action="24h-next" aria-label="Next day">&gt;</button>
+            </div>
+          </div>
+          <div class="gr-chart-takeaway">${esc(dayTakeaway)}</div>
+          <div class="gr-chart-host" id="gr-day-rhythm-host"></div>
+          <div class="gr-chart-legend">
+            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-active-ink);"></span>Productive</span>
+            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-exam-ink);"></span>Important</span>
+            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-missed-ink);"></span>Wasted</span>
+            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--text-muted);opacity:0.4;"></span>Sleep</span>
+          </div>
+          <div class="gr-timemap-doodle" aria-hidden="true">
+            <svg class="gr-timemap-doodle-svg" viewBox="0 0 280 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 42 Q140 10 262 42" stroke-dasharray="3 4" opacity="0.4"/>
+              <g transform="translate(54, 28)">
+                <g class="gr-doodle-float">
+                  <circle cx="0" cy="0" r="7" fill="var(--home-tint)"/>
+                  <path d="M0 -12 V-10 M0 10 V12 M-12 0 H-10 M10 0 H12 M-8 -8 L-7 -7 M8 -8 L7 -7"/>
+                </g>
+              </g>
+              <g transform="translate(140, 32)">
+                <g class="gr-doodle-sway" style="transform-origin:0px 8px">
+                  <path d="M-9 -4 H7 V5 A7 7 0 0 1 -9 5 Z" fill="var(--home-tint)"/>
+                  <path d="M7 -2 H10 A3 3 0 0 1 10 4 H7"/>
+                  <path d="M-4 -9 Q-2 -13 -4 -16 M2 -9 Q4 -13 2 -16" opacity="0.75"/>
+                </g>
+              </g>
+              <g transform="translate(226, 26)">
+                <g class="gr-doodle-float" style="animation-delay:0.9s">
+                  <path d="M3 -7 A7 7 0 1 0 9 5 A5.5 5.5 0 0 1 3 -7 Z" fill="var(--home-tint)"/>
+                </g>
+              </g>
+              <path class="gr-doodle-twinkle" d="M248 14 l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="var(--home-tint)"/>
+              <path class="gr-doodle-twinkle" style="animation-delay:1.1s" d="M96 15 l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="var(--home-tint)"/>
+            </svg>
+          </div>
+        </section>
+
+        <section class="gr-card" aria-label="Month Charts">
+          <div class="gr-sec-head">
+            <div class="gr-sec-left"><h2 class="gr-sec-title">Month Charts</h2></div>
+            <div class="gr-controls">
+              <div class="gr-seg-toggle">
+                <button type="button" class="gr-seg-btn ${tab === 'hours' ? 'is-active' : ''}" data-gr-action="set-chart-tab" data-tab="hours">Hours</button>
+                <button type="button" class="gr-seg-btn ${tab === 'sleep_screen' ? 'is-active' : ''}" data-gr-action="set-chart-tab" data-tab="sleep_screen">Sleep vs Screen</button>
+                <button type="button" class="gr-seg-btn ${tab === 'mood' ? 'is-active' : ''}" data-gr-action="set-chart-tab" data-tab="mood">Mood</button>
+              </div>
+              ${tab === 'hours' ? `<button type="button" class="gr-btn" data-gr-action="set-chart-mode" data-mode="${mode === 'kind' ? 'subject' : 'kind'}">${mode === 'kind' ? 'By subject' : 'By kind'}</button><button type="button" class="gr-btn" data-gr-action="edit-daily-goal">Goal: ${goalH}h</button>` : ''}
+            </div>
+          </div>
+          <div class="gr-chart-takeaway">${esc(monthTakeaway)}</div>
+          ${moodPickerHtml}
+          <div class="gr-chart-host" id="gr-month-chart-host"></div>
+          <div class="gr-chart-legend">${monthLegend}</div>
+        </section>
+
+        <section class="gr-card" aria-label="My Time Map">
+          <div class="gr-sec-head">
+            <div class="gr-sec-left"><h2 class="gr-sec-title">My Time Map</h2></div>
+            <div class="gr-controls">
+              <div class="gr-seg-toggle">
+                <button type="button" class="gr-seg-btn ${tmTab === 'heatmap' ? 'is-active' : ''}" data-gr-action="set-tm-tab" data-tab="heatmap">Heatmap</button>
+                <button type="button" class="gr-seg-btn ${tmTab === 'byday' ? 'is-active' : ''}" data-gr-action="set-tm-tab" data-tab="byday">By day</button>
+              </div>
+              ${tmTab === 'heatmap' ? `<button type="button" class="gr-btn" data-gr-action="set-tm-kind" data-kind="${tmKind === 'productive' ? 'wasted' : 'productive'}">${tmKind === 'productive' ? 'Productive' : 'Wasted'}</button>` : ''}
+            </div>
+          </div>
+          <div class="gr-chart-takeaway">${esc(tmTakeaway)}</div>
+          ${timeMapBody}
+          ${tmTab === 'heatmap' ? `<div class="gr-timemap-doodle" aria-hidden="true">
+            <svg class="gr-timemap-doodle-svg" viewBox="0 0 280 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="16" y1="44" x2="264" y2="44" stroke-dasharray="3 4" opacity="0.45"/>
+              <g class="gr-doodle-sway">
+                <path d="M140 44 V20"/>
+                <path d="M140 30 Q128 20 124 28 Q130 35 140 32" fill="var(--home-tint)"/>
+                <path d="M140 24 Q152 14 156 22 Q150 29 140 26" fill="var(--home-tint)"/>
+              </g>
+              <g transform="translate(64, 28)">
+                <g class="gr-doodle-float">
+                  <circle cx="0" cy="0" r="9" fill="var(--home-tint)"/>
+                  <path d="M-7 -6 L-9 -13 L-2 -8 M7 -6 L9 -13 L2 -8"/>
+                  <circle cx="-3" cy="-1" r="1" fill="currentColor" stroke="none"/>
+                  <circle cx="3" cy="-1" r="1" fill="currentColor" stroke="none"/>
+                  <path d="M-2 3 Q0 5 2 3"/>
+                </g>
+              </g>
+              <g transform="translate(216, 26)">
+                <g class="gr-doodle-float" style="animation-delay:0.8s">
+                  <circle cx="0" cy="0" r="8" fill="var(--home-tint)"/>
+                  <path d="M0 -5 V0 L3 2"/>
+                </g>
+              </g>
+              <path class="gr-doodle-twinkle" d="M36 14 l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="var(--home-tint)"/>
+              <path class="gr-doodle-twinkle" style="animation-delay:1s" d="M246 12 l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="var(--home-tint)"/>
+            </svg>
+          </div>` : ''}
+        </section>
+      </div>`;
+  }
+
+  function renderMilestones(stats) {
+    const best = Math.max(stats.bestStreak || 0, stats.currentStreak || 0);
+    const items = (root.GrowthEngine.MILESTONES || []).map((m) => {
+      const done = best >= m.days;
+      const cur = Math.min(m.days, best);
+      const pct = Math.round((cur / m.days) * 100);
+      return `
+        <div class="gr-milestone-box ${done ? 'is-done' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:12.5px;color:${done ? 'var(--home-ink)' : 'var(--text)'};">${esc(m.label)}</strong>
+            <span class="gr-sec-hint">${done ? '✓' : `${cur}/${m.days}d`}</span>
+          </div>
+          <svg viewBox="0 0 120 6" style="width:100%;height:6px;" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="119" height="5" rx="2.5" fill="none" stroke="var(--home-line)" stroke-width="1"/>
+            <rect x="1" y="1" width="${Math.round((pct / 100) * 118)}" height="4" rx="2" fill="var(--home-pri)"/>
+          </svg>
+        </div>`;
+    }).join('');
+    return `
+      <section class="gr-card" aria-label="Streak Milestones">
+        <div class="gr-sec-head">
+          <div class="gr-sec-left">
+            <h2 class="gr-sec-title">Milestones</h2>
+            <span class="gr-sec-hint">Best streak: ${best}d</span>
           </div>
         </div>
-        <svg class="gr-constellation-svg" viewBox="0 0 340 220" fill="none" aria-label="Monthly constellation of complete days">
-          ${guideStars}
-          ${stars.length === 0 ? '<text x="170" y="114" text-anchor="middle" font-size="12" fill="var(--text-muted)">Complete all scheduled habits on a day to light your first star</text>' : ''}
-          ${lines}
-          ${pts}
-        </svg>
-        <div class="gr-gallery-row">
-          ${galleryPills || '<span class="text-xs text-muted">Finish a full month to archive a completed constellation in your gallery.</span>'}
-        </div>
+        <div class="gr-milestones-grid">${items}</div>
       </section>`;
   }
 
-  function renderInsightsAndWeekly(data, stats, insights, tip, todayStr) {
-    const pts = insights.trend30.map((pt, i) => {
-      const x = 10 + (i / 29) * 300;
-      const y = 70 - (pt.pct / 100) * 56;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    }).join(' ');
-
-    const habitBars = insights.byHabit.map((hb) => `
-      <div class="gr-bar-row">
-        <span style="min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(hb.title)}</span>
-        <div class="gr-bar-track"><div class="gr-bar-fill" style="width:${hb.pct}%"></div></div>
-        <span class="tabular" style="min-width:34px;text-align:right;">${hb.pct}%</span>
-      </div>`).join('');
-
-    const badgeIcons = {
-      first_tick: 'spark',
-      complete_7: 'flame',
-      complete_30: 'trophy',
-      wake_5_row: 'sunrise',
-      first_comeback: 'heart',
-      monthly_all_3: 'target'
-    };
-    const badgesHtml = root.GrowthEngine.BADGE_DEFS.map((b) => {
-      const earned = Boolean(stats.badges[b.id]);
-      return `
-        <div class="gr-badge-card ${earned ? 'is-earned' : ''}" title="${esc(b.desc)}">
-          <span class="gr-badge-ico">${svgIcon(badgeIcons[b.id] || 'spark', 15)}</span>
-          <div>
-            <div style="font-weight:600;">${esc(b.title)}</div>
-            <div style="font-size:10.5px;opacity:0.8;">${earned ? 'Unlocked' : esc(b.desc)}</div>
-          </div>
+  function renderMonthlyGoals(data, monthKey, lectureDatesMap, aptLogsMap) {
+    const slots = Array.isArray(data.monthly[monthKey]) ? data.monthly[monthKey] : [null, null, null];
+    const boxes = [0, 1, 2].map((idx) => {
+      const g = slots[idx];
+      if (!g || !g.title) {
+        return `<div class="gr-goal-box" style="border-style:dashed;flex-direction:row;align-items:center;">
+          <span class="gr-sec-hint">Goal #${idx + 1}</span>
+          <button type="button" class="gr-btn gr-btn-pri" data-gr-action="edit-monthly" data-slot="${idx}">+ Add</button>
         </div>`;
+      }
+      const p = root.GrowthEngine.getMonthlyGoalProgress(g, data, monthKey, lectureDatesMap, aptLogsMap);
+      return `<div class="gr-goal-box ${p.done ? 'is-done' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:13px;">${esc(g.title)}</strong>
+          <span class="gr-sec-hint">${p.current}/${p.target}</span>
+        </div>
+        <svg viewBox="0 0 180 8" style="width:100%;height:8px;" aria-hidden="true">
+          <rect x="0.5" y="1" width="179" height="6" rx="3" fill="none" stroke="var(--home-line)" stroke-width="1"/>
+          <rect x="1" y="1.5" width="${Math.round((p.pct / 100) * 178)}" height="5" rx="2.5" fill="var(--home-pri)"/>
+        </svg>
+        <div class="gr-controls" style="justify-content:space-between;">
+          <div class="gr-controls">
+            ${g.type === 'yesno' ? `<button type="button" class="gr-btn ${p.done ? '' : 'gr-btn-pri'}" data-gr-action="toggle-monthly-yesno" data-slot="${idx}">${p.done ? 'Undo' : 'Done'}</button>` : ''}
+            ${g.type === 'number' ? `<button type="button" class="gr-btn gr-btn-pri" data-gr-action="step-monthly" data-slot="${idx}" data-delta="1">+1</button><button type="button" class="gr-btn" data-gr-action="step-monthly" data-slot="${idx}" data-delta="-1">-1</button>` : ''}
+            <button type="button" class="gr-btn" data-gr-action="edit-monthly" data-slot="${idx}">Edit</button>
+          </div>
+          <button type="button" class="gr-btn gr-btn-danger" data-gr-action="remove-monthly" data-slot="${idx}">×</button>
+        </div>
+      </div>`;
     }).join('');
 
-    const wkKey = getWeekKey(todayStr);
-    const curReview = (data.reviews && data.reviews[wkKey]) || { worked: '', blocker: '', change: '' };
-    const isSunday = root.GrowthEngine.getDayOfWeek(todayStr) === 0;
-
     return `
-      <div class="gr-two-col">
-        <section class="gr-card" aria-label="Insights and badges">
-          <div class="gr-section-head">
-            <div>
-              <h2 class="gr-section-title">Insights</h2>
-              <p class="gr-section-sub">Tip for you: ${esc(tip.text)}</p>
-            </div>
-          </div>
-          <div class="gr-insights-grid">
-            <div class="gr-kpi-box"><div class="gr-kpi-box-lbl">Best weekday</div><div class="gr-kpi-box-val">${insights.bestWeekday ? `${esc(insights.bestWeekday.name)} (${insights.bestWeekday.pct}%)` : '—'}</div></div>
-            <div class="gr-kpi-box"><div class="gr-kpi-box-lbl">Avg wake time</div><div class="gr-kpi-box-val">${esc(insights.avgWake)}</div></div>
-            <div class="gr-kpi-box"><div class="gr-kpi-box-lbl">Avg sleep time</div><div class="gr-kpi-box-val">${esc(insights.avgSleep)}</div></div>
-            <div class="gr-kpi-box"><div class="gr-kpi-box-lbl">Complete days</div><div class="gr-kpi-box-val">${stats.completeDays}</div></div>
-          </div>
-          <div class="gr-habit-bars">${habitBars}</div>
-          <svg viewBox="0 0 320 82" style="width:100%;height:82px;color:var(--home-pri);margin-bottom:12px;" fill="none" aria-label="30-day habit completion trend">
-            <line x1="10" y1="70" x2="310" y2="70" stroke="var(--border)" stroke-width="1"/>
-            <polyline class="gr-constellation-line" points="${pts}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <div class="gr-badges-grid">${badgesHtml}</div>
-        </section>
-
-        <section class="gr-card" aria-label="Weekly check-in">
-          <div class="gr-section-head">
-            <div>
-              <h2 class="gr-section-title">${isSunday ? 'Sunday Weekly Check-in' : 'Weekly Check-in'}</h2>
-              <p class="gr-section-sub">Week of ${esc(wkKey)} · pause and adjust</p>
-            </div>
-          </div>
-          <form data-gr-form="weekly-review" style="display:flex;flex-direction:column;gap:10px;">
-            <label class="gr-field">What worked this week?
-              <input class="gr-input" name="worked" value="${esc(curReview.worked || '')}" placeholder="e.g. Phone outside the bedroom worked 5/7 nights">
-            </label>
-            <label class="gr-field">What got in the way?
-              <input class="gr-input" name="blocker" value="${esc(curReview.blocker || '')}" placeholder="e.g. Late revision pushed sleep past 10:30">
-            </label>
-            <label class="gr-field">One change for next week
-              <input class="gr-input" name="change" value="${esc(curReview.change || '')}" placeholder="e.g. 9:15 PM wind-down alarm">
-            </label>
-            <div>
-              <button type="submit" class="gr-btn gr-btn-pri">Save check-in</button>
-            </div>
-          </form>
-        </section>
-      </div>`;
+      <section class="gr-card" aria-label="3 Goals for the Month">
+        <div class="gr-sec-head"><h2 class="gr-sec-title">3 Goals for ${esc(monthKey)}</h2></div>
+        <div class="gr-goals-grid">${boxes}</div>
+      </section>`;
   }
 
   function render(store, pane) {
@@ -624,236 +827,343 @@
 
     const nowDate = new Date();
     const todayStr = root.GrowthEngine.getGrowthDate(nowDate);
+    const pageThemeDate = getPageThemeDate(todayStr);
     _lastRenderedDate = todayStr;
-    if (!_calMonthKey) _calMonthKey = root.GrowthEngine.getMonthKey(todayStr);
+    if (!_monthKey) _monthKey = root.GrowthEngine.getMonthKey(todayStr);
+    if (!_active24hDate) _active24hDate = todayStr;
 
     const prepStart = (store && store.state && store.state.prep_start_date) || '2026-11-01';
     const themeMode = (store && store.theme) || 'dark';
-    const dayTheme = root.GrowthEngine.getDayTheme(todayStr, prepStart, themeMode);
+    const dayTheme = root.GrowthEngine.getDayTheme(pageThemeDate, prepStart, themeMode);
     applyThemeVars(pane, dayTheme);
 
     const data = root.GrowthStore.loadData();
-    const lectureDatesMap = (store && store.state && store.state.lecture_dates) || {};
-    const stats = root.GrowthEngine.computeStats(data, todayStr, lectureDatesMap);
-    const insights = root.GrowthEngine.computeInsights(data, todayStr, lectureDatesMap);
-    const msg = root.GrowthMessages.pickDailyMessage(stats, data, todayStr, nowDate);
-    const quote = root.GrowthMessages.pickDailyQuote(todayStr);
-    const tip = root.GrowthMessages.pickStruggleTip(insights, todayStr);
+    const { lectureDatesMap, aptLogsMap } = getMaps(store);
+    const stats = root.GrowthEngine.computeStats(data, todayStr, lectureDatesMap, aptLogsMap);
+    const [yStr, mStr] = _monthKey.split('-');
+    const year = Number(yStr);
+    const monthIdx = Number(mStr) - 1;
+    const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+    const monthName = new Date(year, monthIdx, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
-    const scheduledToday = (data.habits || []).filter((h) => root.GrowthEngine.isHabitScheduledOnDate(h, todayStr));
-    const yesterdayStr = root.GrowthEngine.addDays(todayStr, -1);
-    const sleepHabit = (data.habits || []).find((h) => h.id === 'sleep');
-    const yestSleep = sleepHabit ? root.GrowthEngine.getEffectiveHabitLog(sleepHabit, yesterdayStr, data.logs, lectureDatesMap) : null;
-    const showMorningSleepPrompt = Boolean(
-      sleepHabit &&
-      root.GrowthEngine.isHabitScheduledOnDate(sleepHabit, yesterdayStr) &&
-      (!yestSleep || yestSleep.status === 'none') &&
-      nowDate.getHours() >= 4 && nowDate.getHours() < 15
-    );
-
-    const curMonthKey = root.GrowthEngine.getMonthKey(todayStr);
-    const [cy, cm] = curMonthKey.split('-').map(Number);
-    const daysInCurMonth = new Date(cy, cm, 0).getDate();
-    const daysLeftInMonth = Math.max(1, daysInCurMonth - nowDate.getDate() + 1);
-    const monthSlots = Array.isArray(data.monthly[curMonthKey]) ? data.monthly[curMonthKey] : [null, null, null];
-    const monthlyDoneCount = [0, 1, 2].filter((idx) => monthSlots[idx] && monthSlots[idx].title && root.GrowthEngine.getMonthlyGoalProgress(monthSlots[idx], data, curMonthKey, lectureDatesMap).done).length;
-    const monthlySetCount = [0, 1, 2].filter((idx) => monthSlots[idx] && monthSlots[idx].title).length;
-    const isFirstOfMonth = nowDate.getDate() === 1;
-
-    const activeSuggestions = root.GrowthStore.SUGGESTION_TEMPLATES.filter((tpl) => !(data.habits || []).some((h) => h.id === tpl.id && !h.archivedFrom));
-    const hasAutoLectures = (data.habits || []).some((h) => h.autoType === 'lectures' && !h.archivedFrom);
-    const archivedOrPausedCount = (data.habits || []).filter((h) => h.archivedFrom || (Array.isArray(h.pausedRanges) && h.pausedRanges.length > 0)).length;
-
-    const isIdle = stats.todaySummary.positive === 0;
-    const flameScale = Math.min(1.45, 1 + stats.currentStreak * 0.03).toFixed(2);
-    const todayPct = stats.todaySummary.scheduled > 0 ? Math.round((stats.todaySummary.positive / stats.todaySummary.scheduled) * 100) : 0;
+    const habitsToday = (data.habits || [])
+      .filter((h) => root.GrowthEngine.isHabitScheduledOnDate(h, todayStr))
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    const quote = root.GrowthMessages.pickDailyQuote(todayStr, _quoteOffset);
 
     pane.innerHTML = `
       <div class="gr-shell">
-        <section class="gr-hero" aria-label="Growth Quest Hero">
-          <div class="gr-hero-left">
-            <div class="gr-eyebrow-row">
-              <span class="gr-eyebrow-dot" aria-hidden="true"></span>
-              <span>Growth Quest · ${esc(todayStr)} · ${esc(dayTheme.name)} theme</span>
-            </div>
-            <h1 class="gr-hero-title">${esc(getGreeting(nowDate))}</h1>
-            <div class="gr-nudge-box">
-              <div id="gr-buddy-slot">${renderBuddySvg(isIdle, _justPushup)}</div>
-              <div>
-                <p class="gr-nudge-text">${esc(msg.text)}</p>
-                <p class="gr-quote-line">“${esc(quote)}”</p>
-              </div>
-            </div>
-            <div class="gr-quick-bar">
-              <button type="button" class="gr-btn gr-btn-pri gr-btn-sm" data-gr-action="add-habit">+ Add Habit</button>
-              <button type="button" class="gr-btn gr-btn-sm" data-gr-action="add-monthly-auto">+ Add Monthly Goal</button>
-              ${archivedOrPausedCount > 0 ? `<button type="button" class="gr-btn gr-btn-sm" data-gr-action="manage-habits">Restore (${archivedOrPausedCount})</button>` : ''}
-              <div class="gr-tone-toggle" role="group" aria-label="Message tone">
-                <button type="button" class="gr-tone-btn ${data.settings.tone !== 'push' ? 'is-active' : ''}" data-gr-action="set-tone" data-tone="gentle">Gentle</button>
-                <button type="button" class="gr-tone-btn ${data.settings.tone === 'push' ? 'is-active' : ''}" data-gr-action="set-tone" data-tone="push">Push me</button>
-              </div>
-            </div>
-            <div class="gr-alarm-note">
-              ${svgIcon('clock', 13)}
-              <span>Web pages cannot ring reliably when closed — keep a 5:30 AM &amp; 9:15 PM alarm on your phone.</span>
-            </div>
-          </div>
-          ${renderHeroArc(nowDate, scheduledToday, data.logs, todayStr, lectureDatesMap)}
-        </section>
-
-        <section class="gr-kpi-grid" aria-label="Growth summary">
-          <div class="gr-kpi-card">
-            <div class="gr-kpi-top">
-              <span class="gr-kpi-lbl">Today’s quests</span>
-              <span class="gr-kpi-ico">${svgIcon('target', 15)}</span>
-            </div>
-            <div class="gr-kpi-val">${stats.todaySummary.positive}<small>/${stats.todaySummary.scheduled}</small></div>
-            <div class="gr-kpi-bar"><span style="width:${todayPct}%"></span></div>
-            <div class="gr-kpi-sub">${todayPct}% complete today</div>
-          </div>
-          <div class="gr-kpi-card">
-            <div class="gr-kpi-top">
-              <span class="gr-kpi-lbl">Level · ${esc(stats.level.name)}</span>
-              <span class="gr-kpi-ico ${_justLeveledUp ? 'gr-level-ring-burst' : ''}">${svgIcon('spark', 15)}</span>
-            </div>
-            <div class="gr-kpi-val">${stats.xp}<small> XP</small></div>
-            <div class="gr-kpi-bar"><span style="width:${Math.round(stats.level.progress * 100)}%"></span></div>
-            <div class="gr-kpi-sub">${stats.level.nextName ? `${stats.level.xpToNext} XP to ${esc(stats.level.nextName)}` : 'Max level reached'}</div>
-          </div>
-          <div class="gr-kpi-card">
-            <div class="gr-kpi-top">
-              <span class="gr-kpi-lbl">Active streak</span>
-              <span class="gr-kpi-ico"><span class="gr-flame-svg" style="display:inline-flex;transform:scale(${flameScale});">${svgIcon('flame', 15)}</span></span>
-            </div>
-            <div class="gr-kpi-val">${stats.currentStreak}<small>d</small></div>
-            <div class="gr-shield-slots" title="Streak shields (${stats.completeDays % 7}/7 complete days to next shield)">
-              ${[0, 1].map((si) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="${si < stats.shields ? 'var(--home-tint)' : 'none'}" stroke="var(--home-pri)" stroke-width="1.8" stroke-dasharray="${si < stats.shields ? 'none' : '3 2'}"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/></svg>`).join('')}
-              <span class="gr-kpi-sub">Best ${stats.bestStreak}d · ${stats.completeDays % 7}/7 next shield</span>
-            </div>
-          </div>
-          <div class="gr-kpi-card">
-            <div class="gr-kpi-top">
-              <span class="gr-kpi-lbl">Monthly three</span>
-              <span class="gr-kpi-ico">${svgIcon('trophy', 15)}</span>
-            </div>
-            <div class="gr-kpi-val">${monthlyDoneCount}<small>/${monthlySetCount || 3}</small></div>
-            <div class="gr-kpi-sub">${daysLeftInMonth} days left · +100 XP each</div>
-          </div>
-        </section>
-
-        ${showMorningSleepPrompt ? `
-        <div class="gr-sleep-prompt" role="region" aria-label="Last night bedtime check">
-          <div style="font-size:13.5px;font-weight:500;">Did you sleep by 10 last night (${esc(yesterdayStr)})?</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="gr-btn gr-btn-pri gr-btn-sm" data-gr-action="log-yest-sleep" data-status="done">By 10:00</button>
-            <button type="button" class="gr-btn gr-btn-sm" data-gr-action="log-yest-sleep" data-status="tiny">By 10:30 (tiny)</button>
-            <button type="button" class="gr-btn gr-btn-sm" data-gr-action="log-yest-sleep" data-status="late">After 10:30 (late)</button>
-          </div>
-        </div>` : ''}
-
-        <section class="gr-card" aria-label="Today's quests">
-          <div class="gr-section-head">
-            <div>
-              <h2 class="gr-section-title">Today’s Quests</h2>
-              <p class="gr-section-sub">Complete all ${scheduledToday.length} for +15 XP &amp; tonight’s constellation star</p>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              ${archivedOrPausedCount > 0 ? `<button type="button" class="gr-btn gr-btn-sm" data-gr-action="manage-habits">Manage / Restore (${archivedOrPausedCount})</button>` : ''}
-              <button type="button" class="gr-btn gr-btn-pri gr-btn-sm" data-gr-action="add-habit">+ Add habit</button>
-            </div>
-          </div>
-          <div class="gr-boss-bar-wrap">
-            <div class="gr-boss-bar-top">
-              <span>${stats.todaySummary.complete ? 'Daily Quest Complete! +15 XP & Constellation Star earned' : `Daily Quest Clear · ${stats.todaySummary.positive}/${stats.todaySummary.scheduled} done`}</span>
-              <span>${todayPct}%</span>
-            </div>
-            <div class="gr-kpi-bar"><span style="width:${todayPct}%"></span></div>
-          </div>
-          <div class="gr-quests-grid">
-            ${scheduledToday.length > 0 ? scheduledToday.map((h) => {
-              const entry = root.GrowthEngine.getEffectiveHabitLog(h, todayStr, data.logs, lectureDatesMap);
-              const hStreak = root.GrowthEngine.computeHabitStreak(h, data, todayStr, lectureDatesMap);
-              const cls = entry.status === 'done' ? 'is-done' : (entry.status === 'tiny' ? 'is-tiny' : '');
-              return `<article class="gr-quest-card ${cls}" data-quest-id="${esc(h.id)}">${renderQuestCardInner(h, entry, hStreak, h.autoType === 'lectures')}</article>`;
-            }).join('') : '<p class="text-sm text-muted">No habits scheduled today. Click + Add habit or Restore to add one.</p>'}
-          </div>
-          ${(activeSuggestions.length > 0 || !hasAutoLectures) ? `
-          <div class="gr-suggestions-bar">
-            <span style="font-size:12px;color:var(--text-muted);">Quick add:</span>
-            ${activeSuggestions.map((s) => `<button type="button" class="gr-btn gr-btn-sm" data-gr-action="add-suggestion" data-sug-id="${esc(s.id)}">+ ${esc(s.title)}</button>`).join('')}
-            ${!hasAutoLectures ? `<button type="button" class="gr-btn gr-btn-sm" data-gr-action="add-auto-lectures">+ 2.5 lectures today (auto)</button>` : ''}
-          </div>` : ''}
-        </section>
-
-        <section class="gr-card" aria-label="Monthly three goals">
-          <div class="gr-section-head">
-            <div>
-              <h2 class="gr-section-title">Monthly Three · ${esc(curMonthKey)}</h2>
-              <p class="gr-section-sub">+100 XP per goal · +150 XP bonus for all three</p>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="gr-btn gr-btn-sm" data-gr-action="open-month-review">${isFirstOfMonth ? '1st of Month Review' : 'Last month review'}</button>
-              <button type="button" class="gr-btn gr-btn-pri gr-btn-sm" data-gr-action="add-monthly-auto">+ Add goal</button>
-            </div>
-          </div>
-          <div class="gr-monthly-grid">
-            ${[0, 1, 2].map((idx) => renderMonthlyCard(monthSlots[idx], idx, curMonthKey, data, lectureDatesMap, daysLeftInMonth)).join('')}
-          </div>
-        </section>
-
-        <div class="gr-two-col">
-          ${renderCalendarSection(data, stats, todayStr, _calMonthKey, store, lectureDatesMap)}
-          ${renderConstellationSection(stats, _calMonthKey)}
-        </div>
-
-        ${renderInsightsAndWeekly(data, stats, insights, tip, todayStr)}
+        ${renderHeader(monthName, monthIdx, stats, nowDate, quote)}
+        ${renderHabitTracker(data, todayStr, _monthKey, lectureDatesMap, aptLogsMap)}
+        ${renderMy24Hours(data, _active24hDate)}
+        ${renderAnalyticsRow(data, _monthKey, daysInMonth, todayStr, _active24hDate)}
+        ${renderMonthlyGoals(data, _monthKey, lectureDatesMap, aptLogsMap)}
+        ${renderMilestones(stats)}
       </div>`;
 
-    _justTickedId = null;
-    _justTickedXp = 0;
-    _justPushup = false;
-    _justLeveledUp = false;
-    _justCompletedMonthlyId = null;
+    _justStampedId = null;
     bindEvents(pane);
+    // Update charts on resize without stretching text
+    drawAnalyticsCharts();
   }
 
-  function updateQuestInPlace(habitId) {
-    if (!_paneRef || !_storeRef) return;
-    const card = _paneRef.querySelector(`[data-quest-id="${habitId}"]`);
-    if (!card) { render(_storeRef, _paneRef); return; }
+  function showChartTooltip(x, y, text) {
+    if (typeof document === 'undefined' || !text) return;
+    let tip = document.getElementById('gr-chart-tooltip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'gr-chart-tooltip';
+      tip.className = 'gr-chart-tooltip';
+      document.body.appendChild(tip);
+    }
+    tip.textContent = text;
+    const tw = tip.offsetWidth || 160;
+    const left = Math.max(8, Math.min(window.innerWidth - tw - 8, x + 10));
+    const top = Math.max(8, y - 34);
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
+  }
+
+  function hideChartTooltip() {
+    const tip = document.getElementById('gr-chart-tooltip');
+    if (tip) tip.remove();
+  }
+
+  function chartDefs() {
+    return `<defs>
+      <pattern id="gr-pat-wasted" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="6" height="6" fill="var(--cal-missed-ink)" fill-opacity="0.22"/>
+        <line x1="0" y1="0" x2="0" y2="6" stroke="var(--cal-missed-ink)" stroke-width="1.6" stroke-opacity="0.75"/>
+      </pattern>
+      <pattern id="gr-pat-imp" width="6" height="6" patternUnits="userSpaceOnUse">
+        <rect width="6" height="6" fill="var(--cal-exam-ink)" fill-opacity="0.18"/>
+        <circle cx="3" cy="3" r="1.1" fill="var(--cal-exam-ink)" fill-opacity="0.85"/>
+      </pattern>
+    </defs>`;
+  }
+
+  function renderEmptyChartDoodle(W, H) {
+    return `<svg class="gr-chart-svg" viewBox="0 0 ${W} ${H}" fill="none">
+      <path d="M${W / 2 - 28} 74 Q${W / 2} 54 ${W / 2 + 28} 74" stroke="var(--home-pri)" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <circle cx="${W / 2}" cy="58" r="10" stroke="var(--home-pri)" stroke-width="1.6" fill="var(--home-tint)"/>
+      <text x="${W / 2}" y="102" text-anchor="middle" font-size="12" fill="var(--text-muted)">Log a block to see this</text>
+    </svg>`;
+  }
+
+  function drawAnalyticsCharts() {
+    if (!_paneRef || !_storeRef || !root.GrowthStore || !root.GrowthEngine) return;
     const data = root.GrowthStore.loadData();
     const todayStr = root.GrowthEngine.getGrowthDate();
-    const habit = (data.habits || []).find((h) => h.id === habitId);
-    if (!habit) { render(_storeRef, _paneRef); return; }
-    const lectureDatesMap = (_storeRef.state && _storeRef.state.lecture_dates) || {};
-    const entry = root.GrowthEngine.getEffectiveHabitLog(habit, todayStr, data.logs, lectureDatesMap);
-    const hStreak = root.GrowthEngine.computeHabitStreak(habit, data, todayStr, lectureDatesMap);
-    card.className = `gr-quest-card ${entry.status === 'done' ? 'is-done' : (entry.status === 'tiny' ? 'is-tiny' : '')}`;
-    card.innerHTML = renderQuestCardInner(habit, entry, hStreak, habit.autoType === 'lectures');
+    const active24hDate = _active24hDate || todayStr;
+    const monthKey = _monthKey || root.GrowthEngine.getMonthKey(todayStr);
+    const [yStr, mStr] = monthKey.split('-');
+    const daysInMonth = new Date(Number(yStr), Number(mStr), 0).getDate();
+    const H = 160;
 
-    const buddySlot = _paneRef.querySelector('#gr-buddy-slot');
-    if (buddySlot) {
-      const stats = root.GrowthEngine.computeStats(data, todayStr, lectureDatesMap);
-      buddySlot.innerHTML = renderBuddySvg(stats.todaySummary.positive === 0, _justPushup);
+    // 1. Day Rhythm (24 hourly columns, stacked, no line)
+    const dayHost = _paneRef.querySelector('#gr-day-rhythm-host');
+    if (dayHost) {
+      const W = Math.max(260, Math.round(dayHost.clientWidth || 320));
+      const dayBlocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[active24hDate]);
+      if (dayBlocks.length === 0) {
+        dayHost.innerHTML = renderEmptyChartDoodle(W, H);
+      } else {
+        const padL = 32, padR = 8, padT = 10, padB = 22;
+        const pW = W - padL - padR, pH = H - padT - padB;
+        const step = pW / 24;
+        const grid = [0, 30, 60].map((v) => {
+          const y = padT + pH - (v / 60) * pH;
+          return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>
+                  <text x="${padL - 5}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--text-muted)">${v}m</text>`;
+        }).join('');
+        const xLbls = [[0, '12a'], [4, '4a'], [8, '8a'], [12, '12p'], [16, '4p'], [20, '8p']].map(([hr, lbl]) =>
+          `<text x="${(padL + (hr + 0.5) * step).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${lbl}</text>`
+        ).join('');
+        const cols = Array.from({ length: 24 }, (_, hr) => {
+          const hs = hr * 60, he = hs + 60;
+          let pM = 0, iM = 0, wM = 0, sM = 0;
+          dayBlocks.forEach((b) => {
+            const ov = Math.min(b.end, he) - Math.max(b.start, hs);
+            if (ov <= 0) return;
+            if (b.kind === 'productive') pM += ov;
+            else if (b.kind === 'important_lost') iM += ov;
+            else if (b.kind === 'wasted') wM += ov;
+            else if (b.kind === 'sleep') sM += ov;
+          });
+          const x = padL + hr * step + 1.5;
+          const bw = Math.max(3, step - 3);
+          let y = padT + pH;
+          let r = '';
+          const add = (mins, fill, op) => {
+            if (mins <= 0) return;
+            const bh = (Math.min(60, mins) / 60) * pH;
+            y -= bh;
+            r += `<rect class="gr-chart-draw" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${fill}" fill-opacity="${op}"/>`;
+          };
+          add(pM, 'var(--cal-active-ink)', '0.85');
+          add(iM, 'url(#gr-pat-imp)', '1');
+          add(wM, 'url(#gr-pat-wasted)', '1');
+          add(sM, 'var(--text-muted)', '0.22');
+          const tot = pM + iM + wM + sM;
+          const tip = `${hr}:00 · Prod ${pM}m · Imp ${iM}m · Wasted ${wM}m · Sleep ${sM}m (Total ${tot}m)`;
+          return `<g data-tip="${esc(tip)}"><rect x="${x.toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${pH}" fill="transparent"/>${r}</g>`;
+        }).join('');
+        dayHost.innerHTML = `<svg class="gr-chart-svg" viewBox="0 0 ${W} ${H}">${chartDefs()}${grid}${xLbls}${cols}</svg>`;
+      }
     }
-    _justTickedId = null;
-    _justPushup = false;
+
+    // 2. Month Charts
+    const monHost = _paneRef.querySelector('#gr-month-chart-host');
+    if (monHost) {
+      const W = Math.max(260, Math.round(monHost.clientWidth || 360));
+      const tab = (data.settings && data.settings.chartTab) || 'hours';
+      const mode = (data.settings && data.settings.chartHoursMode) === 'subject' ? 'subject' : 'kind';
+      const goalH = (data.settings && Number(data.settings.dailyGoalHours)) || 6;
+      const isDemo = Boolean(root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode());
+      const dayStats = [];
+      let maxH = Math.max(8, goalH + 1);
+      const allTags = new Set();
+      let hasAnyBlock = false;
+      let hasAnyMood = false;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
+        if (!isDemo && dStr > todayStr) continue;
+        const s = root.GrowthEngine.computeDay24hStats(data.days && data.days[dStr]);
+        if (s.blocks.length > 0) hasAnyBlock = true;
+        const mv = (data.days && data.days[dStr] && data.days[dStr].mood && data.days[dStr].mood.value) || null;
+        if (mv !== null) hasAnyMood = true;
+        dayStats.push({ d, dStr, s, mood: mv });
+        const totH = (s.productiveMins + s.wastedMins + s.importantLostMins) / 60;
+        if (totH > maxH) maxH = Math.ceil(totH);
+        Object.keys(s.byTag).forEach((t) => allTags.add(t));
+      }
+
+      if ((tab !== 'mood' && !hasAnyBlock) || (tab === 'mood' && !hasAnyMood && !hasAnyBlock)) {
+        monHost.innerHTML = renderEmptyChartDoodle(W, H);
+      } else {
+        const padL = 32, padR = tab === 'mood' ? 32 : 10, padT = 14, padB = 22;
+        const pW = W - padL - padR, pH = H - padT - padB;
+        const count = Math.max(1, dayStats.length);
+        const step = pW / count;
+        const yGrid = (maxV, unit) => [0, Math.round(maxV / 2), maxV].map((v) => {
+          const y = padT + pH - (v / maxV) * pH;
+          return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>
+                  <text x="${padL - 5}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--text-muted)">${v}${unit}</text>`;
+        }).join('');
+        const xTicks = dayStats.filter((ds) => ds.d === 1 || ds.d % 5 === 0 || ds.d === dayStats[dayStats.length - 1].d)
+          .map((ds, _, arr) => {
+            const idx = dayStats.indexOf(ds);
+            return `<text x="${(padL + (idx + 0.5) * step).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${ds.d}</text>`;
+          }).join('');
+
+        let inner = '';
+        if (tab === 'hours') {
+          const goalY = padT + pH - (goalH / maxH) * pH;
+          const goalLine = `<line x1="${padL}" y1="${goalY.toFixed(1)}" x2="${W - padR}" y2="${goalY.toFixed(1)}" stroke="var(--home-pri)" stroke-dasharray="4 3" stroke-width="1.3"/>`;
+          const tagsArr = Array.from(allTags);
+          const bars = dayStats.map((ds, i) => {
+            const x = padL + i * step + 1.5;
+            const bw = Math.max(3, step - 3);
+            const isToday = ds.dStr === todayStr;
+            let y = padT + pH;
+            let r = '';
+            if (mode === 'kind') {
+              const add = (mins, fill, op) => {
+                if (mins <= 0) return;
+                const bh = ((mins / 60) / maxH) * pH;
+                y -= bh;
+                r += `<rect class="gr-chart-draw" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${fill}" fill-opacity="${op}"/>`;
+              };
+              add(ds.s.productiveMins, 'var(--cal-active-ink)', '0.85');
+              add(ds.s.importantLostMins, 'url(#gr-pat-imp)', '1');
+              add(ds.s.wastedMins, 'url(#gr-pat-wasted)', '1');
+            } else {
+              tagsArr.forEach((tg, ti) => {
+                const mins = ds.s.byTag[tg] || 0;
+                if (mins > 0) {
+                  const bh = ((mins / 60) / maxH) * pH;
+                  y -= bh;
+                  r += `<rect class="gr-chart-draw" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="var(--home-pri)" fill-opacity="${(0.35 + (ti % 4) * 0.2).toFixed(2)}"/>`;
+                }
+              });
+            }
+            const star = (ds.s.productiveMins / 60) >= goalH ? `<text x="${(x + bw / 2).toFixed(1)}" y="${Math.max(10, y - 3).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--home-pri)">★</text>` : '';
+            const todayBox = isToday ? `<rect x="${(x - 1).toFixed(1)}" y="${padT}" width="${(bw + 2).toFixed(1)}" height="${pH}" fill="none" stroke="var(--home-pri)" stroke-dasharray="3 2" stroke-width="1"/>` : '';
+            const tot = root.GrowthEngine.formatMinsDuration(ds.s.productiveMins + ds.s.wastedMins + ds.s.importantLostMins);
+            const tip = `${formatReadableDay(ds.dStr)} · Prod ${root.GrowthEngine.formatMinsDuration(ds.s.productiveMins)} · Wasted ${root.GrowthEngine.formatMinsDuration(ds.s.wastedMins)} · Total ${tot}`;
+            return `<g data-gr-action="jump-24h" data-date="${ds.dStr}" data-tip="${esc(tip)}" style="cursor:pointer;">${todayBox}${r}${star}</g>`;
+          }).join('');
+          inner = `${yGrid(maxH, 'h')}${xTicks}${bars}${goalLine}`;
+        } else if (tab === 'sleep_screen') {
+          const y7 = padT + pH - (9 / 12) * pH;
+          const h79 = (2 / 12) * pH;
+          const band = `<rect x="${padL}" y="${y7.toFixed(1)}" width="${pW}" height="${h79.toFixed(1)}" fill="var(--home-tint)" opacity="0.55"/>`;
+          const segsOf = (vals) => {
+            const out = []; let cur = [];
+            vals.forEach((v, i) => {
+              if (v === null) { if (cur.length) { out.push(cur); cur = []; } }
+              else cur.push({ x: padL + (i + 0.5) * step, y: padT + pH - (Math.min(12, v) / 12) * pH, v, dStr: dayStats[i].dStr });
+            });
+            if (cur.length) out.push(cur);
+            return out;
+          };
+          const slp = segsOf(dayStats.map((ds) => ds.s.blocks.length ? ds.s.sleepMins / 60 : null));
+          const scr = segsOf(dayStats.map((ds) => ds.s.blocks.length ? ds.s.screenMins / 60 : null));
+          const slpLines = slp.map((s) => s.length > 1 ? `<polyline class="gr-chart-draw" pathLength="1" points="${s.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="var(--home-pri)" stroke-width="2" stroke-linecap="round"/>` : '').join('');
+          const scrLines = scr.map((s) => s.length > 1 ? `<polyline class="gr-chart-draw" pathLength="1" points="${s.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="var(--text-muted)" stroke-width="1.6" stroke-dasharray="4 3"/>` : '').join('');
+          const dots = slp.flat().map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="var(--surface)" stroke="var(--home-pri)" stroke-width="1.6" data-gr-action="jump-24h" data-date="${p.dStr}" data-tip="${esc(`${formatReadableDay(p.dStr)} · Sleep ${p.v.toFixed(1)}h`)}" style="cursor:pointer;"/>`).join('')
+            + scr.flat().map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.4" data-gr-action="jump-24h" data-date="${p.dStr}" data-tip="${esc(`${formatReadableDay(p.dStr)} · Screen ${p.v.toFixed(1)}h`)}" style="cursor:pointer;"/>`).join('');
+          inner = `${band}${yGrid(12, 'h')}${xTicks}${slpLines}${scrLines}${dots}`;
+        } else {
+          // Mood (left 1..10 with 3 outlined faces) + Sleep bars (right 0..12h)
+          const rightAxis = [0, 6, 12].map((hv) => {
+            const y = padT + pH - (hv / 12) * pH;
+            return `<text x="${W - padR + 5}" y="${(y + 4).toFixed(1)}" text-anchor="start" font-size="11" fill="var(--text-muted)">${hv}h</text>`;
+          }).join('');
+          const leftFaces = `
+            <g stroke="var(--text-muted)" stroke-width="1.2" fill="none">
+              <circle cx="14" cy="${padT + 4}" r="6"/><path d="M11.5 ${padT + 5.5} Q14 ${padT + 8} 16.5 ${padT + 5.5}"/>
+              <circle cx="14" cy="${padT + pH / 2}" r="6"/><line x1="11.5" y1="${padT + pH / 2 + 1.5}" x2="16.5" y2="${padT + pH / 2 + 1.5}"/>
+              <circle cx="14" cy="${padT + pH - 4}" r="6"/><path d="M11.5 ${padT + pH - 1} Q14 ${padT + pH - 3.5} 16.5 ${padT + pH - 1}"/>
+            </g>`;
+          const gridLines = [0, 0.5, 1].map((t) => `<line x1="${padL}" y1="${(padT + pH - t * pH).toFixed(1)}" x2="${W - padR}" y2="${(padT + pH - t * pH).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>`).join('');
+          const sleepBars = dayStats.map((ds, i) => {
+            const bh = (Math.min(12, ds.s.sleepMins / 60) / 12) * pH;
+            const x = padL + i * step + 2;
+            const bw = Math.max(3, step - 4);
+            return bh > 0 ? `<rect x="${x.toFixed(1)}" y="${(padT + pH - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="var(--home-tint)"/>` : '';
+          }).join('');
+          const mSegs = []; let cur = [];
+          dayStats.forEach((ds, i) => {
+            if (ds.mood === null) { if (cur.length) { mSegs.push(cur); cur = []; } }
+            else cur.push({ x: padL + (i + 0.5) * step, y: padT + pH - (ds.mood / 10) * pH, v: ds.mood, dStr: ds.dStr, slp: (ds.s.sleepMins / 60).toFixed(1) });
+          });
+          if (cur.length) mSegs.push(cur);
+          const mLines = mSegs.map((s) => s.length > 1 ? `<polyline class="gr-chart-draw" pathLength="1" points="${s.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="var(--home-pri)" stroke-width="2" stroke-linecap="round"/>` : '').join('');
+          const mDots = mSegs.flat().map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="var(--surface)" stroke="var(--home-pri)" stroke-width="1.6" data-gr-action="jump-24h" data-date="${p.dStr}" data-tip="${esc(`${formatReadableDay(p.dStr)} · Mood ${p.v}/10 · Sleep ${p.slp}h`)}" style="cursor:pointer;"/>`).join('');
+          inner = `${gridLines}${leftFaces}${rightAxis}${xTicks}${sleepBars}${mLines}${mDots}`;
+        }
+        monHost.innerHTML = `<svg class="gr-chart-svg" viewBox="0 0 ${W} ${H}">${chartDefs()}${inner}</svg>`;
+      }
+    }
+  }
+
+  function openBlockPopover(btnEl, dateStr, blockId) {
+    closePopover();
+    const data = root.GrowthStore.loadData();
+    const b = data.days[dateStr] && data.days[dateStr].blocks && data.days[dateStr].blocks[blockId];
+    if (!b) return;
+    const labels = (data.settings && data.settings.kindLabels) || { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' };
+    const habitObj = b.habitId ? (data.habits || []).find((h) => h.id === b.habitId) : null;
+
+    const pop = document.createElement('div');
+    pop.className = 'gr-popover';
+    pop.id = 'gr-block-popover';
+    pop.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:12px;">${root.GrowthEngine.formatMinsHHMM(b.start)}–${root.GrowthEngine.formatMinsHHMM(b.end)} (${root.GrowthEngine.formatMinsDuration(b.end - b.start)})</strong>
+        <button type="button" class="gr-btn" style="height:22px;padding:0 6px;" id="gr-pop-close">×</button>
+      </div>
+      <div>${esc(b.label || labels[b.kind] || b.kind)}</div>
+      <div class="gr-sec-hint">${esc(labels[b.kind] || b.kind)}${b.tag ? ` · ${esc(b.tag)}` : ''}${habitObj ? ` · ${esc(habitObj.title)}` : ''}${b.screen ? ' · Screen' : ''}</div>
+      <div class="gr-controls">
+        <button type="button" class="gr-btn gr-btn-pri" id="gr-pop-edit">Edit</button>
+        <button type="button" class="gr-btn gr-btn-danger" id="gr-pop-del">Delete</button>
+      </div>`;
+
+    document.body.appendChild(pop);
+    const r = btnEl.getBoundingClientRect();
+    const pw = pop.offsetWidth || 240;
+    const ph = pop.offsetHeight || 140;
+    const left = Math.max(12, Math.min(window.innerWidth - pw - 12, r.left));
+    const top = Math.max(12, Math.min(window.innerHeight - ph - 12, r.bottom + 6));
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+
+    pop.querySelector('#gr-pop-close').onclick = closePopover;
+    pop.querySelector('#gr-pop-edit').onclick = () => { closePopover(); openBlockModal(dateStr, blockId); };
+    pop.querySelector('#gr-pop-del').onclick = () => {
+      closePopover();
+      const theme = root.GrowthEngine.getDayTheme(getPageThemeDate(root.GrowthEngine.getGrowthDate()));
+      commit(() => root.GrowthStore.deleteBlock(dateStr, blockId));
+      showGrowthToast('Block deleted.', theme, { duration: 6000, undoLabel: 'Undo', onUndo: () => commit(() => root.GrowthStore.restoreBlock(dateStr, blockId)) });
+    };
   }
 
   function openModal(html, dateStrForTheme) {
     closeModal();
+    closePopover();
     const prepStart = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
     const themeMode = (_storeRef && _storeRef.theme) || 'dark';
-    const dStr = dateStrForTheme || root.GrowthEngine.getGrowthDate();
+    const dStr = dateStrForTheme || getPageThemeDate(root.GrowthEngine.getGrowthDate());
     const theme = root.GrowthEngine.getDayTheme(dStr, prepStart, themeMode);
     const backdrop = document.createElement('div');
     backdrop.className = 'gr-modal-backdrop';
     backdrop.id = 'gr-modal-backdrop';
     applyThemeVars(backdrop, theme);
     backdrop.innerHTML = `<div class="gr-modal" role="dialog" aria-modal="true">${html}</div>`;
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) closeModal();
-    });
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
     document.body.appendChild(backdrop);
     return backdrop;
   }
@@ -866,61 +1176,19 @@
   function openHabitModal(habitId) {
     const data = root.GrowthStore.loadData();
     const existing = habitId ? (data.habits || []).find((h) => h.id === habitId) : null;
-    const h = existing || { title: '', icon: 'spark', type: 'tick', target: '', days: [0, 1, 2, 3, 4, 5, 6], tiny: '', cue: '', why: '' };
+    const h = existing || { title: '', icon: 'spark', type: 'tick', target: '', days: [0, 1, 2, 3, 4, 5, 6], tiny: '' };
     const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const selectedDays = new Set(Array.isArray(h.days) ? h.days : [0, 1, 2, 3, 4, 5, 6]);
-
     const modal = openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin:0;font-size:16px;">${existing ? 'Edit habit' : 'New habit'}</h3>
-        <button type="button" class="gr-btn gr-btn-sm" id="gr-m-close">Close</button>
-      </div>
-      <form id="gr-habit-form" style="display:flex;flex-direction:column;gap:10px;">
-        <label class="gr-field">Name
-          <input class="gr-input" name="title" required value="${esc(h.title)}" placeholder="e.g. Evening walk">
-        </label>
-        <div class="gr-field">Icon
-          <div class="gr-icon-picker">
-            ${PICKER_ICONS.map((ic) => `<button type="button" class="gr-icon-opt ${h.icon === ic ? 'is-selected' : ''}" data-pick-icon="${ic}">${svgIcon(ic, 16)}</button>`).join('')}
-          </div>
-          <input type="hidden" name="icon" value="${esc(h.icon || 'spark')}">
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <label class="gr-field">Type
-            <select class="gr-select" name="type">
-              <option value="tick" ${h.type === 'tick' ? 'selected' : ''}>Tick</option>
-              <option value="time" ${h.type === 'time' ? 'selected' : ''}>Time cut-off</option>
-              <option value="count" ${h.type === 'count' ? 'selected' : ''}>Count target</option>
-            </select>
-          </label>
-          <label class="gr-field">Target (HH:MM or number)
-            <input class="gr-input" name="target" value="${esc(h.target || '')}" placeholder="05:30 or 10">
-          </label>
-        </div>
-        <div class="gr-field">Weekdays
-          <div class="gr-weekday-picker">
-            ${dayLabels.map((lbl, idx) => `<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;"><input type="checkbox" name="day_${idx}" ${selectedDays.has(idx) ? 'checked' : ''}>${lbl}</label>`).join('')}
-          </div>
-        </div>
-        <label class="gr-field">Tiny version
-          <input class="gr-input" name="tiny" required value="${esc(h.tiny)}" placeholder="e.g. 2 minutes only">
-        </label>
-        <label class="gr-field">Cue (“After X, I will…”)
-          <input class="gr-input" name="cue" value="${esc(h.cue)}" placeholder="After brushing my teeth, I will...">
-        </label>
-        <label class="gr-field">My reason
-          <input class="gr-input" name="why" value="${esc(h.why)}" placeholder="Why this matters to me">
-        </label>
-        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px;">
-          ${existing ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="gr-btn gr-btn-sm" id="gr-m-pause">Pause 7d</button>
-            <button type="button" class="gr-btn gr-btn-sm" id="gr-m-archive">Archive</button>
-            <button type="button" class="gr-btn gr-btn-sm gr-btn-danger" id="gr-m-delete">Remove</button>
-          </div>` : '<span></span>'}
-          <button type="submit" class="gr-btn gr-btn-pri">${existing ? 'Save changes' : 'Create habit'}</button>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:15px;">${existing ? 'Edit habit' : 'Add habit'}</h3><button type="button" class="gr-btn" id="gr-m-close">Close</button></div>
+      <form id="gr-habit-form" style="display:flex;flex-direction:column;gap:8px;">
+        <label class="gr-field">Name<input class="gr-input" name="title" required value="${esc(h.title)}" placeholder="e.g. Morning walk"></label>
+        <div class="gr-field">Icon<div class="gr-icon-picker">${PICKER_ICONS.map((ic) => `<button type="button" class="gr-icon-opt ${h.icon === ic ? 'is-selected' : ''}" data-pick-icon="${ic}">${svgIcon(ic, 14)}</button>`).join('')}</div><input type="hidden" name="icon" value="${esc(h.icon || 'spark')}"></div>
+        <label class="gr-field">Weekdays<div style="display:flex;gap:6px;flex-wrap:wrap;">${dayLabels.map((lbl, idx) => `<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;"><input type="checkbox" name="day_${idx}" ${selectedDays.has(idx) ? 'checked' : ''}>${lbl}</label>`).join('')}</div></label>
+        <label class="gr-field">Tiny version<input class="gr-input" name="tiny" required value="${esc(h.tiny)}" placeholder="e.g. 2 minutes only"></label>
+        <label class="gr-field">Optional target time<input class="gr-input" type="time" name="target" value="${esc(h.type === 'time' ? (h.target || '') : '')}"></label>
+        <div style="display:flex;justify-content:flex-end;"><button type="submit" class="gr-btn gr-btn-pri">${existing ? 'Save' : 'Add'}</button></div>
       </form>`);
-
     modal.querySelector('#gr-m-close').onclick = closeModal;
     modal.querySelectorAll('[data-pick-icon]').forEach((btn) => {
       btn.onclick = () => {
@@ -929,267 +1197,141 @@
         modal.querySelector('input[name="icon"]').value = btn.getAttribute('data-pick-icon');
       };
     });
-    const pauseBtn = modal.querySelector('#gr-m-pause');
-    if (pauseBtn && existing) {
-      pauseBtn.onclick = () => {
-        const t = root.GrowthEngine.getGrowthDate();
-        const to = root.GrowthEngine.addDays(t, 6);
-        root.GrowthStore.pauseHabit(existing.id, t, to);
-        closeModal();
-        render(_storeRef, _paneRef);
-      };
-    }
-    const archBtn = modal.querySelector('#gr-m-archive');
-    if (archBtn && existing) {
-      archBtn.onclick = () => {
-        root.GrowthStore.archiveHabit(existing.id, root.GrowthEngine.getGrowthDate());
-        closeModal();
-        render(_storeRef, _paneRef);
-      };
-    }
-    const delBtn = modal.querySelector('#gr-m-delete');
-    if (delBtn && existing) {
-      delBtn.onclick = async () => {
-        const ok = (root.GateDialog && typeof root.GateDialog.confirm === 'function')
-          ? await root.GateDialog.confirm(`Remove "${existing.title}" from your habits?`, { title: 'Remove habit', danger: true })
-          : true;
-        if (!ok) return;
-        root.GrowthStore.removeHabit(existing.id);
-        closeModal();
-        render(_storeRef, _paneRef);
-      };
-    }
     modal.querySelector('#gr-habit-form').onsubmit = (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
       const days = [];
       for (let i = 0; i < 7; i++) if (fd.get(`day_${i}`)) days.push(i);
-      const payload = {
-        title: fd.get('title'),
-        icon: fd.get('icon'),
-        type: fd.get('type'),
-        target: fd.get('target') || null,
-        days: days.length ? days : [0, 1, 2, 3, 4, 5, 6],
-        tiny: fd.get('tiny'),
-        cue: fd.get('cue'),
-        why: fd.get('why')
-      };
-      if (existing) root.GrowthStore.updateHabit(existing.id, payload);
-      else root.GrowthStore.addHabit(payload);
+      const targetTime = String(fd.get('target') || '').trim();
+      const payload = { title: fd.get('title'), icon: fd.get('icon'), type: targetTime ? 'time' : 'tick', target: targetTime || null, tinyTarget: targetTime ? root.GrowthEngine.computeDefaultGraceTime(targetTime) : null, days: days.length ? days : [0, 1, 2, 3, 4, 5, 6], tiny: fd.get('tiny') };
       closeModal();
-      render(_storeRef, _paneRef);
+      commit(() => { if (existing) root.GrowthStore.updateHabit(existing.id, payload); else root.GrowthStore.addHabit(payload); });
     };
   }
 
-  function openManageHabitsModal() {
+  function openBlockModal(dateStr, blockId, preStart, preEnd) {
     const data = root.GrowthStore.loadData();
-    const hidden = (data.habits || []).filter((h) => h.archivedFrom || (Array.isArray(h.pausedRanges) && h.pausedRanges.length > 0));
-    const rows = hidden.map((h) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);border-radius:10px;">
-        <div>
-          <div style="font-weight:600;font-size:13px;">${esc(h.title)}</div>
-          <div style="font-size:11.5px;color:var(--text-muted);">${h.archivedFrom ? `Archived from ${esc(h.archivedFrom)}` : 'Paused'}</div>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="gr-btn gr-btn-sm gr-btn-pri" data-restore-id="${esc(h.id)}">Restore</button>
-          <button type="button" class="gr-btn gr-btn-sm gr-btn-danger" data-delete-id="${esc(h.id)}">Remove</button>
-        </div>
-      </div>`).join('');
+    const dayObj = (data.days && data.days[dateStr]) || { blocks: {} };
+    const existing = blockId && dayObj.blocks && dayObj.blocks[blockId] ? Object.assign({ id: blockId }, dayObj.blocks[blockId]) : null;
+    const activeBlocks = root.GrowthEngine.getActiveBlocks(dayObj);
+    const lastEnd = activeBlocks.length > 0 ? activeBlocks[activeBlocks.length - 1].end : 540;
+    const startM = existing ? existing.start : (preStart !== undefined ? preStart : lastEnd);
+    const endM = existing ? existing.end : (preEnd !== undefined ? preEnd : Math.min(1440, startM + 60));
+    const labels = (data.settings && data.settings.kindLabels) || { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' };
+    const habits = (data.habits || []).filter((h) => !h.deletedAt && !h.archivedFrom && !h.autoType);
+    const curKind = existing ? existing.kind : 'productive';
 
     const modal = openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin:0;font-size:16px;">Archived &amp; Paused Habits</h3>
-        <button type="button" class="gr-btn gr-btn-sm" id="gr-m-close">Close</button>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        ${rows || '<p class="text-sm text-muted">All habits are currently active.</p>'}
-      </div>`);
+      <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:15px;">${existing ? 'Edit block' : `Add block (${esc(dateStr)})`}</h3><button type="button" class="gr-btn" id="gr-m-close">Close</button></div>
+      <form id="gr-block-form" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <label class="gr-field">From<input class="gr-input" type="time" name="from" id="gr-b-from" required value="${root.GrowthEngine.formatMinsHHMM(startM)}"></label>
+          <label class="gr-field">To<input class="gr-input" type="time" name="to" id="gr-b-to" required value="${endM === 1440 ? '23:59' : root.GrowthEngine.formatMinsHHMM(endM)}"></label>
+        </div>
+        <div class="gr-controls">
+          <button type="button" class="gr-btn" id="gr-b-30m">+30m</button>
+          <button type="button" class="gr-btn" id="gr-b-1h">+1h</button>
+          <button type="button" class="gr-btn" id="gr-b-last">Start after last</button>
+        </div>
+        <div class="gr-field">Kind
+          <div class="gr-kind-picks">
+            <button type="button" class="gr-kind-btn ${curKind === 'productive' ? 'is-selected' : ''}" data-pick-kind="productive">${esc(labels.productive)}</button>
+            <button type="button" class="gr-kind-btn ${curKind === 'wasted' ? 'is-selected' : ''}" data-pick-kind="wasted">${esc(labels.wasted)}</button>
+            <button type="button" class="gr-kind-btn ${curKind === 'important_lost' ? 'is-selected' : ''}" data-pick-kind="important_lost">${esc(labels.important_lost)}</button>
+            <button type="button" class="gr-kind-btn ${curKind === 'sleep' ? 'is-selected' : ''}" data-pick-kind="sleep">Sleep</button>
+          </div>
+          <input type="hidden" name="kind" value="${esc(curKind)}">
+        </div>
+        <label class="gr-field">What did you do?<input class="gr-input" name="label" value="${esc(existing ? existing.label : '')}" placeholder="e.g. DSA practice, reels"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <label class="gr-field">Link habit<select class="gr-select" name="habitId"><option value="">None</option>${habits.map((h) => `<option value="${esc(h.id)}" ${existing && existing.habitId === h.id ? 'selected' : ''}>${esc(h.title)}</option>`).join('')}</select></label>
+          <label class="gr-field">Subject tag<input class="gr-input" name="tag" value="${esc(existing && existing.tag ? existing.tag : '')}" placeholder="e.g. OS, Maths"></label>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;"><input type="checkbox" name="screen" ${existing && existing.screen ? 'checked' : ''}> This was screen time</label>
+        <div style="display:flex;justify-content:flex-end;"><button type="submit" class="gr-btn gr-btn-pri">Save block</button></div>
+      </form>`, dateStr);
+
     modal.querySelector('#gr-m-close').onclick = closeModal;
-    modal.querySelectorAll('[data-restore-id]').forEach((btn) => {
-      btn.onclick = () => {
-        root.GrowthStore.restoreHabit(btn.getAttribute('data-restore-id'));
-        closeModal();
-        render(_storeRef, _paneRef);
+    const fromInp = modal.querySelector('#gr-b-from');
+    const toInp = modal.querySelector('#gr-b-to');
+    const addDur = (mins) => { const s = root.GrowthEngine.parseHHMMToMins(fromInp.value, false) || 0; toInp.value = root.GrowthEngine.formatMinsHHMM((s + mins) % 1440); };
+    modal.querySelector('#gr-b-30m').onclick = () => addDur(30);
+    modal.querySelector('#gr-b-1h').onclick = () => addDur(60);
+    modal.querySelector('#gr-b-last').onclick = () => { fromInp.value = root.GrowthEngine.formatMinsHHMM(lastEnd); addDur(60); };
+    modal.querySelectorAll('[data-pick-kind]').forEach((b) => {
+      b.onclick = () => {
+        modal.querySelectorAll('[data-pick-kind]').forEach((x) => x.classList.remove('is-selected'));
+        b.classList.add('is-selected');
+        modal.querySelector('input[name="kind"]').value = b.getAttribute('data-pick-kind');
       };
     });
-    modal.querySelectorAll('[data-delete-id]').forEach((btn) => {
-      btn.onclick = () => {
-        root.GrowthStore.removeHabit(btn.getAttribute('data-delete-id'));
-        closeModal();
-        render(_storeRef, _paneRef);
-      };
-    });
+    modal.querySelector('#gr-block-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const s = root.GrowthEngine.parseHHMMToMins(fd.get('from'), false);
+      const t = root.GrowthEngine.parseHHMMToMins(fd.get('to'), false);
+      if (s === null || t === null || s === t) return;
+      const segs = root.GrowthEngine.splitBlockAcrossMidnight(dateStr, s, t);
+      const hasOverlap = segs.some((sg) => root.GrowthEngine.findOverlaps((data.days && data.days[sg.date]) || {}, sg.start, sg.end, existing ? existing.id : null).length > 0);
+      if (hasOverlap) {
+        const ok = (root.GateDialog && typeof root.GateDialog.confirm === 'function')
+          ? await root.GateDialog.confirm('This overlaps an existing block. Replace the overlapped part?', { title: 'Block overlap' })
+          : true;
+        if (!ok) return;
+      }
+      const kind = fd.get('kind');
+      const habitId = fd.get('habitId') || null;
+      closeModal();
+      commit(() => root.GrowthStore.addOrUpdateBlock(dateStr, { id: existing ? existing.id : null, start: s, end: t, kind, label: fd.get('label'), habitId, tag: fd.get('tag'), screen: Boolean(fd.get('screen')) }, { replaceOverlaps: true }));
+      if (kind === 'productive' && habitId) {
+        const hObj = habits.find((h) => h.id === habitId);
+        if (hObj) {
+          showGrowthToast(`Stamp "${hObj.title}"?`, root.GrowthEngine.getDayTheme(dateStr), { duration: 6000, undoLabel: 'Stamp', onUndo: () => commit(() => root.GrowthStore.tickHabit(dateStr, habitId, 'done', null), { stampedId: habitId }) });
+        }
+      }
+    };
+  }
+
+  function openRenameKindsModal() {
+    const data = root.GrowthStore.loadData();
+    const labels = (data.settings && data.settings.kindLabels) || { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' };
+    const modal = openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:15px;">Rename Time Labels</h3><button type="button" class="gr-btn" id="gr-m-close">Close</button></div>
+      <form id="gr-kinds-form" style="display:flex;flex-direction:column;gap:8px;">
+        <label class="gr-field">Green<input class="gr-input" name="productive" required value="${esc(labels.productive)}"></label>
+        <label class="gr-field">Red<input class="gr-input" name="wasted" required value="${esc(labels.wasted)}"></label>
+        <label class="gr-field">Amber<input class="gr-input" name="important_lost" required value="${esc(labels.important_lost)}"></label>
+        <button type="submit" class="gr-btn gr-btn-pri">Save</button>
+      </form>`);
+    modal.querySelector('#gr-m-close').onclick = closeModal;
+    modal.querySelector('#gr-kinds-form').onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      closeModal();
+      commit(() => root.GrowthStore.updateSettings({ kindLabels: { productive: String(fd.get('productive')).trim(), wasted: String(fd.get('wasted')).trim(), important_lost: String(fd.get('important_lost')).trim() } }));
+    };
   }
 
   function openMonthlyGoalModal(slotIdx) {
     const data = root.GrowthStore.loadData();
-    const todayStr = root.GrowthEngine.getGrowthDate();
-    const monthKey = root.GrowthEngine.getMonthKey(todayStr);
+    const monthKey = _monthKey || root.GrowthEngine.getMonthKey(root.GrowthEngine.getGrowthDate());
     const existing = (data.monthly[monthKey] && data.monthly[monthKey][slotIdx]) || { title: '', type: 'yesno', target: 10, habitId: '' };
-    const habits = (data.habits || []).filter((h) => !h.archivedFrom);
-
+    const habits = (data.habits || []).filter((h) => !h.deletedAt && !h.archivedFrom);
     const modal = openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin:0;font-size:16px;">Monthly Goal #${slotIdx + 1} (${esc(monthKey)})</h3>
-        <button type="button" class="gr-btn gr-btn-sm" id="gr-m-close">Close</button>
-      </div>
-      <form id="gr-monthly-form" style="display:flex;flex-direction:column;gap:10px;">
-        <label class="gr-field">Goal title
-          <input class="gr-input" name="title" required value="${esc(existing.title || '')}" placeholder="e.g. Solve 12 full mocks">
-        </label>
-        <label class="gr-field">Tracking type
-          <select class="gr-select" name="type">
-            <option value="yesno" ${existing.type === 'yesno' ? 'selected' : ''}>Yes / No</option>
-            <option value="number" ${existing.type === 'number' ? 'selected' : ''}>Number target (e.g. 12 mocks)</option>
-            <option value="habit" ${existing.type === 'habit' ? 'selected' : ''}>Linked to a habit (auto-counted days)</option>
-          </select>
-        </label>
-        <label class="gr-field">Target count (for Number or Habit)
-          <input class="gr-input" type="number" min="1" name="target" value="${esc(existing.target || 12)}">
-        </label>
-        <label class="gr-field">Linked habit (if Habit type)
-          <select class="gr-select" name="habitId">
-            ${habits.map((h) => `<option value="${esc(h.id)}" ${existing.habitId === h.id ? 'selected' : ''}>${esc(h.title)}</option>`).join('')}
-          </select>
-        </label>
-        <div style="display:flex;justify-content:space-between;gap:8px;">
-          <button type="button" class="gr-btn gr-btn-sm gr-btn-danger" id="gr-mg-clear">Remove goal</button>
-          <button type="submit" class="gr-btn gr-btn-pri">Save goal</button>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:15px;">Goal #${slotIdx + 1}</h3><button type="button" class="gr-btn" id="gr-m-close">Close</button></div>
+      <form id="gr-monthly-form" style="display:flex;flex-direction:column;gap:8px;">
+        <label class="gr-field">Title<input class="gr-input" name="title" required value="${esc(existing.title || '')}" placeholder="e.g. Solve 12 full mocks"></label>
+        <label class="gr-field">Type<select class="gr-select" name="type"><option value="yesno" ${existing.type === 'yesno' ? 'selected' : ''}>Yes / No</option><option value="number" ${existing.type === 'number' ? 'selected' : ''}>Number</option><option value="habit" ${existing.type === 'habit' ? 'selected' : ''}>Habit</option></select></label>
+        <label class="gr-field">Target<input class="gr-input" type="number" min="1" name="target" value="${esc(existing.target || 12)}"></label>
+        <label class="gr-field">Habit<select class="gr-select" name="habitId">${habits.map((h) => `<option value="${esc(h.id)}" ${existing.habitId === h.id ? 'selected' : ''}>${esc(h.title)}</option>`).join('')}</select></label>
+        <button type="submit" class="gr-btn gr-btn-pri">Save</button>
       </form>`);
     modal.querySelector('#gr-m-close').onclick = closeModal;
-    modal.querySelector('#gr-mg-clear').onclick = () => {
-      root.GrowthStore.clearMonthlyGoal(monthKey, slotIdx);
-      closeModal();
-      render(_storeRef, _paneRef);
-    };
     modal.querySelector('#gr-monthly-form').onsubmit = (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      root.GrowthStore.saveMonthlyGoal(monthKey, slotIdx, {
-        title: String(fd.get('title') || '').trim(),
-        type: fd.get('type'),
-        target: Math.max(1, Number(fd.get('target')) || 1),
-        habitId: fd.get('type') === 'habit' ? fd.get('habitId') : null
-      });
       closeModal();
-      render(_storeRef, _paneRef);
-    };
-  }
-
-  function openLastMonthReviewModal() {
-    const data = root.GrowthStore.loadData();
-    const todayStr = root.GrowthEngine.getGrowthDate();
-    const [y, m] = root.GrowthEngine.getMonthKey(todayStr).split('-').map(Number);
-    const prevDate = new Date(y, m - 2, 1);
-    const prevKey = `${prevDate.getFullYear()}-${prevDate.getMonth() + 1 < 10 ? '0' + (prevDate.getMonth() + 1) : prevDate.getMonth() + 1}`;
-    const curKey = root.GrowthEngine.getMonthKey(todayStr);
-    const prevGoals = Array.isArray(data.monthly[prevKey]) ? data.monthly[prevKey] : [];
-    const lectureDatesMap = (_storeRef && _storeRef.state && _storeRef.state.lecture_dates) || {};
-
-    const rows = prevGoals.filter((g) => g && g.title).map((g, i) => {
-      const p = root.GrowthEngine.getMonthlyGoalProgress(g, data, prevKey, lectureDatesMap);
-      return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);border-radius:10px;">
-        <div><strong>${esc(g.title)}</strong><div style="font-size:12px;color:var(--text-muted);">${p.current}/${p.target} (${p.pct}%)</div></div>
-        <button type="button" class="gr-btn gr-btn-sm gr-btn-pri" data-carry-idx="${i}">Carry forward</button>
-      </div>`;
-    }).join('');
-
-    const modal = openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin:0;font-size:16px;">${esc(prevKey)} Review</h3>
-        <button type="button" class="gr-btn gr-btn-sm" id="gr-m-close">Close</button>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        ${rows || '<p class="text-sm text-muted">No goals were set last month.</p>'}
-      </div>`);
-    modal.querySelector('#gr-m-close').onclick = closeModal;
-    modal.querySelectorAll('[data-carry-idx]').forEach((btn) => {
-      btn.onclick = () => {
-        const g = prevGoals[Number(btn.getAttribute('data-carry-idx'))];
-        if (!g) return;
-        const curSlots = Array.isArray(data.monthly[curKey]) ? data.monthly[curKey] : [null, null, null];
-        let emptySlot = curSlots.findIndex((x) => !x || !x.title);
-        if (emptySlot === -1) emptySlot = 0;
-        root.GrowthStore.saveMonthlyGoal(curKey, emptySlot, {
-          title: g.title, type: g.type, target: g.target, habitId: g.habitId, progress: 0, doneAt: null
-        });
-        closeModal();
-        render(_storeRef, _paneRef);
-      };
-    });
-  }
-
-  function openDayDetailModal(dateStr, allowOlderEdit) {
-    const data = root.GrowthStore.loadData();
-    const todayStr = root.GrowthEngine.getGrowthDate();
-    const yestStr = root.GrowthEngine.addDays(todayStr, -1);
-    const isRecent = dateStr === todayStr || dateStr === yestStr;
-    const canEdit = isRecent || allowOlderEdit;
-    const lectureDatesMap = (_storeRef && _storeRef.state && _storeRef.state.lecture_dates) || {};
-    const scheduled = (data.habits || []).filter((h) => root.GrowthEngine.isHabitScheduledOnDate(h, dateStr));
-    const noteObj = (data.notes && data.notes[dateStr]) || { text: '' };
-
-    const rows = scheduled.map((h) => {
-      const e = root.GrowthEngine.getEffectiveHabitLog(h, dateStr, data.logs, lectureDatesMap);
-      const valStr = e.value ? ` · ${esc(root.GrowthEngine.formatTime12h(e.value) || String(e.value))}` : '';
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);border-radius:10px;">
-          <div>
-            <div style="font-weight:600;font-size:13px;">${esc(h.title)}</div>
-            <div style="font-size:11.5px;color:var(--text-muted);">Status: ${esc(e.status)}${valStr}</div>
-          </div>
-          ${canEdit && h.autoType !== 'lectures' ? `
-          <div style="display:flex;gap:4px;">
-            <button type="button" class="gr-btn gr-btn-sm ${e.status === 'done' ? 'gr-btn-pri' : ''}" data-day-tick="${esc(h.id)}" data-st="done">Done</button>
-            <button type="button" class="gr-btn gr-btn-sm ${e.status === 'tiny' ? 'gr-btn-pri' : ''}" data-day-tick="${esc(h.id)}" data-st="tiny">Tiny</button>
-            <button type="button" class="gr-btn gr-btn-sm" data-day-tick="${esc(h.id)}" data-st="none">Clear</button>
-          </div>` : ''}
-        </div>`;
-    }).join('');
-
-    const modal = openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin:0;font-size:16px;">${esc(dateStr)}</h3>
-        <button type="button" class="gr-btn gr-btn-sm" id="gr-m-close">Close</button>
-      </div>
-      ${!canEdit ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--border);font-size:12px;">
-        <span>Older day (read-only)</span>
-        <button type="button" class="gr-btn gr-btn-sm" id="gr-unlock-old">Unlock correction</button>
-      </div>` : ''}
-      <div style="display:flex;flex-direction:column;gap:8px;">${rows || '<p class="text-sm text-muted">No habits scheduled for this day.</p>'}</div>
-      <form id="gr-day-note-form" style="display:flex;flex-direction:column;gap:6px;">
-        <label class="gr-field">One-line note
-          <input class="gr-input" name="note" value="${esc(noteObj.text || '')}" placeholder="How did this day feel?">
-        </label>
-        <button type="submit" class="gr-btn gr-btn-pri gr-btn-sm" style="align-self:flex-start;">Save note</button>
-      </form>`, dateStr);
-
-    modal.querySelector('#gr-m-close').onclick = closeModal;
-    const unlockBtn = modal.querySelector('#gr-unlock-old');
-    if (unlockBtn) {
-      unlockBtn.onclick = async () => {
-        const ok = (root.GateDialog && typeof root.GateDialog.confirm === 'function')
-          ? await root.GateDialog.confirm(`Edit habit logs for ${dateStr}?`, { title: 'Confirm past correction' })
-          : true;
-        if (ok) openDayDetailModal(dateStr, true);
-      };
-    }
-    modal.querySelectorAll('[data-day-tick]').forEach((btn) => {
-      btn.onclick = () => {
-        const hid = btn.getAttribute('data-day-tick');
-        const st = btn.getAttribute('data-st');
-        if (st === 'none') root.GrowthStore.undoHabit(dateStr, hid);
-        else root.GrowthStore.tickHabit(dateStr, hid, st, null);
-        openDayDetailModal(dateStr, canEdit);
-        render(_storeRef, _paneRef);
-      };
-    });
-    modal.querySelector('#gr-day-note-form').onsubmit = (e) => {
-      e.preventDefault();
-      root.GrowthStore.saveNote(dateStr, new FormData(e.target).get('note'));
-      closeModal();
-      render(_storeRef, _paneRef);
+      commit(() => root.GrowthStore.saveMonthlyGoal(monthKey, slotIdx, { title: String(fd.get('title') || '').trim(), type: fd.get('type'), target: Math.max(1, Number(fd.get('target')) || 1), habitId: fd.get('type') === 'habit' ? fd.get('habitId') : null }));
     };
   }
 
@@ -1198,232 +1340,128 @@
       _boundPane = pane;
       pane.addEventListener('click', async (e) => {
         const btn = e.target.closest('[data-gr-action]');
-        if (!btn) return;
+        if (!btn) {
+          if (_openMenuId || _open24hMenu) { _openMenuId = null; _open24hMenu = false; render(_storeRef, _paneRef); }
+          return;
+        }
         const action = btn.getAttribute('data-gr-action');
         if (!action || action === 'noop') return;
         const data = root.GrowthStore.loadData();
         const todayStr = root.GrowthEngine.getGrowthDate();
         const prepStart = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
-        const theme = root.GrowthEngine.getDayTheme(todayStr, prepStart, (_storeRef && _storeRef.theme) || 'dark');
+        const theme = root.GrowthEngine.getDayTheme(getPageThemeDate(todayStr), prepStart, (_storeRef && _storeRef.theme) || 'dark');
 
-        if (action === 'set-tone') {
-          root.GrowthStore.updateSettings({ tone: btn.getAttribute('data-tone') });
-          render(_storeRef, _paneRef);
-          return;
+        if (action === 'toggle-menu') { const hid = btn.getAttribute('data-habit-id'); _openMenuId = _openMenuId === hid ? null : hid; _open24hMenu = false; render(_storeRef, _paneRef); return; }
+        if (action === 'toggle-24h-menu') { _open24hMenu = !_open24hMenu; _openMenuId = null; render(_storeRef, _paneRef); return; }
+        _openMenuId = null; _open24hMenu = false;
+
+        if (action === 'next-quote') { _quoteOffset++; render(_storeRef, _paneRef); return; }
+        if (action === 'exit-demo') { if (root.GrowthStore && root.GrowthStore.setDemoMode) root.GrowthStore.setDemoMode(false); render(_storeRef, _paneRef); return; }
+        if (action === 'cal-prev' || action === 'cal-next' || action === 'cal-today') {
+          if (action === 'cal-today') _monthKey = root.GrowthEngine.getMonthKey(todayStr);
+          else { const [y, m] = _monthKey.split('-').map(Number); const d = new Date(y, m - 1 + (action === 'cal-next' ? 1 : -1), 1); _monthKey = `${d.getFullYear()}-${d.getMonth() + 1 < 10 ? '0' + (d.getMonth() + 1) : d.getMonth() + 1}`; }
+          render(_storeRef, _paneRef); return;
         }
-        if (action === 'tick-done' || action === 'tick-tiny') {
-          const hid = btn.getAttribute('data-habit-id');
-          const cur = (data.logs[todayStr] && data.logs[todayStr][hid]) || {};
-          if (action === 'tick-done' && (cur.status === 'done' || cur.status === 'tiny')) {
-            root.GrowthStore.undoHabit(todayStr, hid);
-            updateQuestInPlace(hid);
-            showGrowthToast('Tick undone.', theme);
-          } else {
-            const st = action === 'tick-tiny' ? 'tiny' : 'done';
-            root.GrowthStore.tickHabit(todayStr, hid, st, null);
-            _justTickedId = hid;
-            _justTickedXp = st === 'tiny' ? 6 : 10;
-            if (hid === 'exercise') _justPushup = true;
-            updateQuestInPlace(hid);
-            showGrowthToast(st === 'tiny' ? '+6 XP · Tiny win!' : '+10 XP · Nice work, Nandini!', theme);
-          }
-          return;
-        }
-        if (action === 'step-count') {
-          const hid = btn.getAttribute('data-habit-id');
-          const delta = Number(btn.getAttribute('data-delta')) || 1;
-          const h = (data.habits || []).find((x) => x.id === hid);
-          if (!h) return;
-          const cur = (data.logs[todayStr] && data.logs[todayStr][hid]) || {};
-          const nextVal = Math.max(0, (Number(cur.value) || 0) + delta);
-          const target = Math.max(1, Number(h.target) || 1);
-          const st = nextVal >= target ? 'done' : (nextVal > 0 ? 'tiny' : 'none');
-          if (st === 'none') root.GrowthStore.undoHabit(todayStr, hid);
-          else {
-            if (st === 'done') _justTickedId = hid;
-            root.GrowthStore.tickHabit(todayStr, hid, st, nextVal);
-          }
-          updateQuestInPlace(hid);
-          return;
-        }
-        if (action === 'tick-time') {
-          const hid = btn.getAttribute('data-habit-id');
-          const h = (data.habits || []).find((x) => x.id === hid);
-          if (!h) return;
-          const cur = (data.logs[todayStr] && data.logs[todayStr][hid]) || {};
-          if (cur.status === 'done' || cur.status === 'tiny' || cur.status === 'late') {
-            root.GrowthStore.undoHabit(todayStr, hid);
-            updateQuestInPlace(hid);
-            showGrowthToast('Time log undone.', theme);
-            return;
-          }
-          const hhmm = root.GrowthEngine.formatTimeFromDate(new Date());
-          const st = root.GrowthEngine.evaluateTimeCutoff(h, hhmm);
-          root.GrowthStore.tickHabit(todayStr, hid, st, hhmm);
-          _justTickedId = hid;
-          _justTickedXp = st === 'late' ? 0 : (st === 'tiny' ? 6 : 10);
-          updateQuestInPlace(hid);
-          showGrowthToast(st === 'late' ? 'Logged honestly (0 XP).' : (st === 'tiny' ? '+6 XP · Tiny window!' : '+10 XP · Right on time!'), theme);
-          return;
-        }
-        if (action === 'undo-habit') {
-          const hid = btn.getAttribute('data-habit-id');
-          root.GrowthStore.undoHabit(todayStr, hid);
-          updateQuestInPlace(hid);
-          showGrowthToast('Undone.', theme);
-          return;
-        }
-        if (action === 'log-yest-sleep') {
-          const yestStr = root.GrowthEngine.addDays(todayStr, -1);
-          root.GrowthStore.tickHabit(yestStr, 'sleep', btn.getAttribute('data-status'), null);
-          render(_storeRef, _paneRef);
-          showGrowthToast('Saved to last night.', theme);
+        if (action === 'set-tracker-view') { commit(() => root.GrowthStore.updateSettings({ trackerView: btn.getAttribute('data-view') })); return; }
+        if (action === 'set-chart-tab') { commit(() => root.GrowthStore.updateSettings({ chartTab: btn.getAttribute('data-tab') })); return; }
+        if (action === 'set-chart-mode') { commit(() => root.GrowthStore.updateSettings({ chartHoursMode: btn.getAttribute('data-mode') })); return; }
+        if (action === 'set-tm-tab') { commit(() => root.GrowthStore.updateSettings({ timeMapTab: btn.getAttribute('data-tab') })); return; }
+        if (action === 'set-tm-kind') { commit(() => root.GrowthStore.updateSettings({ timeMapKind: btn.getAttribute('data-kind') })); return; }
+        if (action === 'edit-daily-goal') {
+          const cur = (data.settings && Number(data.settings.dailyGoalHours)) || 6;
+          const modal = openModal(`
+            <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:15px;">Daily Productive Goal (hours)</h3><button type="button" class="gr-btn" id="gr-m-close">Close</button></div>
+            <form id="gr-goal-h-form" style="display:flex;flex-direction:column;gap:8px;">
+              <label class="gr-field">Hours per day<input class="gr-input" type="number" min="1" max="16" step="0.5" name="gh" value="${cur}"></label>
+              <button type="submit" class="gr-btn gr-btn-pri">Save</button>
+            </form>`);
+          modal.querySelector('#gr-m-close').onclick = closeModal;
+          modal.querySelector('#gr-goal-h-form').onsubmit = (ev) => {
+            ev.preventDefault();
+            const val = Math.max(1, Math.min(16, Number(new FormData(ev.target).get('gh')) || 6));
+            closeModal();
+            commit(() => root.GrowthStore.updateSettings({ dailyGoalHours: val }));
+          };
           return;
         }
         if (action === 'add-habit') { openHabitModal(null); return; }
         if (action === 'edit-habit') { openHabitModal(btn.getAttribute('data-habit-id')); return; }
-        if (action === 'manage-habits') { openManageHabitsModal(); return; }
+        if (action === 'move-habit') { commit(() => root.GrowthStore.moveHabit(btn.getAttribute('data-habit-id'), Number(btn.getAttribute('data-delta')))); return; }
+        if (action === 'pause-habit') { commit(() => root.GrowthStore.pauseHabit(btn.getAttribute('data-habit-id'), todayStr, root.GrowthEngine.addDays(todayStr, 6))); return; }
         if (action === 'remove-habit') {
           const hid = btn.getAttribute('data-habit-id');
           const h = (data.habits || []).find((x) => x.id === hid);
           if (!h) return;
           const ok = (root.GateDialog && typeof root.GateDialog.confirm === 'function')
-            ? await root.GateDialog.confirm(`Remove "${h.title}" from your habits?`, { title: 'Remove habit', danger: true })
+            ? await root.GateDialog.confirm(`Delete "${h.title}" from today onward?`, { title: 'Delete habit', danger: true })
             : true;
           if (!ok) return;
-          root.GrowthStore.removeHabit(hid);
-          render(_storeRef, _paneRef);
-          showGrowthToast(`Removed "${h.title}".`, theme);
+          commit(() => root.GrowthStore.removeHabit(hid, todayStr));
+          showGrowthToast(`Deleted "${h.title}".`, theme, { duration: 6000, undoLabel: 'Undo', onUndo: () => commit(() => root.GrowthStore.restoreHabit(hid)) });
           return;
         }
-        if (action === 'add-suggestion') {
-          const tpl = root.GrowthStore.SUGGESTION_TEMPLATES.find((s) => s.id === btn.getAttribute('data-sug-id'));
-          if (tpl) {
-            root.GrowthStore.addHabit(Object.assign({}, tpl, { days: [0, 1, 2, 3, 4, 5, 6] }));
-            render(_storeRef, _paneRef);
+        if (action === 'stamp-today') {
+          const hid = btn.getAttribute('data-habit-id');
+          const h = (data.habits || []).find((x) => x.id === hid);
+          if (!h || root.GrowthEngine.isTimeHabitLocked(h, new Date())) return;
+          const cur = (data.logs[todayStr] && data.logs[todayStr][hid]) || {};
+          if (cur.status === 'done' || cur.status === 'tiny') commit(() => root.GrowthStore.undoHabit(todayStr, hid));
+          else {
+            const hhmm = h.type === 'time' ? root.GrowthEngine.formatTimeFromDate(new Date()) : null;
+            const st = h.type === 'time' ? root.GrowthEngine.evaluateTimeCutoff(h, hhmm) : 'done';
+            commit(() => root.GrowthStore.tickHabit(todayStr, hid, st, hhmm), { stampedId: hid });
           }
           return;
         }
-        if (action === 'add-auto-lectures') {
-          root.GrowthStore.addHabit({
-            id: 'auto_lectures',
-            title: '2.5 lectures today',
-            icon: 'book',
-            type: 'count',
-            target: 2.5,
-            autoType: 'lectures',
-            tiny: '1 lecture today',
-            cue: 'Synced automatically from course progress',
-            why: 'Steady daily GATE lecture momentum'
-          });
-          render(_storeRef, _paneRef);
+        if (action === 'cycle-cell') {
+          const dStr = btn.getAttribute('data-date');
+          const hid = btn.getAttribute('data-habit-id');
+          const h = (data.habits || []).find((x) => x.id === hid);
+          if (dStr === todayStr && h && root.GrowthEngine.isTimeHabitLocked(h, new Date())) { showGrowthToast(`${h.title} opens at 7 PM.`, theme); return; }
+          const cur = (data.logs[dStr] && data.logs[dStr][hid]) || {};
+          const nextSt = (!cur.status || cur.status === 'none') ? 'done' : (cur.status === 'done' ? 'tiny' : 'none');
+          commit(() => { if (nextSt === 'none') root.GrowthStore.undoHabit(dStr, hid); else root.GrowthStore.tickHabit(dStr, hid, nextSt, null); }, dStr === todayStr && nextSt !== 'none' ? { stampedId: hid } : {});
           return;
         }
+        if (action === '24h-prev' || action === '24h-next' || action === '24h-today') { _active24hDate = action === '24h-today' ? todayStr : root.GrowthEngine.addDays(_active24hDate || todayStr, action === '24h-next' ? 1 : -1); render(_storeRef, _paneRef); return; }
+        if (action === 'jump-24h') { _active24hDate = btn.getAttribute('data-date'); render(_storeRef, _paneRef); const sec = pane.querySelector('#gr-24h-sec'); if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        if (action === 'open-block-modal') { const s = btn.getAttribute('data-start'); const en = btn.getAttribute('data-end'); openBlockModal(_active24hDate || todayStr, null, s !== null ? Number(s) : undefined, en !== null ? Number(en) : undefined); return; }
+        if (action === 'open-block-popover') { openBlockPopover(btn, _active24hDate || todayStr, btn.getAttribute('data-block-id')); return; }
+        if (action === 'rename-kinds') { openRenameKindsModal(); return; }
+        if (action === 'set-mood') { commit(() => root.GrowthStore.setMood(_active24hDate || todayStr, Number(btn.getAttribute('data-val')))); return; }
         if (action === 'edit-monthly') { openMonthlyGoalModal(Number(btn.getAttribute('data-slot'))); return; }
-        if (action === 'add-monthly-auto') {
-          const mk = root.GrowthEngine.getMonthKey(todayStr);
-          const slots = Array.isArray(data.monthly[mk]) ? data.monthly[mk] : [null, null, null];
-          let emptySlot = slots.findIndex((x) => !x || !x.title);
-          if (emptySlot === -1) {
-            showGrowthToast('All 3 monthly goal slots are in use. Edit or remove one first.', theme);
-            return;
-          }
-          openMonthlyGoalModal(emptySlot);
-          return;
-        }
-        if (action === 'remove-monthly') {
-          const slot = Number(btn.getAttribute('data-slot'));
-          const mk = root.GrowthEngine.getMonthKey(todayStr);
-          const g = data.monthly[mk] && data.monthly[mk][slot];
-          const ok = (root.GateDialog && typeof root.GateDialog.confirm === 'function')
-            ? await root.GateDialog.confirm(`Remove monthly goal "${(g && g.title) || `#${slot + 1}`}"?`, { title: 'Remove monthly goal', danger: true })
-            : true;
-          if (!ok) return;
-          root.GrowthStore.clearMonthlyGoal(mk, slot);
-          render(_storeRef, _paneRef);
-          showGrowthToast('Monthly goal removed.', theme);
-          return;
-        }
-        if (action === 'toggle-monthly-yesno') {
-          const slot = Number(btn.getAttribute('data-slot'));
-          const mk = root.GrowthEngine.getMonthKey(todayStr);
-          const g = data.monthly[mk] && data.monthly[mk][slot];
-          if (!g) return;
-          const nextDone = g.doneAt ? null : new Date().toISOString();
-          if (nextDone) _justCompletedMonthlyId = g.id || String(slot);
-          root.GrowthStore.saveMonthlyGoal(mk, slot, { doneAt: nextDone });
-          render(_storeRef, _paneRef);
-          return;
-        }
-        if (action === 'step-monthly') {
-          const slot = Number(btn.getAttribute('data-slot'));
-          const delta = Number(btn.getAttribute('data-delta')) || 1;
-          const mk = root.GrowthEngine.getMonthKey(todayStr);
-          const g = data.monthly[mk] && data.monthly[mk][slot];
-          if (!g) return;
-          const nextProg = Math.max(0, (Number(g.progress) || 0) + delta);
-          const doneAt = nextProg >= (Number(g.target) || 1) ? (g.doneAt || new Date().toISOString()) : null;
-          if (doneAt && !g.doneAt) _justCompletedMonthlyId = g.id || String(slot);
-          root.GrowthStore.saveMonthlyGoal(mk, slot, { progress: nextProg, doneAt });
-          render(_storeRef, _paneRef);
-          return;
-        }
-        if (action === 'open-month-review') { openLastMonthReviewModal(); return; }
-        if (action === 'cal-prev' || action === 'cal-next' || action === 'cal-today') {
-          if (action === 'cal-today') {
-            _calMonthKey = root.GrowthEngine.getMonthKey(todayStr);
-          } else {
-            const [y, m] = _calMonthKey.split('-').map(Number);
-            const d = new Date(y, m - 1 + (action === 'cal-next' ? 1 : -1), 1);
-            _calMonthKey = `${d.getFullYear()}-${d.getMonth() + 1 < 10 ? '0' + (d.getMonth() + 1) : d.getMonth() + 1}`;
-          }
-          render(_storeRef, _paneRef);
-          return;
-        }
-        if (action === 'cal-filter') {
-          _calFilterHabitId = btn.getAttribute('data-habit-id') || 'all';
-          render(_storeRef, _paneRef);
-          return;
-        }
-        if (action === 'open-day') {
-          openDayDetailModal(btn.getAttribute('data-date'), false);
-        }
+        if (action === 'remove-monthly') { commit(() => root.GrowthStore.clearMonthlyGoal(_monthKey, Number(btn.getAttribute('data-slot')))); return; }
+        if (action === 'toggle-monthly-yesno') { const s = Number(btn.getAttribute('data-slot')); const g = data.monthly[_monthKey] && data.monthly[_monthKey][s]; if (g) commit(() => root.GrowthStore.saveMonthlyGoal(_monthKey, s, { doneAt: g.doneAt ? null : new Date().toISOString() })); return; }
+        if (action === 'step-monthly') { const s = Number(btn.getAttribute('data-slot')); const d = Number(btn.getAttribute('data-delta')) || 1; const g = data.monthly[_monthKey] && data.monthly[_monthKey][s]; if (g) { const np = Math.max(0, (Number(g.progress) || 0) + d); commit(() => root.GrowthStore.saveMonthlyGoal(_monthKey, s, { progress: np, doneAt: np >= (Number(g.target) || 1) ? (g.doneAt || new Date().toISOString()) : null })); } }
       });
 
-      pane.addEventListener('submit', (e) => {
-        const form = e.target;
-        if (!form || form.getAttribute('data-gr-form') !== 'weekly-review') return;
-        e.preventDefault();
-        const fd = new FormData(form);
-        const todayStr = root.GrowthEngine.getGrowthDate();
-        root.GrowthStore.saveReview(getWeekKey(todayStr), {
-          worked: String(fd.get('worked') || '').trim(),
-          blocker: String(fd.get('blocker') || '').trim(),
-          change: String(fd.get('change') || '').trim()
-        });
-        const prepStart = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
-        const theme = root.GrowthEngine.getDayTheme(todayStr, prepStart, (_storeRef && _storeRef.theme) || 'dark');
-        showGrowthToast('Weekly check-in saved!', theme);
+      pane.addEventListener('pointermove', (e) => {
+        const el = e.target.closest('[data-tip]');
+        if (el) showChartTooltip(e.clientX, e.clientY, el.getAttribute('data-tip'));
+        else hideChartTooltip();
       });
+      pane.addEventListener('pointerleave', () => hideChartTooltip());
+
+      if (typeof ResizeObserver === 'function') {
+        _resizeObserver = new ResizeObserver(() => { drawFlowArrows(); drawAnalyticsCharts(); });
+        _resizeObserver.observe(pane);
+      } else if (typeof window !== 'undefined') {
+        window.addEventListener('resize', () => { drawFlowArrows(); drawAnalyticsCharts(); });
+      }
     }
 
     if (!_timersBound && typeof document !== 'undefined') {
       _timersBound = true;
       const checkRollover = () => {
-        if (_paneRef) {
-          _paneRef.classList.toggle('gr-tab-hidden', Boolean(document.hidden));
-        }
+        if (_paneRef) _paneRef.classList.toggle('gr-tab-hidden', Boolean(document.hidden));
         const curDate = root.GrowthEngine.getGrowthDate();
-        if (_paneRef && _paneRef.classList.contains('active') && _lastRenderedDate && curDate !== _lastRenderedDate) {
-          render(_storeRef, _paneRef);
-        }
+        if (_paneRef && _paneRef.classList.contains('active') && _lastRenderedDate && curDate !== _lastRenderedDate) render(_storeRef, _paneRef);
       };
       setInterval(checkRollover, 60000);
       document.addEventListener('visibilitychange', checkRollover);
       root.addEventListener('growth:changed', () => {
-        if (_paneRef && _paneRef.classList.contains('active')) {
-          render(_storeRef, _paneRef);
-        }
+        if (_suppressAutoRender) return;
+        if (_paneRef && _paneRef.classList.contains('active')) render(_storeRef, _paneRef);
       });
     }
   }
@@ -1432,12 +1470,12 @@
     if (!root.GrowthStore || !root.GrowthEngine) return '';
     const todayStr = root.GrowthEngine.getGrowthDate();
     const data = root.GrowthStore.loadData();
-    const lectureDatesMap = (store && store.state && store.state.lecture_dates) || {};
+    const { lectureDatesMap, aptLogsMap } = getMaps(store);
     const scheduled = (data.habits || []).filter((h) => root.GrowthEngine.isHabitScheduledOnDate(h, todayStr));
     if (scheduled.length === 0) return '';
     let done = 0;
     for (let i = 0; i < scheduled.length; i++) {
-      const e = root.GrowthEngine.getEffectiveHabitLog(scheduled[i], todayStr, data.logs, lectureDatesMap);
+      const e = root.GrowthEngine.getEffectiveHabitLog(scheduled[i], todayStr, data.logs, lectureDatesMap, aptLogsMap);
       if (e.status === 'done' || e.status === 'tiny') done++;
     }
     return `${done}/${scheduled.length}`;

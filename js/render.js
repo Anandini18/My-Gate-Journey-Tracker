@@ -629,10 +629,10 @@
           </span>
         </button>
 
-        <button class="nav-item ${store.activeCourseId === 'growth' ? 'active' : ''}" data-action="select-course" data-course-id="growth" aria-label="Growth" title="Nandini's Growth Quest">
+        <button class="nav-item ${store.activeCourseId === 'growth' ? 'active' : ''}" data-action="select-course" data-course-id="growth" aria-label="Habits" title="Habits">
           <span class="nav-item-left">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-9"></path><path d="M12 14c-4.5 0-7-2.5-7-6.5 4 0 7 2 7 6.5z"></path><path d="M12 11c0-4.5 3-6.5 7-6.5 0 4-2.5 6.5-7 6.5z"></path></svg>
-            <span class="course-title-text">Growth</span>
+            <span class="course-title-text">Habits</span>
           </span>
           ${(() => {
         const grBadge = (typeof window !== 'undefined' && window.Growth && typeof window.Growth.getTodayBadgeText === 'function')

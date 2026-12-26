@@ -101,9 +101,10 @@ const t1Light = GrowthEngine.getDayTheme('2026-12-25', '2026-11-01', 'light', gr
 assert.notStrictEqual(t1Dark.pri, t2Dark.pri, 'Consecutive days should have distinct theme primary colours');
 assert.notStrictEqual(t1Dark.pri, t1Light.pri, 'Light and dark themes should differ');
 
-// 7. Messages: >=12 per state, stable within day, no 14-day repeat
-Object.keys(GrowthMessages.MESSAGES).forEach((k) => {
-  assert(GrowthMessages.MESSAGES[k].length >= 12, `Message pool ${k} must have at least 12 lines`);
+// 7. Messages: >=10 per state per tone, stable within day, no 14-day repeat
+Object.keys(GrowthMessages.POOLS).forEach((k) => {
+  assert(GrowthMessages.POOLS[k].gentle.length >= 10, `Message pool ${k}.gentle must have at least 10 lines`);
+  assert(GrowthMessages.POOLS[k].push.length >= 10, `Message pool ${k}.push must have at least 10 lines`);
 });
 const m1 = GrowthMessages.pickDailyMessage(sAfterUndo, GrowthStore.loadData(), '2026-12-26', new Date(2026, 11, 26, 9, 0, 0));
 const m2 = GrowthMessages.pickDailyMessage(sAfterUndo, GrowthStore.loadData(), '2026-12-26', new Date(2026, 11, 26, 10, 0, 0));
@@ -120,21 +121,116 @@ assert(appSrc.includes('.gr-tick'), 'LECTURE_OR_DAILY_TICK_SELECTOR must include
 assert(appSrc.includes('stateObj._growth'), 'open-backup-modal must export _growth');
 assert(appSrc.includes('pendingState._growth'), 'openImportModal must merge _growth');
 
-// 9. Add, archive/restore, and remove habits + monthly goals
+// 9. Tombstone delete: stays deleted after sync, deleting all leaves empty state, past XP kept
 global.localStorage.clear();
 GrowthStore.reload();
-GrowthStore.addHabit({ id: 'custom_walk', title: 'Walk', tiny: '2 min', type: 'tick' });
-assert(GrowthStore.loadData().habits.some((h) => h.id === 'custom_walk'), 'addHabit should add custom_walk');
-GrowthStore.archiveHabit('custom_walk', '2026-12-26');
-assert.strictEqual(GrowthStore.loadData().habits.find((h) => h.id === 'custom_walk').archivedFrom, '2026-12-26');
-GrowthStore.restoreHabit('custom_walk');
-assert.strictEqual(GrowthStore.loadData().habits.find((h) => h.id === 'custom_walk').archivedFrom, null);
-GrowthStore.removeHabit('custom_walk');
-assert(!GrowthStore.loadData().habits.some((h) => h.id === 'custom_walk'), 'removeHabit should remove custom_walk');
+const initD = GrowthStore.loadData();
+initD.habits.forEach((h) => { h.startDate = '2026-12-20'; });
+GrowthStore.saveData(initD);
+GrowthStore.tickHabit('2026-12-25', 'exercise', 'done', null);
+const xpBeforeDel = GrowthEngine.computeStats(GrowthStore.loadData(), '2026-12-26').xp;
+assert(xpBeforeDel >= 10, 'Past day should have XP before delete');
 
-GrowthStore.saveMonthlyGoal('2026-12', 0, { title: 'Solve 10 mocks', type: 'number', target: 10 });
-assert.strictEqual(GrowthStore.loadData().monthly['2026-12'][0].title, 'Solve 10 mocks');
-GrowthStore.clearMonthlyGoal('2026-12', 0);
-assert.strictEqual(GrowthStore.loadData().monthly['2026-12'][0].title, '');
+const cloudCopyBeforeDel = JSON.parse(JSON.stringify(GrowthStore.loadData()));
+GrowthStore.removeHabit('exercise', '2026-12-26');
+// Bump deletedAt updatedAt slightly to simulate newer local delete vs older cloud copy
+const localAfterDel = GrowthStore.loadData();
+localAfterDel.habits.find((h) => h.id === 'exercise').updatedAt = new Date(Date.now() + 5000).toISOString();
+const mergedAfterDel = GrowthStore.mergeData(localAfterDel, cloudCopyBeforeDel);
+assert(mergedAfterDel.habits.find((h) => h.id === 'exercise').deletedAt === '2026-12-26', 'Deleted habit tombstone must survive merge');
+assert.strictEqual(GrowthEngine.isHabitScheduledOnDate(mergedAfterDel.habits.find((h) => h.id === 'exercise'), '2026-12-26'), false, 'Deleted habit not scheduled from deletedAt onward');
+assert.strictEqual(GrowthEngine.isHabitScheduledOnDate(mergedAfterDel.habits.find((h) => h.id === 'exercise'), '2026-12-25'), true, 'Deleted habit still scheduled on past days');
+assert(GrowthEngine.computeStats(mergedAfterDel, '2026-12-26').xp >= 10, 'Past XP preserved after delete');
+
+// Deleting all habits leaves empty active state (does NOT re-seed defaults)
+GrowthStore.removeHabit('wake', '2026-12-26');
+GrowthStore.removeHabit('sleep', '2026-12-26');
+const allDeleted = GrowthStore.loadData();
+const activeAfterAllDel = allDeleted.habits.filter((h) => !h.deletedAt);
+assert.strictEqual(activeAfterAllDel.length, 0, 'Deleting all habits must leave 0 active habits');
+const reloadedEmpty = GrowthStore.mergeData({ version: 1, habits: [] }, null);
+assert.strictEqual(reloadedEmpty.habits.length, 0, 'Empty habits array must not re-seed defaults');
+
+// 10. Evening time habit lock before 7 PM & default grace time (+30 min)
+const customEvening = { id: 'e1', type: 'time', target: '21:00' };
+assert.strictEqual(GrowthEngine.computeDefaultGraceTime('21:00'), '21:30', 'Default grace time is target + 30m');
+assert.strictEqual(GrowthEngine.computeDefaultGraceTime('23:45'), '00:15', 'Default grace time wraps midnight');
+assert.strictEqual(GrowthEngine.isTimeHabitLocked(customEvening, new Date(2026, 11, 26, 12, 0, 0)), true, 'Evening habit locked at 12:00 noon');
+assert.strictEqual(GrowthEngine.isTimeHabitLocked(customEvening, new Date(2026, 11, 26, 19, 0, 0)), false, 'Evening habit opens at 7:00 PM');
+assert.strictEqual(GrowthEngine.isTimeHabitLocked(customEvening, new Date(2026, 11, 26, 1, 0, 0)), false, 'Evening habit still open at 1:00 AM');
+
+// 11. Insights with zero ticks: bestWeekday must be null (not Sat 0%)
+global.localStorage.clear();
+GrowthStore.reload();
+const emptyInsights = GrowthEngine.computeInsights(GrowthStore.loadData(), '2026-12-26');
+assert.strictEqual(emptyInsights.bestWeekday, null, 'bestWeekday must be null when no ticks exist');
+
+// 12. Chests & seen merge
+const c1 = JSON.parse(JSON.stringify(GrowthStore.loadData()));
+c1.chests = { '2026-12-26': { cardId: 'card_1', updatedAt: '2026-12-26T20:00:00.000Z' } };
+c1.seen = { level: 'Sprout', badges: { first_tick: true }, updatedAt: '2026-12-26T20:00:00.000Z' };
+const c2 = JSON.parse(JSON.stringify(GrowthStore.loadData()));
+c2.chests = { '2026-12-25': { cardId: 'card_2', updatedAt: '2026-12-25T20:00:00.000Z' } };
+c2.seen = { level: 'Seed', badges: { complete_7: true }, updatedAt: '2026-12-25T20:00:00.000Z' };
+const mergedCS = GrowthStore.mergeData(c1, c2);
+assert(mergedCS.chests['2026-12-26'] && mergedCS.chests['2026-12-25'], 'Chests merge entry-by-entry');
+assert.strictEqual(mergedCS.seen.level, 'Sprout', 'Seen keeps highest level');
+assert(mergedCS.seen.badges.first_tick && mergedCS.seen.badges.complete_7, 'Seen unions badges');
+
+// 13. My 24 Hours: 15:00-17:30 Wasted, midnight split 22:00-05:30, overlaps never double count
+global.localStorage.clear();
+GrowthStore.reload();
+// Reject zero-length
+assert.strictEqual(GrowthEngine.splitBlockAcrossMidnight('2026-12-26', 900, 900).length, 0, 'Zero-length block rejected');
+
+// Add 15:00-17:30 (900..1050) Wasted
+GrowthStore.addOrUpdateBlock('2026-12-26', { start: 900, end: 1050, kind: 'wasted', label: 'reels', screen: true });
+let s24 = GrowthEngine.computeDay24hStats(GrowthStore.loadData().days['2026-12-26']);
+assert.strictEqual(s24.wastedMins, 150, '15:00-17:30 should be 150m wasted');
+assert.strictEqual(s24.screenMins, 150, 'screenMins should be 150m');
+
+// Overlap replacement: 16:00-18:00 (960..1080) Productive replaces overlapped part of 15:00-17:30
+GrowthStore.addOrUpdateBlock('2026-12-26', { start: 960, end: 1080, kind: 'productive', label: 'DSA', screen: false }, { replaceOverlaps: true });
+s24 = GrowthEngine.computeDay24hStats(GrowthStore.loadData().days['2026-12-26']);
+assert.strictEqual(s24.wastedMins, 60, 'Overlapped wasted block trimmed to 15:00-16:00 (60m)');
+assert.strictEqual(s24.productiveMins, 120, 'Productive block is 120m');
+assert.strictEqual(s24.loggedMins, 180, 'Total logged must be 180m (never double-counted)');
+
+// Midnight split: 22:00 (1320) to 05:30 (330)
+GrowthStore.addOrUpdateBlock('2026-12-26', { start: 1320, end: 330, kind: 'sleep', label: 'Sleep' }, { replaceOverlaps: true });
+const d26 = GrowthEngine.computeDay24hStats(GrowthStore.loadData().days['2026-12-26']);
+const d27 = GrowthEngine.computeDay24hStats(GrowthStore.loadData().days['2026-12-27']);
+assert.strictEqual(d26.sleepMins, 120, '22:00-24:00 (120m) on Dec 26');
+assert.strictEqual(d27.sleepMins, 330, '00:00-05:30 (330m) on Dec 27');
+
+// Mood & days merge
+GrowthStore.setMood('2026-12-26', 8);
+const dayCloud = JSON.parse(JSON.stringify(GrowthStore.loadData()));
+dayCloud.days['2026-12-26'].mood = { value: 6, updatedAt: '2020-01-01T00:00:00.000Z' };
+const mergedDay = GrowthStore.mergeData(GrowthStore.loadData(), dayCloud);
+assert.strictEqual(mergedDay.days['2026-12-26'].mood.value, 8, 'Newer mood wins on merge');
+
+// 14. Quotes >= 100 & reactive message pools >= 10 per state per tone
+assert(GrowthMessages.ORIGINAL_QUOTES.length >= 100, 'Must have 100+ original quotes');
+Object.keys(GrowthMessages.POOLS).forEach((st) => {
+  assert(GrowthMessages.POOLS[st].gentle.length >= 10, `${st}.gentle must have >= 10 lines`);
+  assert(GrowthMessages.POOLS[st].push.length >= 10, `${st}.push must have >= 10 lines`);
+});
+
+// 15. Auto maths quest & CSS token check
+const mathsHabit = { id: 'auto_maths', type: 'count', target: 5, autoType: 'maths' };
+const aptLogs = { '2026-12-26': { count: 5 } };
+assert.strictEqual(GrowthEngine.getEffectiveHabitLog(mathsHabit, '2026-12-26', {}, {}, aptLogs).status, 'done');
+
+const growthCss = fs.readFileSync('./css/growth.css', 'utf8');
+assert(!growthCss.includes('#ef4444'), 'growth.css must not contain hard-coded #ef4444');
+assert(growthCss.includes('var(--cal-missed-ink)'), 'growth.css must use var(--cal-missed-ink)');
+
+// 16. Milestones (1w, 2w, 3w, 1m, 1.5m, 2m, 2.5m, 3m)
+assert.deepStrictEqual(
+  GrowthEngine.MILESTONES.map((m) => m.days),
+  [7, 14, 21, 30, 45, 60, 75, 90],
+  'MILESTONES must include 1w, 2w, 3w, 1m, 1.5m, 2m, 2.5m, 3m'
+);
 
 console.log('ALL_GROWTH_TESTS_PASSED');
