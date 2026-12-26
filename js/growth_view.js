@@ -56,7 +56,6 @@
   let _suppressAutoRender = false;
   let _openMenuId = null;
   let _open24hMenu = false;
-  let _quoteOffset = 0;
   let _justStampedId = null;
 
   function getPageThemeDate(growthDate) {
@@ -180,20 +179,19 @@
 
     return `
       <header class="gr-month-header">
-        <svg class="gr-vine-svg" viewBox="0 0 150 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-          <path class="gr-vine-path" pathLength="1" d="M4 8 Q45 28 96 12 T146 18"/>
-          <circle cx="28" cy="19" r="3" fill="var(--home-tint)"/>
-          <path d="M74 16 Q82 7 90 16 Q82 24 74 16 Z" fill="var(--home-tint)"/>
-        </svg>
         <div class="gr-header-main">
-          <div class="gr-header-top">
-            <h1 class="gr-month-title">${esc(monthName)}</h1>
-            <button type="button" class="gr-btn" data-gr-action="cal-prev" aria-label="Previous month">&lt;</button>
-            <button type="button" class="gr-btn" data-gr-action="cal-today">Today</button>
-            <button type="button" class="gr-btn" data-gr-action="cal-next" aria-label="Next month">&gt;</button>
-            ${root.GrowthStore && root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode() ? '<button type="button" class="gr-btn gr-btn-pri" data-gr-action="exit-demo">Exit Demo</button>' : ''}
+          <div class="gr-eyebrow-row">
+            <span class="gr-eyebrow-dot" aria-hidden="true"></span>
+            <span>Habits &amp; Daily Rhythm · ${stats.todaySummary.positive}/${stats.todaySummary.scheduled} Done Today · ${stats.currentStreak}d Streak</span>
           </div>
-          <p class="gr-header-quote">“${esc(quote)}” <button type="button" class="gr-btn" style="height:20px;padding:0 6px;font-size:11px;margin-left:4px;" data-gr-action="next-quote">New</button></p>
+          <h1 class="gr-month-title">${esc(monthName)}</h1>
+          <p class="gr-header-quote">“${esc(quote)}”</p>
+          <div class="gr-hero-actions">
+            <button type="button" class="gr-hero-btn gr-hero-btn-ghost" data-gr-action="cal-prev" aria-label="Previous month">&lt; Prev</button>
+            <button type="button" class="gr-hero-btn gr-hero-btn-primary" data-gr-action="cal-today">Today</button>
+            <button type="button" class="gr-hero-btn gr-hero-btn-ghost" data-gr-action="cal-next" aria-label="Next month">Next &gt;</button>
+            ${root.GrowthStore && root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode() ? '<button type="button" class="gr-hero-btn gr-hero-btn-ghost" data-gr-action="exit-demo">Exit Demo</button>' : ''}
+          </div>
         </div>
         ${boxerSvg}
       </header>`;
@@ -664,28 +662,28 @@
             <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--text-muted);opacity:0.4;"></span>Sleep</span>
           </div>
           <div class="gr-timemap-doodle" aria-hidden="true">
-            <svg class="gr-timemap-doodle-svg" viewBox="0 0 280 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 42 Q140 10 262 42" stroke-dasharray="3 4" opacity="0.4"/>
-              <g transform="translate(54, 28)">
-                <g class="gr-doodle-float">
-                  <circle cx="0" cy="0" r="7" fill="var(--home-tint)"/>
-                  <path d="M0 -12 V-10 M0 10 V12 M-12 0 H-10 M10 0 H12 M-8 -8 L-7 -7 M8 -8 L7 -7"/>
+            <svg class="gr-timemap-doodle-svg" viewBox="0 0 360 80" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Baseline & subtle rhythm grid -->
+              <line x1="20" y1="64" x2="340" y2="64" opacity="0.4"/>
+              <path d="M20 61 v6 M100 61 v6 M180 61 v6 M260 61 v6 M340 61 v6" opacity="0.45"/>
+              <line x1="20" y1="36" x2="340" y2="36" stroke-dasharray="3 4" opacity="0.2"/>
+              <!-- Soft tinted area under the 24h focus wave -->
+              <path d="M24 64 L24 58 C56 58, 72 22, 106 24 C136 26, 150 48, 180 42 C210 36, 224 14, 256 18 C288 22, 304 54, 336 56 L336 64 Z" fill="var(--home-tint)" stroke="none"/>
+              <!-- Self-drawing 24h rhythm wave -->
+              <path class="gr-doodle-trend" pathLength="1" d="M24 58 C56 58, 72 22, 106 24 C136 26, 150 48, 180 42 C210 36, 224 14, 256 18 C288 22, 304 54, 336 56" stroke-width="2"/>
+              <!-- Peak markers -->
+              <g class="gr-doodle-dot">
+                <circle cx="106" cy="24" r="3" fill="var(--bg)"/>
+                <circle cx="180" cy="42" r="2.5" fill="var(--bg)"/>
+                <circle cx="256" cy="18" r="3" fill="var(--bg)"/>
+              </g>
+              <!-- Scanning playhead line -->
+              <g transform="translate(24, 0)">
+                <g class="gr-doodle-playhead">
+                  <line x1="0" y1="12" x2="0" y2="64" stroke-dasharray="2 3" opacity="0.7"/>
+                  <circle cx="0" cy="64" r="3" fill="var(--home-pri)"/>
                 </g>
               </g>
-              <g transform="translate(140, 32)">
-                <g class="gr-doodle-sway" style="transform-origin:0px 8px">
-                  <path d="M-9 -4 H7 V5 A7 7 0 0 1 -9 5 Z" fill="var(--home-tint)"/>
-                  <path d="M7 -2 H10 A3 3 0 0 1 10 4 H7"/>
-                  <path d="M-4 -9 Q-2 -13 -4 -16 M2 -9 Q4 -13 2 -16" opacity="0.75"/>
-                </g>
-              </g>
-              <g transform="translate(226, 26)">
-                <g class="gr-doodle-float" style="animation-delay:0.9s">
-                  <path d="M3 -7 A7 7 0 1 0 9 5 A5.5 5.5 0 0 1 3 -7 Z" fill="var(--home-tint)"/>
-                </g>
-              </g>
-              <path class="gr-doodle-twinkle" d="M248 14 l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="var(--home-tint)"/>
-              <path class="gr-doodle-twinkle" style="animation-delay:1.1s" d="M96 15 l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="var(--home-tint)"/>
             </svg>
           </div>
         </section>
@@ -722,100 +720,169 @@
           <div class="gr-chart-takeaway">${esc(tmTakeaway)}</div>
           ${timeMapBody}
           ${tmTab === 'heatmap' ? `<div class="gr-timemap-doodle" aria-hidden="true">
-            <svg class="gr-timemap-doodle-svg" viewBox="0 0 280 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="16" y1="44" x2="264" y2="44" stroke-dasharray="3 4" opacity="0.45"/>
-              <g class="gr-doodle-sway">
-                <path d="M140 44 V20"/>
-                <path d="M140 30 Q128 20 124 28 Q130 35 140 32" fill="var(--home-tint)"/>
-                <path d="M140 24 Q152 14 156 22 Q150 29 140 26" fill="var(--home-tint)"/>
+            <svg class="gr-timemap-doodle-svg" viewBox="0 0 360 80" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Axes & subtle horizontal gridlines -->
+              <path d="M24 10 V68 H344" opacity="0.45"/>
+              <line x1="24" y1="48" x2="344" y2="48" stroke-dasharray="3 4" opacity="0.22"/>
+              <line x1="24" y1="28" x2="344" y2="28" stroke-dasharray="3 4" opacity="0.22"/>
+              <!-- Rising bar chart -->
+              <rect class="gr-doodle-bar" x="42"  y="46" width="24" height="22" rx="4" fill="var(--home-tint)" style="animation-delay:0s"/>
+              <rect class="gr-doodle-bar" x="86"  y="38" width="24" height="30" rx="4" fill="var(--home-tint)" style="animation-delay:0.12s"/>
+              <rect class="gr-doodle-bar" x="130" y="42" width="24" height="26" rx="4" fill="var(--home-tint)" style="animation-delay:0.24s"/>
+              <rect class="gr-doodle-bar" x="174" y="28" width="24" height="40" rx="4" fill="var(--home-tint)" style="animation-delay:0.36s"/>
+              <rect class="gr-doodle-bar" x="218" y="33" width="24" height="35" rx="4" fill="var(--home-tint)" style="animation-delay:0.48s"/>
+              <rect class="gr-doodle-bar" x="262" y="21" width="24" height="47" rx="4" fill="var(--home-tint)" style="animation-delay:0.6s"/>
+              <rect class="gr-doodle-bar" x="306" y="14" width="24" height="54" rx="4" fill="var(--home-tint)" style="animation-delay:0.72s"/>
+              <!-- Trend line drawing across bar peaks -->
+              <path class="gr-doodle-trend" pathLength="1" d="M54 40 L98 32 L142 36 L186 22 L230 27 L274 15 L318 8" stroke-width="1.75"/>
+              <g class="gr-doodle-dot">
+                <circle cx="54"  cy="40" r="2.8" fill="var(--bg)"/>
+                <circle cx="98"  cy="32" r="2.8" fill="var(--bg)"/>
+                <circle cx="142" cy="36" r="2.8" fill="var(--bg)"/>
+                <circle cx="186" cy="22" r="2.8" fill="var(--bg)"/>
+                <circle cx="230" cy="27" r="2.8" fill="var(--bg)"/>
+                <circle cx="274" cy="15" r="2.8" fill="var(--bg)"/>
+                <circle cx="318" cy="8"  r="2.8" fill="var(--bg)"/>
               </g>
-              <g transform="translate(64, 28)">
-                <g class="gr-doodle-float">
-                  <circle cx="0" cy="0" r="9" fill="var(--home-tint)"/>
-                  <path d="M-7 -6 L-9 -13 L-2 -8 M7 -6 L9 -13 L2 -8"/>
-                  <circle cx="-3" cy="-1" r="1" fill="currentColor" stroke="none"/>
-                  <circle cx="3" cy="-1" r="1" fill="currentColor" stroke="none"/>
-                  <path d="M-2 3 Q0 5 2 3"/>
-                </g>
-              </g>
-              <g transform="translate(216, 26)">
-                <g class="gr-doodle-float" style="animation-delay:0.8s">
-                  <circle cx="0" cy="0" r="8" fill="var(--home-tint)"/>
-                  <path d="M0 -5 V0 L3 2"/>
-                </g>
-              </g>
-              <path class="gr-doodle-twinkle" d="M36 14 l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="var(--home-tint)"/>
-              <path class="gr-doodle-twinkle" style="animation-delay:1s" d="M246 12 l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="var(--home-tint)"/>
             </svg>
           </div>` : ''}
         </section>
       </div>`;
   }
 
-  function renderMilestones(stats) {
-    const best = Math.max(stats.bestStreak || 0, stats.currentStreak || 0);
-    const items = (root.GrowthEngine.MILESTONES || []).map((m) => {
-      const done = best >= m.days;
-      const cur = Math.min(m.days, best);
-      const pct = Math.round((cur / m.days) * 100);
+  function renderMilestones(data, todayStr, lectureDatesMap, aptLogsMap) {
+    const list = root.GrowthEngine.MILESTONES || [];
+    const habits = (data.habits || [])
+      .filter((h) => !h.deletedAt && !h.archivedFrom)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+    const headerCols = list.map((m) => `<th class="gr-ms-th" title="${esc(m.label)} (${m.days}d)">${esc(m.label)}<span class="gr-ms-th-sub">${m.days}d</span></th>`).join('');
+
+    const rowsHtml = habits.map((h) => {
+      const curStreak = root.GrowthEngine.computeHabitStreak(h, data, todayStr, lectureDatesMap, aptLogsMap);
+      const bestStreak = root.GrowthEngine.computeHabitBestStreak
+        ? root.GrowthEngine.computeHabitBestStreak(h, data, todayStr, lectureDatesMap, aptLogsMap)
+        : curStreak;
+      const best = Math.max(bestStreak, curStreak);
+      const unlocked = list.filter((m) => best >= m.days).length;
+      const nextMs = list.find((m) => best < m.days);
+
+      const cellsHtml = list.map((m) => {
+        const done = best >= m.days;
+        const isNext = nextMs && nextMs.id === m.id;
+        const cur = Math.min(m.days, best);
+        const pct = Math.round((cur / Math.max(1, m.days)) * 100);
+        return `
+          <td class="gr-ms-td">
+            <div class="gr-ms-cell ${done ? 'is-done' : (isNext ? 'is-next' : 'is-empty')}" title="${esc(h.title)} · ${esc(m.label)}: ${cur}/${m.days}d (${pct}%)">
+              ${isNext ? `<span class="gr-ms-cell-fill" style="width:${pct}%"></span>` : ''}
+              <span class="gr-ms-cell-lbl tabular">${done ? '✓' : (isNext ? `${cur}/${m.days}` : '')}</span>
+            </div>
+          </td>`;
+      }).join('');
+
       return `
-        <div class="gr-milestone-box ${done ? 'is-done' : ''}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong style="font-size:12.5px;color:${done ? 'var(--home-ink)' : 'var(--text)'};">${esc(m.label)}</strong>
-            <span class="gr-sec-hint">${done ? '✓' : `${cur}/${m.days}d`}</span>
-          </div>
-          <svg viewBox="0 0 120 6" style="width:100%;height:6px;" aria-hidden="true">
-            <rect x="0.5" y="0.5" width="119" height="5" rx="2.5" fill="none" stroke="var(--home-line)" stroke-width="1"/>
-            <rect x="1" y="1" width="${Math.round((pct / 100) * 118)}" height="4" rx="2" fill="var(--home-pri)"/>
-          </svg>
-        </div>`;
+        <tr>
+          <td class="gr-ms-name-td">
+            <div class="gr-ms-name-cell" title="${esc(h.title)}">
+              ${svgIcon(h.icon, 15)}
+              <span class="gr-ms-habit-lbl">${esc(h.title)}</span>
+            </div>
+          </td>
+          ${cellsHtml}
+          <td class="gr-ms-stat-td tabular">${unlocked}/${list.length} · ${best}d</td>
+        </tr>`;
     }).join('');
+
     return `
-      <section class="gr-card" aria-label="Streak Milestones">
+      <section class="gr-card" aria-label="Habit Milestones">
         <div class="gr-sec-head">
           <div class="gr-sec-left">
             <h2 class="gr-sec-title">Milestones</h2>
-            <span class="gr-sec-hint">Best streak: ${best}d</span>
+            <span class="gr-sec-hint">Small habits → Big changes · 1 Week to 3 Months</span>
           </div>
         </div>
-        <div class="gr-milestones-grid">${items}</div>
+        <div class="gr-ms-table-scroll">
+          <table class="gr-ms-table">
+            <thead>
+              <tr>
+                <th class="gr-ms-th-name">Habit</th>
+                ${headerCols}
+                <th class="gr-ms-stat-td">Best</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml || `<tr><td colspan="${list.length + 2}" style="padding:12px;color:var(--text-muted);font-size:13px;">Add a habit to track milestones.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
       </section>`;
   }
 
   function renderMonthlyGoals(data, monthKey, lectureDatesMap, aptLogsMap) {
     const slots = Array.isArray(data.monthly[monthKey]) ? data.monthly[monthKey] : [null, null, null];
+    const [yStr, mStr] = monthKey.split('-');
+    const monthTitle = new Date(Number(yStr), Number(mStr) - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    let doneGoals = 0;
+    let totalGoals = 0;
     const boxes = [0, 1, 2].map((idx) => {
       const g = slots[idx];
       if (!g || !g.title) {
-        return `<div class="gr-goal-box" style="border-style:dashed;flex-direction:row;align-items:center;">
-          <span class="gr-sec-hint">Goal #${idx + 1}</span>
-          <button type="button" class="gr-btn gr-btn-pri" data-gr-action="edit-monthly" data-slot="${idx}">+ Add</button>
+        return `<div class="gr-goal-box is-empty">
+          <div class="gr-goal-empty-inner">
+            <span class="gr-goal-slot-num">#${idx + 1}</span>
+            <span class="gr-sec-hint">Empty goal slot</span>
+          </div>
+          <button type="button" class="gr-btn gr-btn-pri" data-gr-action="edit-monthly" data-slot="${idx}">+ Add goal</button>
         </div>`;
       }
+      totalGoals++;
       const p = root.GrowthEngine.getMonthlyGoalProgress(g, data, monthKey, lectureDatesMap, aptLogsMap);
+      if (p.done) doneGoals++;
+      const frac = Math.max(0, Math.min(1, p.pct / 100));
+      const typeLabel = g.type === 'habit' ? 'Habit-linked' : (g.type === 'number' ? 'Target' : 'Checklist');
+      const rem = Math.max(0, p.target - p.current);
+      const statusText = p.done ? 'Completed' : `${rem} left`;
       return `<div class="gr-goal-box ${p.done ? 'is-done' : ''}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong style="font-size:13px;">${esc(g.title)}</strong>
-          <span class="gr-sec-hint">${p.current}/${p.target}</span>
+        <div class="gr-goal-head">
+          <div class="gr-goal-title-wrap">
+            <div class="gr-goal-badges">
+              <span class="gr-goal-chip">${typeLabel}</span>
+              <span class="gr-goal-status ${p.done ? 'is-done' : ''}">${statusText}</span>
+            </div>
+            <strong class="gr-goal-title">${esc(g.title)}</strong>
+          </div>
+          <div class="gr-goal-ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 48 48" class="gr-goal-ring-svg">
+              <circle cx="24" cy="24" r="20" class="gr-ms-ring-track"/>
+              <circle cx="24" cy="24" r="20" class="gr-ms-ring-fill" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${(1 - frac).toFixed(3)}"/>
+            </svg>
+            <span class="gr-goal-ring-txt tabular">${p.done ? '✓' : `${p.pct}%`}</span>
+          </div>
         </div>
-        <svg viewBox="0 0 180 8" style="width:100%;height:8px;" aria-hidden="true">
-          <rect x="0.5" y="1" width="179" height="6" rx="3" fill="none" stroke="var(--home-line)" stroke-width="1"/>
-          <rect x="1" y="1.5" width="${Math.round((p.pct / 100) * 178)}" height="5" rx="2.5" fill="var(--home-pri)"/>
-        </svg>
+        <div class="gr-goal-bar-row">
+          <div class="gr-goal-bar-track"><div class="gr-goal-bar-fill" style="width:${p.pct}%"></div></div>
+          <span class="gr-goal-frac tabular">${p.current}/${p.target}</span>
+        </div>
         <div class="gr-controls" style="justify-content:space-between;">
           <div class="gr-controls">
             ${g.type === 'yesno' ? `<button type="button" class="gr-btn ${p.done ? '' : 'gr-btn-pri'}" data-gr-action="toggle-monthly-yesno" data-slot="${idx}">${p.done ? 'Undo' : 'Done'}</button>` : ''}
             ${g.type === 'number' ? `<button type="button" class="gr-btn gr-btn-pri" data-gr-action="step-monthly" data-slot="${idx}" data-delta="1">+1</button><button type="button" class="gr-btn" data-gr-action="step-monthly" data-slot="${idx}" data-delta="-1">-1</button>` : ''}
             <button type="button" class="gr-btn" data-gr-action="edit-monthly" data-slot="${idx}">Edit</button>
           </div>
-          <button type="button" class="gr-btn gr-btn-danger" data-gr-action="remove-monthly" data-slot="${idx}">×</button>
+          <button type="button" class="gr-btn gr-btn-danger" data-gr-action="remove-monthly" data-slot="${idx}" aria-label="Remove goal">×</button>
         </div>
       </div>`;
     }).join('');
 
     return `
       <section class="gr-card" aria-label="3 Goals for the Month">
-        <div class="gr-sec-head"><h2 class="gr-sec-title">3 Goals for ${esc(monthKey)}</h2></div>
+        <div class="gr-sec-head">
+          <div class="gr-sec-left">
+            <h2 class="gr-sec-title">Monthly Goals · ${esc(monthTitle)}</h2>
+            <span class="gr-sec-hint">${doneGoals}/${totalGoals || 3} achieved</span>
+          </div>
+        </div>
         <div class="gr-goals-grid">${boxes}</div>
       </section>`;
   }
@@ -849,7 +916,7 @@
     const habitsToday = (data.habits || [])
       .filter((h) => root.GrowthEngine.isHabitScheduledOnDate(h, todayStr))
       .sort((a, b) => (a.order || 0) - (b.order || 0));
-    const quote = root.GrowthMessages.pickDailyQuote(todayStr, _quoteOffset);
+    const quote = root.GrowthMessages.pickDailyQuote(todayStr, 0);
 
     pane.innerHTML = `
       <div class="gr-shell">
@@ -858,7 +925,7 @@
         ${renderMy24Hours(data, _active24hDate)}
         ${renderAnalyticsRow(data, _monthKey, daysInMonth, todayStr, _active24hDate)}
         ${renderMonthlyGoals(data, _monthKey, lectureDatesMap, aptLogsMap)}
-        ${renderMilestones(stats)}
+        ${renderMilestones(data, todayStr, lectureDatesMap, aptLogsMap)}
       </div>`;
 
     _justStampedId = null;
@@ -1355,7 +1422,6 @@
         if (action === 'toggle-24h-menu') { _open24hMenu = !_open24hMenu; _openMenuId = null; render(_storeRef, _paneRef); return; }
         _openMenuId = null; _open24hMenu = false;
 
-        if (action === 'next-quote') { _quoteOffset++; render(_storeRef, _paneRef); return; }
         if (action === 'exit-demo') { if (root.GrowthStore && root.GrowthStore.setDemoMode) root.GrowthStore.setDemoMode(false); render(_storeRef, _paneRef); return; }
         if (action === 'cal-prev' || action === 'cal-next' || action === 'cal-today') {
           if (action === 'cal-today') _monthKey = root.GrowthEngine.getMonthKey(todayStr);

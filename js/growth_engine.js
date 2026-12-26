@@ -549,6 +549,29 @@
     return streak;
   }
 
+  function computeHabitBestStreak(habit, data, todayStr, lectureDatesMap, aptLogsMap) {
+    if (!habit) return 0;
+    const logs = (data && data.logs) || {};
+    const curStreak = computeHabitStreak(habit, data, todayStr, lectureDatesMap, aptLogsMap);
+    const start = habit.startDate || addDays(todayStr, -120);
+    let d = start > todayStr ? todayStr : start;
+    let best = curStreak;
+    let run = 0;
+    for (let i = 0; i < 366 && d <= todayStr; i++) {
+      if (isHabitScheduledOnDate(habit, d)) {
+        const e = getEffectiveHabitLog(habit, d, logs, lectureDatesMap, aptLogsMap);
+        if (isPositiveStatus(e.status)) {
+          run++;
+          if (run > best) best = run;
+        } else {
+          run = 0;
+        }
+      }
+      d = addDays(d, 1);
+    }
+    return best;
+  }
+
   function computeInsights(data, todayStr, lectureDatesMap, aptLogsMap) {
     const habits = (data && data.habits) || [];
     const logs = (data && data.logs) || {};
@@ -772,6 +795,7 @@
     getMonthlyGoalProgress,
     computeStats,
     computeHabitStreak,
+    computeHabitBestStreak,
     computeInsights,
     splitBlockAcrossMidnight,
     getActiveBlocks,
