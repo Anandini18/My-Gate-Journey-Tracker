@@ -4783,3 +4783,89 @@
   0%, 44%, 52%, 100% { transform: scaleY(1); }
   48% { transform: scaleY(0.12); }
 }
+
+/* =========================================================================
+   HABITS REPORT CARD: WASTED TIME & SLEEP MINI CHARTS
+   ========================================================================= */
+.rc2-mini-chart-body {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rc2-mini-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.rc2-sleep-band {
+  fill: var(--rc-accent);
+  opacity: 0.1;
+}
+
+.rc2-mini-bar-grp {
+  cursor: pointer;
+}
+
+.rc2-mini-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rc2-mini-bar {
+    animation: rc2-mini-bar-grow 0.55s var(--rc-ease) calc(var(--mb-idx, 0) * 14ms) both;
+  }
+}
+
+@keyframes rc2-mini-bar-grow {
+  from { transform: scaleY(0); opacity: 0.4; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.rc2-mini-chart-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rc-line);
+}
+
+.rc2-mini-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rc2-mini-stat strong {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc2-mini-stat span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.rc2-mini-empty {
+  width: 100%;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border: 1px dashed var(--rc-line);
+  border-radius: 10px;
+  padding: 12px;
+}

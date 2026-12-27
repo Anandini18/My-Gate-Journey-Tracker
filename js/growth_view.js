@@ -198,6 +198,7 @@
             <button type="button" class="gr-hero-btn gr-hero-btn-ghost" data-gr-action="cal-prev" aria-label="Previous month">&lt; Prev</button>
             <button type="button" class="gr-hero-btn gr-hero-btn-primary" data-gr-action="cal-today">Today</button>
             <button type="button" class="gr-hero-btn gr-hero-btn-ghost" data-gr-action="cal-next" aria-label="Next month">Next &gt;</button>
+            <button type="button" class="gr-hero-btn gr-hero-btn-ghost" data-gr-action="open-report-card">Report card</button>
             ${root.GrowthStore && root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode() ? '<button type="button" class="gr-hero-btn gr-hero-btn-ghost" data-gr-action="exit-demo">Exit Demo</button>' : ''}
           </div>
         </div>
@@ -1880,6 +1881,489 @@
     };
   }
 
+  let _reportKind = 'month';
+  let _reportWeekAnchor = '';
+
+  function openHabitReportCard(kindArg, slideDirArg) {
+    const rc = root.AppReportCard;
+    if (!rc || typeof rc.openReportCard !== 'function') return;
+
+    const data = root.GrowthStore.loadData();
+    const todayStr = root.GrowthEngine.getGrowthDate();
+    if (kindArg === 'week' || kindArg === 'month') _reportKind = kindArg;
+    const isWeek = _reportKind === 'week';
+    const slideDir = typeof slideDirArg === 'number' ? slideDirArg : 0;
+
+    let mk = _monthKey || root.GrowthEngine.getMonthKey(todayStr);
+    const addDays = (dStr, delta) => {
+      const p = String(dStr || todayStr).split('-').map(Number);
+      const dt = new Date(p[0], p[1] - 1, p[2] + delta);
+      const yy = dt.getFullYear();
+      const mm = dt.getMonth() + 1;
+      const dd = dt.getDate();
+      return `${yy}-${mm < 10 ? '0' + mm : mm}-${dd < 10 ? '0' + dd : dd}`;
+    };
+    const mondayOf = (dStr) => {
+      const p = String(dStr || todayStr).split('-').map(Number);
+      const dt = new Date(p[0], p[1] - 1, p[2]);
+      const diff = (dt.getDay() + 6) % 7;
+      dt.setDate(dt.getDate() - diff);
+      const yy = dt.getFullYear();
+      const mm = dt.getMonth() + 1;
+      const dd = dt.getDate();
+      return `${yy}-${mm < 10 ? '0' + mm : mm}-${dd < 10 ? '0' + dd : dd}`;
+    };
+
+    const dates = [];
+    let periodName = '';
+    let startStr = '';
+    let endStr = '';
+    let totalDaysCount = 0;
+
+    if (isWeek) {
+      if (!_reportWeekAnchor) _reportWeekAnchor = todayStr;
+      const monStr = mondayOf(_reportWeekAnchor);
+      const sunStr = addDays(monStr, 6);
+      startStr = monStr;
+      endStr = sunStr;
+      for (let i = 0; i < 7; i++) dates.push(addDays(monStr, i));
+      totalDaysCount = 7;
+      const fmtShort = (s) => {
+        const p = s.split('-').map(Number);
+        return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      };
+      periodName = `${fmtShort(monStr)} – ${fmtShort(sunStr)}`;
+      mk = root.GrowthEngine.getMonthKey(monStr);
+    } else {
+      const [yStr, mStr] = mk.split('-');
+      const year = Number(yStr), mIdx = Number(mStr) - 1;
+      const daysInMonth = new Date(year, mIdx + 1, 0).getDate();
+      periodName = new Date(year, mIdx, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      startStr = `${yStr}-${mStr}-01`;
+      endStr = `${yStr}-${mStr}-${daysInMonth < 10 ? '0' + daysInMonth : daysInMonth}`;
+      for (let d = 1; d <= daysInMonth; d++) dates.push(`${yStr}-${mStr}-${d < 10 ? '0' + d : d}`);
+      totalDaysCount = daysInMonth;
+    }
+
+    const { lectureDatesMap, aptLogsMap } = getMaps(_storeRef);
+
+    const habits = (data.habits || [])
+      .filter((h) => !h.deletedAt && !h.archivedFrom && !(Array.isArray(h.removedMonths) && h.removedMonths.includes(mk)))
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    const habitNameMap = new Map(habits.map((h) => [String(h.id), h.title]));
+
+    const dayTotals = new Map();
+    const subjectTotals = new Map();
+    const wkSum = new Array(7).fill(0);
+    const wkCnt = new Array(7).fill(0);
+    const perHabit = habits.map((h) => ({ h, sched: 0, done: 0 }));
+
+    let totalSecs = 0;
+    let totalDone = 0;
+    let totalSched = 0;
+    let activeDays = 0;
+    let goalHitDays = 0;
+    let longestStreak = 0;
+    let runStreak = 0;
+    let bestDay = '';
+    let bestDaySecs = 0;
+    let wastedMinsTotal = 0;
+    let impMinsTotal = 0;
+    let sleepMinsTotal = 0;
+    let sleepDaysCount = 0;
+    let logged24hDays = 0;
+    let wastedDaysCount = 0;
+    let peakWasteMins = 0;
+    let peakWasteDate = '';
+    let bestSleepMins = 0;
+    let bestSleepDate = '';
+    const wastedValsMins = [];
+    const sleepValsMins = [];
+
+    dates.forEach((dStr) => {
+      if (dStr > todayStr) {
+        wastedValsMins.push(0);
+        sleepValsMins.push(0);
+        return;
+      }
+      const dow = root.GrowthEngine.getDayOfWeek(dStr);
+
+      let daySched = 0, dayPos = 0;
+      perHabit.forEach((ph) => {
+        if (!root.GrowthEngine.isHabitScheduledOnDate(ph.h, dStr)) return;
+        ph.sched++; daySched++; totalSched++;
+        const e = root.GrowthEngine.getEffectiveHabitLog(ph.h, dStr, data.logs, lectureDatesMap, aptLogsMap);
+        if (e.status === 'done' || e.status === 'tiny') {
+          ph.done++; dayPos++; totalDone++;
+          subjectTotals.set(String(ph.h.id), (subjectTotals.get(String(ph.h.id)) || 0) + 3600);
+        }
+      });
+
+      const dayObj = data.days && data.days[dStr];
+      const s24 = dayObj ? root.GrowthEngine.computeDay24hStats(dayObj) : null;
+      const dayWasted = (s24 && s24.wastedMins) ? s24.wastedMins : 0;
+      const daySleep = (s24 && s24.sleepMins) ? s24.sleepMins : 0;
+      wastedValsMins.push(dayWasted);
+      sleepValsMins.push(daySleep);
+      if (s24 && (s24.productiveMins > 0 || dayWasted > 0 || s24.impMins > 0 || daySleep > 0)) {
+        logged24hDays++;
+        wastedMinsTotal += dayWasted;
+        impMinsTotal += s24.impMins || 0;
+        if (dayWasted > 0) wastedDaysCount++;
+        if (dayWasted > peakWasteMins) { peakWasteMins = dayWasted; peakWasteDate = dStr; }
+        if (daySleep > 0) {
+          sleepMinsTotal += daySleep;
+          sleepDaysCount++;
+          if (daySleep > bestSleepMins) { bestSleepMins = daySleep; bestSleepDate = dStr; }
+        }
+      }
+      const daySecs = (s24 && s24.productiveMins > 0) ? s24.productiveMins * 60 : 0;
+      dayTotals.set(dStr, daySecs);
+      totalSecs += daySecs;
+      if (daySecs > bestDaySecs) { bestDaySecs = daySecs; bestDay = dStr; }
+      wkSum[dow] += daySecs;
+      wkCnt[dow]++;
+
+      if (dayPos > 0 || daySecs > 0 || (s24 && (s24.sleepMins > 0 || s24.wastedMins > 0 || s24.impMins > 0))) activeDays++;
+      if (daySched > 0 && dayPos === daySched) {
+        goalHitDays++;
+        runStreak++;
+        if (runStreak > longestStreak) longestStreak = runStreak;
+      } else if (daySched > 0) {
+        runStreak = 0;
+      }
+    });
+
+    const WK_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const WK_SHORT_MON = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const MON_TO_SUN_DOW = [1, 2, 3, 4, 5, 6, 0];
+    let bestDow = -1, bestDowAvg = 0;
+    for (let i = 0; i < 7; i++) {
+      const avg = wkCnt[i] > 0 ? wkSum[i] / wkCnt[i] : 0;
+      if (avg > bestDowAvg) { bestDowAvg = avg; bestDow = i; }
+    }
+    const wkAvgsMonSun = MON_TO_SUN_DOW.map((dow, idx) => ({
+      day: WK_SHORT_MON[idx],
+      full: WK_FULL[dow],
+      avgSecs: wkCnt[dow] > 0 ? Math.round(wkSum[dow] / wkCnt[dow]) : 0,
+      isBest: dow === bestDow && bestDowAvg > 0
+    }));
+
+    const elapsedDays = Math.max(1, dates.filter((d) => d <= todayStr).length || dates.length);
+    const rankedHabits = perHabit.slice().sort((a, b) => b.done - a.done);
+    const mostStudied = rankedHabits.length && rankedHabits[0].done > 0
+      ? { name: rankedHabits[0].h.title, secs: rankedHabits[0].done * 3600, note: `${rankedHabits[0].done}/${rankedHabits[0].sched} days` }
+      : null;
+    const neglected = rankedHabits
+      .filter((ph) => ph.sched > 0 && ph.done === 0)
+      .map((ph) => ph.h.title);
+
+    const goalsArr = (Array.isArray(data.monthly[mk]) ? data.monthly[mk] : []).filter((g) => g && g.title);
+    const chaptersCompleted = [];
+    goalsArr.forEach((g) => {
+      const gp = root.GrowthEngine.getMonthlyGoalProgress(g, data, mk, lectureDatesMap, aptLogsMap);
+      if (gp.done) chaptersCompleted.push({ courseId: g.id, abbr: 'GOAL', title: g.title, date: g.doneAt ? String(g.doneAt).slice(0, 10) : todayStr });
+    });
+    const MILESTONE_DAYS = [7, 14, 21, 30, 45, 60, 75, 90];
+    habits.forEach((h) => {
+      const hs = root.GrowthEngine.computeHabitStreak(h, data.logs, todayStr, lectureDatesMap, aptLogsMap);
+      const best = Math.max(hs.best || 0, hs.current || 0);
+      MILESTONE_DAYS.forEach((md) => {
+        if (best >= md) {
+          chaptersCompleted.push({ courseId: h.id, abbr: `${md}D`, title: `${h.title} (${md}d streak)`, date: todayStr });
+        }
+      });
+    });
+
+    const formatDurationLabel = (secs) => {
+      const mins = Math.round((Number(secs) || 0) / 60);
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return `${h}h ${m}m`;
+      if (h > 0) return `${h}h`;
+      return `${m}m`;
+    };
+    const fmtMins = (mins) => formatDurationLabel((Number(mins) || 0) * 60);
+    const formatPrettyDate = (dStr) => {
+      const p = String(dStr || '').split('-').map(Number);
+      if (p.length !== 3) return dStr;
+      return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    };
+    const habitEngine = {
+      formatDurationLabel,
+      formatPrettyDate,
+      formatHoursCompact: (secs) => `${((Number(secs) || 0) / 3600).toFixed(1)}h`,
+      getLedger: () => ({ settings: { minActiveMins: 30, dailyGoalMins: ((data.settings && Number(data.settings.dailyGoalHours)) || 6) * 60 } }),
+      computePeriodStats: () => ({ totalSecs: 0, activeDays: 0, goalHitDays: 0, avgSecsPerDay: 0, dayTotals: new Map(), subjectTotals: new Map(), sessions: [] })
+    };
+
+    const dailyGoalHours = (data.settings && Number(data.settings.dailyGoalHours)) || 6;
+    const gSecs = Math.max(3600, dailyGoalHours * 3600);
+    const avgSecsPerDay = elapsedDays > 0 ? Math.round(totalSecs / elapsedDays) : 0;
+    const avgPerActiveDay = activeDays > 0 ? Math.round(totalSecs / activeDays) : 0;
+    const avgSleepMins = sleepDaysCount > 0 ? Math.round(sleepMinsTotal / sleepDaysCount) : 0;
+    const habitPct = totalSched > 0 ? Math.round((totalDone / totalSched) * 100) : 0;
+    const goalPct = totalDaysCount > 0 ? Math.round((goalHitDays / totalDaysCount) * 100) : 0;
+    const activePct = totalDaysCount > 0 ? Math.round((activeDays / totalDaysCount) * 100) : 0;
+    const periodWord = isWeek ? 'week' : 'month';
+
+    const r = {
+      kind: isWeek ? 'week' : 'month',
+      title: `${isWeek ? 'Weekly' : 'Monthly'} habits report · ${periodName}`,
+      todayKey: todayStr,
+      stats: {
+        period: { start: startStr, end: endStr, dates },
+        totalDaysCount,
+        totalSecs,
+        activeDays,
+        goalHitDays,
+        avgSecsPerDay,
+        avgPerActiveDay,
+        bestDay,
+        bestDaySecs,
+        sessionCount: totalDone,
+        priorSecs: 0,
+        dayTotals,
+        subjectTotals,
+        sessions: []
+      },
+      longestStreak,
+      bestWeekday: bestDow >= 0 ? `${WK_FULL[bestDow]} (${formatDurationLabel(bestDowAvg)} avg)` : 'No productive hours yet',
+      wkAvgsMonSun,
+      elapsedDays,
+      lecturesWatched: totalDone,
+      lecturesByCourse: {},
+      paceTarget: Math.max(1, totalSched),
+      dailyLecTarget: habits.length || 1,
+      mostStudied,
+      neglected,
+      chaptersCompleted,
+      goalHitDays
+    };
+
+    const habitFunLine = habitPct >= 80
+      ? `Strong consistency this ${periodWord} — habits and productive rhythm are locked in.`
+      : habitPct >= 40
+        ? `Steady progress this ${periodWord}. Protect your productive hours and trim wasted time.`
+        : `Fresh start — pick one anchor habit and log your 24h blocks daily.`;
+
+    const habitStickers = [
+      {
+        id: 'streak',
+        title: 'Streak Igniter',
+        desc: '3+ perfect streak days',
+        earned: longestStreak >= 3,
+        icon: '<path d="M12 3c2 4 6 5.5 6 10a6 6 0 1 1-12 0c0-2.5 1.3-4.6 3-6 .2 2 1.3 3 2.5 3.3C10.8 7.8 11.2 5 12 3Z"/>',
+        tilt: -2.2
+      },
+      {
+        id: 'perfect',
+        title: 'Perfect Days',
+        desc: '3+ days all habits done',
+        earned: goalHitDays >= 3 || goalPct >= 50,
+        icon: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M17.5 6.5L13 11"/>',
+        tilt: 1.8
+      },
+      {
+        id: 'allhabits',
+        title: 'All Habits Active',
+        desc: 'Every habit ticked once',
+        earned: habits.length > 0 && neglected.length === 0,
+        icon: '<polygon points="12 3 14.9 8.7 21 9.6 16.5 13.9 17.6 20 12 17 6.4 20 7.5 13.9 3 9.6 9.1 8.7 12 3"/>',
+        tilt: -1.4
+      },
+      {
+        id: 'lowwaste',
+        title: 'Time Guardian',
+        desc: 'Less wasted than productive',
+        earned: totalSecs > 0 && (wastedMinsTotal * 60) < totalSecs,
+        icon: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><polyline points="9 12 11 14 15 10"/>',
+        tilt: 2.1
+      },
+      {
+        id: 'sleep',
+        title: 'Sleep Steady',
+        desc: '7h+ avg sleep logged',
+        earned: sleepDaysCount > 0 && avgSleepMins >= 420,
+        icon: '<path d="M17.5 14.5A6.5 6.5 0 0 1 9.5 6.5a6.5 6.5 0 1 0 8 8Z"/>',
+        tilt: -1.9
+      },
+      {
+        id: 'milestone',
+        title: 'Milestone Finisher',
+        desc: '1+ goal or 7d milestone',
+        earned: chaptersCompleted.length >= 1,
+        icon: '<path d="M6 4h11a2 2 0 0 1 2 2v14l-7-3.5L5 20V6a2 2 0 0 1 1-2Z"/><polyline points="9 10.5 11.2 12.7 15.5 8.5"/>',
+        tilt: 1.5
+      }
+    ];
+
+    const copy = {
+      modalTitle: isWeek ? 'Weekly habits report card' : 'Monthly habits report card',
+      eyebrowMonthly: 'Habit Rhythm · Monthly',
+      eyebrowWeekly: 'Habit Rhythm · Weekly',
+      heroSub: `${habits.length} active ${habits.length === 1 ? 'habit' : 'habits'} · ${dailyGoalHours}h/day productive target`,
+      gradeFunLine: habitFunLine,
+      scoreLabel: 'Consistency Score',
+      mockLoaderLabel: `${totalDone} habit ticks completed`,
+      mockLoaderPill: `${totalDone} / ${totalSched}`,
+      weeklyStickyNotes: [
+        {
+          tilt: '-1.6deg',
+          title: 'Best Productive Day',
+          value: bestDaySecs > 0 ? `${formatPrettyDate(bestDay)} · ${formatDurationLabel(bestDaySecs)}` : 'No productive day yet'
+        },
+        {
+          tilt: '1.2deg',
+          title: 'Habits Completed',
+          value: `${totalDone} of ${totalSched} ticks (${habitPct}%)`
+        },
+        {
+          tilt: '-0.9deg',
+          title: 'Sleep & Wasted',
+          value: `${sleepDaysCount > 0 ? fmtMins(avgSleepMins) + ' avg sleep' : 'No sleep'} · ${fmtMins(wastedMinsTotal)} wasted`
+        }
+      ],
+      tile1Label: 'Productive time',
+      tile1Sub: `${activeDays} / ${totalDaysCount} logged days (${activePct}%)`,
+      tile2Label: 'Habits completed',
+      tile2Sub: totalDone >= totalSched && totalSched > 0 ? 'All scheduled habits ticked!' : `${Math.max(0, totalSched - totalDone)} ticks remaining`,
+      tile3Label: 'Longest streak',
+      tile3Sub: `${goalHitDays} perfect ${goalHitDays === 1 ? 'day' : 'days'} (${goalPct}%)`,
+      tile4Label: 'Most productive day',
+      rhythmTitle: 'Daily productive rhythm',
+      hmTitle: 'Month productive grid',
+      donutTitle: 'Habit breakdown',
+      donutBadge: 'By ticks',
+      donutTotalLabel: `${totalDone}`,
+      donutSubLabel: totalDone === 1 ? 'habit tick' : 'habit ticks',
+      donutEmptyText: `Tick habits during the ${periodWord} to light up your breakdown wheel.`,
+      untouchedTitle: 'Untouched habits',
+      allTouchedText: `All habits ticked! Every active habit got logged this ${periodWord}.`,
+      highlightTitle: isWeek ? 'Week highlights' : 'Month highlights',
+      highlightBadge: `${logged24hDays} ${logged24hDays === 1 ? 'day' : 'days'} 24h logged`,
+      highlightRows: [
+        {
+          label: 'Best productive day',
+          val: bestDaySecs > 0 ? `${formatPrettyDate(bestDay)} · ${formatDurationLabel(bestDaySecs)}` : '—',
+          ico: '<path d="M6 4h12v5a6 6 0 0 1-12 0V4Z"/><path d="M12 15v4M8 19h8"/>'
+        },
+        {
+          label: 'Avg productive / day',
+          val: formatDurationLabel(avgPerActiveDay),
+          ico: '<circle cx="12" cy="12" r="8"/><polyline points="12 7 12 12 15.5 14"/>'
+        },
+        {
+          label: 'Perfect habit days',
+          val: `${goalHitDays} / ${totalDaysCount} (${habitPct}% ticks)`,
+          ico: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>'
+        },
+        {
+          label: 'Wasted & important time',
+          val: `${fmtMins(wastedMinsTotal)} wasted · ${fmtMins(impMinsTotal)} imp`,
+          ico: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/>'
+        },
+        {
+          label: 'Sleep total & avg',
+          val: sleepDaysCount > 0 ? `${fmtMins(sleepMinsTotal)} · ${fmtMins(avgSleepMins)}/night` : '—',
+          ico: '<path d="M17.5 14.5A6.5 6.5 0 0 1 9.5 6.5a6.5 6.5 0 1 0 8 8Z"/>'
+        }
+      ],
+      trophyTitle: 'Goals & milestones',
+      trophyEmptyText: 'Complete a monthly goal or reach a habit streak milestone to earn your first trophy.',
+      extraCharts: [
+        {
+          id: 'wasted',
+          title: 'Wasted time',
+          badge: wastedMinsTotal > 0 ? `${fmtMins(wastedMinsTotal)} total` : `Clean ${periodWord}`,
+          kind: 'wasted',
+          icon: '<circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/>',
+          dates,
+          valuesMins: wastedValsMins,
+          todayKey: todayStr,
+          emptyText: `No wasted time blocks logged this ${periodWord}.`,
+          stats: [
+            { label: 'Total wasted', value: fmtMins(wastedMinsTotal) },
+            { label: 'Avg / logged day', value: logged24hDays > 0 ? fmtMins(Math.round(wastedMinsTotal / logged24hDays)) : '0m' },
+            { label: 'Peak day', value: peakWasteMins > 0 ? `${formatPrettyDate(peakWasteDate)} · ${fmtMins(peakWasteMins)}` : '—' }
+          ]
+        },
+        {
+          id: 'sleep',
+          title: 'Sleep duration',
+          badge: sleepDaysCount > 0 ? `${fmtMins(avgSleepMins)} avg` : 'Not logged',
+          kind: 'sleep',
+          icon: '<path d="M17.5 14.5A6.5 6.5 0 0 1 9.5 6.5a6.5 6.5 0 1 0 8 8Z"/>',
+          dates,
+          valuesMins: sleepValsMins,
+          todayKey: todayStr,
+          bandMinMins: 420,
+          bandMaxMins: 540,
+          emptyText: `Log Sleep blocks in My 24 Hours to see your ${isWeek ? 'weekly' : 'monthly'} sleep rhythm.`,
+          stats: [
+            { label: 'Total sleep', value: fmtMins(sleepMinsTotal) },
+            { label: 'Avg / night', value: sleepDaysCount > 0 ? fmtMins(avgSleepMins) : '—' },
+            { label: 'Longest night', value: bestSleepMins > 0 ? `${formatPrettyDate(bestSleepDate)} · ${fmtMins(bestSleepMins)}` : '—' }
+          ]
+        }
+      ],
+      stickers: {
+        earnedCount: habitStickers.filter((b) => b.earned).length,
+        total: habitStickers.length,
+        badges: habitStickers
+      }
+    };
+
+    const prepStart = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
+    const pageThemeDate = getPageThemeDate(todayStr);
+    const dayTheme = root.GrowthEngine.getDayTheme(pageThemeDate, prepStart, (_storeRef && _storeRef.theme) || 'dark');
+    const themeVars = `--home-pri:${dayTheme.pri};--home-on:${dayTheme.on};--home-ink:${dayTheme.ink};--home-tint:${dayTheme.tint};--home-line:${dayTheme.line};`;
+    const userName = 'Nandini';
+
+    const openAppModal = (title, body, footer, cardClass) => {
+      const mc = document.getElementById('modal-container');
+      if (!mc) return;
+      const cls = cardClass ? `modal-card ${cardClass}` : 'modal-card';
+      mc.innerHTML = `<div class="modal-backdrop"><div class="${cls}"><div class="modal-header"><span class="modal-title">${esc(title)}</span>
+        <button type="button" class="modal-close-btn" data-action="close-modal" aria-label="Close dialog">&times;</button></div>
+        <div class="modal-body">${body}</div>${footer ? `<div class="modal-footer focus-modal-footer">${footer}</div>` : ''}</div></div>`;
+    };
+
+    rc.openReportCard({
+      r,
+      engine: habitEngine,
+      gSecs,
+      periodName,
+      userName,
+      themeVars,
+      icons: { chevLeft: '‹', chevRight: '›' },
+      subjName: (id) => habitNameMap.get(String(id)) || String(id),
+      openModal: openAppModal,
+      isCurrentPeriod: () => isWeek
+        ? mondayOf(_reportWeekAnchor || todayStr) === mondayOf(todayStr)
+        : mk === root.GrowthEngine.getMonthKey(todayStr),
+      slideDir,
+      copy,
+      onModeChange: (nextKind) => {
+        openHabitReportCard(nextKind === 'week' ? 'week' : 'month', 0);
+      },
+      onNav: (navKind, dir) => {
+        const d = parseInt(dir, 10) || 0;
+        if (navKind === 'week') {
+          _reportWeekAnchor = addDays(_reportWeekAnchor || todayStr, d * 7);
+          openHabitReportCard('week', d);
+        } else {
+          const cur = (_monthKey || root.GrowthEngine.getMonthKey(todayStr)).split('-').map(Number);
+          const dt = new Date(cur[0], cur[1] - 1 + d, 1);
+          const yy = dt.getFullYear();
+          const mm = dt.getMonth() + 1;
+          _monthKey = `${yy}-${mm < 10 ? '0' + mm : mm}`;
+          openHabitReportCard('month', d);
+        }
+      }
+    });
+  }
+
   function openMonthlyGoalModal(slotIdx) {
     const data = root.GrowthStore.loadData();
     const monthKey = _monthKey || root.GrowthEngine.getMonthKey(root.GrowthEngine.getGrowthDate());
@@ -1925,6 +2409,7 @@
         _openMenuId = null; _open24hMenu = false; _openGoalMenuSlot = null;
 
         if (action === 'exit-demo') { if (root.GrowthStore && root.GrowthStore.setDemoMode) root.GrowthStore.setDemoMode(false); render(_storeRef, _paneRef); return; }
+        if (action === 'open-report-card') { openHabitReportCard(); return; }
         if (action === 'cal-prev' || action === 'cal-next' || action === 'cal-today') {
           if (action === 'cal-today') _monthKey = root.GrowthEngine.getMonthKey(todayStr);
           else { const [y, m] = _monthKey.split('-').map(Number); const d = new Date(y, m - 1 + (action === 'cal-next' ? 1 : -1), 1); _monthKey = `${d.getFullYear()}-${d.getMonth() + 1 < 10 ? '0' + (d.getMonth() + 1) : d.getMonth() + 1}`; }

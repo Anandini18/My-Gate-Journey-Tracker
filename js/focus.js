@@ -1980,11 +1980,13 @@
         case 'focus-open-report-card': openReportCard(uiState.view === 'week' ? 'week' : 'month'); return;
         case 'focus-report-mode': {
           const k = attr('data-kind') === 'week' ? 'week' : 'month';
+          if (root.AppReportCard && typeof root.AppReportCard.handleMode === 'function' && root.AppReportCard.handleMode(k)) return;
           uiState.view = k; openReportCard(k); renderIfActive(); return;
         }
         case 'focus-report-nav': {
           const k = attr('data-kind') === 'week' ? 'week' : 'month';
           const dir = parseInt(attr('data-dir'), 10) || 0;
+          if (root.AppReportCard && typeof root.AppReportCard.handleNav === 'function' && root.AppReportCard.handleNav(k, dir)) return;
           uiState.view = k;
           navigatePeriod(dir);
           openReportCard(k, dir); renderIfActive(); return;

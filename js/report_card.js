@@ -501,8 +501,9 @@
     </div>`;
   }
 
-  function renderWeeklyStickyNotes(r, engine, lecPct) {
-    const notes = [
+  function renderWeeklyStickyNotes(r, engine, lecPct, copy) {
+    const c = copy || {};
+    const notes = Array.isArray(c.weeklyStickyNotes) && c.weeklyStickyNotes.length ? c.weeklyStickyNotes : [
       {
         tilt: '-1.6deg',
         title: 'Best Day',
@@ -529,7 +530,8 @@
     </div>`;
   }
 
-  function renderMonthlyExtras(delta, gradeInfo, engine) {
+  function renderMonthlyExtras(delta, gradeInfo, engine, copy) {
+    const c = copy || {};
     let ribbonHtml = '';
     if (delta) {
       const maxBar = Math.max(1, delta.curSecs, delta.prevSecs);
@@ -559,15 +561,16 @@
     const cap = 24;
     const shown = Math.min(cap, count);
     const overflow = Math.max(0, count - cap);
-    const label = totalMocks >= 1
+    const label = c.mockLoaderLabel || (totalMocks >= 1
       ? `${totalMocks} full GATE mock ${totalMocks === 1 ? 'marathon' : 'marathons'} worth of focus`
-      : `${totalSprints} deep-focus 25m sprints logged`;
+      : `${totalSprints} deep-focus 25m sprints logged`);
+    const pillLabel = c.mockLoaderPill || (totalMocks >= 1 ? `${totalMocks} × 3h` : `${totalSprints} × 25m`);
 
     const papersHtml = count > 0
       ? `<div class="rc2-mock-loader">
           <div class="rc2-mock-hdr">
             <span>${esc(label)}</span>
-            <span class="rc2-pill rc2-mono">${totalMocks >= 1 ? `${totalMocks} × 3h` : `${totalSprints} × 25m`}</span>
+            <span class="rc2-pill rc2-mono">${esc(pillLabel)}</span>
           </div>
           <div class="rc2-mock-row" aria-label="${esc(label)}">
             ${Array.from({ length: shown }, (_, i) => `
@@ -589,11 +592,12 @@
 
   function renderReportHero(data, state) {
     const { r, engine, gSecs, gradeInfo, delta, periodName, lecPct, userName } = data;
+    const c = data.copy || {};
     const isWeek = r.kind === 'week';
     const climberProg = getClimberProgress(r, gSecs, gradeInfo);
     const sceneHtml = isWeek ? renderWeeklyDeskSvg() : renderMonthlySummitSvg(climberProg);
     const trailHtml = isWeek ? renderWeeklySprintTrack(r, engine) : renderMonthlyTrail(r, engine, gSecs);
-    const extraStrip = isWeek ? renderWeeklyStickyNotes(r, engine, lecPct) : renderMonthlyExtras(delta, gradeInfo, engine);
+    const extraStrip = isWeek ? renderWeeklyStickyNotes(r, engine, lecPct, c) : renderMonthlyExtras(delta, gradeInfo, engine, c);
 
     const deltaHtml = delta
       ? `<span class="rc2-delta is-${delta.dir}">
@@ -615,15 +619,15 @@
         <div class="rc2-hero-copy">
           <div class="rc2-eyebrow-row">
             <span class="rc2-pulse-dot" aria-hidden="true"></span>
-            <span class="rc2-eyebrow">${isWeek ? 'Sprint Desk Diary · Weekly' : 'Expedition Summit · Monthly'}</span>
+            <span class="rc2-eyebrow">${esc(isWeek ? (c.eyebrowWeekly || 'Sprint Desk Diary · Weekly') : (c.eyebrowMonthly || 'Expedition Summit · Monthly'))}</span>
           </div>
           <h2 class="rc2-hero-title">${esc(periodName)}</h2>
-          <p class="rc2-hero-sub">${esc(userName)} · GATE CSE 2028 · ${Number((r && r.dailyLecTarget) || 1.8).toFixed(2)} lectures/day target</p>
-          <p class="rc2-hero-headline">${esc(gradeInfo.funLine)}</p>
+          <p class="rc2-hero-sub">${esc(c.heroSub || `${userName} · GATE CSE 2028 · ${Number((r && r.dailyLecTarget) || 1.8).toFixed(2)} lectures/day target`)}</p>
+          <p class="rc2-hero-headline">${esc(c.gradeFunLine || gradeInfo.funLine)}</p>
           <div class="rc2-hero-badges">
             ${deltaHtml}
-            <div class="rc2-score-meter" aria-label="Focus score ${gradeInfo.score} out of 100">
-              <span class="rc2-score-lbl">Focus Score</span>
+            <div class="rc2-score-meter" aria-label="${esc(c.scoreLabel || 'Focus Score')} ${gradeInfo.score} out of 100">
+              <span class="rc2-score-lbl">${esc(c.scoreLabel || 'Focus Score')}</span>
               <span class="rc2-score-bar"><i style="width:${gradeInfo.score}%"></i></span>
               <strong class="rc2-mono" data-count-from="${state && state.prev ? state.prev.score : 0}" data-count-to="${gradeInfo.score}" data-count-fmt="int-slash-100">${gradeInfo.score}/100</strong>
             </div>
@@ -644,6 +648,7 @@
   // =========================================================================
   function renderStatTiles(data, prevVals) {
     const { r, engine, gSecs, lecPct, goalPct, activePct, hoursPct } = data;
+    const c = data.copy || {};
     const prev = prevVals || {};
     const ringR = 24;
     const ringCirc = (2 * Math.PI * ringR).toFixed(2);
@@ -675,7 +680,7 @@
     return `<section class="rc2-tiles-grid" aria-label="Key period statistics">
       <article class="rc2-tile rc2-anim-card" style="--tile-idx:0">
         <div class="rc2-tile-head">
-          <span class="rc2-tile-lbl">Study time</span>
+          <span class="rc2-tile-lbl">${esc(c.tile1Label || 'Study time')}</span>
           <svg class="rc2-tile-donut" viewBox="0 0 60 60" aria-hidden="true">
             <circle cx="30" cy="30" r="${ringR}" fill="none" stroke="currentColor" stroke-width="5.5" opacity="0.14"/>
             <circle class="rc2-tile-donut-arc" cx="30" cy="30" r="${ringR}" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"
@@ -684,12 +689,12 @@
           </svg>
         </div>
         <strong class="rc2-tile-big rc2-mono" data-count-from="${prev.totalSecs || 0}" data-count-to="${r.stats.totalSecs || 0}" data-count-fmt="duration">${esc(engine.formatDurationLabel(r.stats.totalSecs))}</strong>
-        <span class="rc2-tile-sub"><span class="rc2-mono">${r.stats.activeDays} / ${r.stats.totalDaysCount}</span> active days (${activePct}%)</span>
+        <span class="rc2-tile-sub">${c.tile1Sub ? esc(c.tile1Sub) : `<span class="rc2-mono">${r.stats.activeDays} / ${r.stats.totalDaysCount}</span> active days (${activePct}%)`}</span>
       </article>
 
       <article class="rc2-tile rc2-anim-card" style="--tile-idx:1">
         <div class="rc2-tile-head">
-          <span class="rc2-tile-lbl">Lectures vs. pace</span>
+          <span class="rc2-tile-lbl">${esc(c.tile2Label || 'Lectures vs. pace')}</span>
           <span class="rc2-pill rc2-mono">${lecPct}%</span>
         </div>
         <strong class="rc2-tile-big rc2-mono" data-count-from="${prev.lecturesWatched || 0}" data-count-to="${r.lecturesWatched}" data-count-suffix=" / ${r.paceTarget}" data-count-fmt="int">${r.lecturesWatched} / ${r.paceTarget}</strong>
@@ -701,24 +706,24 @@
             <circle cx="13.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/>
           </svg>
         </div>
-        <span class="rc2-tile-sub">${lecPct >= 100 ? 'Pace target achieved!' : `${Math.max(0, r.paceTarget - r.lecturesWatched)} to hit target`}</span>
+        <span class="rc2-tile-sub">${c.tile2Sub ? esc(c.tile2Sub) : (lecPct >= 100 ? 'Pace target achieved!' : `${Math.max(0, r.paceTarget - r.lecturesWatched)} to hit target`)}</span>
       </article>
 
       <article class="rc2-tile rc2-anim-card" style="--tile-idx:2">
         <div class="rc2-tile-head">
-          <span class="rc2-tile-lbl">Longest streak</span>
+          <span class="rc2-tile-lbl">${esc(c.tile3Label || 'Longest streak')}</span>
           <svg class="rc2-tile-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path class="rc2-fill-soft" d="M12 3c2 4 6 5.5 6 10a6 6 0 1 1-12 0c0-2.5 1.3-4.6 3-6 .2 2 1.3 3 2.5 3.3C10.8 7.8 11.2 5 12 3Z"/>
           </svg>
         </div>
         <strong class="rc2-tile-big rc2-mono" data-count-from="${prev.longestStreak || 0}" data-count-to="${r.longestStreak}" data-count-fmt="days">${r.longestStreak} ${r.longestStreak === 1 ? 'day' : 'days'}</strong>
         ${pipsHtml}
-        <span class="rc2-tile-sub"><span class="rc2-mono">${r.goalHitDays}</span> goal ${r.goalHitDays === 1 ? 'day' : 'days'} (${goalPct}%)</span>
+        <span class="rc2-tile-sub">${c.tile3Sub ? esc(c.tile3Sub) : `<span class="rc2-mono">${r.goalHitDays}</span> goal ${r.goalHitDays === 1 ? 'day' : 'days'} (${goalPct}%)`}</span>
       </article>
 
       <article class="rc2-tile rc2-anim-card" style="--tile-idx:3">
         <div class="rc2-tile-head">
-          <span class="rc2-tile-lbl">Power weekday</span>
+          <span class="rc2-tile-lbl">${esc(c.tile4Label || 'Power weekday')}</span>
           <svg class="rc2-tile-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path class="rc2-fill-soft" d="M4 18L6 8L12 13L18 8L20 18Z"/>
             <line x1="4" y1="20" x2="20" y2="20"/>
@@ -922,6 +927,7 @@
 
   function renderMonthlyHeatmapHtml(data) {
     const { r, engine, gSecs } = data;
+    const c = data.copy || {};
     if (r.kind !== 'month') return '';
     const hm = getHeatmapCells(r, engine, gSecs);
     if (!hm.cells.length) return '';
@@ -937,7 +943,7 @@
 
     return `<div class="rc2-heatmap-wrap">
       <div class="rc2-hm-top">
-        <span class="rc2-hm-title">Month contribution grid</span>
+        <span class="rc2-hm-title">${esc(c.hmTitle || 'Month contribution grid')}</span>
         <div class="rc2-hm-legend" aria-hidden="true">
           <span>Less</span>
           <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>
@@ -953,6 +959,7 @@
   function renderRhythmChart(data, opts) {
     const mode = (opts && opts.chartMode === 'line') ? 'line' : 'bars';
     const { r } = data;
+    const c = data.copy || {};
     const toggleHtml = `<div class="rc2-mini-seg" role="tablist" aria-label="Chart display mode">
       <button type="button" role="tab" aria-selected="${mode === 'bars'}" class="rc2-mini-seg-btn ${mode === 'bars' ? 'is-active' : ''}" data-action="focus-report-chart-mode" data-mode="bars">Bars</button>
       <button type="button" role="tab" aria-selected="${mode === 'line'}" class="rc2-mini-seg-btn ${mode === 'line' ? 'is-active' : ''}" data-action="focus-report-chart-mode" data-mode="line">Line</button>
@@ -962,7 +969,7 @@
     const hmHtml = renderMonthlyHeatmapHtml(data);
 
     return `<section class="rc2-card rc2-rhythm-card rc2-anim-card" style="--card-idx:2">
-      ${sectionHeaderHtml('Daily study rhythm', '', '<line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/>', toggleHtml)}
+      ${sectionHeaderHtml(c.rhythmTitle || 'Daily study rhythm', '', '<line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/>', toggleHtml)}
       <div class="rc2-rhythm-body ${r.kind === 'month' ? 'has-heatmap' : ''}">
         <div class="rc2-chart-host" id="rc2-chart-host">${svgHtml}</div>
         ${hmHtml}
@@ -1005,6 +1012,7 @@
   // =========================================================================
   function renderSubjectDonut(data) {
     const { r, engine, subjName } = data;
+    const c = data.copy || {};
     const share = getSubjectShareData(r, engine, subjName);
 
     let donutAndBars = '';
@@ -1015,7 +1023,7 @@
           <line x1="32" y1="28" x2="44" y2="39" stroke-width="2.4"/>
           <path d="M19 20 Q24 15 29 20" opacity="0.6"/>
         </svg>
-        <p>Tag timer sessions with a subject to light up your breakdown wheel.</p>
+        <p>${esc(c.donutEmptyText || 'Tag timer sessions with a subject to light up your breakdown wheel.')}</p>
       </div>`;
     } else {
       const radius = 44;
@@ -1057,8 +1065,8 @@
             ${slices}
           </svg>
           <div class="rc2-donut-center">
-            <strong class="rc2-mono">${esc(share.totalLabel)}</strong>
-            <span>${esc(share.subLabel)}</span>
+            <strong class="rc2-mono">${esc(c.donutTotalLabel || share.totalLabel)}</strong>
+            <span>${esc(c.donutSubLabel || share.subLabel)}</span>
           </div>
         </div>
         <div class="rc2-subj-bars">${bars}</div>
@@ -1069,7 +1077,7 @@
     const untouchedHtml = neg.length > 0
       ? `<div class="rc2-untouched-wrap">
           <div class="rc2-untouched-hdr">
-            <span>Untouched subjects</span>
+            <span>${esc(c.untouchedTitle || 'Untouched subjects')}</span>
             <span class="rc2-pill rc2-mono">${neg.length} waiting</span>
           </div>
           <div class="rc2-sleepy-chips">
@@ -1086,11 +1094,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path class="rc2-fill-soft" d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8L12 2z"/>
           </svg>
-          <span>All subjects touched! Every pending course got study love.</span>
+          <span>${esc(c.allTouchedText || 'All subjects touched! Every pending course got study love.')}</span>
         </div>`;
 
     return `<section class="rc2-card rc2-anim-card" style="--card-idx:4">
-      ${sectionHeaderHtml('Subject breakdown', share.mode === 'lectures' ? 'By lectures' : 'By focus time', '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6.5"/>')}
+      ${sectionHeaderHtml(c.donutTitle || 'Subject breakdown', c.donutBadge || (share.mode === 'lectures' ? 'By lectures' : 'By focus time'), '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6.5"/>')}
       ${donutAndBars}
       ${untouchedHtml}
     </section>`;
@@ -1101,9 +1109,10 @@
   // =========================================================================
   function renderHighlightReel(data) {
     const { r, engine, lecPct, gradeInfo } = data;
+    const c = data.copy || {};
     const avgSessSecs = r.stats.sessionCount > 0 ? Math.round((r.stats.totalSecs || 0) / r.stats.sessionCount) : 0;
 
-    const rows = [
+    const rows = Array.isArray(c.highlightRows) && c.highlightRows.length ? c.highlightRows : [
       {
         label: 'Best single day',
         val: r.stats.bestDaySecs > 0
@@ -1144,7 +1153,7 @@
       </li>`).join('');
 
     return `<section class="rc2-card rc2-anim-card" style="--card-idx:5">
-      ${sectionHeaderHtml('Highlight reel', `${r.stats.sessionCount} sessions`, '<path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/>')}
+      ${sectionHeaderHtml(c.highlightTitle || 'Highlight reel', c.highlightBadge || `${r.stats.sessionCount} sessions`, '<path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/>')}
       <ol class="rc2-hl-list">${listHtml}</ol>
     </section>`;
   }
@@ -1154,6 +1163,7 @@
   // =========================================================================
   function renderTrophyShelf(data) {
     const { r, engine } = data;
+    const c = data.copy || {};
     const chs = r.chaptersCompleted || [];
 
     const shelfSvg = `<svg class="rc2-shelf-line" viewBox="0 0 600 18" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1184,7 +1194,7 @@
             <path d="M36 73 L28 84 M204 73 L212 84" opacity="0.55"/>
           </svg>
         </div>
-        <p class="rc2-shelf-empty-txt">Finish a chapter to earn your first trophy.</p>
+        <p class="rc2-shelf-empty-txt">${esc(c.trophyEmptyText || 'Finish a chapter to earn your first trophy.')}</p>
       </div>`;
     } else {
       const items = chs.slice(0, 12).map((ch, idx) => `
@@ -1210,9 +1220,111 @@
     }
 
     return `<section class="rc2-card rc2-anim-card" style="--card-idx:6">
-      ${sectionHeaderHtml('Chapters trophy shelf', `${chs.length} completed`, '<path d="M6 4h12v5a6 6 0 0 1-12 0V4Z"/><path d="M6 7H3v3a3 3 0 0 0 3 3M18 7h3v3a3 3 0 0 1-3 3M12 15v5M8 20h8"/>')}
+      ${sectionHeaderHtml(c.trophyTitle || 'Chapters trophy shelf', `${chs.length} completed`, '<path d="M6 4h12v5a6 6 0 0 1-12 0V4Z"/><path d="M6 7H3v3a3 3 0 0 0 3 3M18 7h3v3a3 3 0 0 1-3 3M12 15v5M8 20h8"/>')}
       ${bodyHtml}
     </section>`;
+  }
+
+  // =========================================================================
+  // 8b. renderExtraCharts (Optional Wasted time & Sleep charts for Habits)
+  // =========================================================================
+  function renderExtraChartSvg(chart, engine) {
+    const dates = Array.isArray(chart.dates) ? chart.dates : [];
+    const vals = Array.isArray(chart.valuesMins) ? chart.valuesMins : [];
+    const W = 340, H = 132;
+    const padL = 32, padR = 10, padT = 14, padB = 22;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const baseY = padT + plotH;
+    const maxVal = Math.max(0, ...vals);
+    const isSleep = chart.kind === 'sleep';
+    const maxY = isSleep
+      ? Math.max(600, Math.ceil((Math.max(maxVal, 540) * 1.1) / 60) * 60)
+      : Math.max(120, Math.ceil((maxVal * 1.18) / 60) * 60);
+
+    const gridFracs = [0, 0.5, 1];
+    const gridHtml = gridFracs.map((f) => {
+      const y = (baseY - f * plotH).toFixed(1);
+      const hrs = ((f * maxY) / 60);
+      const lbl = hrs === Math.round(hrs) ? `${Math.round(hrs)}h` : `${hrs.toFixed(1)}h`;
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" stroke-width="1"/>
+        <text x="${padL - 5}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="currentColor" opacity="0.55" class="rc2-mono">${lbl}</text>`;
+    }).join('');
+
+    let bandHtml = '';
+    if (isSleep && chart.bandMinMins && chart.bandMaxMins && maxY > chart.bandMinMins) {
+      const yTop = baseY - (Math.min(maxY, chart.bandMaxMins) / maxY) * plotH;
+      const yBot = baseY - (Math.max(0, chart.bandMinMins) / maxY) * plotH;
+      bandHtml = `<rect class="rc2-sleep-band" x="${padL}" y="${yTop.toFixed(1)}" width="${plotW}" height="${Math.max(2, yBot - yTop).toFixed(1)}" rx="2"/>
+        <text x="${W - padR - 2}" y="${(yTop + 10).toFixed(1)}" text-anchor="end" font-size="8.5" fill="currentColor" opacity="0.5">7–9h target</text>`;
+    }
+
+    const n = Math.max(1, dates.length);
+    const slotW = plotW / n;
+    const barW = Math.max(3, Math.min(10, slotW * 0.68));
+    const tKey = chart.todayKey || '';
+    const hatchId = `rc2WasteHatch_${String(chart.id || 'w').replace(/[^a-zA-Z0-9_]/g, '')}`;
+    const defsHtml = isSleep
+      ? ''
+      : `<defs><pattern id="${hatchId}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="var(--cal-missed-ink)" fill-opacity="0.22"/>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="var(--cal-missed-ink)" stroke-width="2" stroke-opacity="0.72"/>
+        </pattern></defs>`;
+
+    const barsHtml = dates.map((d, i) => {
+      const mins = Number(vals[i]) || 0;
+      const h = mins > 0 ? Math.max(3, (mins / maxY) * plotH) : 0;
+      const x = padL + i * slotW + (slotW - barW) / 2;
+      const y = baseY - h;
+      const isToday = d === tKey;
+      const showLbl = i === 0 || (i + 1) % 5 === 0 || i === n - 1;
+      const pretty = engine.formatPrettyDate(d);
+      const durLbl = mins > 0 ? engine.formatDurationLabel(mins * 60) : '0m';
+      const tip = `${pretty}: ${durLbl}`;
+      const barFill = isSleep ? 'var(--rc-accent)' : `url(#${hatchId})`;
+      const barStroke = isSleep ? 'var(--rc-accent)' : 'var(--cal-missed-ink)';
+      const todayRing = isToday
+        ? `<rect x="${(x - 1).toFixed(1)}" y="${padT}" width="${(barW + 2).toFixed(1)}" height="${plotH}" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="2 2" stroke-width="1"/>`
+        : '';
+      const barRect = mins > 0
+        ? `<rect class="rc2-mini-bar ${isSleep ? 'is-sleep' : 'is-wasted'}" style="--mb-idx:${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2.5" fill="${barFill}" stroke="${barStroke}" stroke-width="0.75" stroke-opacity="${isSleep ? '0.9' : '0.85'}"/>`
+        : '';
+      const xLbl = showLbl
+        ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.55" class="rc2-mono">${i + 1}</text>`
+        : '';
+      return `<g class="rc2-mini-bar-grp" data-tooltip="${esc(tip)}" aria-label="${esc(tip)}">${todayRing}${barRect}${xLbl}</g>`;
+    }).join('');
+
+    return `<svg class="rc2-mini-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(chart.title)} chart">
+      ${defsHtml}${gridHtml}${bandHtml}${barsHtml}
+    </svg>`;
+  }
+
+  function renderExtraCharts(data) {
+    const c = data.copy || {};
+    const list = Array.isArray(c.extraCharts) ? c.extraCharts : [];
+    if (!list.length) return '';
+
+    const cards = list.map((chart, idx) => {
+      const hasAny = (chart.valuesMins || []).some((v) => Number(v) > 0);
+      const body = hasAny
+        ? renderExtraChartSvg(chart, data.engine)
+        : `<div class="rc2-mini-empty">${esc(chart.emptyText || 'No data logged for this month yet.')}</div>`;
+      const statsHtml = Array.isArray(chart.stats) && chart.stats.length
+        ? `<div class="rc2-mini-chart-stats">${chart.stats.map((s) => `
+            <div class="rc2-mini-stat">
+              <strong class="rc2-mono">${esc(s.value)}</strong>
+              <span>${esc(s.label)}</span>
+            </div>`).join('')}</div>`
+        : '';
+      return `<section class="rc2-card rc2-mini-chart-card rc2-anim-card" data-chart-kind="${esc(chart.kind || '')}" style="--card-idx:${4 + idx}">
+        ${sectionHeaderHtml(chart.title, chart.badge || '', chart.icon || '<line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/>')}
+        <div class="rc2-mini-chart-body">${body}</div>
+        ${statsHtml}
+      </section>`;
+    }).join('');
+
+    return `<div class="rc2-split rc2-extra-charts">${cards}</div>`;
   }
 
   // =========================================================================
@@ -1750,7 +1862,10 @@
       subjName,
       openModal,
       isCurrentPeriod,
-      slideDir
+      slideDir,
+      copy,
+      onModeChange,
+      onNav
     } = opts;
 
     const mc = document.getElementById('modal-container');
@@ -1780,7 +1895,7 @@
 
     const gradeInfo = getGrade(r, gSecs);
     const delta = getDeltaVsPrior(r, engine);
-    const stickers = getStickerData(r, lecPct, goalPct, gSecs);
+    const stickers = (copy && copy.stickers) ? copy.stickers : getStickerData(r, lecPct, goalPct, gSecs);
     const chartMode = lsGet(LS_CHART_MODE) === 'line' ? 'line' : 'bars';
     const hasActivity = (r.stats.totalSecs || 0) > 0 || (r.lecturesWatched || 0) > 0;
 
@@ -1797,7 +1912,8 @@
       hoursPct,
       gradeInfo,
       delta,
-      stickers
+      stickers,
+      copy: copy || null
     };
 
     const canNext = !isCurrentPeriod(r.stats);
@@ -1823,6 +1939,7 @@
       ${renderStatTiles(data, prevValsSnapshot)}
       ${renderStickerBook(data, prevValsSnapshot)}
       ${renderRhythmChart(data, { chartMode })}
+      ${renderExtraCharts(data)}
       ${renderWeekdayPulse(data)}
 
       <div class="rc2-split">
@@ -1833,7 +1950,7 @@
       ${renderTrophyShelf(data)}
     </div>`;
 
-    openModal('Retrospective report card', bodyHtml,
+    openModal((copy && copy.modalTitle) || 'Retrospective report card', bodyHtml,
       `<button type="button" class="btn rc2-btn-ghost no-print" data-action="close-modal">Close</button><button type="button" class="btn rc2-btn-accent no-print" data-action="focus-print-report">Print / Save PDF</button>`,
       'modal-card-report');
 
@@ -1863,8 +1980,28 @@
       }
     }
 
-    // Store latest chart toggle data on activeSession
-    if (activeSession) activeSession.chartData = data;
+    // Store latest chart toggle data and optional custom callbacks on activeSession
+    if (activeSession) {
+      activeSession.chartData = data;
+      activeSession.onModeChange = typeof onModeChange === 'function' ? onModeChange : null;
+      activeSession.onNav = typeof onNav === 'function' ? onNav : null;
+    }
+  }
+
+  function handleMode(kind) {
+    if (activeSession && typeof activeSession.onModeChange === 'function') {
+      activeSession.onModeChange(kind);
+      return true;
+    }
+    return false;
+  }
+
+  function handleNav(kind, dir) {
+    if (activeSession && typeof activeSession.onNav === 'function') {
+      activeSession.onNav(kind, dir);
+      return true;
+    }
+    return false;
   }
 
   function toggleChartMode(mode) {
@@ -1903,6 +2040,8 @@
     playEntrance,
     openReportCard,
     toggleChartMode,
+    handleMode,
+    handleNav,
     cleanup
   };
 }));
