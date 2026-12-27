@@ -1084,30 +1084,33 @@
       </div>`;
     }
     if (kind === 'sessions') {
-      return `<div class="fx-cons-cartoon fx-insights-art" aria-hidden="true">
-        <svg viewBox="0 0 260 44" fill="none" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 38 H248" opacity="0.4"/>
-          <path class="fx-cartoon-draw" d="M46 38 H68 M57 38 V20 L70 12"/>
-          <path class="fx-cartoon-draw" d="M66 10 L78 16 L71 22 Z"/>
-          <path class="fx-cartoon-steam" d="M72 25 L70 29 M77 24 L78 29"/>
-          <rect class="fx-cartoon-draw" x="114" y="24" width="42" height="14" rx="2"/>
-          <line x1="122" y1="29" x2="148" y2="29" opacity="0.65"/>
-          <line x1="122" y1="33" x2="140" y2="33" opacity="0.65"/>
-          <circle class="fx-cartoon-twinkle" cx="196" cy="24" r="9"/>
-          <path d="M196 24 L196 19 M196 24 L200 26"/>
+      return `<div class="fx-cons-cartoon fx-insights-art fx-sessions-art" aria-hidden="true">
+        <svg viewBox="0 0 260 92" fill="none" stroke="var(--home-pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 80 H250" opacity="0.4"/>
+          <path class="fx-cartoon-draw" d="M36 80 H72 M54 80 V38 L78 20"/>
+          <path class="fx-cartoon-draw" d="M70 15 L92 26 L78 38 Z" fill="var(--home-tint)"/>
+          <path class="fx-cartoon-steam" d="M84 44 L80 56 M94 42 L97 56"/>
+          <rect class="fx-cartoon-draw" x="110" y="54" width="60" height="26" rx="4" fill="var(--home-tint)"/>
+          <line x1="122" y1="63" x2="158" y2="63" opacity="0.75"/>
+          <line x1="122" y1="71" x2="148" y2="71" opacity="0.6"/>
+          <circle class="fx-cartoon-twinkle" cx="206" cy="52" r="18" fill="var(--home-tint)"/>
+          <path d="M206 52 L206 42 M206 52 L214 56"/>
+          <path class="fx-cartoon-twinkle t2" d="M148 22 L150 27 L155 29 L150 31 L148 36 L146 31 L141 29 L146 27 Z"/>
+          <circle class="fx-cartoon-twinkle" cx="176" cy="18" r="2.2" fill="var(--home-pri)"/>
         </svg>
       </div>`;
     }
-    // rail: mountain climb + waving flag + stars
+    // rail: mountain climb + waving flag + moon & stars
     return `<div class="fx-cons-cartoon fx-insights-art fx-rail-art" aria-hidden="true">
-      <svg viewBox="0 0 220 46" fill="none" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 40 H212" opacity="0.4"/>
-        <path class="fx-cartoon-draw" d="M24 40 L62 16 L94 40"/>
-        <path class="fx-cartoon-draw" d="M72 40 L118 10 L166 40"/>
-        <line x1="118" y1="10" x2="118" y2="3"/>
-        <path class="fx-cartoon-tail" d="M118 3 L129 6 L118 9 Z"/>
-        <path class="fx-cartoon-twinkle" d="M178 14 L179.3 17.7 L183 19 L179.3 20.3 L178 24 L176.7 20.3 L173 19 L176.7 17.7 Z"/>
-        <path class="fx-cartoon-twinkle t2" d="M196 22 A4.5 4.5 0 1 0 201.5 27.5 A3.5 3.5 0 1 1 196 22 Z"/>
+      <svg viewBox="0 0 220 96" fill="none" stroke="var(--home-pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 84 H214" opacity="0.4"/>
+        <path class="fx-cartoon-draw" d="M16 84 L58 40 L98 84" fill="var(--home-tint)"/>
+        <path class="fx-cartoon-draw" d="M66 84 L118 22 L172 84" fill="var(--home-tint)"/>
+        <line x1="118" y1="22" x2="118" y2="6"/>
+        <path class="fx-cartoon-tail" d="M118 6 L136 12 L118 18 Z" fill="var(--home-tint)"/>
+        <path class="fx-cartoon-twinkle" d="M180 22 L182 28 L188 30 L182 32 L180 38 L178 32 L172 30 L178 28 Z"/>
+        <path class="fx-cartoon-twinkle t2" d="M196 42 A7 7 0 1 0 205 51 A5.5 5.5 0 1 1 196 42 Z" fill="var(--home-tint)"/>
+        <circle class="fx-cartoon-twinkle" cx="38" cy="24" r="2.2" fill="var(--home-pri)"/>
       </svg>
     </div>`;
   }
@@ -1273,7 +1276,7 @@
       body = charts.renderBarChartSvg(stats.period.dates.map((key, i) => {
         const secs = stats.dayTotals.get(key) || 0;
         return { label: names[i], valSecs: secs, isBest: key === stats.bestDay && secs > 0, isToday: key === tKey, clickAction: 'focus-jump-day', clickVal: key, tooltip: `${names[i]} ${engine.formatPrettyDate(key)}: ${engine.formatDurationLabel(secs)}` };
-      }), { goalSecs: gSecs, showTopLabels: true, emptyText: 'No study logged this week yet.' });
+      }), { goalSecs: gSecs, height: 320, maxBarWidth: 50, showTopLabels: true, emptyText: 'No study logged this week yet.' });
     } else if (v === 'month') {
       title = 'Focused time by day';
       sub = 'Click any bar to inspect day';

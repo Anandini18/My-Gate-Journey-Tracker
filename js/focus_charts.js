@@ -75,12 +75,18 @@
       skel = `<svg viewBox="0 0 590 146" class="focus-skel-svg" aria-hidden="true">${cells}</svg>`;
     } else {
       let bars = '';
-      const heights = [45, 75, 55, 95, 120, 80, 65, 110, 85, 50, 70, 90];
+      const heights = [38, 62, 48, 86, 108, 72, 58, 98, 78, 44, 66, 84];
       heights.forEach((h, i) => {
-        bars += `<rect x="${20 + i * 46}" y="${155 - h}" width="28" height="${h}" rx="5" fill="var(--f-r1)"/>`;
+        const y = 148 - h;
+        bars += `<rect class="fx-empty-bar" style="--eb-idx:${i}" x="${24 + i * 44}" y="${y}" width="26" height="${h}" rx="6" fill="none" stroke="var(--home-pri)" stroke-width="1.6" stroke-opacity="0.55"/>`;
       });
-      skel = `<svg viewBox="0 0 580 175" class="focus-skel-svg" aria-hidden="true">
-        <line x1="16" y1="155" x2="564" y2="155" stroke="var(--f-grid)" stroke-width="1"/>${bars}
+      skel = `<svg viewBox="0 0 580 175" class="focus-skel-svg fx-empty-bars-svg" aria-hidden="true">
+        <line x1="16" y1="148" x2="564" y2="148" stroke="var(--home-pri)" stroke-opacity="0.35" stroke-width="1.5"/>
+        <line x1="16" y1="98" x2="564" y2="98" stroke="var(--home-pri)" stroke-opacity="0.18" stroke-dasharray="4 5" stroke-width="1"/>
+        <line x1="16" y1="48" x2="564" y2="48" stroke="var(--home-pri)" stroke-opacity="0.12" stroke-dasharray="4 5" stroke-width="1"/>
+        ${bars}
+        <circle class="fx-cartoon-twinkle" cx="204" cy="24" r="3" fill="var(--home-pri)"/>
+        <path class="fx-cartoon-twinkle t2" d="M412 18 L414 23 L419 25 L414 27 L412 32 L410 27 L405 25 L410 23 Z" fill="none" stroke="var(--home-pri)" stroke-width="1.4"/>
       </svg>`;
     }
 
@@ -178,7 +184,8 @@
     });
 
     const step = plotW / Math.max(1, list.length);
-    const barW = Math.max(6, Math.min(36, step * 0.64));
+    const maxBarW = opts.maxBarWidth || 36;
+    const barW = Math.max(6, Math.min(maxBarW, step * 0.64));
 
     let weekendShades = '';
     let bars = '';

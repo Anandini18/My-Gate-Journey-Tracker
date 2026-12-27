@@ -789,7 +789,7 @@
   flex: 1;
   display: flex;
   align-items: center;
-  min-height: 0;
+  min-height: 220px;
 }
 
 #pane-focus .fx-chart-wrap svg {
@@ -801,7 +801,7 @@
 
 #pane-focus .fx-main-day .fx-insights-stack .fx-chart-wrap svg,
 #pane-focus .fx-main-month .fx-insights-stack .fx-chart-wrap svg {
-  max-height: 185px;
+  max-height: 245px;
 }
 
 #pane-focus .fx-sessions-list {
@@ -2287,13 +2287,48 @@
 }
 
 #pane-focus .fx-insights-art {
-  padding-top: 10px;
-  opacity: 0.9;
+  margin-top: auto;
+  padding-top: 12px;
+  opacity: 0.94;
+}
+
+#pane-focus .fx-sessions-art svg {
+  width: 100%;
+  max-height: 118px;
+  height: auto;
 }
 
 #pane-focus .fx-rail-art {
   border-top: 1px solid var(--border);
-  padding-top: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+#pane-focus .fx-rail-art svg {
+  width: 100%;
+  min-height: 82px;
+  height: auto;
+}
+
+#pane-focus .fx-empty-bars-svg {
+  width: 100%;
+  min-height: 150px;
+}
+
+#pane-focus .fx-empty-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #pane-focus .fx-empty-bar {
+    animation: fx-empty-bar-breathe 3.4s ease-in-out calc(var(--eb-idx, 0) * 140ms) infinite;
+  }
+}
+
+@keyframes fx-empty-bar-breathe {
+  0%, 100% { transform: scaleY(0.72); stroke-opacity: 0.35; }
+  50% { transform: scaleY(1); stroke-opacity: 0.72; }
 }
 
 #pane-focus .fx-cartoon-draw {
