@@ -2331,6 +2331,60 @@
   50% { transform: scaleY(1); stroke-opacity: 0.72; }
 }
 
+/* Week summary strip under Focused time by day */
+#pane-focus .fx-week-summary {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#pane-focus .fx-ws-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#pane-focus .fx-ws-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--home-line) 55%, var(--border));
+  background: transparent;
+  min-width: 0;
+}
+
+#pane-focus .fx-ws-val {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--home-pri);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#pane-focus .fx-ws-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+#pane-focus .fx-ws-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 560px) {
+  #pane-focus .fx-ws-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 #pane-focus .fx-cartoon-draw {
   stroke-dasharray: 160;
   stroke-dashoffset: 0;

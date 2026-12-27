@@ -1273,10 +1273,37 @@
       title = 'Focused time by day';
       sub = `Goal ${engine.formatDurationLabel(gSecs)}/day`;
       const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const daySecsArr = stats.period.dates.map((key) => stats.dayTotals.get(key) || 0);
+      const goalHits = daySecsArr.filter((s) => s >= gSecs && s > 0).length;
+      const activeCnt = daySecsArr.filter((s) => s > 0).length;
+      const bestIdx = stats.bestDay ? stats.period.dates.indexOf(stats.bestDay) : -1;
+      const bestLabel = bestIdx >= 0 && stats.bestDaySecs > 0
+        ? `${names[bestIdx]} · ${engine.formatDurationLabel(stats.bestDaySecs)}`
+        : '—';
+      const avgSecs = activeCnt > 0 ? Math.round((stats.totalSecs || 0) / activeCnt) : 0;
+      const weekLine = stats.totalSecs <= 0
+        ? 'No focus sessions logged this week yet.'
+        : goalHits >= 5
+          ? `Strong week — ${goalHits}/7 days hit your ${engine.formatDurationLabel(gSecs)} goal.`
+          : goalHits >= 1
+            ? `${goalHits}/7 days met your goal · ${engine.formatDurationLabel(stats.totalSecs)} total across ${activeCnt} ${activeCnt === 1 ? 'day' : 'days'}.`
+            : `${engine.formatDurationLabel(stats.totalSecs)} focused across ${activeCnt} active ${activeCnt === 1 ? 'day' : 'days'}.`;
+
       body = charts.renderBarChartSvg(stats.period.dates.map((key, i) => {
         const secs = stats.dayTotals.get(key) || 0;
         return { label: names[i], valSecs: secs, isBest: key === stats.bestDay && secs > 0, isToday: key === tKey, clickAction: 'focus-jump-day', clickVal: key, tooltip: `${names[i]} ${engine.formatPrettyDate(key)}: ${engine.formatDurationLabel(secs)}` };
-      }), { goalSecs: gSecs, height: 320, maxBarWidth: 50, showTopLabels: true, emptyText: 'No study logged this week yet.' });
+      }), { goalSecs: gSecs, height: 300, maxBarWidth: 50, showTopLabels: true, emptyText: 'No study logged this week yet.' });
+
+      const summaryHtml = `<div class="fx-week-summary">
+        <div class="fx-ws-grid">
+          <div class="fx-ws-item"><strong class="fx-ws-val">${esc(engine.formatDurationLabel(stats.totalSecs || 0))}</strong><span class="fx-ws-lbl">Total focused</span></div>
+          <div class="fx-ws-item"><strong class="fx-ws-val">${esc(engine.formatDurationLabel(avgSecs))}</strong><span class="fx-ws-lbl">Avg / active day</span></div>
+          <div class="fx-ws-item"><strong class="fx-ws-val">${goalHits} / 7</strong><span class="fx-ws-lbl">Goal days hit</span></div>
+          <div class="fx-ws-item"><strong class="fx-ws-val">${esc(bestLabel)}</strong><span class="fx-ws-lbl">Best day</span></div>
+        </div>
+        <p class="fx-ws-note">${esc(weekLine)}</p>
+      </div>`;
+      return `<section class="fx-card"><div class="fx-card-hdr"><h3 class="fx-card-title">${title}</h3><span class="fx-muted">${sub}</span></div><div class="fx-chart-wrap">${body}</div>${summaryHtml}</section>`;
     } else if (v === 'month') {
       title = 'Focused time by day';
       sub = 'Click any bar to inspect day';
