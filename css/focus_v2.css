@@ -2385,6 +2385,160 @@
   }
 }
 
+/* Year Summary snapshot inside Jump to year rail */
+#pane-focus .fx-year-summary {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--home-line) 55%, var(--border));
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#pane-focus .fx-ys-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#pane-focus .fx-ys-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+#pane-focus .fx-ys-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--home-pri);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--home-pri) 45%, transparent);
+  background: var(--home-tint);
+  font-variant-numeric: tabular-nums;
+}
+
+#pane-focus .fx-ys-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+#pane-focus .fx-ys-total {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--home-pri);
+  font-variant-numeric: tabular-nums;
+}
+
+#pane-focus .fx-ys-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+#pane-focus .fx-ys-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#pane-focus .fx-ys-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#pane-focus .fx-ys-k {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+#pane-focus .fx-ys-v {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#pane-focus .fx-ys-spark-wrap {
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#pane-focus .fx-ys-spark {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  height: 54px;
+  align-items: end;
+}
+
+#pane-focus .fx-ys-bar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+#pane-focus .fx-ys-bar-well {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#pane-focus .fx-ys-bar-well i {
+  display: block;
+  width: 100%;
+  border-radius: 3px 3px 1px 1px;
+  background: color-mix(in srgb, var(--home-pri) 52%, transparent);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+#pane-focus .fx-ys-bar-btn.is-peak .fx-ys-bar-well i {
+  background: var(--home-pri);
+}
+
+#pane-focus .fx-ys-bar-btn.is-empty .fx-ys-bar-well i {
+  background: var(--border);
+  opacity: 0.45;
+}
+
+#pane-focus .fx-ys-bar-btn:hover .fx-ys-bar-well i {
+  background: var(--home-pri);
+  transform: scaleY(1.08);
+  transform-origin: bottom;
+}
+
+#pane-focus .fx-ys-bar-lbl {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
 #pane-focus .fx-cartoon-draw {
   stroke-dasharray: 160;
   stroke-dashoffset: 0;

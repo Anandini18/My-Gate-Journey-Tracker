@@ -1128,13 +1128,68 @@
       const sums = new Map((engine.getMultiYearSummary(filter) || []).map(s => [s.year, s.totalSecs]));
       const years = Array.from(new Set([...avail, curY])).sort((a, b) => b - a);
       const max = Math.max(3600, ...years.map(y => sums.get(y) || 0));
-      return `<div class="fx-rail-title">Jump to year</div>` + years.map(y => {
+      const rowsHtml = years.map(y => {
         const secs = sums.get(y) || 0;
         return `<button type="button" class="fx-rail-row ${y === uiState.year ? 'is-selected' : ''}" data-action="focus-pick-year" data-year="${y}">
           <span class="fx-rail-name">${y}</span>
           <span class="fx-rail-bar"><span style="width:${secs ? Math.max(6, Math.round(secs / max * 100)) : 0}%"></span></span>
           <span class="fx-rail-val">${engine.formatDurationLabel(secs)}</span></button>`;
       }).join('');
+
+      const yrRep = engine.computeYearReport(uiState.year, filter);
+      const yrStats = engine.computePeriodStats('year', `${uiState.year}-01-01`, filter);
+      const moArr = Array.isArray(yrRep && yrRep.monthlySecs) ? yrRep.monthlySecs : new Array(12).fill(0);
+      const maxMo = Math.max(3600, ...moArr);
+      let peakMoIdx = -1, peakMoSecs = 0;
+      moArr.forEach((s, i) => { if (s > peakMoSecs) { peakMoSecs = s; peakMoIdx = i; } });
+      const activeMonths = moArr.filter(s => s > 0).length;
+      const gSecsYr = goalSecs();
+      let goalDaysYr = 0;
+      if (yrStats && yrStats.dayTotals && typeof yrStats.dayTotals.forEach === 'function') {
+        yrStats.dayTotals.forEach((s) => { if (s >= gSecsYr && s > 0) goalDaysYr++; });
+      }
+      const totalYrSecs = (yrStats && yrStats.totalSecs) || 0;
+      const activeDaysYr = (yrStats && yrStats.activeDays) || 0;
+      const avgActiveYr = activeDaysYr > 0 ? Math.round(totalYrSecs / activeDaysYr) : 0;
+      const bestDayLbl = (yrStats && yrStats.bestDaySecs > 0 && yrStats.bestDay)
+        ? `${engine.formatPrettyDate(yrStats.bestDay)}`
+        : '—';
+      const bestDayVal = (yrStats && yrStats.bestDaySecs > 0)
+        ? engine.formatDurationLabel(yrStats.bestDaySecs)
+        : '0m';
+
+      const miniBarsHtml = moArr.map((s, i) => {
+        const hPct = s > 0 ? Math.max(12, Math.round((s / maxMo) * 100)) : 5;
+        const isPeak = i === peakMoIdx && peakMoSecs > 0;
+        const tip = `${MONTHS_FULL[i]} ${uiState.year}: ${engine.formatDurationLabel(s)}`;
+        return `<button type="button" class="fx-ys-bar-btn ${isPeak ? 'is-peak' : ''} ${s === 0 ? 'is-empty' : ''}" data-action="focus-pick-month-chart" data-val="${i}" data-tooltip="${esc(tip)}" aria-label="${esc(tip)}">
+          <span class="fx-ys-bar-well"><i style="height:${hPct}%"></i></span>
+          <span class="fx-ys-bar-lbl">${MONTHS[i][0]}</span>
+        </button>`;
+      }).join('');
+
+      const yearSummaryHtml = `<div class="fx-year-summary">
+        <div class="fx-ys-hdr">
+          <span class="fx-ys-title">${uiState.year} Snapshot</span>
+          <span class="fx-ys-pill">${activeMonths}/12 mo</span>
+        </div>
+        <div class="fx-ys-hero">
+          <strong class="fx-ys-total">${esc(engine.formatDurationLabel(totalYrSecs))}</strong>
+          <span class="fx-ys-sub">${activeDaysYr} active ${activeDaysYr === 1 ? 'day' : 'days'} · ${goalDaysYr} goal hits</span>
+        </div>
+        <div class="fx-ys-stats">
+          <div class="fx-ys-stat"><span class="fx-ys-k">Daily avg</span><strong class="fx-ys-v">${esc(engine.formatDurationLabel(avgActiveYr))}</strong></div>
+          <div class="fx-ys-stat"><span class="fx-ys-k">Peak month</span><strong class="fx-ys-v">${peakMoIdx >= 0 ? `${MONTHS[peakMoIdx]} · ${esc(engine.formatDurationLabel(peakMoSecs))}` : '—'}</strong></div>
+          <div class="fx-ys-stat"><span class="fx-ys-k">Best day</span><strong class="fx-ys-v">${bestDayLbl}${yrStats && yrStats.bestDaySecs > 0 ? ` · ${esc(bestDayVal)}` : ''}</strong></div>
+          <div class="fx-ys-stat"><span class="fx-ys-k">Goal pace</span><strong class="fx-ys-v">${activeDaysYr > 0 ? Math.round((goalDaysYr / activeDaysYr) * 100) : 0}% of days</strong></div>
+        </div>
+        <div class="fx-ys-spark-wrap">
+          <span class="fx-ys-k">Monthly rhythm</span>
+          <div class="fx-ys-spark">${miniBarsHtml}</div>
+        </div>
+      </div>`;
+
+      return `<div class="fx-rail-title">Jump to year</div>${rowsHtml}${yearSummaryHtml}`;
     }
 
     const rep = engine.computeYearReport(uiState.railYear, filter);
