@@ -190,6 +190,7 @@
           { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' },
           (raw.settings && raw.settings.kindLabels && typeof raw.settings.kindLabels === 'object') ? raw.settings.kindLabels : {}
         ),
+        removedLegacyDefaultsV1: (raw.settings && raw.settings.removedLegacyDefaultsV1) || null,
         updatedAt: (raw.settings && raw.settings.updatedAt) || ts
       }
     };
@@ -197,6 +198,31 @@
 
   let _cachedKey = null;
   let _cachedData = null;
+
+  const LEGACY_DEFAULT_IDS = new Set(['exercise', 'water', 'read20']);
+  const LEGACY_DEFAULT_TITLES = new Set(['exercise', 'drink 2.5l water', '20 mins reading']);
+
+  function removeLegacyDefaultsOnce(data) {
+    if (!data || !data.settings || data.settings.removedLegacyDefaultsV1) return false;
+    const ts = nowISO();
+    let changed = false;
+    if (Array.isArray(data.habits)) {
+      data.habits.forEach((h) => {
+        if (!h || h.deletedAt) return;
+        const id = String(h.id || '').toLowerCase();
+        const title = String(h.title || '').trim().toLowerCase();
+        if (LEGACY_DEFAULT_IDS.has(id) || LEGACY_DEFAULT_TITLES.has(title)) {
+          h.deletedAt = ts;
+          h.updatedAt = ts;
+          changed = true;
+        }
+      });
+    }
+    data.settings.removedLegacyDefaultsV1 = ts;
+    data.settings.updatedAt = ts;
+    if (changed) data.updatedAt = ts;
+    return changed;
+  }
 
   function loadData() {
     const key = getStorageKey();
@@ -209,6 +235,13 @@
           const parsed = JSON.parse(rawStr);
           _cachedKey = key;
           _cachedData = ensureShape(parsed);
+          const cleaned = removeLegacyDefaultsOnce(_cachedData);
+          if (cleaned) {
+            trySaveToStorage(_cachedData);
+            if (root.AppCloudSync && typeof root.AppCloudSync.scheduleSave === 'function') {
+              root.AppCloudSync.scheduleSave('growth');
+            }
+          }
           return _cachedData;
         }
       } catch (e) {
@@ -716,6 +749,7 @@
       return { merged: local, differsFromCloud: true };
     }
     const merged = mergeData(local, cloudGrowth);
+    removeLegacyDefaultsOnce(merged);
     const differsFromCloud = JSON.stringify(merged) !== JSON.stringify(ensureShape(cloudGrowth));
     _cachedKey = getStorageKey();
     _cachedData = merged;
