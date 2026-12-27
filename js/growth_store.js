@@ -33,7 +33,7 @@
     { id: 'sleep',      category: 'Night',   title: 'Sleep by 10 PM',        icon: 'moon',       type: 'time',  target: '22:00', tinyTarget: '22:30', tiny: 'In bed by 10:30',          cue: 'At 9:30 PM, close books and dim lights', why: 'Deep sleep consolidates memory' }
   ];
 
-  const SUGGESTION_TEMPLATES = QUEST_LIBRARY.filter((q) => !['wake', 'exercise', 'sleep'].includes(q.id));
+  const SUGGESTION_TEMPLATES = QUEST_LIBRARY.filter((q) => !['wake', 'sleep'].includes(q.id));
 
   function getEngine() {
     if (root.GrowthEngine) return root.GrowthEngine;
@@ -66,7 +66,7 @@
   function defaultHabits(todayStr) {
     const ts = nowISO();
     const d = todayStr || (getEngine() ? getEngine().getGrowthDate() : '2026-12-26');
-    return ['wake', 'exercise', 'sleep'].map((id, idx) => {
+    return ['wake', 'sleep'].map((id, idx) => {
       const tpl = QUEST_LIBRARY.find((q) => q.id === id);
       return {
         id: tpl.id,
