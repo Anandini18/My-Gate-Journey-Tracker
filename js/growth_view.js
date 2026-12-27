@@ -10,22 +10,22 @@
   'use strict';
 
   const ICONS = {
-    sunrise:    '<path d="M12 2v4M4.93 10.93l2.83 2.83M2 18h20M19.07 10.93l-2.83 2.83M17 18a5 5 0 0 0-10 0"/>',
-    moon:       '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>',
-    dumbbell:   '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
-    droplet:    '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+    sunrise: '<path d="M12 2v4M4.93 10.93l2.83 2.83M2 18h20M19.07 10.93l-2.83 2.83M17 18a5 5 0 0 0-10 0"/>',
+    moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>',
+    dumbbell: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+    droplet: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
     footprints: '<path d="M7 14c-1.5 0-2.5-1.5-2.5-4s1-5 2.5-5 2.5 2.5 2.5 5-1 4-2.5 4zM17 19c-1.5 0-2.5-1.5-2.5-4s1-5 2.5-5 2.5 2.5 2.5 5-1 4-2.5 4z"/>',
-    book:       '<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
-    phoneoff:   '<path d="M10.5 3h5a2 2 0 0 1 2 2v9M17.5 18.5v.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V7M2 2l20 20"/>',
-    feather:    '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8L2 22M17.5 15H9"/>',
-    stretch:    '<circle cx="12" cy="5" r="2"/><path d="M7 11l5-2 5 2M12 9v7l-3 5M12 16l3 5"/>',
-    spark:      '<path d="M12 3l2.2 5.3L19.5 10l-5.3 2.2L12 17.5l-2.2-5.3L4.5 10l5.3-2.2z"/>',
-    heart:      '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>',
-    clock:      '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    target:     '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
-    flame:      '<path d="M12 2c.5 4-3 6-3 10a4 4 0 0 0 8 0c0-3-2-5-2-8-1 1-2 2-3-2z"/>',
-    shield:     '<path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/>',
-    trophy:     '<path d="M6 4h12v5a6 6 0 0 1-12 0zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3M12 15v5M8 20h8"/>'
+    book: '<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
+    phoneoff: '<path d="M10.5 3h5a2 2 0 0 1 2 2v9M17.5 18.5v.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V7M2 2l20 20"/>',
+    feather: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8L2 22M17.5 15H9"/>',
+    stretch: '<circle cx="12" cy="5" r="2"/><path d="M7 11l5-2 5 2M12 9v7l-3 5M12 16l3 5"/>',
+    spark: '<path d="M12 3l2.2 5.3L19.5 10l-5.3 2.2L12 17.5l-2.2-5.3L4.5 10l5.3-2.2z"/>',
+    heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    flame: '<path d="M12 2c.5 4-3 6-3 10a4 4 0 0 0 8 0c0-3-2-5-2-8-1 1-2 2-3-2z"/>',
+    shield: '<path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/>',
+    trophy: '<path d="M6 4h12v5a6 6 0 0 1-12 0zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3M12 15v5M8 20h8"/>'
   };
 
   const PICKER_ICONS = Object.keys(ICONS);
@@ -56,7 +56,9 @@
   let _suppressAutoRender = false;
   let _openMenuId = null;
   let _open24hMenu = false;
+  let _openGoalMenuSlot = null;
   let _justStampedId = null;
+  let _justCompletedGoalSlot = null;
 
   function getPageThemeDate(growthDate) {
     if (root.AppState && typeof root.AppState.getAppDayDateString === 'function') {
@@ -71,7 +73,12 @@
     return { lectureDatesMap, aptLogsMap };
   }
 
-  function applyThemeVars(el, theme) {
+  function getAltAccent(dateStr, prepStart, themeMode) {
+    const nextDate = root.GrowthEngine.addDays(dateStr, 1);
+    return root.GrowthEngine.getDayTheme(nextDate, prepStart, themeMode).pri;
+  }
+
+  function applyThemeVars(el, theme, altPri) {
     if (!el || !theme) return;
     el.style.setProperty('--home-pri', theme.pri);
     el.style.setProperty('--home-on', theme.on);
@@ -79,6 +86,7 @@
     el.style.setProperty('--home-tint', theme.tint);
     el.style.setProperty('--home-line', theme.line);
     el.style.setProperty('--home-grad', theme.grad);
+    if (altPri) el.style.setProperty('--home-imp', altPri);
   }
 
   function formatReadableDay(dateStr) {
@@ -381,12 +389,48 @@
         <span class="gr-flow-label">${esc(b.label || labels[b.kind] || b.kind)}</span>
       </button>`).join('');
 
+    const prepStart = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
+    const themeMode = (_storeRef && _storeRef.theme) || 'dark';
+    const dayTheme24 = root.GrowthEngine.getDayTheme(dateStr, prepStart, themeMode);
+    const dayImp24 = getAltAccent(dateStr, prepStart, themeMode);
+
+    const hrTicks = [0, 3, 6, 9, 12, 15, 18, 21, 24].map((h) => {
+      const pct = (h / 24) * 100;
+      const lbl = h < 10 ? `0${h}:00` : `${h}:00`;
+      const cls = h === 0 ? 'is-start' : (h === 24 ? 'is-end' : '');
+      return `<span class="gr-tl-tick ${cls}" style="left:${pct}%;">${lbl}</span>`;
+    }).join('');
+
+    const hrLines = Array.from({ length: 23 }, (_, i) => {
+      const h = i + 1;
+      const pct = (h / 24) * 100;
+      return `<span class="gr-tl-gridline ${h % 3 === 0 ? 'is-major' : ''}" style="left:${pct.toFixed(3)}%;"></span>`;
+    }).join('');
+
+    const tlBlocksHtml = s24.blocks.map((b) => {
+      const leftPct = (b.start / 1440) * 100;
+      const widthPct = Math.max(0.8, ((b.end - b.start) / 1440) * 100);
+      const lbl = b.label || labels[b.kind] || b.kind;
+      const timeStr = `${root.GrowthEngine.formatMinsHHMM(b.start)}–${root.GrowthEngine.formatMinsHHMM(b.end)} · ${dur(b.end - b.start)}`;
+      return `<button type="button" class="gr-tl-block kind-${esc(b.kind)}"
+        style="left:${leftPct.toFixed(3)}%;width:${widthPct.toFixed(3)}%;"
+        data-gr-action="open-block-popover" data-block-id="${esc(b.id)}"
+        data-tip="${esc(lbl)} (${timeStr})" aria-label="${esc(lbl)} ${timeStr}">
+        ${widthPct >= 6 ? `<span class="gr-tl-block-lbl">${esc(lbl)}</span>` : ''}
+      </button>`;
+    }).join('');
+
+    const nowDt = new Date();
+    const isViewingToday = dateStr === root.GrowthEngine.getGrowthDate(nowDt);
+    const nowMins = nowDt.getHours() * 60 + nowDt.getMinutes();
+    const nowLineHtml = isViewingToday ? `<span class="gr-tl-now" style="left:${((nowMins / 1440) * 100).toFixed(3)}%;" title="Now"></span>` : '';
+
     return `
-      <section class="gr-card" id="gr-24h-sec" aria-label="My 24 Hours">
+      <section class="gr-card" id="gr-24h-sec" style="--day-pri:${dayTheme24.pri};--day-tint:${dayTheme24.tint};--day-imp:${dayImp24};" aria-label="My 24 Hours">
         <div class="gr-sec-head">
           <div class="gr-sec-left">
             <h2 class="gr-sec-title">My 24 Hours · ${esc(formatReadableDay(dateStr))}</h2>
-            <span class="gr-sec-hint">Click any block for details, or + gap to fill</span>
+            <span class="gr-sec-hint">Drag on the 24h graph to select a time range, or click any block</span>
           </div>
           <div class="gr-controls">
             <button type="button" class="gr-btn" data-gr-action="24h-prev" aria-label="Previous day">&lt;</button>
@@ -401,18 +445,21 @@
         </div>
 
         <div class="gr-totals-line">
-          <span><span style="color:var(--cal-active-ink);">●</span> ${dur(s24.productiveMins)} ${esc(labels.productive.toLowerCase())}</span>
+          <span><span style="color:var(--day-pri, var(--home-pri));">●</span> ${dur(s24.productiveMins)} ${esc(labels.productive.toLowerCase())}</span>
           <span><span style="color:var(--cal-missed-ink);">●</span> ${dur(s24.wastedMins)} ${esc(labels.wasted.toLowerCase())}</span>
-          <span><span style="color:var(--cal-exam-ink);">●</span> ${dur(s24.importantLostMins)} ${esc(labels.important_lost.toLowerCase())}</span>
+          <span><span style="color:var(--day-imp, var(--home-imp));">●</span> ${dur(s24.importantLostMins)} ${esc(labels.important_lost.toLowerCase())}</span>
           <span>◌ ${dur(s24.sleepMins)} sleep</span>
           <span style="color:var(--text-muted);">· ${dur(s24.unloggedMins)} unlogged</span>
         </div>
 
-        <div class="gr-prop-strip" aria-hidden="true">
-          ${pPct > 0 ? `<span style="width:${pPct.toFixed(2)}%;background:var(--cal-active-ink);"></span>` : ''}
-          ${wPct > 0 ? `<span style="width:${wPct.toFixed(2)}%;background:var(--cal-missed-ink);"></span>` : ''}
-          ${iPct > 0 ? `<span style="width:${iPct.toFixed(2)}%;background:var(--cal-exam-ink);"></span>` : ''}
-          ${sPct > 0 ? `<span style="width:${sPct.toFixed(2)}%;background:var(--text-muted);opacity:0.4;"></span>` : ''}
+        <div class="gr-tl-wrap">
+          <div class="gr-tl-axis">${hrTicks}</div>
+          <div class="gr-tl-track" id="gr-tl-track" role="application" aria-label="24 hour timeline graph from 00:00 to 24:00">
+            ${hrLines}
+            ${tlBlocksHtml}
+            ${nowLineHtml}
+            <div class="gr-tl-sel" id="gr-tl-sel" hidden><span class="gr-tl-sel-lbl" id="gr-tl-sel-lbl"></span></div>
+          </div>
         </div>
 
         <div class="gr-flow-stage" id="gr-flow-stage">
@@ -537,8 +584,8 @@
     if (tab === 'hours') {
       if (mode === 'kind') {
         monthLegend = `
-          <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-active-ink);"></span>${esc(labels.productive)}</span>
-          <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-exam-ink);"></span>${esc(labels.important_lost)}</span>
+          <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--home-pri);"></span>${esc(labels.productive)}</span>
+          <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--home-imp);"></span>${esc(labels.important_lost)}</span>
           <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-missed-ink);"></span>${esc(labels.wasted)}</span>
           <span class="gr-leg-item"><span class="gr-leg-line" style="border-top:2px dashed var(--home-pri);"></span>Goal ${goalH}h (★ met)</span>`;
       } else {
@@ -604,7 +651,7 @@
     }
 
     if (tmTab === 'heatmap') {
-      const col = tmKind === 'productive' ? 'var(--cal-active-ink)' : 'var(--cal-missed-ink)';
+      const col = tmKind === 'productive' ? 'var(--home-pri)' : 'var(--cal-missed-ink)';
       const hdr = '<span></span>' + Array.from({ length: 24 }, (_, h) => `<span style="font-size:9px;color:var(--text-muted);text-align:center;">${h % 6 === 0 ? (h === 0 ? '12a' : (h === 12 ? '12p' : (h < 12 ? `${h}a` : `${h - 12}p`))) : ''}</span>`).join('');
       const rows = wdNames.map((nm, r) => {
         const cells = Array.from({ length: 24 }, (_, h) => {
@@ -624,14 +671,18 @@
         </div>`;
     } else {
       const ribbonRows = [];
+      const prepStartTm = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
+      const themeModeTm = (_storeRef && _storeRef.theme) || 'dark';
       for (let d = 1; d <= daysInMonth; d++) {
         const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
         if (!isDemo && dStr > todayStr) continue;
+        const dayPri = root.GrowthEngine.getDayTheme(dStr, prepStartTm, themeModeTm).pri;
+        const dayImp = getAltAccent(dStr, prepStartTm, themeModeTm);
         const blocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[dStr]);
         const segs = blocks.map((b) => {
           const l = (b.start / 1440) * 100;
           const w = ((b.end - b.start) / 1440) * 100;
-          const bg = b.kind === 'productive' ? 'var(--cal-active-ink)' : (b.kind === 'wasted' ? 'var(--cal-missed-ink)' : (b.kind === 'important_lost' ? 'var(--cal-exam-ink)' : 'var(--text-muted)'));
+          const bg = b.kind === 'productive' ? dayPri : (b.kind === 'wasted' ? 'var(--cal-missed-ink)' : (b.kind === 'important_lost' ? dayImp : 'var(--text-muted)'));
           return `<span style="position:absolute;top:0;bottom:0;left:${l.toFixed(1)}%;width:${w.toFixed(1)}%;background:${bg};opacity:${b.kind === 'sleep' ? 0.22 : 0.78};"></span>`;
         }).join('');
         ribbonRows.push(`<div class="gr-ribbon-row" data-gr-action="jump-24h" data-date="${dStr}"><span class="gr-ribbon-lbl">${(d === 1 || d % 5 === 0) ? d : ''}</span><div class="gr-ribbon-track" title="${dStr}">${segs}</div></div>`);
@@ -639,9 +690,30 @@
       timeMapBody = `<div class="gr-ribbon-hdr"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span></span></div><div class="gr-ribbon-rows">${ribbonRows.join('') || '<span class="gr-sec-hint">No days yet.</span>'}</div>`;
     }
 
+    const prepStart24 = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
+    const themeMode24 = (_storeRef && _storeRef.theme) || 'dark';
+    const dayTheme24 = root.GrowthEngine.getDayTheme(active24hDate, prepStart24, themeMode24);
+    const dayImp24 = getAltAccent(active24hDate, prepStart24, themeMode24);
+    const durFmt = root.GrowthEngine.formatMinsDuration;
+    const awakeLogged = dayStats24.productiveMins + dayStats24.wastedMins + dayStats24.importantLostMins;
+    const focusRatio = awakeLogged > 0 ? Math.round((dayStats24.productiveMins / awakeLogged) * 100) : 0;
+    const totalLogged = 1440 - dayStats24.unloggedMins;
+    let dayVerdict = 'Log blocks on the 24h graph to see your day summary.';
+    if (totalLogged > 0) {
+      if (dayStats24.wastedMins === 0 && dayStats24.productiveMins >= 360) {
+        dayVerdict = `Strong focus day — ${durFmt(dayStats24.productiveMins)} productive with zero wasted time.`;
+      } else if (dayStats24.productiveMins >= dayStats24.wastedMins * 3) {
+        dayVerdict = `Solid rhythm — ${focusRatio}% of your awake logged time stayed productive.`;
+      } else if (dayStats24.wastedMins > dayStats24.productiveMins) {
+        dayVerdict = `Heavy drift day (${durFmt(dayStats24.wastedMins)} wasted) — protect tomorrow’s morning.`;
+      } else {
+        dayVerdict = `Balanced day — ${durFmt(dayStats24.productiveMins)} focused and ${durFmt(dayStats24.sleepMins)} sleep.`;
+      }
+    }
+
     return `
       <div class="gr-analytics-row">
-        <section class="gr-card" aria-label="Day Rhythm">
+        <section class="gr-card" style="--day-pri:${dayTheme24.pri};--day-tint:${dayTheme24.tint};--day-imp:${dayImp24};" aria-label="Day Rhythm">
           <div class="gr-sec-head">
             <div class="gr-sec-left">
               <h2 class="gr-sec-title">Day Rhythm</h2>
@@ -656,35 +728,27 @@
           <div class="gr-chart-takeaway">${esc(dayTakeaway)}</div>
           <div class="gr-chart-host" id="gr-day-rhythm-host"></div>
           <div class="gr-chart-legend">
-            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-active-ink);"></span>Productive</span>
-            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-exam-ink);"></span>Important</span>
+            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--day-pri, var(--home-pri));"></span>Productive</span>
+            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--day-imp, var(--home-imp));"></span>Important</span>
             <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-missed-ink);"></span>Wasted</span>
             <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--text-muted);opacity:0.4;"></span>Sleep</span>
           </div>
-          <div class="gr-timemap-doodle" aria-hidden="true">
-            <svg class="gr-timemap-doodle-svg" viewBox="0 0 360 80" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Baseline & subtle rhythm grid -->
-              <line x1="20" y1="64" x2="340" y2="64" opacity="0.4"/>
-              <path d="M20 61 v6 M100 61 v6 M180 61 v6 M260 61 v6 M340 61 v6" opacity="0.45"/>
-              <line x1="20" y1="36" x2="340" y2="36" stroke-dasharray="3 4" opacity="0.2"/>
-              <!-- Soft tinted area under the 24h focus wave -->
-              <path d="M24 64 L24 58 C56 58, 72 22, 106 24 C136 26, 150 48, 180 42 C210 36, 224 14, 256 18 C288 22, 304 54, 336 56 L336 64 Z" fill="var(--home-tint)" stroke="none"/>
-              <!-- Self-drawing 24h rhythm wave -->
-              <path class="gr-doodle-trend" pathLength="1" d="M24 58 C56 58, 72 22, 106 24 C136 26, 150 48, 180 42 C210 36, 224 14, 256 18 C288 22, 304 54, 336 56" stroke-width="2"/>
-              <!-- Peak markers -->
-              <g class="gr-doodle-dot">
-                <circle cx="106" cy="24" r="3" fill="var(--bg)"/>
-                <circle cx="180" cy="42" r="2.5" fill="var(--bg)"/>
-                <circle cx="256" cy="18" r="3" fill="var(--bg)"/>
-              </g>
-              <!-- Scanning playhead line -->
-              <g transform="translate(24, 0)">
-                <g class="gr-doodle-playhead">
-                  <line x1="0" y1="12" x2="0" y2="64" stroke-dasharray="2 3" opacity="0.7"/>
-                  <circle cx="0" cy="64" r="3" fill="var(--home-pri)"/>
-                </g>
-              </g>
-            </svg>
+          <div class="gr-day-summary" aria-label="Final summary for the day">
+            <div class="gr-ds-grid">
+              <div class="gr-ds-stat">
+                <span class="gr-ds-val tabular" style="color:var(--day-pri, var(--home-pri));">${awakeLogged > 0 ? `${focusRatio}%` : '—'}</span>
+                <span class="gr-ds-lbl">Focus score</span>
+              </div>
+              <div class="gr-ds-stat">
+                <span class="gr-ds-val tabular">${durFmt(dayStats24.sleepMins)}</span>
+                <span class="gr-ds-lbl">Sleep</span>
+              </div>
+              <div class="gr-ds-stat">
+                <span class="gr-ds-val tabular">${durFmt(totalLogged)}</span>
+                <span class="gr-ds-lbl">Logged / 24h</span>
+              </div>
+            </div>
+            <p class="gr-ds-verdict">${esc(dayVerdict)}</p>
           </div>
         </section>
 
@@ -819,71 +883,279 @@
       </section>`;
   }
 
-  function renderMonthlyGoals(data, monthKey, lectureDatesMap, aptLogsMap) {
+  function renderGoalPlantSvg(pct) {
+    let stage = '';
+    if (pct <= 0) {
+      stage = `
+        <path d="M10 38 Q22 33 34 38" opacity="0.45"/>
+        <path d="M22 35 C19 35 18 30 22 27 C26 30 25 35 22 35 Z" fill="var(--home-tint)"/>`;
+    } else if (pct <= 33) {
+      stage = `
+        <path d="M10 38 Q22 33 34 38" opacity="0.45"/>
+        <path d="M22 35 V24"/>
+        <path d="M22 27 Q14 21 12 26 Q16 30 22 28 Z" fill="var(--home-tint)"/>
+        <path d="M22 25 Q30 19 32 24 Q28 28 22 26 Z" fill="var(--home-tint)"/>`;
+    } else if (pct <= 66) {
+      stage = `
+        <path d="M10 38 Q22 33 34 38" opacity="0.45"/>
+        <path d="M22 35 V17"/>
+        <path d="M22 29 Q14 24 12 28 Q16 32 22 30 Z" fill="var(--home-tint)"/>
+        <path d="M22 24 Q30 19 32 23 Q28 27 22 25 Z" fill="var(--home-tint)"/>
+        <path d="M22 18 Q16 11 19 8 Q24 12 22 18 Z" fill="var(--home-tint)"/>
+        <path d="M22 18 Q28 11 25 8 Q20 12 22 18 Z" fill="var(--home-tint)"/>`;
+    } else if (pct < 100) {
+      stage = `
+        <path d="M10 38 Q22 33 34 38" opacity="0.45"/>
+        <path d="M22 35 V19 M22 26 L16 21 M22 23 L28 19"/>
+        <circle cx="22" cy="14" r="7.5" fill="var(--home-tint)"/>
+        <circle cx="15" cy="19" r="5" fill="var(--home-tint)"/>
+        <circle cx="29" cy="18" r="5" fill="var(--home-tint)"/>`;
+    } else {
+      stage = `
+        <path d="M10 38 Q22 33 34 38" opacity="0.45"/>
+        <path d="M22 35 V18 M22 25 L15 20 M22 22 L29 18"/>
+        <circle cx="22" cy="13" r="8" fill="var(--home-tint)"/>
+        <circle cx="14" cy="18" r="5.5" fill="var(--home-tint)"/>
+        <circle cx="30" cy="17" r="5.5" fill="var(--home-tint)"/>
+        <path class="gr-goal-leaf l1" d="M8 10 Q11 8 12 12 Q9 13 8 10 Z" fill="var(--home-pri)" stroke="none"/>
+        <path class="gr-goal-leaf l2" d="M35 8 Q38 6 39 10 Q36 11 35 8 Z" fill="var(--home-pri)" stroke="none"/>`;
+    }
+    return `<svg class="gr-goal-plant" viewBox="0 0 44 42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${stage}</svg>`;
+  }
+
+  function renderGoalIllustration(g, p, data, monthKey, todayStr, lectureDatesMap, aptLogsMap) {
+    if (g.type === 'habit') {
+      const [yStr, mStr] = monthKey.split('-');
+      const year = Number(yStr), mIdx = Number(mStr) - 1;
+      const daysInMonth = new Date(year, mIdx + 1, 0).getDate();
+      const habit = (data.habits || []).find((h) => h.id === g.habitId);
+      const streak = habit ? root.GrowthEngine.computeHabitStreak(habit, data, todayStr, lectureDatesMap, aptLogsMap) : 0;
+      const isDemo = Boolean(root.GrowthStore && root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode());
+      const dots = Array.from({ length: daysInMonth }, (_, i) => {
+        const d = i + 1;
+        const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
+        const isToday = dStr === todayStr;
+        const isFuture = !isDemo && dStr > todayStr;
+        const e = habit ? root.GrowthEngine.getEffectiveHabitLog(habit, dStr, data.logs, lectureDatesMap, aptLogsMap) : { status: 'none' };
+        const isDone = e.status === 'done' || e.status === 'tiny';
+        const col = i % 11;
+        const row = Math.floor(i / 11);
+        const cx = 10 + col * 14.5;
+        const cy = 14 + row * 16;
+        const fill = isDone ? 'var(--home-pri)' : 'none';
+        const stroke = isToday ? 'var(--home-pri)' : (isDone ? 'var(--home-pri)' : 'var(--home-line)');
+        const sw = isToday ? '2' : '1.25';
+        const op = isFuture && !isDone ? '0.35' : '1';
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="4.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${op}"/>${isToday ? `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="6.8" fill="none" stroke="var(--home-pri)" stroke-width="1" opacity="0.65"/>` : ''}`;
+      }).join('');
+      return `
+        <div class="gr-goal-illus-inner">
+          <svg class="gr-goal-scene" viewBox="0 0 170 68" fill="none" aria-hidden="true">${dots}</svg>
+          <span class="gr-goal-streak-pill tabular">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 1.5C10 4 12 5.8 12 8.8a4 4 0 1 1-8 0c0-1.4.6-2.7 1.6-3.7 0 1.2.7 1.9 1.5 1.9 0-1.8.4-3.7 1.4-5.5z"/></svg>
+            ${streak}d streak
+          </span>
+        </div>`;
+    }
+
+    if (g.type === 'yesno') {
+      const done = Boolean(p.done);
+      return `
+        <div class="gr-goal-illus-inner">
+          <svg class="gr-goal-scene" viewBox="0 0 170 68" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Stacked note cards -->
+            <rect x="26" y="10" width="84" height="46" rx="7" fill="var(--surface)" stroke="var(--home-line)" opacity="0.6" transform="rotate(-3 68 33)"/>
+            <rect x="34" y="12" width="88" height="46" rx="7" fill="${done ? 'var(--home-tint)' : 'var(--surface-soft)'}" stroke="${done ? 'var(--home-pri)' : 'var(--home-line)'}"/>
+            <!-- Lines and check boxes -->
+            <rect x="44" y="21" width="9" height="9" rx="2.5" stroke="var(--home-pri)" fill="${done ? 'var(--home-pri)' : 'none'}"/>
+            ${done ? '<path d="M46 25.5 L48 27.5 L51.5 23.5" stroke="var(--home-on)" stroke-width="1.6"/>' : ''}
+            <line x1="59" y1="25.5" x2="108" y2="25.5" stroke="var(--text-muted)" opacity="0.55"/>
+            <rect x="44" y="36" width="9" height="9" rx="2.5" stroke="var(--home-pri)" fill="${done ? 'var(--home-pri)' : 'none'}"/>
+            ${done ? '<path d="M46 40.5 L48 42.5 L51.5 38.5" stroke="var(--home-on)" stroke-width="1.6"/>' : ''}
+            <line x1="59" y1="40.5" x2="96" y2="40.5" stroke="var(--text-muted)" opacity="0.55"/>
+            ${done ? `
+              <g transform="translate(132, 34) rotate(-10)">
+                <circle cx="0" cy="0" r="15" fill="var(--home-tint)" stroke="var(--home-pri)" stroke-width="1.6"/>
+                <circle cx="0" cy="0" r="11.5" stroke="var(--home-pri)" stroke-dasharray="2 2" stroke-width="1"/>
+                <path d="M-4.5 0.5 L-1.5 3.5 L5 -3.5" stroke="var(--home-pri)" stroke-width="2"/>
+              </g>` : ''}
+          </svg>
+        </div>`;
+    }
+
+    // Target ('number') goal: mountain + winding trail + moving climber + summit flag
+    const t = Math.max(0, Math.min(1, p.pct / 100));
+    const pts = [
+      { x: 18, y: 58 },
+      { x: 52, y: 50 },
+      { x: 76, y: 40 },
+      { x: 102, y: 28 },
+      { x: 126, y: 18 }
+    ];
+    const seg = Math.min(pts.length - 2, Math.floor(t * (pts.length - 1)));
+    const localT = (t * (pts.length - 1)) - seg;
+    const cx = pts[seg].x + (pts[seg + 1].x - pts[seg].x) * localT;
+    const cy = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * localT;
+
+    return `
+      <div class="gr-goal-illus-inner">
+        <svg class="gr-goal-scene" viewBox="0 0 170 68" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Back hill & main mountain -->
+          <path d="M6 62 L52 30 L92 62 Z" fill="var(--home-tint)" stroke="var(--home-line)" opacity="0.5"/>
+          <path d="M58 62 L126 16 L166 62 Z" fill="var(--home-tint)" stroke="var(--home-pri)"/>
+          <!-- Winding trail up to summit -->
+          <path d="M18 58 Q56 52 76 40 T126 18" stroke="var(--home-line)" stroke-dasharray="3 3"/>
+          <!-- Summit flag -->
+          <path d="M126 16 V4" stroke="var(--home-pri)" stroke-width="1.6"/>
+          <path d="M126 4 L140 8 L126 12 Z" fill="${p.done ? 'var(--home-pri)' : 'var(--home-tint)'}" stroke="var(--home-pri)"/>
+          <!-- Moving climber marker -->
+          <g class="gr-goal-climber" style="transform:translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)">
+            <circle cx="0" cy="0" r="5" fill="var(--home-pri)" stroke="var(--surface)" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="8.5" fill="none" stroke="var(--home-pri)" opacity="0.35"/>
+          </g>
+        </svg>
+      </div>`;
+  }
+
+  function renderMonthlyGoals(data, monthKey, todayStr, lectureDatesMap, aptLogsMap) {
     const slots = Array.isArray(data.monthly[monthKey]) ? data.monthly[monthKey] : [null, null, null];
     const [yStr, mStr] = monthKey.split('-');
-    const monthTitle = new Date(Number(yStr), Number(mStr) - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const year = Number(yStr), mIdx = Number(mStr) - 1;
+    const daysInMonth = new Date(year, mIdx + 1, 0).getDate();
+    const monthTitle = new Date(year, mIdx, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const todayMonth = todayStr.slice(0, 7);
+    const daysLeft = monthKey === todayMonth ? Math.max(0, daysInMonth - Number(todayStr.slice(8, 10))) : (monthKey > todayMonth ? daysInMonth : 0);
+
     let doneGoals = 0;
     let totalGoals = 0;
-    const boxes = [0, 1, 2].map((idx) => {
+    let remUnits = 0;
+    const slotStates = [0, 1, 2].map((idx) => {
       const g = slots[idx];
-      if (!g || !g.title) {
-        return `<div class="gr-goal-box is-empty">
-          <div class="gr-goal-empty-inner">
-            <span class="gr-goal-slot-num">#${idx + 1}</span>
-            <span class="gr-sec-hint">Empty goal slot</span>
-          </div>
-          <button type="button" class="gr-btn gr-btn-pri" data-gr-action="edit-monthly" data-slot="${idx}">+ Add goal</button>
-        </div>`;
-      }
+      if (!g || !g.title) return { idx, g: null, p: null };
       totalGoals++;
       const p = root.GrowthEngine.getMonthlyGoalProgress(g, data, monthKey, lectureDatesMap, aptLogsMap);
       if (p.done) doneGoals++;
-      const frac = Math.max(0, Math.min(1, p.pct / 100));
-      const typeLabel = g.type === 'habit' ? 'Habit-linked' : (g.type === 'number' ? 'Target' : 'Checklist');
-      const rem = Math.max(0, p.target - p.current);
-      const statusText = p.done ? 'Completed' : `${rem} left`;
-      return `<div class="gr-goal-box ${p.done ? 'is-done' : ''}">
-        <div class="gr-goal-head">
-          <div class="gr-goal-title-wrap">
-            <div class="gr-goal-badges">
+      else remUnits += Math.max(0, p.target - p.current);
+      return { idx, g, p };
+    });
+
+    let paceHint = 'Set a goal to start';
+    if (totalGoals > 0) {
+      if (doneGoals === totalGoals) paceHint = 'All achieved';
+      else if (daysLeft === 0) paceHint = 'Final day';
+      else if (remUnits <= 0) paceHint = 'On track';
+      else if (remUnits <= daysLeft) {
+        const everyN = Math.floor(daysLeft / remUnits);
+        paceHint = everyN >= 2 ? `Needs 1 per ${everyN} days` : 'On track';
+      } else {
+        paceHint = `Needs ${Math.ceil(remUnits / daysLeft)} per day`;
+      }
+    }
+
+    const waypointsSvg = `
+      <svg class="gr-month-trail-svg" viewBox="0 0 112 20" fill="none" aria-hidden="true">
+        <line x1="14" y1="10" x2="98" y2="10" stroke="var(--home-line)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        ${[0, 1, 2].map((i) => {
+      const st = slotStates[i];
+      const cx = 14 + i * 42;
+      const achieved = Boolean(st.p && st.p.done);
+      const hasGoal = Boolean(st.g);
+      return `<circle cx="${cx}" cy="10" r="6" fill="${achieved ? 'var(--home-pri)' : 'var(--surface)'}" stroke="${achieved || hasGoal ? 'var(--home-pri)' : 'var(--home-line)'}" stroke-width="1.6"/>
+            ${achieved ? `<path d="M${cx - 2.5} 10 L${cx - 0.5} 12 L${cx + 3} 8" stroke="var(--home-on)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`;
+    }).join('')}
+      </svg>`;
+
+    const bodyHtml = totalGoals === 0
+      ? `<div class="gr-goals-empty-card">
+          <svg class="gr-goals-empty-svg" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 74 L68 34 L106 74 Z" fill="var(--home-tint)" stroke="var(--home-line)" opacity="0.55"/>
+            <path d="M74 74 L136 18 L184 74 Z" fill="var(--home-tint)" stroke="var(--home-pri)"/>
+            <path d="M30 70 Q76 58 102 44 T136 22" stroke="var(--home-line)" stroke-dasharray="3 4"/>
+            <path d="M136 18 V6 M136 6 L149 10 L136 14 Z" fill="var(--home-tint)" stroke="var(--home-pri)"/>
+          </svg>
+          <div class="gr-goals-empty-copy">
+            <h3 class="gr-goals-empty-title">No monthly goals yet</h3>
+            <p class="gr-goals-empty-sub">Pick up to three meaningful goals for ${esc(monthTitle)} and watch them grow.</p>
+            <button type="button" class="gr-hero-btn gr-hero-btn-primary" data-gr-action="edit-monthly" data-slot="0">Set your first goal</button>
+          </div>
+        </div>`
+      : `<div class="gr-goals-grid">${slotStates.map(({ idx, g, p }) => {
+        if (!g || !p) {
+          return `<div class="gr-goal-box is-empty">
+              <div class="gr-goal-empty-inner">
+                <span class="gr-goal-slot-num">#${idx + 1}</span>
+                <span class="gr-sec-hint">Open goal slot</span>
+              </div>
+              <button type="button" class="gr-btn gr-btn-pri" data-gr-action="edit-monthly" data-slot="${idx}">Add goal</button>
+            </div>`;
+        }
+        const typeLabel = g.type === 'habit' ? 'Habit-linked' : (g.type === 'number' ? 'Target' : 'Checklist');
+        const rem = Math.max(0, p.target - p.current);
+        const extra = Math.max(0, p.current - p.target);
+        const statusText = p.done ? 'Completed' : `${rem} left`;
+        const baseWidth = Math.min(100, Math.max(0, p.pct));
+        const extraWidth = extra > 0 && p.target > 0 ? Math.min(100, Math.round((extra / p.target) * 100)) : 0;
+        const isJustDone = _justCompletedGoalSlot === idx;
+        const menuOpen = _openGoalMenuSlot === idx;
+
+        return `<article class="gr-goal-box ${p.done ? 'is-done' : ''} ${isJustDone ? 'is-just-completed' : ''}">
+            ${p.done ? '<span class="gr-goal-ribbon">Completed</span>' : ''}
+            ${isJustDone ? '<span class="gr-goal-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : ''}
+            <div class="gr-goal-illus-box">
+              ${renderGoalIllustration(g, p, data, monthKey, todayStr, lectureDatesMap, aptLogsMap)}
+              <div class="gr-goal-plant-corner" title="${p.pct}% growth stage">${renderGoalPlantSvg(p.pct)}</div>
+            </div>
+
+            <div class="gr-goal-meta-row">
               <span class="gr-goal-chip">${typeLabel}</span>
               <span class="gr-goal-status ${p.done ? 'is-done' : ''}">${statusText}</span>
+              ${extra > 0 ? `<span class="gr-goal-extra tabular">+${extra} extra</span>` : ''}
             </div>
-            <strong class="gr-goal-title">${esc(g.title)}</strong>
-          </div>
-          <div class="gr-goal-ring-wrap" aria-hidden="true">
-            <svg viewBox="0 0 48 48" class="gr-goal-ring-svg">
-              <circle cx="24" cy="24" r="20" class="gr-ms-ring-track"/>
-              <circle cx="24" cy="24" r="20" class="gr-ms-ring-fill" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${(1 - frac).toFixed(3)}"/>
-            </svg>
-            <span class="gr-goal-ring-txt tabular">${p.done ? '✓' : `${p.pct}%`}</span>
-          </div>
-        </div>
-        <div class="gr-goal-bar-row">
-          <div class="gr-goal-bar-track"><div class="gr-goal-bar-fill" style="width:${p.pct}%"></div></div>
-          <span class="gr-goal-frac tabular">${p.current}/${p.target}</span>
-        </div>
-        <div class="gr-controls" style="justify-content:space-between;">
-          <div class="gr-controls">
-            ${g.type === 'yesno' ? `<button type="button" class="gr-btn ${p.done ? '' : 'gr-btn-pri'}" data-gr-action="toggle-monthly-yesno" data-slot="${idx}">${p.done ? 'Undo' : 'Done'}</button>` : ''}
-            ${g.type === 'number' ? `<button type="button" class="gr-btn gr-btn-pri" data-gr-action="step-monthly" data-slot="${idx}" data-delta="1">+1</button><button type="button" class="gr-btn" data-gr-action="step-monthly" data-slot="${idx}" data-delta="-1">-1</button>` : ''}
-            <button type="button" class="gr-btn" data-gr-action="edit-monthly" data-slot="${idx}">Edit</button>
-          </div>
-          <button type="button" class="gr-btn gr-btn-danger" data-gr-action="remove-monthly" data-slot="${idx}" aria-label="Remove goal">×</button>
-        </div>
-      </div>`;
-    }).join('');
+
+            <div class="gr-goal-title-row">
+              <h3 class="gr-goal-title">${esc(g.title)}</h3>
+              <div class="gr-goal-count tabular">
+                <span class="gr-goal-count-big">${p.current}</span><span class="gr-goal-count-sep">/${p.target}</span>
+              </div>
+            </div>
+
+            <div class="gr-goal-bar-track" role="progressbar" aria-valuenow="${Math.min(100, p.pct)}" aria-valuemin="0" aria-valuemax="100">
+              <div class="gr-goal-bar-fill" style="width:${baseWidth}%"></div>
+              ${extraWidth > 0 ? `<div class="gr-goal-bar-extra" style="width:${extraWidth}%"></div>` : ''}
+            </div>
+
+            <div class="gr-goal-actions">
+              <div class="gr-controls">
+                ${g.type === 'number' ? `<button type="button" class="gr-btn gr-btn-pri" data-gr-action="step-monthly" data-slot="${idx}" data-delta="1">+1</button><button type="button" class="gr-btn" data-gr-action="step-monthly" data-slot="${idx}" data-delta="-1">-1</button>` : ''}
+                ${g.type === 'yesno' ? `<button type="button" class="gr-btn ${p.done ? '' : 'gr-btn-pri'}" data-gr-action="toggle-monthly-yesno" data-slot="${idx}">${p.done ? 'Undo' : 'Done'}</button>` : ''}
+              </div>
+              <div class="gr-menu-wrap">
+                <button type="button" class="gr-btn gr-goal-more-btn" data-gr-action="toggle-goal-menu" data-slot="${idx}" aria-label="Goal options">⋯</button>
+                ${menuOpen ? `<div class="gr-menu-pop" role="menu">
+                  <button type="button" class="gr-menu-item" data-gr-action="edit-monthly" data-slot="${idx}">Edit</button>
+                  <button type="button" class="gr-menu-item is-danger" data-gr-action="remove-monthly" data-slot="${idx}">Remove</button>
+                </div>` : ''}
+              </div>
+            </div>
+          </article>`;
+      }).join('')}</div>`;
 
     return `
-      <section class="gr-card" aria-label="3 Goals for the Month">
-        <div class="gr-sec-head">
-          <div class="gr-sec-left">
-            <h2 class="gr-sec-title">Monthly Goals · ${esc(monthTitle)}</h2>
-            <span class="gr-sec-hint">${doneGoals}/${totalGoals || 3} achieved</span>
+      <section class="gr-card gr-goals-section" aria-label="Monthly goals">
+        <div class="gr-month-overview">
+          <div class="gr-month-ov-left">
+            <h2 class="gr-sec-title">Monthly goals · ${esc(monthTitle)}</h2>
+            ${waypointsSvg}
+          </div>
+          <div class="gr-month-ov-meta tabular">
+            <span class="gr-ov-pill">${doneGoals} of ${totalGoals || 3} achieved</span>
+            <span class="gr-ov-sep">·</span>
+            <span>${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left</span>
+            <span class="gr-ov-sep">·</span>
+            <span class="gr-ov-pace">${esc(paceHint)}</span>
           </div>
         </div>
-        <div class="gr-goals-grid">${boxes}</div>
+        ${bodyHtml}
       </section>`;
   }
 
@@ -902,7 +1174,7 @@
     const prepStart = (store && store.state && store.state.prep_start_date) || '2026-11-01';
     const themeMode = (store && store.theme) || 'dark';
     const dayTheme = root.GrowthEngine.getDayTheme(pageThemeDate, prepStart, themeMode);
-    applyThemeVars(pane, dayTheme);
+    applyThemeVars(pane, dayTheme, getAltAccent(pageThemeDate, prepStart, themeMode));
 
     const data = root.GrowthStore.loadData();
     const { lectureDatesMap, aptLogsMap } = getMaps(store);
@@ -924,11 +1196,12 @@
         ${renderHabitTracker(data, todayStr, _monthKey, lectureDatesMap, aptLogsMap)}
         ${renderMy24Hours(data, _active24hDate)}
         ${renderAnalyticsRow(data, _monthKey, daysInMonth, todayStr, _active24hDate)}
-        ${renderMonthlyGoals(data, _monthKey, lectureDatesMap, aptLogsMap)}
+        ${renderMonthlyGoals(data, _monthKey, todayStr, lectureDatesMap, aptLogsMap)}
         ${renderMilestones(data, todayStr, lectureDatesMap, aptLogsMap)}
       </div>`;
 
     _justStampedId = null;
+    _justCompletedGoalSlot = null;
     bindEvents(pane);
     // Update charts on resize without stretching text
     drawAnalyticsCharts();
@@ -963,8 +1236,8 @@
         <line x1="0" y1="0" x2="0" y2="6" stroke="var(--cal-missed-ink)" stroke-width="1.6" stroke-opacity="0.75"/>
       </pattern>
       <pattern id="gr-pat-imp" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="var(--cal-exam-ink)" fill-opacity="0.18"/>
-        <circle cx="3" cy="3" r="1.1" fill="var(--cal-exam-ink)" fill-opacity="0.85"/>
+        <rect width="6" height="6" fill="var(--day-imp, var(--home-imp))" fill-opacity="0.18"/>
+        <circle cx="3" cy="3" r="1.1" fill="var(--day-imp, var(--home-imp))" fill-opacity="0.85"/>
       </pattern>
     </defs>`;
   }
@@ -1027,7 +1300,7 @@
             y -= bh;
             r += `<rect class="gr-chart-draw" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${fill}" fill-opacity="${op}"/>`;
           };
-          add(pM, 'var(--cal-active-ink)', '0.85');
+          add(pM, 'var(--day-pri, var(--home-pri))', '0.85');
           add(iM, 'url(#gr-pat-imp)', '1');
           add(wM, 'url(#gr-pat-wasted)', '1');
           add(sM, 'var(--text-muted)', '0.22');
@@ -1102,7 +1375,7 @@
                 y -= bh;
                 r += `<rect class="gr-chart-draw" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${fill}" fill-opacity="${op}"/>`;
               };
-              add(ds.s.productiveMins, 'var(--cal-active-ink)', '0.85');
+              add(ds.s.productiveMins, 'var(--home-pri)', '0.85');
               add(ds.s.importantLostMins, 'url(#gr-pat-imp)', '1');
               add(ds.s.wastedMins, 'url(#gr-pat-wasted)', '1');
             } else {
@@ -1288,9 +1561,28 @@
     const habits = (data.habits || []).filter((h) => !h.deletedAt && !h.archivedFrom && !h.autoType);
     const curKind = existing ? existing.kind : 'productive';
 
+    const existingBgBars = activeBlocks
+      .filter((b) => !existing || b.id !== existing.id)
+      .map((b) => `<span class="gr-m-tl-used" style="left:${((b.start / 1440) * 100).toFixed(2)}%;width:${Math.max(0.8, ((b.end - b.start) / 1440) * 100).toFixed(2)}%;" title="${esc(b.label || b.kind)}"></span>`)
+      .join('');
+    const mTicks = [0, 6, 12, 18, 24].map((h) => `<span class="gr-tl-tick ${h === 0 ? 'is-start' : (h === 24 ? 'is-end' : '')}" style="left:${(h / 24) * 100}%;">${h < 10 ? `0${h}:00` : `${h}:00`}</span>`).join('');
+
     const modal = openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:15px;">${existing ? 'Edit block' : `Add block (${esc(dateStr)})`}</h3><button type="button" class="gr-btn" id="gr-m-close">Close</button></div>
       <form id="gr-block-form" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="gr-field">Point or drag start &amp; end on 24h graph
+          <div class="gr-m-tl-wrap">
+            <div class="gr-tl-axis">${mTicks}</div>
+            <div class="gr-m-tl" id="gr-m-tl">
+              ${existingBgBars}
+              <div class="gr-m-tl-sel" id="gr-m-tl-sel">
+                <span class="gr-m-tl-handle is-l"></span>
+                <span class="gr-m-tl-handle is-r"></span>
+              </div>
+            </div>
+            <div class="gr-m-tl-readout tabular" id="gr-m-tl-readout"></div>
+          </div>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <label class="gr-field">From<input class="gr-input" type="time" name="from" id="gr-b-from" required value="${root.GrowthEngine.formatMinsHHMM(startM)}"></label>
           <label class="gr-field">To<input class="gr-input" type="time" name="to" id="gr-b-to" required value="${endM === 1440 ? '23:59' : root.GrowthEngine.formatMinsHHMM(endM)}"></label>
@@ -1321,7 +1613,57 @@
     modal.querySelector('#gr-m-close').onclick = closeModal;
     const fromInp = modal.querySelector('#gr-b-from');
     const toInp = modal.querySelector('#gr-b-to');
-    const addDur = (mins) => { const s = root.GrowthEngine.parseHHMMToMins(fromInp.value, false) || 0; toInp.value = root.GrowthEngine.formatMinsHHMM((s + mins) % 1440); };
+    const tlEl = modal.querySelector('#gr-m-tl');
+    const selEl = modal.querySelector('#gr-m-tl-sel');
+    const readoutEl = modal.querySelector('#gr-m-tl-readout');
+
+    const syncModalTl = () => {
+      const s = root.GrowthEngine.parseHHMMToMins(fromInp.value, false);
+      const t = root.GrowthEngine.parseHHMMToMins(toInp.value, false);
+      if (s === null || t === null) return;
+      const durM = t > s ? (t - s) : (1440 - s + t);
+      readoutEl.textContent = `${root.GrowthEngine.formatMinsHHMM(s)} – ${root.GrowthEngine.formatMinsHHMM(t)} · ${root.GrowthEngine.formatMinsDuration(durM)}`;
+      if (t >= s) {
+        selEl.style.left = `${(s / 1440) * 100}%`;
+        selEl.style.width = `${Math.max(1, ((t - s) / 1440) * 100)}%`;
+      } else {
+        selEl.style.left = `${(s / 1440) * 100}%`;
+        selEl.style.width = `${Math.max(1, ((1440 - s) / 1440) * 100)}%`;
+      }
+    };
+    syncModalTl();
+    fromInp.addEventListener('input', syncModalTl);
+    toInp.addEventListener('input', syncModalTl);
+
+    let dragStartM = null;
+    const xToMins = (clientX) => {
+      const rect = tlEl.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+      return Math.min(1440, Math.max(0, Math.round((frac * 1440) / 15) * 15));
+    };
+    tlEl.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault();
+      dragStartM = xToMins(ev.clientX);
+      tlEl.setPointerCapture && tlEl.setPointerCapture(ev.pointerId);
+      const e0 = Math.min(1440, dragStartM + 60);
+      fromInp.value = root.GrowthEngine.formatMinsHHMM(dragStartM === 1440 ? 1425 : dragStartM);
+      toInp.value = e0 === 1440 ? '23:59' : root.GrowthEngine.formatMinsHHMM(e0);
+      syncModalTl();
+    });
+    tlEl.addEventListener('pointermove', (ev) => {
+      if (dragStartM === null) return;
+      const curM = xToMins(ev.clientX);
+      const s = Math.min(dragStartM, curM);
+      const e = Math.max(dragStartM, curM);
+      if (e - s >= 15) {
+        fromInp.value = root.GrowthEngine.formatMinsHHMM(s);
+        toInp.value = e === 1440 ? '23:59' : root.GrowthEngine.formatMinsHHMM(e);
+        syncModalTl();
+      }
+    });
+    tlEl.addEventListener('pointerup', () => { dragStartM = null; });
+
+    const addDur = (mins) => { const s = root.GrowthEngine.parseHHMMToMins(fromInp.value, false) || 0; toInp.value = root.GrowthEngine.formatMinsHHMM((s + mins) % 1440); syncModalTl(); };
     modal.querySelector('#gr-b-30m').onclick = () => addDur(30);
     modal.querySelector('#gr-b-1h').onclick = () => addDur(60);
     modal.querySelector('#gr-b-last').onclick = () => { fromInp.value = root.GrowthEngine.formatMinsHHMM(lastEnd); addDur(60); };
@@ -1418,9 +1760,10 @@
         const prepStart = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
         const theme = root.GrowthEngine.getDayTheme(getPageThemeDate(todayStr), prepStart, (_storeRef && _storeRef.theme) || 'dark');
 
-        if (action === 'toggle-menu') { const hid = btn.getAttribute('data-habit-id'); _openMenuId = _openMenuId === hid ? null : hid; _open24hMenu = false; render(_storeRef, _paneRef); return; }
-        if (action === 'toggle-24h-menu') { _open24hMenu = !_open24hMenu; _openMenuId = null; render(_storeRef, _paneRef); return; }
-        _openMenuId = null; _open24hMenu = false;
+        if (action === 'toggle-menu') { const hid = btn.getAttribute('data-habit-id'); _openMenuId = _openMenuId === hid ? null : hid; _open24hMenu = false; _openGoalMenuSlot = null; render(_storeRef, _paneRef); return; }
+        if (action === 'toggle-24h-menu') { _open24hMenu = !_open24hMenu; _openMenuId = null; _openGoalMenuSlot = null; render(_storeRef, _paneRef); return; }
+        if (action === 'toggle-goal-menu') { const sl = Number(btn.getAttribute('data-slot')); _openGoalMenuSlot = _openGoalMenuSlot === sl ? null : sl; _openMenuId = null; _open24hMenu = false; render(_storeRef, _paneRef); return; }
+        _openMenuId = null; _open24hMenu = false; _openGoalMenuSlot = null;
 
         if (action === 'exit-demo') { if (root.GrowthStore && root.GrowthStore.setDemoMode) root.GrowthStore.setDemoMode(false); render(_storeRef, _paneRef); return; }
         if (action === 'cal-prev' || action === 'cal-next' || action === 'cal-today') {
@@ -1497,8 +1840,8 @@
         if (action === 'set-mood') { commit(() => root.GrowthStore.setMood(_active24hDate || todayStr, Number(btn.getAttribute('data-val')))); return; }
         if (action === 'edit-monthly') { openMonthlyGoalModal(Number(btn.getAttribute('data-slot'))); return; }
         if (action === 'remove-monthly') { commit(() => root.GrowthStore.clearMonthlyGoal(_monthKey, Number(btn.getAttribute('data-slot')))); return; }
-        if (action === 'toggle-monthly-yesno') { const s = Number(btn.getAttribute('data-slot')); const g = data.monthly[_monthKey] && data.monthly[_monthKey][s]; if (g) commit(() => root.GrowthStore.saveMonthlyGoal(_monthKey, s, { doneAt: g.doneAt ? null : new Date().toISOString() })); return; }
-        if (action === 'step-monthly') { const s = Number(btn.getAttribute('data-slot')); const d = Number(btn.getAttribute('data-delta')) || 1; const g = data.monthly[_monthKey] && data.monthly[_monthKey][s]; if (g) { const np = Math.max(0, (Number(g.progress) || 0) + d); commit(() => root.GrowthStore.saveMonthlyGoal(_monthKey, s, { progress: np, doneAt: np >= (Number(g.target) || 1) ? (g.doneAt || new Date().toISOString()) : null })); } }
+        if (action === 'toggle-monthly-yesno') { const s = Number(btn.getAttribute('data-slot')); const g = data.monthly[_monthKey] && data.monthly[_monthKey][s]; if (g) { const nowDone = !g.doneAt; _justCompletedGoalSlot = nowDone ? s : null; commit(() => root.GrowthStore.saveMonthlyGoal(_monthKey, s, { doneAt: g.doneAt ? null : new Date().toISOString() })); } return; }
+        if (action === 'step-monthly') { const s = Number(btn.getAttribute('data-slot')); const d = Number(btn.getAttribute('data-delta')) || 1; const g = data.monthly[_monthKey] && data.monthly[_monthKey][s]; if (g) { const tgt = Number(g.target) || 1; const prev = Number(g.progress) || 0; const np = Math.max(0, prev + d); _justCompletedGoalSlot = (prev < tgt && np >= tgt) ? s : null; commit(() => root.GrowthStore.saveMonthlyGoal(_monthKey, s, { progress: np, doneAt: np >= tgt ? (g.doneAt || new Date().toISOString()) : null })); } }
       });
 
       pane.addEventListener('pointermove', (e) => {
@@ -1507,6 +1850,51 @@
         else hideChartTooltip();
       });
       pane.addEventListener('pointerleave', () => hideChartTooltip());
+
+      // Interactive 24h timeline graph drag-to-select (00:00 to 24:00)
+      let _tlDragStartM = null;
+      let _tlTrackEl = null;
+      const getTlMin = (track, clientX) => {
+        const r = track.getBoundingClientRect();
+        const f = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
+        return Math.min(1440, Math.max(0, Math.round((f * 1440) / 15) * 15));
+      };
+      const updateTlSel = (track, s, e) => {
+        const sel = track.querySelector('#gr-tl-sel');
+        const lbl = track.querySelector('#gr-tl-sel-lbl');
+        if (!sel) return;
+        sel.hidden = false;
+        sel.style.left = `${(s / 1440) * 100}%`;
+        sel.style.width = `${Math.max(1, ((e - s) / 1440) * 100)}%`;
+        if (lbl) lbl.textContent = `${root.GrowthEngine.formatMinsHHMM(s)}–${root.GrowthEngine.formatMinsHHMM(e)}`;
+      };
+      pane.addEventListener('pointerdown', (e) => {
+        const track = e.target.closest('#gr-tl-track');
+        if (!track || e.target.closest('.gr-tl-block')) return;
+        e.preventDefault();
+        _tlTrackEl = track;
+        _tlDragStartM = getTlMin(track, e.clientX);
+        track.setPointerCapture && track.setPointerCapture(e.pointerId);
+        updateTlSel(track, _tlDragStartM, Math.min(1440, _tlDragStartM + 30));
+      });
+      pane.addEventListener('pointermove', (e) => {
+        if (_tlDragStartM === null || !_tlTrackEl) return;
+        const cur = getTlMin(_tlTrackEl, e.clientX);
+        updateTlSel(_tlTrackEl, Math.min(_tlDragStartM, cur), Math.max(_tlDragStartM, cur));
+      });
+      pane.addEventListener('pointerup', (e) => {
+        if (_tlDragStartM === null || !_tlTrackEl) return;
+        const cur = getTlMin(_tlTrackEl, e.clientX);
+        const s = Math.min(_tlDragStartM, cur);
+        let en = Math.max(_tlDragStartM, cur);
+        if (en - s < 15) en = Math.min(1440, s + 60);
+        const sel = _tlTrackEl.querySelector('#gr-tl-sel');
+        if (sel) sel.hidden = true;
+        _tlDragStartM = null;
+        _tlTrackEl = null;
+        const todayStr = root.GrowthEngine.getGrowthDate();
+        openBlockModal(_active24hDate || todayStr, null, s === 1440 ? 1380 : s, en);
+      });
 
       if (typeof ResizeObserver === 'function') {
         _resizeObserver = new ResizeObserver(() => { drawFlowArrows(); drawAnalyticsCharts(); });
