@@ -1,5 +1,5 @@
 {
-  "crawled_at": "2026-12-19T13:41:31.210Z",
+  "crawled_at": "2026-12-27T09:05:09.442Z",
   "courses": [
     {
       "id": "5",
@@ -24621,9 +24621,9 @@
       "id": "141",
       "name": "EM for GATE 2028",
       "cleanName": "Engineering Mathematics",
-      "total_videos": 49,
-      "total_duration_secs": 218627,
-      "total_duration_formatted": "60h 43m 47s (218,627s)",
+      "total_videos": 53,
+      "total_duration_secs": 242435,
+      "total_duration_formatted": "67h 20m 35s (242,435s)",
       "chapters": [
         {
           "name": "Linear Algebra",
@@ -24683,15 +24683,19 @@
         },
         {
           "name": "Probability",
-          "total_videos": 6,
-          "total_duration_secs": 22827,
+          "total_videos": 10,
+          "total_duration_secs": 46635,
           "video_ids": [
             "3646",
             "3648",
             "3650",
             "3652",
             "3654",
-            "3656"
+            "3656",
+            "3659",
+            "3661",
+            "3663",
+            "3667"
           ]
         },
         {
@@ -25365,6 +25369,58 @@
                   ],
                   "folder_path_str": "Probability",
                   "chapter": "Probability"
+                },
+                {
+                  "id": "3659",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Independent Events Part 2",
+                  "duration": "1 hrs 23 mins 5 secs",
+                  "duration_in_secs": 4985,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
+                },
+                {
+                  "id": "3661",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Independent Events Part 3",
+                  "duration": "1 hrs 47 mins 23 secs",
+                  "duration_in_secs": 6443,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
+                },
+                {
+                  "id": "3663",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Total probabilty part 1",
+                  "duration": "1 hrs 45 mins 16 secs",
+                  "duration_in_secs": 6316,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
+                },
+                {
+                  "id": "3667",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Total probabilty and Baye's Theorem",
+                  "duration": "1 hrs 41 mins 4 secs",
+                  "duration_in_secs": 6064,
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
                 }
               ]
             }
@@ -26004,6 +26060,58 @@
               ],
               "folder_path_str": "Probability",
               "chapter": "Probability"
+            },
+            {
+              "id": "3659",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Independent Events Part 2",
+              "duration": "1 hrs 23 mins 5 secs",
+              "duration_in_secs": 4985,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
+            },
+            {
+              "id": "3661",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Independent Events Part 3",
+              "duration": "1 hrs 47 mins 23 secs",
+              "duration_in_secs": 6443,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
+            },
+            {
+              "id": "3663",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Total probabilty part 1",
+              "duration": "1 hrs 45 mins 16 secs",
+              "duration_in_secs": 6316,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
+            },
+            {
+              "id": "3667",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Total probabilty and Baye's Theorem",
+              "duration": "1 hrs 41 mins 4 secs",
+              "duration_in_secs": 6064,
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
             }
           ]
         }
@@ -26638,6 +26746,58 @@
           "title": "Independent Events Part 1",
           "duration": "46 mins 51 secs",
           "duration_in_secs": 2811,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3659",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Independent Events Part 2",
+          "duration": "1 hrs 23 mins 5 secs",
+          "duration_in_secs": 4985,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3661",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Independent Events Part 3",
+          "duration": "1 hrs 47 mins 23 secs",
+          "duration_in_secs": 6443,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3663",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Total probabilty part 1",
+          "duration": "1 hrs 45 mins 16 secs",
+          "duration_in_secs": 6316,
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3667",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Total probabilty and Baye's Theorem",
+          "duration": "1 hrs 41 mins 4 secs",
+          "duration_in_secs": 6064,
           "folder_path": [
             "Probability"
           ],
