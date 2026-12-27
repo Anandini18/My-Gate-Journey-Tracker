@@ -238,7 +238,9 @@
     const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
     const viewMode = (data.settings && data.settings.trackerView) === 'cards' ? 'cards' : 'grid';
     const isDemo = Boolean(root.GrowthStore && root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode());
-    const habits = (data.habits || []).filter((h) => !h.deletedAt && !h.archivedFrom).sort((a, b) => (a.order || 0) - (b.order || 0));
+    const habits = (data.habits || [])
+      .filter((h) => !h.deletedAt && !h.archivedFrom && !(Array.isArray(h.removedMonths) && h.removedMonths.includes(monthKey)))
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
 
     const renderMenu = (h) => _openMenuId === h.id ? `
       <div class="gr-menu-pop" role="menu">
@@ -382,12 +384,32 @@
     const iPct = (s24.importantLostMins / 1440) * 100;
     const sPct = (s24.sleepMins / 1440) * 100;
 
-    const nodesHtml = s24.blocks.map((b, idx) => `
-      <button type="button" class="gr-flow-node kind-${esc(b.kind)}"
-        data-gr-action="open-block-popover" data-block-id="${esc(b.id)}" data-idx="${idx}">
-        <span class="gr-flow-time">${svgIcon(kindIcon[b.kind] || 'clock', 11)} ${root.GrowthEngine.formatMinsHHMM(b.start)}–${root.GrowthEngine.formatMinsHHMM(b.end)} · ${dur(b.end - b.start)}</span>
-        <span class="gr-flow-label">${esc(b.label || labels[b.kind] || b.kind)}</span>
-      </button>`).join('');
+    const timelineEntries = [];
+    let cursor = 0;
+    s24.blocks.forEach((b) => {
+      if (b.start > cursor) timelineEntries.push({ isGap: true, start: cursor, end: b.start });
+      timelineEntries.push(b);
+      cursor = Math.max(cursor, b.end);
+    });
+    if (cursor < 1440) timelineEntries.push({ isGap: true, start: cursor, end: 1440 });
+
+    const nodesHtml = timelineEntries.map((entry, idx) => {
+      const timeRange = `${root.GrowthEngine.formatMinsHHMM(entry.start)}–${root.GrowthEngine.formatMinsHHMM(entry.end)} · ${dur(entry.end - entry.start)}`;
+      if (entry.isGap) {
+        return `
+          <button type="button" class="gr-flow-node kind-unlogged"
+            data-gr-action="open-block-modal" data-start="${entry.start}" data-end="${entry.end}" data-idx="${idx}">
+            <span class="gr-flow-time">${svgIcon('clock', 11)} ${timeRange}</span>
+            <span class="gr-flow-label">+ Log time</span>
+          </button>`;
+      }
+      return `
+        <button type="button" class="gr-flow-node kind-${esc(entry.kind)}"
+          data-gr-action="open-block-popover" data-block-id="${esc(entry.id)}" data-idx="${idx}">
+          <span class="gr-flow-time">${svgIcon(kindIcon[entry.kind] || 'clock', 11)} ${timeRange}</span>
+          <span class="gr-flow-label">${esc(entry.label || labels[entry.kind] || entry.kind)}</span>
+        </button>`;
+    }).join('');
 
     const prepStart = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
     const themeMode = (_storeRef && _storeRef.theme) || 'dark';
@@ -407,16 +429,22 @@
       return `<span class="gr-tl-gridline ${h % 3 === 0 ? 'is-major' : ''}" style="left:${pct.toFixed(3)}%;"></span>`;
     }).join('');
 
-    const tlBlocksHtml = s24.blocks.map((b) => {
-      const leftPct = (b.start / 1440) * 100;
-      const widthPct = Math.max(0.8, ((b.end - b.start) / 1440) * 100);
-      const lbl = b.label || labels[b.kind] || b.kind;
-      const timeStr = `${root.GrowthEngine.formatMinsHHMM(b.start)}–${root.GrowthEngine.formatMinsHHMM(b.end)} · ${dur(b.end - b.start)}`;
-      return `<button type="button" class="gr-tl-block kind-${esc(b.kind)}"
+    const tlItemsHtml = timelineEntries.map((entry) => {
+      const leftPct = (entry.start / 1440) * 100;
+      const widthPct = Math.max(0.8, ((entry.end - entry.start) / 1440) * 100);
+      const timeStr = `${root.GrowthEngine.formatMinsHHMM(entry.start)}–${entry.end === 1440 ? '24:00' : root.GrowthEngine.formatMinsHHMM(entry.end)} · ${dur(entry.end - entry.start)}`;
+      if (entry.isGap) {
+        return `<div class="gr-tl-gap"
+          style="left:${leftPct.toFixed(3)}%;width:${widthPct.toFixed(3)}%;"
+          data-start="${entry.start}" data-end="${entry.end}"
+          data-gr-tip="Free: ${timeStr} · Click to fill or drag"></div>`;
+      }
+      const lbl = entry.label || labels[entry.kind] || entry.kind;
+      return `<button type="button" class="gr-tl-block kind-${esc(entry.kind)}"
         style="left:${leftPct.toFixed(3)}%;width:${widthPct.toFixed(3)}%;"
-        data-gr-action="open-block-popover" data-block-id="${esc(b.id)}"
-        data-tip="${esc(lbl)} (${timeStr})" aria-label="${esc(lbl)} ${timeStr}">
-        ${widthPct >= 6 ? `<span class="gr-tl-block-lbl">${esc(lbl)}</span>` : ''}
+        data-gr-action="open-block-popover" data-block-id="${esc(entry.id)}"
+        data-gr-tip="${esc(lbl)} (${timeStr})" aria-label="${esc(lbl)} ${timeStr}">
+        <span class="gr-tl-block-lbl">${esc(lbl)}</span>
       </button>`;
     }).join('');
 
@@ -430,7 +458,6 @@
         <div class="gr-sec-head">
           <div class="gr-sec-left">
             <h2 class="gr-sec-title">My 24 Hours · ${esc(formatReadableDay(dateStr))}</h2>
-            <span class="gr-sec-hint">Drag on the 24h graph to select a time range, or click any block</span>
           </div>
           <div class="gr-controls">
             <button type="button" class="gr-btn" data-gr-action="24h-prev" aria-label="Previous day">&lt;</button>
@@ -444,102 +471,19 @@
           </div>
         </div>
 
-        <div class="gr-totals-line">
-          <span><span style="color:var(--day-pri, var(--home-pri));">●</span> ${dur(s24.productiveMins)} ${esc(labels.productive.toLowerCase())}</span>
-          <span><span style="color:var(--cal-missed-ink);">●</span> ${dur(s24.wastedMins)} ${esc(labels.wasted.toLowerCase())}</span>
-          <span><span style="color:var(--day-imp, var(--home-imp));">●</span> ${dur(s24.importantLostMins)} ${esc(labels.important_lost.toLowerCase())}</span>
-          <span>◌ ${dur(s24.sleepMins)} sleep</span>
-          <span style="color:var(--text-muted);">· ${dur(s24.unloggedMins)} unlogged</span>
-        </div>
-
         <div class="gr-tl-wrap">
           <div class="gr-tl-axis">${hrTicks}</div>
           <div class="gr-tl-track" id="gr-tl-track" role="application" aria-label="24 hour timeline graph from 00:00 to 24:00">
             ${hrLines}
-            ${tlBlocksHtml}
+            ${tlItemsHtml}
             ${nowLineHtml}
             <div class="gr-tl-sel" id="gr-tl-sel" hidden><span class="gr-tl-sel-lbl" id="gr-tl-sel-lbl"></span></div>
-          </div>
-        </div>
-
-        <div class="gr-flow-stage" id="gr-flow-stage">
-          <div class="gr-flow-inner" id="gr-flow-inner">
-            <svg class="gr-flow-svg" id="gr-flow-svg" aria-hidden="true"></svg>
-            <div class="gr-flow-grid" id="gr-flow-grid">
-              ${nodesHtml || `<button type="button" class="gr-flow-node kind-sleep" data-gr-action="open-block-modal" data-start="0" data-end="360"><span class="gr-flow-time">No blocks yet</span><span class="gr-flow-label">+ Log your first block</span></button>`}
-            </div>
-            <div id="gr-flow-gaps"></div>
           </div>
         </div>
       </section>`;
   }
 
-  function drawFlowArrows() {
-    if (!_paneRef || !_storeRef) return;
-    const stage = _paneRef.querySelector('#gr-flow-inner') || _paneRef.querySelector('#gr-flow-stage');
-    const grid = _paneRef.querySelector('#gr-flow-grid');
-    const svg = _paneRef.querySelector('#gr-flow-svg');
-    const gapsHost = _paneRef.querySelector('#gr-flow-gaps');
-    if (!stage || !grid || !svg || !gapsHost) return;
-
-    const nodes = Array.from(grid.querySelectorAll('[data-block-id]'));
-    svg.innerHTML = '';
-    gapsHost.innerHTML = '';
-    if (nodes.length < 2) return;
-
-    const data = root.GrowthStore.loadData();
-    const dateStr = _active24hDate || root.GrowthEngine.getGrowthDate();
-    const blocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[dateStr]);
-    const sr = stage.getBoundingClientRect();
-    if (!sr.width) return;
-
-    const defs = '<defs><marker id="gr-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 2 L8 5 L2 8" fill="none" stroke="var(--home-pri)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>';
-    let paths = '';
-
-    for (let i = 0; i < nodes.length - 1; i++) {
-      const a = nodes[i].getBoundingClientRect();
-      const b = nodes[i + 1].getBoundingClientRect();
-      const sameRow = Math.abs(a.top - b.top) < 20;
-
-      let mx = 0, my = 0;
-      if (sameRow) {
-        const x1 = a.right - sr.left + 3;
-        const y1 = a.top + a.height / 2 - sr.top;
-        const x2 = b.left - sr.left - 4;
-        const y2 = b.top + b.height / 2 - sr.top;
-        mx = (x1 + x2) / 2;
-        my = y1;
-        paths += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="var(--home-pri)" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#gr-arr)"/>`;
-      } else {
-        // Clean short wrap indicator at end of row & start of next row (no long cross-screen line)
-        const ax = a.right - sr.left + 3;
-        const ay = a.top + a.height / 2 - sr.top;
-        const bx = b.left - sr.left - 4;
-        const by = b.top + b.height / 2 - sr.top;
-        mx = (a.left + a.width / 2 - sr.left);
-        my = (a.bottom + b.top) / 2 - sr.top;
-        paths += `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)} q 8 0 8 10" fill="none" stroke="var(--home-pri)" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 3"/>`;
-        paths += `<path d="M${(bx - 12).toFixed(1)} ${(by - 8).toFixed(1)} q 0 8 10 8" fill="none" stroke="var(--home-pri)" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#gr-arr)"/>`;
-      }
-
-      const b1 = blocks[i];
-      const b2 = blocks[i + 1];
-      if (b1 && b2 && b2.start > b1.end) {
-        const gapMins = b2.start - b1.end;
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'gr-gap-chip';
-        chip.setAttribute('data-gr-action', 'open-block-modal');
-        chip.setAttribute('data-start', String(b1.end));
-        chip.setAttribute('data-end', String(b2.start));
-        chip.style.left = `${mx.toFixed(1)}px`;
-        chip.style.top = `${my.toFixed(1)}px`;
-        chip.textContent = `+${root.GrowthEngine.formatMinsDuration(gapMins)}`;
-        gapsHost.appendChild(chip);
-      }
-    }
-    svg.innerHTML = defs + paths;
-  }
+  function drawFlowArrows() {}
 
   function renderAnalyticsRow(data, monthKey, daysInMonth, todayStr, active24hDate) {
     const [yStr, mStr] = monthKey.split('-');
@@ -563,8 +507,9 @@
         ? `Best stretch: ${fmtHr(bestHr)}–${fmtHr((bestHr + 2) % 24)} · ${root.GrowthEngine.formatMinsDuration(dayStats24.productiveMins)} productive`
         : `${root.GrowthEngine.formatMinsDuration(dayStats24.loggedMins)} logged today`;
 
-    let totalMonthProd = 0, totalMonthDays = 0;
+    let totalMonthProd = 0, totalMonthSleep = 0, totalMonthWasted = 0, totalMonthDays = 0, goalMetDays = 0;
     const isDemo = Boolean(root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode());
+    const goalH = (data.settings && Number(data.settings.dailyGoalHours)) || 6;
     const subjTags = new Set();
     for (let d = 1; d <= daysInMonth; d++) {
       const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
@@ -573,12 +518,20 @@
       if (s.blocks.length > 0) {
         totalMonthDays++;
         totalMonthProd += s.productiveMins;
+        totalMonthSleep += s.sleepMins;
+        totalMonthWasted += s.wastedMins;
+        if ((s.productiveMins / 60) >= goalH) goalMetDays++;
         Object.keys(s.byTag).forEach((t) => subjTags.add(t));
       }
     }
     const avgProdStr = totalMonthDays > 0 ? root.GrowthEngine.formatMinsDuration(Math.round(totalMonthProd / totalMonthDays)) : '0m';
-    const goalH = (data.settings && Number(data.settings.dailyGoalHours)) || 6;
+    const avgSleepStr = totalMonthDays > 0 ? root.GrowthEngine.formatMinsDuration(Math.round(totalMonthSleep / totalMonthDays)) : '0m';
+    const totalProdHours = Math.round(totalMonthProd / 60);
+    const goalMetPct = totalMonthDays > 0 ? Math.round((goalMetDays / totalMonthDays) * 100) : 0;
     const monthTakeaway = totalMonthDays === 0 ? 'Log blocks to see monthly trends.' : `Avg ${avgProdStr} productive/day across ${totalMonthDays} logged day(s)`;
+    const monthVerdict = totalMonthDays === 0
+      ? 'Log blocks across the month to see your summary.'
+      : `${goalMetDays}/${totalMonthDays} days met your ${goalH}h goal (${goalMetPct}%) · ${root.GrowthEngine.formatMinsDuration(totalMonthWasted)} wasted total.`;
 
     let monthLegend = '';
     if (tab === 'hours') {
@@ -671,18 +624,14 @@
         </div>`;
     } else {
       const ribbonRows = [];
-      const prepStartTm = (_storeRef && _storeRef.state && _storeRef.state.prep_start_date) || '2026-11-01';
-      const themeModeTm = (_storeRef && _storeRef.theme) || 'dark';
       for (let d = 1; d <= daysInMonth; d++) {
         const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
         if (!isDemo && dStr > todayStr) continue;
-        const dayPri = root.GrowthEngine.getDayTheme(dStr, prepStartTm, themeModeTm).pri;
-        const dayImp = getAltAccent(dStr, prepStartTm, themeModeTm);
         const blocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[dStr]);
         const segs = blocks.map((b) => {
           const l = (b.start / 1440) * 100;
           const w = ((b.end - b.start) / 1440) * 100;
-          const bg = b.kind === 'productive' ? dayPri : (b.kind === 'wasted' ? 'var(--cal-missed-ink)' : (b.kind === 'important_lost' ? dayImp : 'var(--text-muted)'));
+          const bg = b.kind === 'productive' ? 'var(--home-pri)' : (b.kind === 'wasted' ? 'var(--cal-missed-ink)' : (b.kind === 'important_lost' ? 'var(--home-imp)' : 'var(--text-muted)'));
           return `<span style="position:absolute;top:0;bottom:0;left:${l.toFixed(1)}%;width:${w.toFixed(1)}%;background:${bg};opacity:${b.kind === 'sleep' ? 0.22 : 0.78};"></span>`;
         }).join('');
         ribbonRows.push(`<div class="gr-ribbon-row" data-gr-action="jump-24h" data-date="${dStr}"><span class="gr-ribbon-lbl">${(d === 1 || d % 5 === 0) ? d : ''}</span><div class="gr-ribbon-track" title="${dStr}">${segs}</div></div>`);
@@ -727,28 +676,24 @@
           </div>
           <div class="gr-chart-takeaway">${esc(dayTakeaway)}</div>
           <div class="gr-chart-host" id="gr-day-rhythm-host"></div>
-          <div class="gr-chart-legend">
-            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--day-pri, var(--home-pri));"></span>Productive</span>
-            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--day-imp, var(--home-imp));"></span>Important</span>
-            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--cal-missed-ink);"></span>Wasted</span>
-            <span class="gr-leg-item"><span class="gr-leg-dot" style="background:var(--text-muted);opacity:0.4;"></span>Sleep</span>
-          </div>
-          <div class="gr-day-summary" aria-label="Final summary for the day">
-            <div class="gr-ds-grid">
-              <div class="gr-ds-stat">
-                <span class="gr-ds-val tabular" style="color:var(--day-pri, var(--home-pri));">${awakeLogged > 0 ? `${focusRatio}%` : '—'}</span>
-                <span class="gr-ds-lbl">Focus score</span>
+          <div class="gr-card-bottom">
+            <div class="gr-day-summary" aria-label="Final summary for the day">
+              <div class="gr-ds-grid">
+                <div class="gr-ds-stat">
+                  <span class="gr-ds-val tabular" style="color:var(--day-pri, var(--home-pri));">${awakeLogged > 0 ? `${focusRatio}%` : '—'}</span>
+                  <span class="gr-ds-lbl">Focus score</span>
+                </div>
+                <div class="gr-ds-stat">
+                  <span class="gr-ds-val tabular">${durFmt(dayStats24.sleepMins)}</span>
+                  <span class="gr-ds-lbl">Sleep</span>
+                </div>
+                <div class="gr-ds-stat">
+                  <span class="gr-ds-val tabular">${durFmt(totalLogged)}</span>
+                  <span class="gr-ds-lbl">Logged / 24h</span>
+                </div>
               </div>
-              <div class="gr-ds-stat">
-                <span class="gr-ds-val tabular">${durFmt(dayStats24.sleepMins)}</span>
-                <span class="gr-ds-lbl">Sleep</span>
-              </div>
-              <div class="gr-ds-stat">
-                <span class="gr-ds-val tabular">${durFmt(totalLogged)}</span>
-                <span class="gr-ds-lbl">Logged / 24h</span>
-              </div>
+              <p class="gr-ds-verdict">${esc(dayVerdict)}</p>
             </div>
-            <p class="gr-ds-verdict">${esc(dayVerdict)}</p>
           </div>
         </section>
 
@@ -765,9 +710,29 @@
             </div>
           </div>
           <div class="gr-chart-takeaway">${esc(monthTakeaway)}</div>
-          ${moodPickerHtml}
-          <div class="gr-chart-host" id="gr-month-chart-host"></div>
-          <div class="gr-chart-legend">${monthLegend}</div>
+          <div class="gr-mon-mid">
+            ${moodPickerHtml}
+            <div class="gr-chart-host" id="gr-month-chart-host"></div>
+          </div>
+          <div class="gr-card-bottom">
+            <div class="gr-day-summary" aria-label="Month summary">
+              <div class="gr-ds-grid">
+                <div class="gr-ds-stat">
+                  <span class="gr-ds-val tabular" style="color:var(--home-pri);">${goalMetDays}/${totalMonthDays}</span>
+                  <span class="gr-ds-lbl">Goal met</span>
+                </div>
+                <div class="gr-ds-stat">
+                  <span class="gr-ds-val tabular">${avgSleepStr}</span>
+                  <span class="gr-ds-lbl">Avg sleep</span>
+                </div>
+                <div class="gr-ds-stat">
+                  <span class="gr-ds-val tabular">${totalProdHours}h</span>
+                  <span class="gr-ds-lbl">Total prod</span>
+                </div>
+              </div>
+              <p class="gr-ds-verdict">${esc(monthVerdict)}</p>
+            </div>
+          </div>
         </section>
 
         <section class="gr-card" aria-label="My Time Map">
@@ -782,34 +747,78 @@
             </div>
           </div>
           <div class="gr-chart-takeaway">${esc(tmTakeaway)}</div>
-          ${timeMapBody}
+          <div class="gr-tm-mid">${timeMapBody}</div>
+          <div class="gr-card-bottom">
           ${tmTab === 'heatmap' ? `<div class="gr-timemap-doodle" aria-hidden="true">
-            <svg class="gr-timemap-doodle-svg" viewBox="0 0 360 80" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Axes & subtle horizontal gridlines -->
-              <path d="M24 10 V68 H344" opacity="0.45"/>
-              <line x1="24" y1="48" x2="344" y2="48" stroke-dasharray="3 4" opacity="0.22"/>
-              <line x1="24" y1="28" x2="344" y2="28" stroke-dasharray="3 4" opacity="0.22"/>
-              <!-- Rising bar chart -->
-              <rect class="gr-doodle-bar" x="42"  y="46" width="24" height="22" rx="4" fill="var(--home-tint)" style="animation-delay:0s"/>
-              <rect class="gr-doodle-bar" x="86"  y="38" width="24" height="30" rx="4" fill="var(--home-tint)" style="animation-delay:0.12s"/>
-              <rect class="gr-doodle-bar" x="130" y="42" width="24" height="26" rx="4" fill="var(--home-tint)" style="animation-delay:0.24s"/>
-              <rect class="gr-doodle-bar" x="174" y="28" width="24" height="40" rx="4" fill="var(--home-tint)" style="animation-delay:0.36s"/>
-              <rect class="gr-doodle-bar" x="218" y="33" width="24" height="35" rx="4" fill="var(--home-tint)" style="animation-delay:0.48s"/>
-              <rect class="gr-doodle-bar" x="262" y="21" width="24" height="47" rx="4" fill="var(--home-tint)" style="animation-delay:0.6s"/>
-              <rect class="gr-doodle-bar" x="306" y="14" width="24" height="54" rx="4" fill="var(--home-tint)" style="animation-delay:0.72s"/>
-              <!-- Trend line drawing across bar peaks -->
-              <path class="gr-doodle-trend" pathLength="1" d="M54 40 L98 32 L142 36 L186 22 L230 27 L274 15 L318 8" stroke-width="1.75"/>
-              <g class="gr-doodle-dot">
-                <circle cx="54"  cy="40" r="2.8" fill="var(--bg)"/>
-                <circle cx="98"  cy="32" r="2.8" fill="var(--bg)"/>
-                <circle cx="142" cy="36" r="2.8" fill="var(--bg)"/>
-                <circle cx="186" cy="22" r="2.8" fill="var(--bg)"/>
-                <circle cx="230" cy="27" r="2.8" fill="var(--bg)"/>
-                <circle cx="274" cy="15" r="2.8" fill="var(--bg)"/>
-                <circle cx="318" cy="8"  r="2.8" fill="var(--bg)"/>
+            <svg class="gr-timemap-doodle-svg" viewBox="0 0 420 84" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Axes & subtle dashed gridlines -->
+              <path d="M56 8 V70 H364" opacity="0.45"/>
+              <line x1="56" y1="54" x2="364" y2="54" stroke-dasharray="3 4" opacity="0.22"/>
+              <line x1="56" y1="38" x2="364" y2="38" stroke-dasharray="3 4" opacity="0.22"/>
+              <line x1="56" y1="22" x2="364" y2="22" stroke-dasharray="3 4" opacity="0.22"/>
+              <!-- Left surrounding mini donut gauge -->
+              <g transform="translate(24, 42)">
+                <circle cx="0" cy="0" r="14" opacity="0.25"/>
+                <circle cx="0" cy="0" r="14" stroke-dasharray="58 88" stroke-width="2.4" stroke-linecap="round" transform="rotate(-90)"/>
+                <circle cx="0" cy="0" r="5.5" fill="var(--home-tint)"/>
+                <circle class="gr-doodle-dot" cx="0" cy="-21" r="1.8" fill="currentColor" stroke="none"/>
+                <circle class="gr-doodle-dot" cx="0" cy="21" r="1.8" fill="currentColor" stroke="none" style="animation-delay:0.6s"/>
               </g>
+              <!-- Rising bar chart spanning full center width -->
+              <rect class="gr-doodle-bar" x="72"  y="48" width="28" height="22" rx="4" fill="var(--home-tint)" style="animation-delay:0s"/>
+              <rect class="gr-doodle-bar" x="114" y="39" width="28" height="31" rx="4" fill="var(--home-tint)" style="animation-delay:0.12s"/>
+              <rect class="gr-doodle-bar" x="156" y="44" width="28" height="26" rx="4" fill="var(--home-tint)" style="animation-delay:0.24s"/>
+              <rect class="gr-doodle-bar" x="198" y="30" width="28" height="40" rx="4" fill="var(--home-tint)" style="animation-delay:0.36s"/>
+              <rect class="gr-doodle-bar" x="240" y="35" width="28" height="35" rx="4" fill="var(--home-tint)" style="animation-delay:0.48s"/>
+              <rect class="gr-doodle-bar" x="282" y="23" width="28" height="47" rx="4" fill="var(--home-tint)" style="animation-delay:0.6s"/>
+              <rect class="gr-doodle-bar" x="324" y="15" width="28" height="55" rx="4" fill="var(--home-tint)" style="animation-delay:0.72s"/>
+              <!-- Trend line with arrow tip -->
+              <path class="gr-doodle-trend" pathLength="1" d="M86 42 L128 33 L170 38 L212 24 L254 29 L296 17 L338 9" stroke-width="1.85"/>
+              <path class="gr-doodle-dot" d="M332 7 L339 8 L336 15" stroke-width="1.6"/>
+              <g class="gr-doodle-dot">
+                <circle cx="86"  cy="42" r="2.6" fill="var(--bg)"/>
+                <circle cx="128" cy="33" r="2.6" fill="var(--bg)"/>
+                <circle cx="170" cy="38" r="2.6" fill="var(--bg)"/>
+                <circle cx="212" cy="24" r="2.6" fill="var(--bg)"/>
+                <circle cx="254" cy="29" r="2.6" fill="var(--bg)"/>
+                <circle cx="296" cy="17" r="2.6" fill="var(--bg)"/>
+                <circle cx="338" cy="9"  r="2.6" fill="var(--bg)"/>
+              </g>
+              <!-- Right surrounding focus clock & floating accents -->
+              <g transform="translate(396, 42)">
+                <circle cx="0" cy="0" r="14" fill="var(--home-tint)"/>
+                <path d="M0 -7.5 V0 L5 3" stroke-width="1.6"/>
+                <circle cx="0" cy="-21" r="1.8" fill="currentColor" stroke="none" opacity="0.6"/>
+                <circle cx="0" cy="21" r="1.8" fill="currentColor" stroke="none" opacity="0.6"/>
+              </g>
+              <!-- Subtle bottom axis tick marks -->
+              <path d="M86 70 v4 M128 70 v4 M170 70 v4 M212 70 v4 M254 70 v4 M296 70 v4 M338 70 v4" opacity="0.45"/>
             </svg>
-          </div>` : ''}
+          </div>` : (() => {
+            const peakWastedMsg = root.GrowthEngine.findPeakWastedWindow
+              ? root.GrowthEngine.findPeakWastedWindow(data.days, monthKey)
+              : '';
+            const peakHrLbl = bestHrSlot >= 0 ? fmtHr(bestHrSlot) : '—';
+            const verdict = peakWastedMsg || 'Click any day strip above to open or edit its 24h timeline.';
+            return `<div class="gr-day-summary" aria-label="By day summary">
+              <div class="gr-ds-grid">
+                <div class="gr-ds-stat">
+                  <span class="gr-ds-val tabular" style="color:var(--home-pri);">${totalMonthDays}</span>
+                  <span class="gr-ds-lbl">Days logged</span>
+                </div>
+                <div class="gr-ds-stat">
+                  <span class="gr-ds-val tabular">${peakHrLbl}</span>
+                  <span class="gr-ds-lbl">Peak hour</span>
+                </div>
+                <div class="gr-ds-stat">
+                  <span class="gr-ds-val tabular">${bestDow >= 0 ? wdNames[bestDow] : '—'}</span>
+                  <span class="gr-ds-lbl">Best day</span>
+                </div>
+              </div>
+              <p class="gr-ds-verdict">${esc(verdict)}</p>
+            </div>`;
+          })()}
+          </div>
         </section>
       </div>`;
   }
@@ -817,7 +826,7 @@
   function renderMilestones(data, todayStr, lectureDatesMap, aptLogsMap) {
     const list = root.GrowthEngine.MILESTONES || [];
     const habits = (data.habits || [])
-      .filter((h) => !h.deletedAt && !h.archivedFrom)
+      .filter((h) => !h.deletedAt && !h.archivedFrom && !(Array.isArray(h.removedMonths) && h.removedMonths.includes(_monthKey)))
       .sort((a, b) => (a.order || 0) - (b.order || 0));
 
     const headerCols = list.map((m) => `<th class="gr-ms-th" title="${esc(m.label)} (${m.days}d)">${esc(m.label)}<span class="gr-ms-th-sub">${m.days}d</span></th>`).join('');
@@ -879,6 +888,46 @@
               ${rowsHtml || `<tr><td colspan="${list.length + 2}" style="padding:12px;color:var(--text-muted);font-size:13px;">Add a habit to track milestones.</td></tr>`}
             </tbody>
           </table>
+        </div>
+        <div class="gr-ms-crab-stage" style="--crab-h:${habits.length <= 1 ? 156 : (habits.length === 2 ? 140 : (habits.length === 3 ? 118 : (habits.length === 4 ? 96 : (habits.length === 5 ? 80 : 64))))}px;" aria-hidden="true">
+          <svg class="gr-ms-crab-svg" viewBox="0 0 540 76" preserveAspectRatio="xMidYMax meet" fill="none" stroke="var(--home-pri, #5eead4)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="16" y1="64" x2="524" y2="64" stroke-dasharray="4 6" opacity="0.35"/>
+            <g class="gr-ms-crab-walker">
+              <g transform="translate(-40, 0)">
+                <g class="prep-crab-body">
+                  <g class="prep-crab-legs-l">
+                    <path d="M103 48 L91 52 L87 60"/>
+                    <path d="M106 51 L95 57 L93 63"/>
+                    <path d="M111 53 L103 59 L102 64"/>
+                  </g>
+                  <g class="prep-crab-legs-r">
+                    <path d="M137 48 L149 52 L153 60"/>
+                    <path d="M134 51 L145 57 L147 63"/>
+                    <path d="M129 53 L137 59 L138 64"/>
+                  </g>
+                  <g class="prep-crab-claw-l">
+                    <path d="M101 42 L91 34 L88 26"/>
+                    <path class="prep-claw-pinch-l" d="M88 26 C81 24, 80 15, 86 14 L88 20 L92 14 C97 16, 95 24, 88 26 Z" fill="var(--home-tint, rgba(94,234,212,0.14))"/>
+                  </g>
+                  <g class="prep-crab-claw-r">
+                    <path d="M139 42 L149 34 L152 26"/>
+                    <path class="prep-claw-pinch-r" d="M152 26 C145 24, 143 16, 148 14 L152 20 L154 14 C160 15, 159 24, 152 26 Z" fill="var(--home-tint, rgba(94,234,212,0.14))"/>
+                  </g>
+                  <line x1="112" y1="36" x2="110" y2="28"/>
+                  <line x1="128" y1="36" x2="130" y2="28"/>
+                  <circle cx="110" cy="25" r="3" fill="var(--surface, #0f172a)"/>
+                  <circle cx="130" cy="25" r="3" fill="var(--surface, #0f172a)"/>
+                  <circle class="prep-crab-eye" cx="110" cy="25" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
+                  <circle class="prep-crab-eye" cx="130" cy="25" r="1.2" fill="var(--home-pri, #5eead4)" stroke="none"/>
+                  <path d="M99 47 C97 34, 143 34, 141 47 C140 56, 100 56, 99 47 Z" fill="var(--home-tint, rgba(94,234,212,0.16))"/>
+                  <path d="M111 40 Q120 38 129 40" stroke-width="1.2" opacity="0.55"/>
+                  <path d="M115 47 Q120 51 125 47" stroke-width="1.45"/>
+                </g>
+                <path class="prep-crab-note n1" d="M68 29 V19 L74 17 V26 M68 29 A2.2 2.2 0 1 1 64 29 A2.2 2.2 0 1 1 68 29"/>
+                <path class="prep-subj-star" d="M174 20 L175.6 23.2 L179 24.8 L175.6 26.4 L174 29.6 L172.4 26.4 L169 24.8 L172.4 23.2 Z" fill="var(--home-pri, #5eead4)" stroke="none"/>
+              </g>
+            </g>
+          </svg>
         </div>
       </section>`;
   }
@@ -1026,10 +1075,12 @@
     const todayMonth = todayStr.slice(0, 7);
     const daysLeft = monthKey === todayMonth ? Math.max(0, daysInMonth - Number(todayStr.slice(8, 10))) : (monthKey > todayMonth ? daysInMonth : 0);
 
+    const hasSlot3 = Boolean(slots[2] && slots[2].title);
+    const visibleIndices = hasSlot3 ? [0, 1, 2] : [0, 1];
     let doneGoals = 0;
     let totalGoals = 0;
     let remUnits = 0;
-    const slotStates = [0, 1, 2].map((idx) => {
+    const slotStates = visibleIndices.map((idx) => {
       const g = slots[idx];
       if (!g || !g.title) return { idx, g: null, p: null };
       totalGoals++;
@@ -1052,11 +1103,12 @@
       }
     }
 
+    const wpCount = slotStates.length;
+    const svgW = wpCount === 2 ? 70 : 112;
     const waypointsSvg = `
-      <svg class="gr-month-trail-svg" viewBox="0 0 112 20" fill="none" aria-hidden="true">
-        <line x1="14" y1="10" x2="98" y2="10" stroke="var(--home-line)" stroke-width="1.5" stroke-dasharray="3 3"/>
-        ${[0, 1, 2].map((i) => {
-      const st = slotStates[i];
+      <svg class="gr-month-trail-svg" style="width:${svgW}px;" viewBox="0 0 ${svgW} 20" fill="none" aria-hidden="true">
+        <line x1="14" y1="10" x2="${svgW - 14}" y2="10" stroke="var(--home-line)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        ${slotStates.map((st, i) => {
       const cx = 14 + i * 42;
       const achieved = Boolean(st.p && st.p.done);
       const hasGoal = Boolean(st.g);
@@ -1106,35 +1158,37 @@
               <div class="gr-goal-plant-corner" title="${p.pct}% growth stage">${renderGoalPlantSvg(p.pct)}</div>
             </div>
 
-            <div class="gr-goal-meta-row">
-              <span class="gr-goal-chip">${typeLabel}</span>
-              <span class="gr-goal-status ${p.done ? 'is-done' : ''}">${statusText}</span>
-              ${extra > 0 ? `<span class="gr-goal-extra tabular">+${extra} extra</span>` : ''}
-            </div>
-
-            <div class="gr-goal-title-row">
-              <h3 class="gr-goal-title">${esc(g.title)}</h3>
-              <div class="gr-goal-count tabular">
-                <span class="gr-goal-count-big">${p.current}</span><span class="gr-goal-count-sep">/${p.target}</span>
+            <div class="gr-goal-content">
+              <div class="gr-goal-meta-row">
+                <span class="gr-goal-chip">${typeLabel}</span>
+                <span class="gr-goal-status ${p.done ? 'is-done' : ''}">${statusText}</span>
+                ${extra > 0 ? `<span class="gr-goal-extra tabular">+${extra} extra</span>` : ''}
               </div>
-            </div>
 
-            <div class="gr-goal-bar-track" role="progressbar" aria-valuenow="${Math.min(100, p.pct)}" aria-valuemin="0" aria-valuemax="100">
-              <div class="gr-goal-bar-fill" style="width:${baseWidth}%"></div>
-              ${extraWidth > 0 ? `<div class="gr-goal-bar-extra" style="width:${extraWidth}%"></div>` : ''}
-            </div>
-
-            <div class="gr-goal-actions">
-              <div class="gr-controls">
-                ${g.type === 'number' ? `<button type="button" class="gr-btn gr-btn-pri" data-gr-action="step-monthly" data-slot="${idx}" data-delta="1">+1</button><button type="button" class="gr-btn" data-gr-action="step-monthly" data-slot="${idx}" data-delta="-1">-1</button>` : ''}
-                ${g.type === 'yesno' ? `<button type="button" class="gr-btn ${p.done ? '' : 'gr-btn-pri'}" data-gr-action="toggle-monthly-yesno" data-slot="${idx}">${p.done ? 'Undo' : 'Done'}</button>` : ''}
+              <div class="gr-goal-title-row">
+                <h3 class="gr-goal-title">${esc(g.title)}</h3>
+                <div class="gr-goal-count tabular">
+                  <span class="gr-goal-count-big">${p.current}</span><span class="gr-goal-count-sep">/${p.target}</span>
+                </div>
               </div>
-              <div class="gr-menu-wrap">
-                <button type="button" class="gr-btn gr-goal-more-btn" data-gr-action="toggle-goal-menu" data-slot="${idx}" aria-label="Goal options">⋯</button>
-                ${menuOpen ? `<div class="gr-menu-pop" role="menu">
-                  <button type="button" class="gr-menu-item" data-gr-action="edit-monthly" data-slot="${idx}">Edit</button>
-                  <button type="button" class="gr-menu-item is-danger" data-gr-action="remove-monthly" data-slot="${idx}">Remove</button>
-                </div>` : ''}
+
+              <div class="gr-goal-bar-track" role="progressbar" aria-valuenow="${Math.min(100, p.pct)}" aria-valuemin="0" aria-valuemax="100">
+                <div class="gr-goal-bar-fill" style="width:${baseWidth}%"></div>
+                ${extraWidth > 0 ? `<div class="gr-goal-bar-extra" style="width:${extraWidth}%"></div>` : ''}
+              </div>
+
+              <div class="gr-goal-actions">
+                <div class="gr-controls">
+                  ${g.type === 'number' ? `<button type="button" class="gr-btn gr-btn-pri" data-gr-action="step-monthly" data-slot="${idx}" data-delta="1">+1</button><button type="button" class="gr-btn" data-gr-action="step-monthly" data-slot="${idx}" data-delta="-1">-1</button>` : ''}
+                  ${g.type === 'yesno' ? `<button type="button" class="gr-btn ${p.done ? '' : 'gr-btn-pri'}" data-gr-action="toggle-monthly-yesno" data-slot="${idx}">${p.done ? 'Undo' : 'Done'}</button>` : ''}
+                </div>
+                <div class="gr-menu-wrap">
+                  <button type="button" class="gr-btn gr-goal-more-btn" data-gr-action="toggle-goal-menu" data-slot="${idx}" aria-label="Goal options">⋯</button>
+                  ${menuOpen ? `<div class="gr-menu-pop" role="menu">
+                    <button type="button" class="gr-menu-item" data-gr-action="edit-monthly" data-slot="${idx}">Edit</button>
+                    <button type="button" class="gr-menu-item is-danger" data-gr-action="remove-monthly" data-slot="${idx}">Remove</button>
+                  </div>` : ''}
+                </div>
               </div>
             </div>
           </article>`;
@@ -1148,11 +1202,12 @@
             ${waypointsSvg}
           </div>
           <div class="gr-month-ov-meta tabular">
-            <span class="gr-ov-pill">${doneGoals} of ${totalGoals || 3} achieved</span>
+            <span class="gr-ov-pill">${doneGoals} of ${totalGoals || visibleIndices.length} achieved</span>
             <span class="gr-ov-sep">·</span>
             <span>${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left</span>
             <span class="gr-ov-sep">·</span>
             <span class="gr-ov-pace">${esc(paceHint)}</span>
+            ${!hasSlot3 && totalGoals > 0 ? '<button type="button" class="gr-btn" style="height:24px;padding:0 8px;font-size:11px;" data-gr-action="edit-monthly" data-slot="2">+ Add goal</button>' : ''}
           </div>
         </div>
         ${bodyHtml}
@@ -1196,8 +1251,10 @@
         ${renderHabitTracker(data, todayStr, _monthKey, lectureDatesMap, aptLogsMap)}
         ${renderMy24Hours(data, _active24hDate)}
         ${renderAnalyticsRow(data, _monthKey, daysInMonth, todayStr, _active24hDate)}
-        ${renderMonthlyGoals(data, _monthKey, todayStr, lectureDatesMap, aptLogsMap)}
-        ${renderMilestones(data, todayStr, lectureDatesMap, aptLogsMap)}
+        <div class="gr-bottom-row">
+          ${renderMilestones(data, todayStr, lectureDatesMap, aptLogsMap)}
+          ${renderMonthlyGoals(data, _monthKey, todayStr, lectureDatesMap, aptLogsMap)}
+        </div>
       </div>`;
 
     _justStampedId = null;
@@ -1264,12 +1321,13 @@
     const dayHost = _paneRef.querySelector('#gr-day-rhythm-host');
     if (dayHost) {
       const W = Math.max(260, Math.round(dayHost.clientWidth || 320));
+      const dH = Math.max(165, Math.round(dayHost.clientHeight || 170));
       const dayBlocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[active24hDate]);
       if (dayBlocks.length === 0) {
-        dayHost.innerHTML = renderEmptyChartDoodle(W, H);
+        dayHost.innerHTML = renderEmptyChartDoodle(W, dH);
       } else {
         const padL = 32, padR = 8, padT = 10, padB = 22;
-        const pW = W - padL - padR, pH = H - padT - padB;
+        const pW = W - padL - padR, pH = dH - padT - padB;
         const step = pW / 24;
         const grid = [0, 30, 60].map((v) => {
           const y = padT + pH - (v / 60) * pH;
@@ -1277,7 +1335,7 @@
                   <text x="${padL - 5}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--text-muted)">${v}m</text>`;
         }).join('');
         const xLbls = [[0, '12a'], [4, '4a'], [8, '8a'], [12, '12p'], [16, '4p'], [20, '8p']].map(([hr, lbl]) =>
-          `<text x="${(padL + (hr + 0.5) * step).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${lbl}</text>`
+          `<text x="${(padL + (hr + 0.5) * step).toFixed(1)}" y="${dH - 5}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${lbl}</text>`
         ).join('');
         const cols = Array.from({ length: 24 }, (_, hr) => {
           const hs = hr * 60, he = hs + 60;
@@ -1306,9 +1364,9 @@
           add(sM, 'var(--text-muted)', '0.22');
           const tot = pM + iM + wM + sM;
           const tip = `${hr}:00 · Prod ${pM}m · Imp ${iM}m · Wasted ${wM}m · Sleep ${sM}m (Total ${tot}m)`;
-          return `<g data-tip="${esc(tip)}"><rect x="${x.toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${pH}" fill="transparent"/>${r}</g>`;
+          return `<g data-gr-tip="${esc(tip)}"><rect x="${x.toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${pH}" fill="transparent"/>${r}</g>`;
         }).join('');
-        dayHost.innerHTML = `<svg class="gr-chart-svg" viewBox="0 0 ${W} ${H}">${chartDefs()}${grid}${xLbls}${cols}</svg>`;
+        dayHost.innerHTML = `<svg class="gr-chart-svg" viewBox="0 0 ${W} ${dH}">${chartDefs()}${grid}${xLbls}${cols}</svg>`;
       }
     }
 
@@ -1316,6 +1374,7 @@
     const monHost = _paneRef.querySelector('#gr-month-chart-host');
     if (monHost) {
       const W = Math.max(260, Math.round(monHost.clientWidth || 360));
+      const mH = Math.max(165, Math.round(monHost.clientHeight || 170));
       const tab = (data.settings && data.settings.chartTab) || 'hours';
       const mode = (data.settings && data.settings.chartHoursMode) === 'subject' ? 'subject' : 'kind';
       const goalH = (data.settings && Number(data.settings.dailyGoalHours)) || 6;
@@ -1340,10 +1399,10 @@
       }
 
       if ((tab !== 'mood' && !hasAnyBlock) || (tab === 'mood' && !hasAnyMood && !hasAnyBlock)) {
-        monHost.innerHTML = renderEmptyChartDoodle(W, H);
+        monHost.innerHTML = renderEmptyChartDoodle(W, mH);
       } else {
         const padL = 32, padR = tab === 'mood' ? 32 : 10, padT = 14, padB = 22;
-        const pW = W - padL - padR, pH = H - padT - padB;
+        const pW = W - padL - padR, pH = mH - padT - padB;
         const count = Math.max(1, dayStats.length);
         const step = pW / count;
         const yGrid = (maxV, unit) => [0, Math.round(maxV / 2), maxV].map((v) => {
@@ -1354,7 +1413,7 @@
         const xTicks = dayStats.filter((ds) => ds.d === 1 || ds.d % 5 === 0 || ds.d === dayStats[dayStats.length - 1].d)
           .map((ds, _, arr) => {
             const idx = dayStats.indexOf(ds);
-            return `<text x="${(padL + (idx + 0.5) * step).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${ds.d}</text>`;
+            return `<text x="${(padL + (idx + 0.5) * step).toFixed(1)}" y="${mH - 5}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${ds.d}</text>`;
           }).join('');
 
         let inner = '';
@@ -1392,7 +1451,7 @@
             const todayBox = isToday ? `<rect x="${(x - 1).toFixed(1)}" y="${padT}" width="${(bw + 2).toFixed(1)}" height="${pH}" fill="none" stroke="var(--home-pri)" stroke-dasharray="3 2" stroke-width="1"/>` : '';
             const tot = root.GrowthEngine.formatMinsDuration(ds.s.productiveMins + ds.s.wastedMins + ds.s.importantLostMins);
             const tip = `${formatReadableDay(ds.dStr)} · Prod ${root.GrowthEngine.formatMinsDuration(ds.s.productiveMins)} · Wasted ${root.GrowthEngine.formatMinsDuration(ds.s.wastedMins)} · Total ${tot}`;
-            return `<g data-gr-action="jump-24h" data-date="${ds.dStr}" data-tip="${esc(tip)}" style="cursor:pointer;">${todayBox}${r}${star}</g>`;
+            return `<g data-gr-action="jump-24h" data-date="${ds.dStr}" data-gr-tip="${esc(tip)}" style="cursor:pointer;">${todayBox}${r}${star}</g>`;
           }).join('');
           inner = `${yGrid(maxH, 'h')}${xTicks}${bars}${goalLine}`;
         } else if (tab === 'sleep_screen') {
@@ -1412,8 +1471,8 @@
           const scr = segsOf(dayStats.map((ds) => ds.s.blocks.length ? ds.s.screenMins / 60 : null));
           const slpLines = slp.map((s) => s.length > 1 ? `<polyline class="gr-chart-draw" pathLength="1" points="${s.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="var(--home-pri)" stroke-width="2" stroke-linecap="round"/>` : '').join('');
           const scrLines = scr.map((s) => s.length > 1 ? `<polyline class="gr-chart-draw" pathLength="1" points="${s.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="var(--text-muted)" stroke-width="1.6" stroke-dasharray="4 3"/>` : '').join('');
-          const dots = slp.flat().map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="var(--surface)" stroke="var(--home-pri)" stroke-width="1.6" data-gr-action="jump-24h" data-date="${p.dStr}" data-tip="${esc(`${formatReadableDay(p.dStr)} · Sleep ${p.v.toFixed(1)}h`)}" style="cursor:pointer;"/>`).join('')
-            + scr.flat().map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.4" data-gr-action="jump-24h" data-date="${p.dStr}" data-tip="${esc(`${formatReadableDay(p.dStr)} · Screen ${p.v.toFixed(1)}h`)}" style="cursor:pointer;"/>`).join('');
+          const dots = slp.flat().map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="var(--surface)" stroke="var(--home-pri)" stroke-width="1.6" data-gr-action="jump-24h" data-date="${p.dStr}" data-gr-tip="${esc(`${formatReadableDay(p.dStr)} · Sleep ${p.v.toFixed(1)}h`)}" style="cursor:pointer;"/>`).join('')
+            + scr.flat().map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.4" data-gr-action="jump-24h" data-date="${p.dStr}" data-gr-tip="${esc(`${formatReadableDay(p.dStr)} · Screen ${p.v.toFixed(1)}h`)}" style="cursor:pointer;"/>`).join('');
           inner = `${band}${yGrid(12, 'h')}${xTicks}${slpLines}${scrLines}${dots}`;
         } else {
           // Mood (left 1..10 with 3 outlined faces) + Sleep bars (right 0..12h)
@@ -1441,10 +1500,10 @@
           });
           if (cur.length) mSegs.push(cur);
           const mLines = mSegs.map((s) => s.length > 1 ? `<polyline class="gr-chart-draw" pathLength="1" points="${s.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="var(--home-pri)" stroke-width="2" stroke-linecap="round"/>` : '').join('');
-          const mDots = mSegs.flat().map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="var(--surface)" stroke="var(--home-pri)" stroke-width="1.6" data-gr-action="jump-24h" data-date="${p.dStr}" data-tip="${esc(`${formatReadableDay(p.dStr)} · Mood ${p.v}/10 · Sleep ${p.slp}h`)}" style="cursor:pointer;"/>`).join('');
+          const mDots = mSegs.flat().map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="var(--surface)" stroke="var(--home-pri)" stroke-width="1.6" data-gr-action="jump-24h" data-date="${p.dStr}" data-gr-tip="${esc(`${formatReadableDay(p.dStr)} · Mood ${p.v}/10 · Sleep ${p.slp}h`)}" style="cursor:pointer;"/>`).join('');
           inner = `${gridLines}${leftFaces}${rightAxis}${xTicks}${sleepBars}${mLines}${mDots}`;
         }
-        monHost.innerHTML = `<svg class="gr-chart-svg" viewBox="0 0 ${W} ${H}">${chartDefs()}${inner}</svg>`;
+        monHost.innerHTML = `<svg class="gr-chart-svg" viewBox="0 0 ${W} ${mH}">${chartDefs()}${inner}</svg>`;
       }
     }
   }
@@ -1515,13 +1574,41 @@
 
   function openHabitModal(habitId) {
     const data = root.GrowthStore.loadData();
+    const mk = _monthKey || root.GrowthEngine.getMonthKey(root.GrowthEngine.getGrowthDate());
     const existing = habitId ? (data.habits || []).find((h) => h.id === habitId) : null;
     const h = existing || { title: '', icon: 'spark', type: 'tick', target: '', days: [0, 1, 2, 3, 4, 5, 6], tiny: '' };
     const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const selectedDays = new Set(Array.isArray(h.days) ? h.days : [0, 1, 2, 3, 4, 5, 6]);
+
+    const prevRemoved = !existing
+      ? (data.habits || []).filter((x) => Array.isArray(x.removedMonths) && x.removedMonths.includes(mk))
+      : [];
+    const allPrev = !existing ? (data.habits || []).filter((x) => !(Array.isArray(x.removedMonths) && x.removedMonths.includes(mk))) : [];
+    const seenTitles = new Set((data.habits || []).map((x) => String(x.title || '').toLowerCase()));
+    const libTemplates = !existing && root.GrowthStore && Array.isArray(root.GrowthStore.QUEST_LIBRARY)
+      ? root.GrowthStore.QUEST_LIBRARY.filter((t) => !seenTitles.has(String(t.title || '').toLowerCase()))
+      : [];
+
+    const prevDropdownHtml = !existing ? `
+      <label class="gr-field">Choose a previously added habit (or create new below)
+        <select class="gr-select" id="gr-prev-habit-sel">
+          <option value="">+ Create a new habit</option>
+          ${prevRemoved.length ? `<optgroup label="Removed from ${esc(mk)} (click Add to restore)">
+            ${prevRemoved.map((x) => `<option value="restore:${esc(x.id)}">${esc(x.title)} (restore for ${esc(mk)})</option>`).join('')}
+          </optgroup>` : ''}
+          ${allPrev.length ? `<optgroup label="Previously added habits">
+            ${allPrev.map((x) => `<option value="copy:${esc(x.id)}">${esc(x.title)}</option>`).join('')}
+          </optgroup>` : ''}
+          ${libTemplates.length ? `<optgroup label="Quick templates">
+            ${libTemplates.map((t) => `<option value="lib:${esc(t.id)}">${esc(t.title)}</option>`).join('')}
+          </optgroup>` : ''}
+        </select>
+      </label>` : '';
+
     const modal = openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:15px;">${existing ? 'Edit habit' : 'Add habit'}</h3><button type="button" class="gr-btn" id="gr-m-close">Close</button></div>
       <form id="gr-habit-form" style="display:flex;flex-direction:column;gap:8px;">
+        ${prevDropdownHtml}
         <label class="gr-field">Name<input class="gr-input" name="title" required value="${esc(h.title)}" placeholder="e.g. Morning walk"></label>
         <div class="gr-field">Icon<div class="gr-icon-picker">${PICKER_ICONS.map((ic) => `<button type="button" class="gr-icon-opt ${h.icon === ic ? 'is-selected' : ''}" data-pick-icon="${ic}">${svgIcon(ic, 14)}</button>`).join('')}</div><input type="hidden" name="icon" value="${esc(h.icon || 'spark')}"></div>
         <label class="gr-field">Weekdays<div style="display:flex;gap:6px;flex-wrap:wrap;">${dayLabels.map((lbl, idx) => `<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;"><input type="checkbox" name="day_${idx}" ${selectedDays.has(idx) ? 'checked' : ''}>${lbl}</label>`).join('')}</div></label>
@@ -1530,15 +1617,48 @@
         <div style="display:flex;justify-content:flex-end;"><button type="submit" class="gr-btn gr-btn-pri">${existing ? 'Save' : 'Add'}</button></div>
       </form>`);
     modal.querySelector('#gr-m-close').onclick = closeModal;
-    modal.querySelectorAll('[data-pick-icon]').forEach((btn) => {
-      btn.onclick = () => {
-        modal.querySelectorAll('[data-pick-icon]').forEach((b) => b.classList.remove('is-selected'));
-        btn.classList.add('is-selected');
-        modal.querySelector('input[name="icon"]').value = btn.getAttribute('data-pick-icon');
+
+    const prevSel = modal.querySelector('#gr-prev-habit-sel');
+    const titleInp = modal.querySelector('input[name="title"]');
+    const tinyInp = modal.querySelector('input[name="tiny"]');
+    const targetInp = modal.querySelector('input[name="target"]');
+    const iconInp = modal.querySelector('input[name="icon"]');
+    const setIcon = (ic) => {
+      iconInp.value = ic || 'spark';
+      modal.querySelectorAll('[data-pick-icon]').forEach((b) => b.classList.toggle('is-selected', b.getAttribute('data-pick-icon') === iconInp.value));
+    };
+    if (prevSel) {
+      prevSel.onchange = () => {
+        const val = prevSel.value || '';
+        if (!val) { titleInp.value = ''; tinyInp.value = ''; targetInp.value = ''; setIcon('spark'); return; }
+        const [mode, refId] = val.split(':');
+        const src = mode === 'lib'
+          ? (root.GrowthStore.QUEST_LIBRARY || []).find((x) => x.id === refId)
+          : (data.habits || []).find((x) => x.id === refId);
+        if (!src) return;
+        titleInp.value = src.title || '';
+        tinyInp.value = src.tiny || '';
+        targetInp.value = src.type === 'time' ? (src.target || '') : '';
+        setIcon(src.icon || 'spark');
+        const srcDays = new Set(Array.isArray(src.days) && src.days.length ? src.days : [0, 1, 2, 3, 4, 5, 6]);
+        for (let i = 0; i < 7; i++) {
+          const cb = modal.querySelector(`input[name="day_${i}"]`);
+          if (cb) cb.checked = srcDays.has(i);
+        }
       };
+    }
+
+    modal.querySelectorAll('[data-pick-icon]').forEach((btn) => {
+      btn.onclick = () => setIcon(btn.getAttribute('data-pick-icon'));
     });
     modal.querySelector('#gr-habit-form').onsubmit = (e) => {
       e.preventDefault();
+      if (!existing && prevSel && prevSel.value.startsWith('restore:')) {
+        const restoreId = prevSel.value.slice(8);
+        closeModal();
+        commit(() => root.GrowthStore.restoreHabitForMonth(restoreId, mk));
+        return;
+      }
       const fd = new FormData(e.target);
       const days = [];
       for (let i = 0; i < 7; i++) if (fd.get(`day_${i}`)) days.push(i);
@@ -1563,14 +1683,18 @@
 
     const existingBgBars = activeBlocks
       .filter((b) => !existing || b.id !== existing.id)
-      .map((b) => `<span class="gr-m-tl-used" style="left:${((b.start / 1440) * 100).toFixed(2)}%;width:${Math.max(0.8, ((b.end - b.start) / 1440) * 100).toFixed(2)}%;" title="${esc(b.label || b.kind)}"></span>`)
+      .map((b) => {
+        const lbl = b.label || labels[b.kind] || b.kind;
+        const tStr = `${root.GrowthEngine.formatMinsHHMM(b.start)}–${b.end === 1440 ? '24:00' : root.GrowthEngine.formatMinsHHMM(b.end)}`;
+        return `<span class="gr-m-tl-used" style="left:${((b.start / 1440) * 100).toFixed(2)}%;width:${Math.max(0.8, ((b.end - b.start) / 1440) * 100).toFixed(2)}%;" title="${esc(lbl)} (${tStr})"></span>`;
+      })
       .join('');
     const mTicks = [0, 6, 12, 18, 24].map((h) => `<span class="gr-tl-tick ${h === 0 ? 'is-start' : (h === 24 ? 'is-end' : '')}" style="left:${(h / 24) * 100}%;">${h < 10 ? `0${h}:00` : `${h}:00`}</span>`).join('');
 
     const modal = openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:15px;">${existing ? 'Edit block' : `Add block (${esc(dateStr)})`}</h3><button type="button" class="gr-btn" id="gr-m-close">Close</button></div>
       <form id="gr-block-form" style="display:flex;flex-direction:column;gap:8px;">
-        <div class="gr-field">Point or drag start &amp; end on 24h graph
+        <div class="gr-field">Drag or click start &amp; end on 24h graph
           <div class="gr-m-tl-wrap">
             <div class="gr-tl-axis">${mTicks}</div>
             <div class="gr-m-tl" id="gr-m-tl">
@@ -1585,11 +1709,13 @@
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <label class="gr-field">From<input class="gr-input" type="time" name="from" id="gr-b-from" required value="${root.GrowthEngine.formatMinsHHMM(startM)}"></label>
-          <label class="gr-field">To<input class="gr-input" type="time" name="to" id="gr-b-to" required value="${endM === 1440 ? '23:59' : root.GrowthEngine.formatMinsHHMM(endM)}"></label>
+          <label class="gr-field">To<input class="gr-input" type="time" name="to" id="gr-b-to" required value="${endM === 1440 ? '00:00' : root.GrowthEngine.formatMinsHHMM(endM)}"></label>
         </div>
         <div class="gr-controls">
-          <button type="button" class="gr-btn" id="gr-b-30m">+30m</button>
-          <button type="button" class="gr-btn" id="gr-b-1h">+1h</button>
+          <button type="button" class="gr-btn" id="gr-b-set30">30m</button>
+          <button type="button" class="gr-btn" id="gr-b-set1h">1h</button>
+          <button type="button" class="gr-btn" id="gr-b-set2h">2h</button>
+          <button type="button" class="gr-btn" id="gr-b-plus30">+30m</button>
           <button type="button" class="gr-btn" id="gr-b-last">Start after last</button>
         </div>
         <div class="gr-field">Kind
@@ -1619,10 +1745,12 @@
 
     const syncModalTl = () => {
       const s = root.GrowthEngine.parseHHMMToMins(fromInp.value, false);
-      const t = root.GrowthEngine.parseHHMMToMins(toInp.value, false);
-      if (s === null || t === null) return;
+      const tRaw = root.GrowthEngine.parseHHMMToMins(toInp.value, false);
+      if (s === null || tRaw === null) return;
+      const t = (tRaw === 0 && s > 0) ? 1440 : tRaw;
       const durM = t > s ? (t - s) : (1440 - s + t);
-      readoutEl.textContent = `${root.GrowthEngine.formatMinsHHMM(s)} – ${root.GrowthEngine.formatMinsHHMM(t)} · ${root.GrowthEngine.formatMinsDuration(durM)}`;
+      const tDisp = t === 1440 ? '24:00' : root.GrowthEngine.formatMinsHHMM(t);
+      readoutEl.textContent = `${root.GrowthEngine.formatMinsHHMM(s)} – ${tDisp} · ${root.GrowthEngine.formatMinsDuration(durM)}`;
       if (t >= s) {
         selEl.style.left = `${(s / 1440) * 100}%`;
         selEl.style.width = `${Math.max(1, ((t - s) / 1440) * 100)}%`;
@@ -1636,37 +1764,68 @@
     toInp.addEventListener('input', syncModalTl);
 
     let dragStartM = null;
+    let didDrag = false;
+    let clickAnchorM = null;
     const xToMins = (clientX) => {
       const rect = tlEl.getBoundingClientRect();
       const frac = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
       return Math.min(1440, Math.max(0, Math.round((frac * 1440) / 15) * 15));
     };
+    const setRange = (s, e) => {
+      fromInp.value = root.GrowthEngine.formatMinsHHMM(s === 1440 ? 1425 : s);
+      toInp.value = e === 1440 ? '00:00' : root.GrowthEngine.formatMinsHHMM(e);
+      syncModalTl();
+    };
     tlEl.addEventListener('pointerdown', (ev) => {
       ev.preventDefault();
       dragStartM = xToMins(ev.clientX);
+      didDrag = false;
       tlEl.setPointerCapture && tlEl.setPointerCapture(ev.pointerId);
-      const e0 = Math.min(1440, dragStartM + 60);
-      fromInp.value = root.GrowthEngine.formatMinsHHMM(dragStartM === 1440 ? 1425 : dragStartM);
-      toInp.value = e0 === 1440 ? '23:59' : root.GrowthEngine.formatMinsHHMM(e0);
-      syncModalTl();
     });
     tlEl.addEventListener('pointermove', (ev) => {
       if (dragStartM === null) return;
       const curM = xToMins(ev.clientX);
-      const s = Math.min(dragStartM, curM);
-      const e = Math.max(dragStartM, curM);
-      if (e - s >= 15) {
-        fromInp.value = root.GrowthEngine.formatMinsHHMM(s);
-        toInp.value = e === 1440 ? '23:59' : root.GrowthEngine.formatMinsHHMM(e);
-        syncModalTl();
+      if (Math.abs(curM - dragStartM) >= 15) {
+        didDrag = true;
+        clickAnchorM = null;
+        setRange(Math.min(dragStartM, curM), Math.max(dragStartM, curM));
       }
     });
-    tlEl.addEventListener('pointerup', () => { dragStartM = null; });
+    tlEl.addEventListener('pointerup', (ev) => {
+      if (dragStartM === null) return;
+      const curM = xToMins(ev.clientX);
+      if (!didDrag) {
+        if (clickAnchorM === null || curM === clickAnchorM) {
+          clickAnchorM = curM;
+          setRange(curM, Math.min(1440, curM + 60));
+          readoutEl.textContent += ' (click end point)';
+        } else {
+          setRange(Math.min(clickAnchorM, curM), Math.max(clickAnchorM, curM));
+          clickAnchorM = null;
+        }
+      }
+      dragStartM = null;
+    });
 
-    const addDur = (mins) => { const s = root.GrowthEngine.parseHHMMToMins(fromInp.value, false) || 0; toInp.value = root.GrowthEngine.formatMinsHHMM((s + mins) % 1440); syncModalTl(); };
-    modal.querySelector('#gr-b-30m').onclick = () => addDur(30);
-    modal.querySelector('#gr-b-1h').onclick = () => addDur(60);
-    modal.querySelector('#gr-b-last').onclick = () => { fromInp.value = root.GrowthEngine.formatMinsHHMM(lastEnd); addDur(60); };
+    const setDurFromStart = (mins) => {
+      const s = root.GrowthEngine.parseHHMMToMins(fromInp.value, false) || 0;
+      const e = s + mins;
+      toInp.value = e === 1440 ? '00:00' : root.GrowthEngine.formatMinsHHMM(e % 1440);
+      syncModalTl();
+    };
+    const extendDur = (mins) => {
+      const s = root.GrowthEngine.parseHHMMToMins(fromInp.value, false) || 0;
+      const tRaw = root.GrowthEngine.parseHHMMToMins(toInp.value, false);
+      const curT = (tRaw === null) ? s : ((tRaw === 0 && s > 0) ? 1440 : tRaw);
+      const nextT = Math.min(1440, curT + mins);
+      toInp.value = nextT === 1440 ? '00:00' : root.GrowthEngine.formatMinsHHMM(nextT % 1440);
+      syncModalTl();
+    };
+    modal.querySelector('#gr-b-set30').onclick = () => setDurFromStart(30);
+    modal.querySelector('#gr-b-set1h').onclick = () => setDurFromStart(60);
+    modal.querySelector('#gr-b-set2h').onclick = () => setDurFromStart(120);
+    modal.querySelector('#gr-b-plus30').onclick = () => extendDur(30);
+    modal.querySelector('#gr-b-last').onclick = () => { fromInp.value = root.GrowthEngine.formatMinsHHMM(lastEnd); setDurFromStart(60); };
     modal.querySelectorAll('[data-pick-kind]').forEach((b) => {
       b.onclick = () => {
         modal.querySelectorAll('[data-pick-kind]').forEach((x) => x.classList.remove('is-selected'));
@@ -1801,12 +1960,13 @@
           const hid = btn.getAttribute('data-habit-id');
           const h = (data.habits || []).find((x) => x.id === hid);
           if (!h) return;
+          const mk = _monthKey || root.GrowthEngine.getMonthKey(todayStr);
           const ok = (root.GateDialog && typeof root.GateDialog.confirm === 'function')
-            ? await root.GateDialog.confirm(`Delete "${h.title}" from today onward?`, { title: 'Delete habit', danger: true })
+            ? await root.GateDialog.confirm(`Remove "${h.title}" from ${mk} only? It will stay in other months.`, { title: 'Remove habit for this month', danger: true })
             : true;
           if (!ok) return;
-          commit(() => root.GrowthStore.removeHabit(hid, todayStr));
-          showGrowthToast(`Deleted "${h.title}".`, theme, { duration: 6000, undoLabel: 'Undo', onUndo: () => commit(() => root.GrowthStore.restoreHabit(hid)) });
+          commit(() => root.GrowthStore.removeHabitForMonth(hid, mk));
+          showGrowthToast(`Removed "${h.title}" from ${mk}.`, theme, { duration: 6000, undoLabel: 'Undo', onUndo: () => commit(() => root.GrowthStore.restoreHabitForMonth(hid, mk)) });
           return;
         }
         if (action === 'stamp-today') {
@@ -1845,15 +2005,16 @@
       });
 
       pane.addEventListener('pointermove', (e) => {
-        const el = e.target.closest('[data-tip]');
-        if (el) showChartTooltip(e.clientX, e.clientY, el.getAttribute('data-tip'));
+        const el = e.target.closest('[data-gr-tip]');
+        if (el) showChartTooltip(e.clientX, e.clientY, el.getAttribute('data-gr-tip'));
         else hideChartTooltip();
       });
       pane.addEventListener('pointerleave', () => hideChartTooltip());
 
-      // Interactive 24h timeline graph drag-to-select (00:00 to 24:00)
+      // Interactive 24h timeline graph drag-to-select or click-gap (00:00 to 24:00)
       let _tlDragStartM = null;
       let _tlTrackEl = null;
+      let _tlGapHit = null;
       const getTlMin = (track, clientX) => {
         const r = track.getBoundingClientRect();
         const f = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
@@ -1866,32 +2027,41 @@
         sel.hidden = false;
         sel.style.left = `${(s / 1440) * 100}%`;
         sel.style.width = `${Math.max(1, ((e - s) / 1440) * 100)}%`;
-        if (lbl) lbl.textContent = `${root.GrowthEngine.formatMinsHHMM(s)}–${root.GrowthEngine.formatMinsHHMM(e)}`;
+        if (lbl) lbl.textContent = `${root.GrowthEngine.formatMinsHHMM(s)}–${e === 1440 ? '24:00' : root.GrowthEngine.formatMinsHHMM(e)}`;
       };
       pane.addEventListener('pointerdown', (e) => {
         const track = e.target.closest('#gr-tl-track');
         if (!track || e.target.closest('.gr-tl-block')) return;
         e.preventDefault();
         _tlTrackEl = track;
+        _tlGapHit = e.target.closest('.gr-tl-gap');
         _tlDragStartM = getTlMin(track, e.clientX);
         track.setPointerCapture && track.setPointerCapture(e.pointerId);
-        updateTlSel(track, _tlDragStartM, Math.min(1440, _tlDragStartM + 30));
       });
       pane.addEventListener('pointermove', (e) => {
         if (_tlDragStartM === null || !_tlTrackEl) return;
         const cur = getTlMin(_tlTrackEl, e.clientX);
-        updateTlSel(_tlTrackEl, Math.min(_tlDragStartM, cur), Math.max(_tlDragStartM, cur));
+        if (Math.abs(cur - _tlDragStartM) >= 15) {
+          _tlGapHit = null;
+          updateTlSel(_tlTrackEl, Math.min(_tlDragStartM, cur), Math.max(_tlDragStartM, cur));
+        }
       });
       pane.addEventListener('pointerup', (e) => {
         if (_tlDragStartM === null || !_tlTrackEl) return;
         const cur = getTlMin(_tlTrackEl, e.clientX);
-        const s = Math.min(_tlDragStartM, cur);
-        let en = Math.max(_tlDragStartM, cur);
-        if (en - s < 15) en = Math.min(1440, s + 60);
         const sel = _tlTrackEl.querySelector('#gr-tl-sel');
         if (sel) sel.hidden = true;
+        let s = Math.min(_tlDragStartM, cur);
+        let en = Math.max(_tlDragStartM, cur);
+        if (_tlGapHit && Math.abs(cur - _tlDragStartM) < 15) {
+          s = Number(_tlGapHit.getAttribute('data-start'));
+          en = Number(_tlGapHit.getAttribute('data-end'));
+        } else if (en - s < 15) {
+          en = Math.min(1440, s + 60);
+        }
         _tlDragStartM = null;
         _tlTrackEl = null;
+        _tlGapHit = null;
         const todayStr = root.GrowthEngine.getGrowthDate();
         openBlockModal(_active24hDate || todayStr, null, s === 1440 ? 1380 : s, en);
       });

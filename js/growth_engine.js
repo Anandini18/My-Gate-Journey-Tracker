@@ -118,6 +118,8 @@
 
   function isHabitScheduledOnDate(habit, dateStr) {
     if (!habit) return false;
+    const mk = String(dateStr || '').slice(0, 7);
+    if (Array.isArray(habit.removedMonths) && habit.removedMonths.indexOf(mk) !== -1) return false;
     if (habit.startDate && dateStr < habit.startDate) return false;
     if (habit.deletedAt && dateStr >= habit.deletedAt) return false;
     if (habit.archivedFrom && dateStr >= habit.archivedFrom) return false;

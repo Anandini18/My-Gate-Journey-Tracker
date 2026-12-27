@@ -9,105 +9,9 @@
   'use strict';
 
   const BASE_KEY = 'gt_growth_v1';
-  let DEMO_MODE = (typeof process === 'undefined'); // Dec 1-31 demo preview in browser; toggleable or removable
+  const DEMO_MODE = false;
 
-  function buildDemoDecemberData() {
-    const ts = '2026-12-26T14:00:00.000Z';
-    const habits = [
-      { id: 'wake', category: 'Morning', title: 'Wake by 5:30 AM', icon: 'sunrise', type: 'time', target: '05:30', tinyTarget: '06:00', autoType: null, days: [0,1,2,3,4,5,6], tiny: 'Up by 6:00', cue: 'Feet on floor at 5:30', why: 'Quiet morning focus', startDate: '2026-12-01', pausedRanges: [], archivedFrom: null, deletedAt: null, order: 0, updatedAt: ts },
-      { id: 'exercise', category: 'Body', title: 'Exercise', icon: 'dumbbell', type: 'tick', target: null, tinyTarget: null, autoType: null, days: [0,1,2,3,4,5,6], tiny: '1 push-up', cue: 'After morning water', why: 'Energy for study', startDate: '2026-12-01', pausedRanges: [], archivedFrom: null, deletedAt: null, order: 1, updatedAt: ts },
-      { id: 'water', category: 'Morning', title: 'Drink 2.5L water', icon: 'droplet', type: 'tick', target: null, tinyTarget: null, autoType: null, days: [0,1,2,3,4,5,6], tiny: '1 glass now', cue: 'Bottle on desk', why: 'Stay sharp', startDate: '2026-12-01', pausedRanges: [], archivedFrom: null, deletedAt: null, order: 2, updatedAt: ts },
-      { id: 'read20', category: 'Mind', title: '20 mins reading', icon: 'book', type: 'tick', target: null, tinyTarget: null, autoType: null, days: [0,1,2,3,4,5,6], tiny: '2 pages', cue: 'Before bed', why: 'Unwind offline', startDate: '2026-12-01', pausedRanges: [], archivedFrom: null, deletedAt: null, order: 3, updatedAt: ts },
-      { id: 'sleep', category: 'Night', title: 'Sleep by 10 PM', icon: 'moon', type: 'time', target: '22:00', tinyTarget: '22:30', autoType: null, days: [0,1,2,3,4,5,6], tiny: 'In bed by 10:30', cue: 'Dim screens at 9:30', why: 'Deep memory consolidation', startDate: '2026-12-01', pausedRanges: [], archivedFrom: null, deletedAt: null, order: 4, updatedAt: ts }
-    ];
-
-    const logs = {};
-    const days = {};
-    const tags = ['DSA', 'OS', 'Maths', 'TOC'];
-    const moods = [7,8,6,7,9,8,5,7,8,8,7,6,8,9,8,7,6,7,8,9,8,7,8,9,8,8,7,9,8,8,9];
-
-    for (let d = 1; d <= 31; d++) {
-      const ds = `2026-12-${d < 10 ? '0' + d : d}`;
-      const wakeSt = (d === 7 || d === 18 || d === 28) ? 'none' : (d % 5 === 0 ? 'tiny' : 'done');
-      const exSt = (d === 7 || d === 12 || d === 29) ? 'none' : (d % 4 === 0 ? 'tiny' : 'done');
-      const watSt = (d === 12 || d === 24) ? 'none' : 'done';
-      const readSt = (d % 3 === 0) ? (d === 9 || d === 27 ? 'tiny' : 'none') : 'done';
-      const slpSt = (d === 6 || d === 17 || d === 30) ? 'tiny' : (d === 12 ? 'none' : 'done');
-
-      logs[ds] = {
-        wake: { status: wakeSt, value: wakeSt === 'done' ? '05:22' : (wakeSt === 'tiny' ? '05:48' : null), at: ts, updatedAt: ts },
-        exercise: { status: exSt, value: null, at: ts, updatedAt: ts },
-        water: { status: watSt, value: null, at: ts, updatedAt: ts },
-        read20: { status: readSt, value: null, at: ts, updatedAt: ts },
-        sleep: { status: slpSt, value: slpSt === 'done' ? '21:55' : (slpSt === 'tiny' ? '22:20' : null), at: ts, updatedAt: ts }
-      };
-
-      const subj = tags[(d - 1) % tags.length];
-      const blocks = {
-        [`b_${d}_s1`]: { start: 0, end: d % 4 === 0 ? 360 : 330, kind: 'sleep', label: 'Sleep', habitId: null, tag: null, screen: false, updatedAt: ts, deletedAt: null },
-        [`b_${d}_p1`]: { start: 390, end: 570, kind: 'productive', label: `${subj} lectures`, habitId: 'wake', tag: subj, screen: true, updatedAt: ts, deletedAt: null },
-        [`b_${d}_p2`]: { start: 630, end: 810, kind: 'productive', label: `${subj} PYQs`, habitId: null, tag: subj, screen: false, updatedAt: ts, deletedAt: null },
-        [`b_${d}_i1`]: { start: 810, end: 870, kind: 'important_lost', label: 'Lunch & chores', habitId: null, tag: null, screen: false, updatedAt: ts, deletedAt: null }
-      };
-      if (d % 2 === 0 || d === 31) {
-        blocks[`b_${d}_w1`] = { start: 900, end: d % 3 === 0 ? 1020 : 990, kind: 'wasted', label: 'Reels & drift', habitId: null, tag: null, screen: true, updatedAt: ts, deletedAt: null };
-      }
-      blocks[`b_${d}_p3`] = { start: 1050, end: 1230, kind: 'productive', label: 'Evening revision', habitId: 'read20', tag: 'Maths', screen: false, updatedAt: ts, deletedAt: null };
-      blocks[`b_${d}_s2`] = { start: 1320, end: 1440, kind: 'sleep', label: 'Sleep', habitId: 'sleep', tag: null, screen: false, updatedAt: ts, deletedAt: null };
-      days[ds] = { mood: { value: moods[d - 1], updatedAt: ts }, blocks };
-    }
-
-    // Preserve any real monthly goals already saved in localStorage
-    let decGoals = [
-      { id: 'mg_demo_0', title: 'Solve 12 full mocks', type: 'number', target: 12, progress: 10, habitId: null, doneAt: null, updatedAt: ts },
-      { id: 'mg_demo_1', title: 'Exercise 20 days', type: 'habit', target: 20, progress: 0, habitId: 'exercise', doneAt: null, updatedAt: ts },
-      { id: 'mg_demo_2', title: 'Revise all OS notes', type: 'yesno', target: 1, progress: 1, habitId: null, doneAt: ts, updatedAt: ts }
-    ];
-    try {
-      const s = getStorage();
-      const raw = s && s.getItem(getStorageKey());
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.monthly && Array.isArray(parsed.monthly['2026-12'])) {
-          parsed.monthly['2026-12'].forEach((g, idx) => {
-            if (g && g.title) decGoals[idx] = g;
-          });
-        }
-      }
-    } catch (_) {}
-
-    return {
-      version: 1,
-      updatedAt: ts,
-      habits,
-      logs,
-      notes: {},
-      monthly: { '2026-12': decGoals },
-      reviews: {},
-      chests: {},
-      days,
-      seen: { level: 'Riser', badges: {}, updatedAt: ts },
-      settings: {
-        tone: 'gentle',
-        sound: false,
-        trackerView: 'grid',
-        chartHoursMode: 'kind',
-        chartTab: 'hours',
-        dailyGoalHours: 6,
-        timeMapTab: 'heatmap',
-        timeMapKind: 'productive',
-        kindLabels: { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' },
-        updatedAt: ts
-      }
-    };
-  }
-
-  function setDemoMode(enabled) {
-    DEMO_MODE = Boolean(enabled);
-    _cachedKey = null;
-    _cachedData = null;
-    notifyChange({ action: 'demoToggle' });
-  }
+  function setDemoMode() {}
 
   const QUEST_LIBRARY = [
     // Morning
@@ -250,6 +154,7 @@
           why: String(h.why || ''),
           startDate: h.startDate || todayStr,
           pausedRanges: Array.isArray(h.pausedRanges) ? h.pausedRanges.slice() : [],
+          removedMonths: Array.isArray(h.removedMonths) ? h.removedMonths.slice() : [],
           archivedFrom: h.archivedFrom || null,
           deletedAt: h.deletedAt || null,
           order: typeof h.order === 'number' ? h.order : i,
@@ -294,10 +199,6 @@
   let _cachedData = null;
 
   function loadData() {
-    if (DEMO_MODE) {
-      if (!_cachedData) _cachedData = buildDemoDecemberData();
-      return _cachedData;
-    }
     const key = getStorageKey();
     if (_cachedData && _cachedKey === key) return _cachedData;
     const s = getStorage();
@@ -348,11 +249,9 @@
     nextData.updatedAt = nowISO();
     _cachedKey = getStorageKey();
     _cachedData = nextData;
-    if (!DEMO_MODE) {
-      trySaveToStorage(nextData);
-      if (!o.skipCloud && root.AppCloudSync && typeof root.AppCloudSync.scheduleSave === 'function') {
-        root.AppCloudSync.scheduleSave('growth');
-      }
+    trySaveToStorage(nextData);
+    if (!o.skipCloud && root.AppCloudSync && typeof root.AppCloudSync.scheduleSave === 'function') {
+      root.AppCloudSync.scheduleSave('growth');
     }
     notifyChange({ action: o.action || 'save' });
     return nextData;
@@ -445,7 +344,7 @@
     const data = clone(loadData());
     const h = data.habits.find((x) => x.id === habitId);
     if (!h) return data;
-    const fields = ['category', 'title', 'icon', 'type', 'target', 'tinyTarget', 'days', 'tiny', 'cue', 'why', 'pausedRanges', 'archivedFrom', 'deletedAt', 'order'];
+    const fields = ['category', 'title', 'icon', 'type', 'target', 'tinyTarget', 'days', 'tiny', 'cue', 'why', 'pausedRanges', 'removedMonths', 'archivedFrom', 'deletedAt', 'order'];
     for (let i = 0; i < fields.length; i++) {
       const f = fields[i];
       if (patch[f] !== undefined) h[f] = patch[f];
@@ -468,6 +367,25 @@
     const eng = getEngine();
     const d = fromDateStr || (eng ? eng.getGrowthDate() : '2026-12-26');
     return updateHabit(habitId, { deletedAt: d });
+  }
+
+  function removeHabitForMonth(habitId, monthKey) {
+    const data = clone(loadData());
+    const h = data.habits.find((x) => x.id === habitId);
+    if (!h || !monthKey) return data;
+    if (!Array.isArray(h.removedMonths)) h.removedMonths = [];
+    if (h.removedMonths.indexOf(monthKey) === -1) h.removedMonths.push(monthKey);
+    h.updatedAt = nowISO();
+    return saveData(data, { action: 'removeHabitForMonth', habitId, monthKey });
+  }
+
+  function restoreHabitForMonth(habitId, monthKey) {
+    const data = clone(loadData());
+    const h = data.habits.find((x) => x.id === habitId);
+    if (!h || !monthKey || !Array.isArray(h.removedMonths)) return data;
+    h.removedMonths = h.removedMonths.filter((m) => m !== monthKey);
+    h.updatedAt = nowISO();
+    return saveData(data, { action: 'restoreHabitForMonth', habitId, monthKey });
   }
 
   function pauseHabit(habitId, fromDateStr, toDateStr) {
@@ -831,6 +749,8 @@
     archiveHabit,
     restoreHabit,
     removeHabit,
+    removeHabitForMonth,
+    restoreHabitForMonth,
     pauseHabit,
     moveHabit,
     setMood,

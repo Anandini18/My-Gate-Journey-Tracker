@@ -67,7 +67,7 @@
 
 .gr-sec-hint {
   font-size: 11px;
-  color: var(--text-muted);
+  color: color-mix(in srgb, var(--home-pri) 42%, var(--text-muted));
 }
 
 .gr-controls {
@@ -87,7 +87,7 @@
   border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--home-pri) 58%, var(--border));
   background: transparent;
-  color: var(--text);
+  color: var(--home-ink, var(--text));
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -199,7 +199,7 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   font-style: normal;
-  color: var(--home-ink, var(--text));
+  color: var(--home-pri, var(--home-ink));
 }
 
 .gr-header-quote {
@@ -207,7 +207,7 @@
   font-size: 14.5px;
   line-height: 1.5;
   font-style: normal;
-  color: var(--text-muted);
+  color: color-mix(in srgb, var(--home-ink, var(--text)) 78%, var(--text-muted));
   max-width: 580px;
 }
 
@@ -432,6 +432,7 @@
   padding: 0 6px;
   font-size: 12px;
   line-height: 1.2;
+  color: var(--home-pri);
 }
 
 .gr-grid-name-txt {
@@ -439,11 +440,14 @@
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: left;
+  color: var(--home-ink, var(--text));
+  font-weight: 500;
 }
 
 .gr-grid-stat-cell {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--home-pri);
+  font-weight: 600;
   white-space: nowrap;
   padding-left: 6px !important;
   text-align: right !important;
@@ -622,11 +626,24 @@
 .gr-totals-line {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.gr-totals-line > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--home-pri) 22%, var(--border));
+  background: color-mix(in srgb, var(--surface-soft) 50%, transparent);
+  color: color-mix(in srgb, var(--home-ink, var(--text)) 84%, var(--text-muted));
+  line-height: 1.3;
 }
 
 .gr-prop-strip {
@@ -643,8 +660,8 @@
 .gr-tl-wrap {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-bottom: 12px;
+  gap: 6px;
+  margin-bottom: 2px;
 }
 
 .gr-tl-axis {
@@ -672,7 +689,7 @@
 
 .gr-tl-track {
   position: relative;
-  height: 44px;
+  height: 54px;
   border-radius: 10px;
   border: 1px solid var(--home-line);
   background: color-mix(in srgb, var(--surface-soft) 55%, transparent);
@@ -701,13 +718,29 @@
   bottom: 5px;
   border-radius: 6px;
   border: 1px solid currentColor;
-  padding: 0 5px;
+  padding: 0 3px;
   display: flex;
   align-items: center;
+  justify-content: center;
   overflow: hidden;
   cursor: pointer;
   z-index: 2;
   transition: filter 120ms ease, transform 120ms ease;
+}
+
+.gr-tl-gap {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  border-radius: 5px;
+  border: 1px dashed transparent;
+  z-index: 1;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.gr-tl-gap:hover {
+  border-color: var(--home-pri);
+  background: color-mix(in srgb, var(--home-pri) 12%, transparent);
 }
 
 .gr-tl-block:hover {
@@ -736,12 +769,14 @@
 }
 
 .gr-tl-block-lbl {
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 600;
+  line-height: 1.1;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .gr-tl-now {
@@ -914,6 +949,25 @@
   background: color-mix(in srgb, var(--text-muted) 6%, transparent);
 }
 
+.gr-flow-node.kind-unlogged {
+  color: var(--text-muted);
+  border-style: dashed;
+  border-left-style: dashed;
+  border-left-width: 1px;
+  border-color: color-mix(in srgb, var(--home-pri) 42%, var(--border));
+  background: transparent;
+}
+
+.gr-flow-node.kind-unlogged:hover {
+  border-color: var(--home-pri);
+  color: var(--home-ink);
+}
+
+.gr-flow-node.kind-unlogged .gr-flow-label {
+  color: var(--home-pri);
+  opacity: 0.9;
+}
+
 .gr-flow-time {
   font-size: 11px;
   display: flex;
@@ -926,7 +980,7 @@
 .gr-flow-label {
   font-size: 13px;
   font-weight: 600;
-  color: var(--text);
+  color: color-mix(in srgb, currentColor 25%, var(--text));
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -975,10 +1029,50 @@
   align-items: stretch;
 }
 
-.gr-analytics-row>.gr-card {
+.gr-analytics-row > .gr-card {
   display: flex;
   flex-direction: column;
   height: 100%;
+  gap: 8px;
+}
+
+@media (min-width: 961px) {
+  .gr-analytics-row {
+    grid-template-rows: auto auto 1fr auto;
+    row-gap: 8px;
+  }
+  .gr-analytics-row > .gr-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    row-gap: 8px;
+  }
+  .gr-analytics-row .gr-sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+  .gr-analytics-row .gr-chart-takeaway {
+    margin-bottom: 0;
+    align-self: center;
+  }
+}
+
+.gr-mon-mid,
+.gr-tm-mid {
+  display: flex;
+  flex-direction: column;
+  min-height: 170px;
+}
+
+.gr-card-bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px dashed color-mix(in srgb, var(--home-pri) 26%, var(--border));
 }
 
 @media (max-width: 960px) {
@@ -990,41 +1084,68 @@
 .gr-chart-host {
   width: 100%;
   position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 170px;
 }
 
 .gr-chart-svg {
   width: 100%;
-  height: 160px;
+  height: 100%;
+  min-height: 170px;
+  flex: 1 1 auto;
   display: block;
+}
+
+#gr-month-chart-host {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 170px;
+}
+
+#gr-month-chart-host .gr-chart-svg {
+  height: 100%;
+  min-height: 170px;
+  flex: 1 1 auto;
 }
 
 .gr-chart-takeaway {
   font-size: 12px;
-  color: var(--text);
+  font-weight: 600;
+  color: var(--home-imp, var(--home-pri));
   margin-bottom: 6px;
 }
 
 .gr-chart-legend {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
   flex-wrap: wrap;
-  font-size: 12px;
-  color: var(--text);
-  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--home-ink, var(--text)) 82%, var(--text-muted));
+  margin-top: 8px;
 }
 
 .gr-leg-item {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--home-pri) 22%, var(--border));
+  background: color-mix(in srgb, var(--surface-soft) 45%, transparent);
+  line-height: 1.3;
 }
 
 .gr-leg-dot {
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .gr-leg-line {
@@ -1090,24 +1211,22 @@
 }
 
 .gr-day-summary {
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px dashed color-mix(in srgb, var(--day-pri, var(--home-pri)) 28%, var(--border));
+  margin-top: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 
 .gr-ds-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
 
 .gr-ds-stat {
   border: 1px solid color-mix(in srgb, var(--day-pri, var(--home-pri)) 26%, var(--border));
-  border-radius: 10px;
-  padding: 7px 9px;
+  border-radius: 9px;
+  padding: 4px 7px;
   background: color-mix(in srgb, var(--surface-soft) 55%, transparent);
   display: flex;
   flex-direction: column;
@@ -1117,37 +1236,33 @@
 .gr-ds-val {
   font-size: 15px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--home-ink, var(--text));
   line-height: 1.2;
 }
 
 .gr-ds-lbl {
   font-size: 11px;
-  color: var(--text-muted);
+  color: color-mix(in srgb, var(--home-ink, var(--text)) 64%, var(--text-muted));
 }
 
 .gr-ds-verdict {
   margin: 0;
   font-size: 12px;
   line-height: 1.4;
-  color: var(--text-muted);
+  color: color-mix(in srgb, var(--day-pri, var(--home-pri)) 48%, var(--text));
 }
 
 .gr-timemap-doodle {
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px dashed color-mix(in srgb, var(--home-pri) 28%, var(--border));
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  flex: 1 1 auto;
-  min-height: 86px;
+  min-height: 76px;
 }
 
 .gr-timemap-doodle-svg {
   width: 100%;
-  height: 84px;
+  height: 76px;
   display: block;
   color: var(--home-pri);
 }
@@ -1328,6 +1443,10 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  max-height: 152px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 2px;
 }
 
 .gr-ribbon-row {
@@ -1358,6 +1477,116 @@
 }
 
 /* ---------- 6. Monthly Goals Journey ---------- */
+.gr-bottom-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.gr-ms-crab-stage {
+  margin-top: auto;
+  padding-top: 8px;
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  min-height: 64px;
+  overflow: hidden;
+}
+
+.gr-ms-crab-svg {
+  width: 100%;
+  height: var(--crab-h, 84px);
+  min-height: 64px;
+  max-height: 170px;
+  display: block;
+}
+
+.gr-ms-crab-walker {
+  animation: gr-crab-patrol 10s ease-in-out infinite;
+}
+
+@keyframes gr-crab-patrol {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(370px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-ms-crab-walker {
+    animation: none;
+    transform: translateX(185px);
+  }
+}
+
+.gr-bottom-row > .gr-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.gr-bottom-row .gr-goals-grid {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.gr-bottom-row .gr-goal-box:not(.is-empty) {
+  display: grid;
+  grid-template-columns: minmax(130px, 155px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.gr-goal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.gr-bottom-row .gr-goal-illus-box {
+  min-height: 76px;
+  height: 100%;
+  padding: 6px 8px;
+}
+
+.gr-bottom-row .gr-goal-plant-corner {
+  flex: 0 0 32px;
+}
+
+.gr-bottom-row .gr-goal-plant {
+  width: 32px;
+  height: 30px;
+}
+
+.gr-bottom-row .gr-goal-count-big {
+  font-size: 22px;
+}
+
+.gr-bottom-row .gr-goal-title {
+  font-size: 14px;
+}
+
+@media (max-width: 540px) {
+  .gr-bottom-row .gr-goal-box:not(.is-empty) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gr-bottom-row .ms-habit-row {
+  grid-template-columns: minmax(140px, 175px) minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 60px;
+}
+
+@media (max-width: 1060px) {
+  .gr-bottom-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .gr-goals-section {
   background-image: radial-gradient(color-mix(in srgb, var(--home-pri) 14%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
@@ -1584,8 +1813,8 @@
   font-weight: 600;
   padding: 2px 9px;
   border-radius: 999px;
-  border: 1px solid var(--home-line);
-  color: var(--text-muted);
+  border: 1px solid color-mix(in srgb, var(--home-imp, var(--home-pri)) 45%, transparent);
+  color: var(--home-imp, var(--home-pri));
 }
 
 .gr-goal-status {
@@ -1620,7 +1849,7 @@
   font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--text);
+  color: var(--home-ink, var(--text));
 }
 
 .gr-goal-count {
@@ -1631,7 +1860,7 @@
 .gr-goal-count-big {
   font-size: 28px;
   font-weight: 700;
-  color: var(--home-ink);
+  color: var(--home-pri);
 }
 
 .gr-goal-count-sep {
