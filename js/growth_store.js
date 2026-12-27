@@ -734,6 +734,64 @@
     return saveData(merged, { action: 'import' });
   }
 
+  function clearMonthData(monthKey) {
+    const mk = String(monthKey || '').trim();
+    if (!/^\d{4}-\d{2}$/.test(mk)) return loadData();
+    const data = loadData();
+    const ts = nowISO();
+    const prefix = mk + '-';
+
+    // Save safety backup in localStorage before clearing
+    const s = getStorage();
+    if (s) {
+      try {
+        s.setItem(`${getStorageKey()}_backup_${mk}`, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    // Tombstone logs for this month so cloud sync cannot bring them back
+    if (data.logs && typeof data.logs === 'object') {
+      Object.keys(data.logs).forEach((d) => {
+        if (!d.startsWith(prefix)) return;
+        const dayLogs = data.logs[d];
+        if (!dayLogs || typeof dayLogs !== 'object') return;
+        Object.keys(dayLogs).forEach((hid) => {
+          dayLogs[hid] = { status: 'none', value: null, at: null, updatedAt: ts };
+        });
+      });
+    }
+
+    // Tombstone 24h blocks and mood for this month
+    if (data.days && typeof data.days === 'object') {
+      Object.keys(data.days).forEach((d) => {
+        if (!d.startsWith(prefix)) return;
+        const dayObj = data.days[d];
+        if (!dayObj || typeof dayObj !== 'object') return;
+        if (dayObj.mood) {
+          dayObj.mood = { value: null, updatedAt: ts };
+        }
+        if (dayObj.blocks && typeof dayObj.blocks === 'object') {
+          Object.keys(dayObj.blocks).forEach((bid) => {
+            const b = dayObj.blocks[bid];
+            if (b && typeof b === 'object') {
+              dayObj.blocks[bid] = Object.assign({}, b, { deletedAt: ts, updatedAt: ts });
+            }
+          });
+        }
+      });
+    }
+
+    // Clear notes for this month with tombstone timestamp
+    if (data.notes && typeof data.notes === 'object') {
+      Object.keys(data.notes).forEach((d) => {
+        if (!d.startsWith(prefix)) return;
+        data.notes[d] = { text: '', updatedAt: ts };
+      });
+    }
+
+    return saveData(data, { action: 'clearMonth', monthKey: mk });
+  }
+
   return {
     BASE_KEY,
     QUEST_LIBRARY,
@@ -768,6 +826,7 @@
     applyCloudMerge,
     exportData,
     importAndMerge,
+    clearMonthData,
     isDemoMode: () => DEMO_MODE,
     setDemoMode
   };

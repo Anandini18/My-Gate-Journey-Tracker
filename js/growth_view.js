@@ -467,7 +467,7 @@
             <button type="button" class="gr-btn gr-btn-pri" data-gr-action="open-block-modal">+ Add block</button>
             <div class="gr-menu-wrap">
               <button type="button" class="gr-btn" data-gr-action="toggle-24h-menu" aria-label="24h options">⋯</button>
-              ${_open24hMenu ? `<div class="gr-menu-pop"><button type="button" class="gr-menu-item" data-gr-action="rename-kinds">Rename labels</button></div>` : ''}
+              ${_open24hMenu ? `<div class="gr-menu-pop"><button type="button" class="gr-menu-item" data-gr-action="rename-kinds">Rename labels</button><button type="button" class="gr-menu-item is-danger" data-gr-action="clear-month-data">Clear ${esc(_monthKey || 'month')} data</button></div>` : ''}
             </div>
           </div>
         </div>
@@ -2482,6 +2482,23 @@
         if (action === 'open-block-modal') { const s = btn.getAttribute('data-start'); const en = btn.getAttribute('data-end'); openBlockModal(_active24hDate || todayStr, null, s !== null ? Number(s) : undefined, en !== null ? Number(en) : undefined); return; }
         if (action === 'open-block-popover') { openBlockPopover(btn, _active24hDate || todayStr, btn.getAttribute('data-block-id')); return; }
         if (action === 'rename-kinds') { openRenameKindsModal(); return; }
+    if (action === 'clear-month-data') {
+      _open24hMenu = false;
+      const mk = _monthKey || root.GrowthEngine.getMonthKey(root.GrowthEngine.getGrowthDate());
+      const [yy, mm] = mk.split('-').map(Number);
+      const label = new Date(yy, mm - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const msg = `Delete all habit ticks, 24h blocks, moods, and notes for ${label}? This syncs to the cloud so it won't come back. A local backup copy will be saved first.`;
+      const doClear = () => {
+        commit(() => root.GrowthStore.clearMonthData(mk));
+        showGrowthToast(`Cleared ${label} data (backup saved)`);
+      };
+      if (root.GateDialog && typeof root.GateDialog.confirm === 'function') {
+        root.GateDialog.confirm(msg, { title: `Clear ${label} data`, confirmLabel: 'Clear data', danger: true }).then((ok) => { if (ok) doClear(); });
+      } else if (root.confirm(msg)) {
+        doClear();
+      }
+      return;
+    }
         if (action === 'set-mood') { commit(() => root.GrowthStore.setMood(_active24hDate || todayStr, Number(btn.getAttribute('data-val')))); return; }
         if (action === 'edit-monthly') { openMonthlyGoalModal(Number(btn.getAttribute('data-slot'))); return; }
         if (action === 'remove-monthly') { commit(() => root.GrowthStore.clearMonthlyGoal(_monthKey, Number(btn.getAttribute('data-slot')))); return; }
