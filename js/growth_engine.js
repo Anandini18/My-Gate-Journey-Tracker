@@ -37,14 +37,22 @@
   ];
 
   const MILESTONES = [
-    { id: 'w1',  label: '1 Week',     days: 7 },
-    { id: 'w2',  label: '2 Weeks',    days: 14 },
-    { id: 'w3',  label: '3 Weeks',    days: 21 },
-    { id: 'm1',  label: '1 Month',    days: 30 },
-    { id: 'm15', label: '1.5 Months', days: 45 },
-    { id: 'm2',  label: '2 Months',   days: 60 },
-    { id: 'm25', label: '2.5 Months', days: 75 },
-    { id: 'm3',  label: '3 Months',   days: 90 }
+    { id: 'w05',  label: '½ Week',      days: 4 },
+    { id: 'w1',   label: '1 Week',      days: 7 },
+    { id: 'w15',  label: '1.5 Weeks',   days: 11 },
+    { id: 'w2',   label: '2 Weeks',     days: 14 },
+    { id: 'w25',  label: '2.5 Weeks',   days: 18 },
+    { id: 'w3',   label: '3 Weeks',     days: 21 },
+    { id: 'm085', label: '3.5 Weeks',   days: 26 },
+    { id: 'm1',   label: '1 Month',     days: 30 },
+    { id: 'm125', label: '1.25 Mo',     days: 38 },
+    { id: 'm15',  label: '1.5 Months',  days: 45 },
+    { id: 'm175', label: '1.75 Mo',     days: 53 },
+    { id: 'm2',   label: '2 Months',    days: 60 },
+    { id: 'm225', label: '2.25 Mo',     days: 68 },
+    { id: 'm25',  label: '2.5 Months',  days: 75 },
+    { id: 'm275', label: '2.75 Mo',     days: 83 },
+    { id: 'm3',   label: '3 Months',    days: 90 }
   ];
 
   function pad2(n) {
@@ -664,6 +672,67 @@
     return out;
   }
 
+  function getDayWithFocusSessions(dayObj, dateStr, focusSessions) {
+    const base = (dayObj && typeof dayObj === 'object') ? dayObj : { blocks: {}, mood: null };
+    const list = Array.isArray(focusSessions) ? focusSessions : [];
+    if (!list.length) return base;
+    const p = String(dateStr || '').split('-').map(Number);
+    if (p.length !== 3) return base;
+    const dayStartMs = new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime();
+    const dayEndMs = new Date(p[0], p[1] - 1, p[2], 24, 0, 0, 0).getTime();
+
+    const manual = getActiveBlocks(base);
+    const mergedBlocks = Object.assign({}, base.blocks || {});
+
+    for (let i = 0; i < list.length; i++) {
+      const s = list[i];
+      if (!s || s.deletedAt) continue;
+      const st = Number(s.start) || 0;
+      const en = Number(s.end) || 0;
+      if (en <= st || en <= dayStartMs || st >= dayEndMs) continue;
+
+      const segStart = Math.max(0, Math.floor((Math.max(st, dayStartMs) - dayStartMs) / 60000));
+      const segEnd = Math.min(1440, Math.ceil((Math.min(en, dayEndMs) - dayStartMs) / 60000));
+      if (segEnd <= segStart) continue;
+
+      // Carve out any intervals already covered by manual blocks so time is never double-counted
+      let free = [[segStart, segEnd]];
+      for (let j = 0; j < manual.length; j++) {
+        const mb = manual[j];
+        if (mb.end <= segStart || mb.start >= segEnd) continue;
+        const nextFree = [];
+        for (let k = 0; k < free.length; k++) {
+          const [a, b] = free[k];
+          if (mb.end <= a || mb.start >= b) nextFree.push([a, b]);
+          else {
+            if (mb.start > a) nextFree.push([a, mb.start]);
+            if (mb.end < b) nextFree.push([mb.end, b]);
+          }
+        }
+        free = nextFree;
+        if (!free.length) break;
+      }
+
+      for (let k = 0; k < free.length; k++) {
+        const [a, b] = free[k];
+        if (b - a < 1) continue;
+        const bid = `auto_ft_${s.id || i}_${k}`;
+        mergedBlocks[bid] = {
+          start: a,
+          end: b,
+          kind: 'productive',
+          label: 'Study',
+          tag: null,
+          habitId: null,
+          screen: false,
+          autoFromTimer: true
+        };
+      }
+    }
+
+    return { mood: base.mood || null, blocks: mergedBlocks };
+  }
+
   function getActiveBlocks(dayObj) {
     const map = (dayObj && dayObj.blocks) || {};
     return Object.keys(map)
@@ -777,6 +846,7 @@
     BADGE_DEFS,
     MASTERY_RANKS,
     MILESTONES,
+    getDayWithFocusSessions,
     formatDateLocal,
     parseDateLocal,
     addDays,

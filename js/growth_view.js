@@ -73,6 +73,29 @@
     return { lectureDatesMap, aptLogsMap };
   }
 
+  function getFocusSessions() {
+    const fe = root.AppFocusEngine;
+    if (!fe || typeof fe.getLedger !== 'function') return [];
+    const ledger = fe.getLedger();
+    if (!ledger) return [];
+    const out = Array.isArray(ledger.sessions) ? ledger.sessions.slice() : [];
+    if (ledger.running && ledger.running.start) {
+      const nowMs = Date.now();
+      if (nowMs > ledger.running.start) {
+        out.push({ id: 'live', start: ledger.running.start, end: nowMs, subjectId: ledger.running.subjectId || null });
+      }
+    }
+    return out;
+  }
+
+  function getDayObj(data, dateStr) {
+    const base = (data && data.days && data.days[dateStr]) || { blocks: {}, mood: null };
+    if (root.GrowthEngine && typeof root.GrowthEngine.getDayWithFocusSessions === 'function') {
+      return root.GrowthEngine.getDayWithFocusSessions(base, dateStr, getFocusSessions());
+    }
+    return base;
+  }
+
   function getAltAccent(dateStr, prepStart, themeMode) {
     const nextDate = root.GrowthEngine.addDays(dateStr, 1);
     return root.GrowthEngine.getDayTheme(nextDate, prepStart, themeMode).pri;
@@ -374,7 +397,7 @@
   }
 
   function renderMy24Hours(data, dateStr) {
-    const dayObj = (data.days && data.days[dateStr]) || { blocks: {}, mood: null };
+    const dayObj = getDayObj(data, dateStr);
     const s24 = root.GrowthEngine.computeDay24hStats(dayObj);
     const labels = (data.settings && data.settings.kindLabels) || { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' };
     const dur = root.GrowthEngine.formatMinsDuration;
@@ -493,8 +516,9 @@
     const labels = (data.settings && data.settings.kindLabels) || { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' };
 
     // Takeaways computed from data
-    const dayBlocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[active24hDate]);
-    const dayStats24 = root.GrowthEngine.computeDay24hStats(data.days && data.days[active24hDate]);
+    const activeDayObj = getDayObj(data, active24hDate);
+    const dayBlocks = root.GrowthEngine.getActiveBlocks(activeDayObj);
+    const dayStats24 = root.GrowthEngine.computeDay24hStats(activeDayObj);
     let bestHr = -1, bestMins = 0;
     for (let hr = 0; hr < 24; hr++) {
       let pm = 0;
@@ -515,7 +539,7 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
       if (!isDemo && dStr > todayStr) continue;
-      const s = root.GrowthEngine.computeDay24hStats(data.days && data.days[dStr]);
+      const s = root.GrowthEngine.computeDay24hStats(getDayObj(data, dStr));
       if (s.blocks.length > 0) {
         totalMonthDays++;
         totalMonthProd += s.productiveMins;
@@ -574,7 +598,7 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
       if (!isDemo && dStr > todayStr) continue;
-      const blocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[dStr]);
+      const blocks = root.GrowthEngine.getActiveBlocks(getDayObj(data, dStr));
       if (blocks.length === 0) continue;
       const dowMon = (root.GrowthEngine.getDayOfWeek(dStr) + 6) % 7;
       monCnt[dowMon]++;
@@ -628,7 +652,7 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
         if (!isDemo && dStr > todayStr) continue;
-        const blocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[dStr]);
+        const blocks = root.GrowthEngine.getActiveBlocks(getDayObj(data, dStr));
         const segs = blocks.map((b) => {
           const l = (b.start / 1440) * 100;
           const w = ((b.end - b.start) / 1440) * 100;
@@ -873,7 +897,7 @@
         <div class="gr-sec-head">
           <div class="gr-sec-left">
             <h2 class="gr-sec-title">Milestones</h2>
-            <span class="gr-sec-hint">Small habits → Big changes · 1 Week to 3 Months</span>
+            <span class="gr-sec-hint">Small habits → Big changes · ½ Week to 3 Months</span>
           </div>
         </div>
         <div class="gr-ms-table-scroll">
@@ -1323,7 +1347,7 @@
     if (dayHost) {
       const W = Math.max(260, Math.round(dayHost.clientWidth || 320));
       const dH = Math.max(165, Math.round(dayHost.clientHeight || 170));
-      const dayBlocks = root.GrowthEngine.getActiveBlocks(data.days && data.days[active24hDate]);
+      const dayBlocks = root.GrowthEngine.getActiveBlocks(getDayObj(data, active24hDate));
       if (dayBlocks.length === 0) {
         dayHost.innerHTML = renderEmptyChartDoodle(W, dH);
       } else {
@@ -1389,7 +1413,7 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const dStr = `${yStr}-${mStr}-${d < 10 ? '0' + d : d}`;
         if (!isDemo && dStr > todayStr) continue;
-        const s = root.GrowthEngine.computeDay24hStats(data.days && data.days[dStr]);
+        const s = root.GrowthEngine.computeDay24hStats(getDayObj(data, dStr));
         if (s.blocks.length > 0) hasAnyBlock = true;
         const mv = (data.days && data.days[dStr] && data.days[dStr].mood && data.days[dStr].mood.value) || null;
         if (mv !== null) hasAnyMood = true;
@@ -1512,10 +1536,12 @@
   function openBlockPopover(btnEl, dateStr, blockId) {
     closePopover();
     const data = root.GrowthStore.loadData();
-    const b = data.days[dateStr] && data.days[dateStr].blocks && data.days[dateStr].blocks[blockId];
+    const dayObj = getDayObj(data, dateStr);
+    const b = dayObj.blocks && dayObj.blocks[blockId];
     if (!b) return;
     const labels = (data.settings && data.settings.kindLabels) || { productive: 'Productive', wasted: 'Wasted', important_lost: 'Important, but time lost' };
     const habitObj = b.habitId ? (data.habits || []).find((h) => h.id === b.habitId) : null;
+    const isAutoTimer = Boolean(b.autoFromTimer);
 
     const pop = document.createElement('div');
     pop.className = 'gr-popover';
@@ -1526,11 +1552,11 @@
         <button type="button" class="gr-btn" style="height:22px;padding:0 6px;" id="gr-pop-close">×</button>
       </div>
       <div>${esc(b.label || labels[b.kind] || b.kind)}</div>
-      <div class="gr-sec-hint">${esc(labels[b.kind] || b.kind)}${b.tag ? ` · ${esc(b.tag)}` : ''}${habitObj ? ` · ${esc(habitObj.title)}` : ''}${b.screen ? ' · Screen' : ''}</div>
-      <div class="gr-controls">
+      <div class="gr-sec-hint">${isAutoTimer ? 'Synced from Study Timer · Productive' : `${esc(labels[b.kind] || b.kind)}${b.tag ? ` · ${esc(b.tag)}` : ''}${habitObj ? ` · ${esc(habitObj.title)}` : ''}${b.screen ? ' · Screen' : ''}`}</div>
+      ${isAutoTimer ? '' : `<div class="gr-controls">
         <button type="button" class="gr-btn gr-btn-pri" id="gr-pop-edit">Edit</button>
         <button type="button" class="gr-btn gr-btn-danger" id="gr-pop-del">Delete</button>
-      </div>`;
+      </div>`}`;
 
     document.body.appendChild(pop);
     const r = btnEl.getBoundingClientRect();
@@ -1542,8 +1568,10 @@
     pop.style.top = `${top}px`;
 
     pop.querySelector('#gr-pop-close').onclick = closePopover;
-    pop.querySelector('#gr-pop-edit').onclick = () => { closePopover(); openBlockModal(dateStr, blockId); };
-    pop.querySelector('#gr-pop-del').onclick = () => {
+    const editBtn = pop.querySelector('#gr-pop-edit');
+    if (editBtn) editBtn.onclick = () => { closePopover(); openBlockModal(dateStr, blockId); };
+    const delBtn = pop.querySelector('#gr-pop-del');
+    if (delBtn) delBtn.onclick = () => {
       closePopover();
       const theme = root.GrowthEngine.getDayTheme(getPageThemeDate(root.GrowthEngine.getGrowthDate()));
       commit(() => root.GrowthStore.deleteBlock(dateStr, blockId));
@@ -1999,7 +2027,7 @@
         }
       });
 
-      const dayObj = data.days && data.days[dStr];
+      const dayObj = getDayObj(data, dStr);
       const s24 = dayObj ? root.GrowthEngine.computeDay24hStats(dayObj) : null;
       const dayWasted = (s24 && s24.wastedMins) ? s24.wastedMins : 0;
       const daySleep = (s24 && s24.sleepMins) ? s24.sleepMins : 0;
@@ -2064,11 +2092,11 @@
       const gp = root.GrowthEngine.getMonthlyGoalProgress(g, data, mk, lectureDatesMap, aptLogsMap);
       if (gp.done) chaptersCompleted.push({ courseId: g.id, abbr: 'GOAL', title: g.title, date: g.doneAt ? String(g.doneAt).slice(0, 10) : todayStr });
     });
-    const MILESTONE_DAYS = [7, 14, 21, 30, 45, 60, 75, 90];
+    const MILESTONE_LIST = (root.GrowthEngine.MILESTONES || []).map((m) => m.days);
     habits.forEach((h) => {
       const hs = root.GrowthEngine.computeHabitStreak(h, data.logs, todayStr, lectureDatesMap, aptLogsMap);
       const best = Math.max(hs.best || 0, hs.current || 0);
-      MILESTONE_DAYS.forEach((md) => {
+      MILESTONE_LIST.forEach((md) => {
         if (best >= md) {
           chaptersCompleted.push({ courseId: h.id, abbr: `${md}D`, title: `${h.title} (${md}d streak)`, date: todayStr });
         }
