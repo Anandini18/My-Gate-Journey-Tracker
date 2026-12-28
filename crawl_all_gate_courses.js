@@ -88,6 +88,9 @@ async function traverseFolder(courseId, courseName, parentId, pathNames = []) {
       }
       
       const cleanPath = pathNames.filter(p => p.toLowerCase() !== 'home');
+      const rawTs = parseInt(item.strtotime, 10);
+      const publishedTs = Number.isFinite(rawTs) && rawTs > 0 ? rawTs : 0;
+      const publishedText = (item.date_and_time || '').trim();
       result.videos.push({
         id: item.id,
         course_id: courseId,
@@ -95,6 +98,8 @@ async function traverseFolder(courseId, courseName, parentId, pathNames = []) {
         title: title,
         duration: durText,
         duration_in_secs: durSecs,
+        strtotime: publishedTs,
+        date_and_time: publishedText,
         folder_path: cleanPath,
         folder_path_str: cleanPath.join(' > ')
       });
@@ -385,6 +390,17 @@ async function run() {
     globalTotalVideos += resVideos.length;
     globalTotalDuration += totalSecs;
 
+    // Sort all videos chronologically by actual upload timestamp (strtotime), with numeric ID tie-breaker
+    const byUploadTime = (a, b) => {
+      const ta = Number(a.strtotime) || 0;
+      const tb = Number(b.strtotime) || 0;
+      if (ta > 0 && tb > 0 && ta !== tb) return ta - tb;
+      if (ta > 0 && tb === 0) return -1;
+      if (ta === 0 && tb > 0) return 1;
+      return (parseInt(a.id, 10) || 0) - (parseInt(b.id, 10) || 0);
+    };
+    resVideos.sort(byUploadTime);
+
     // Assign chapters to videos
     const chapterMap = {};
     resVideos.forEach(v => {
@@ -395,21 +411,32 @@ async function run() {
           name: ch,
           total_videos: 0,
           total_duration_secs: 0,
+          earliest_ts: 0,
           video_ids: []
         };
+      }
+      const ts = Number(v.strtotime) || 0;
+      if (ts > 0 && (chapterMap[ch].earliest_ts === 0 || ts < chapterMap[ch].earliest_ts)) {
+        chapterMap[ch].earliest_ts = ts;
       }
       chapterMap[ch].total_videos++;
       chapterMap[ch].total_duration_secs += (v.duration_in_secs || 0);
       chapterMap[ch].video_ids.push(v.id);
     });
 
-    const preferred = chapterOrder[String(c.id)] || [];
-    const sortedChapters = [];
-    preferred.forEach(name => {
-      if (chapterMap[name]) sortedChapters.push(chapterMap[name]);
-    });
-    Object.keys(chapterMap).forEach(name => {
-      if (!preferred.includes(name)) sortedChapters.push(chapterMap[name]);
+    // Sort chapters strictly by earliest upload timestamp ascending (Syllabus first if present)
+    const isSyllabusCh = (name) => /syllabus/i.test(String(name || ''));
+    const sortedChapters = Object.values(chapterMap).sort((a, b) => {
+      const aSyl = isSyllabusCh(a.name);
+      const bSyl = isSyllabusCh(b.name);
+      if (aSyl && !bSyl) return -1;
+      if (!aSyl && bSyl) return 1;
+      if (a.earliest_ts > 0 && b.earliest_ts > 0 && a.earliest_ts !== b.earliest_ts) {
+        return a.earliest_ts - b.earliest_ts;
+      }
+      if (a.earliest_ts > 0 && b.earliest_ts === 0) return -1;
+      if (a.earliest_ts === 0 && b.earliest_ts > 0) return 1;
+      return a.name.localeCompare(b.name);
     });
 
     fullOutput.courses.push({

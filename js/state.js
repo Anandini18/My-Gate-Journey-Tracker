@@ -243,15 +243,24 @@
           const videoById = new Map(course.videos.map(v => [v.id, v]));
           let chapterVideos = (ch.video_ids || []).map(id => videoById.get(id)).filter(Boolean);
 
-          // Sort by explicit "lecture N" only if any video uses numbered lecture titles;
-          // otherwise preserve canonical ch.video_ids chronological order (e.g. C Programming).
-          const hasExplicitLectureNums = chapterVideos.some(v => /lecture\s*\d+/i.test(v.title || ''));
+          // Preserve explicit "lecture N" numbering when a chapter uses sequential lecture numbers
+          // (protects batch-uploaded courses like DM/TOC); otherwise preserve canonical upload-time order.
+          const hasExplicitLectureNums = chapterVideos.length > 1 && chapterVideos.every(v => /lecture\s*\d+/i.test(v.title || ''));
           if (hasExplicitLectureNums) {
             chapterVideos.sort((a, b) => {
               const numA = extractLectureNumber(a.title);
               const numB = extractLectureNumber(b.title);
               if (numA !== numB) return numA - numB;
               return a.title.localeCompare(b.title);
+            });
+          } else if (chapterVideos.some(v => Number(v.strtotime) > 0)) {
+            chapterVideos.sort((a, b) => {
+              const ta = Number(a.strtotime) || 0;
+              const tb = Number(b.strtotime) || 0;
+              if (ta > 0 && tb > 0 && ta !== tb) return ta - tb;
+              if (ta > 0 && tb === 0) return -1;
+              if (ta === 0 && tb > 0) return 1;
+              return (parseInt(a.id, 10) || 0) - (parseInt(b.id, 10) || 0);
             });
           }
 

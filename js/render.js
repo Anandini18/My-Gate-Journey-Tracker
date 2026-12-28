@@ -2914,21 +2914,28 @@
         </tr>
       `;
 
-      // Accordion expanded row
+      // Accordion expanded row (exclude syllabus videos from lecture serial numbering)
       const chLectures = ch.videos || ch.lectures || [];
-      const chStartOffset = subjectLectureOffset;
-      subjectLectureOffset += chLectures.length;
+      const isSylLecture = (lec) => Boolean(ch.isSyllabus || (lec && lec.isSyllabus) || /\bsyllabus\b/i.test(String((lec && lec.title) || '')));
+      const chSerials = chLectures.map((lec) => {
+        if (isSylLecture(lec)) return null;
+        subjectLectureOffset += 1;
+        return subjectLectureOffset;
+      });
       if (isExpanded) {
         let lecturesListHtml = chLectures.map((lec, lecIdx) => {
-          const serialNum = chStartOffset + lecIdx + 1;
+          const serialNum = chSerials[lecIdx];
           const isDone = store.isLectureCompleted(lec.id);
           const watchedDate = store.state.lecture_dates ? store.state.lecture_dates[lec.id] : null;
+          const badgeHtml = serialNum != null
+            ? `<span class="lecture-serial-badge tabular" aria-label="Lecture ${serialNum}">${serialNum}</span>`
+            : `<span class="lecture-serial-badge is-syllabus" aria-label="Syllabus" title="Syllabus (not counted in lecture serial numbers)">—</span>`;
 
           return `
             <div class="lecture-row-item ${isDone ? 'completed' : ''}">
               <div class="lecture-row-left">
                 <input type="checkbox" class="lecture-check-input" data-action="toggle-lecture" data-video-id="${lec.id}" ${isDone ? 'checked' : ''} aria-label="Mark ${escapeHtml(lec.title || `Lecture ${lec.id}`)} as completed">
-                <span class="lecture-serial-badge tabular" aria-label="Lecture ${serialNum}">${serialNum}</span>
+                ${badgeHtml}
                 <span class="lecture-num-title" title="${escapeHtml(lec.title || `Lecture ${lec.id}`)}">${escapeHtml(lec.title || `Lecture ${lec.id}`)}</span>
               </div>
 
