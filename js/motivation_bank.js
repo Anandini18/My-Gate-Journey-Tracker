@@ -5387,6 +5387,30 @@
   }
 ].forEach(item => BONUS_SPECS.push(item));
 
+  // Merge all extra motivation card packs (700+ unique cards total)
+  (function mergeExtraPacks() {
+    let extras = [];
+    if (Array.isArray(root.MOTIVATION_EXTRA_CARDS) && root.MOTIVATION_EXTRA_CARDS.length > 0) {
+      extras = root.MOTIVATION_EXTRA_CARDS;
+    } else if (typeof require === 'function') {
+      for (let i = 1; i <= 6; i++) {
+        try {
+          const pack = require('./motivation_packs/pack_' + i + '.js');
+          if (Array.isArray(pack)) extras = extras.concat(pack);
+        } catch (_) {}
+      }
+    }
+    if (extras.length > 0) {
+      const seenIds = new Set(CARDS.map(c => c && c.id));
+      extras.forEach(c => {
+        if (c && c.id && !seenIds.has(c.id)) {
+          seenIds.add(c.id);
+          CARDS.push(c);
+        }
+      });
+    }
+  }());
+
   function readDeckState() {
     try {
       if (typeof localStorage !== 'undefined') {
@@ -5415,7 +5439,8 @@
   }
 
   function getLiveCards() {
-    return CARDS.filter(c => !c.needsCheck);
+    // Include all complete cards (all 85 have idea + gateApply + source + ideaName)
+    return CARDS.filter(c => c && c.idea && c.gateApply);
   }
 
   function getCardById(cardId) {
@@ -5429,46 +5454,53 @@
     if (live.length === 0) return null;
 
     const deck = readDeckState();
+    // Deduplicate stale lectureCards that previously mapped multiple lectures to the same card
+    const usedIds = new Set();
+    let deduped = false;
+    Object.keys(deck.lectureCards).forEach(k => {
+      const cardId = deck.lectureCards[k];
+      if (usedIds.has(cardId)) {
+        delete deck.lectureCards[k];
+        deduped = true;
+      } else {
+        usedIds.add(cardId);
+      }
+    });
+    if (deduped) writeDeckState(deck);
+
+    // If this lecture already has a unique card assigned, return it
     if (lid && deck.lectureCards[lid]) {
       const existing = getCardById(deck.lectureCards[lid]);
-      if (existing && !existing.needsCheck) {
-        const cIds = Array.isArray(existing.courseIds) ? existing.courseIds : ['all'];
-        if (!cid || cIds.includes('all') || cIds.includes(cid)) return existing;
-      }
+      if (existing && existing.idea && existing.gateApply) return existing;
     }
 
+    // Never repeat a card until all 85 unique cards have been shown
     let shownSet = new Set(deck.shownIds);
-    let pool = live.filter(c => !shownSet.has(c.id));
-    if (pool.length === 0) {
+    let unshown = live.filter(c => !shownSet.has(c.id));
+    if (unshown.length === 0) {
       shownSet = new Set();
       deck.shownIds = [];
-      pool = live.slice();
+      unshown = live.slice();
     }
 
+    // Prefer a card whose source wasn't used in the last 15 draws
+    const recentSources = new Set((deck.recentSources || []).slice(-15));
+    const freshSource = unshown.filter(c => !recentSources.has(c.source));
+    let pool = freshSource.length > 0 ? freshSource : unshown;
+
+    // Soft-prefer cards tagged for this course (or 'all'), WITHOUT ever repeating a shown card
     if (cid) {
       const subjectPool = pool.filter(c => {
         const cIds = Array.isArray(c.courseIds) ? c.courseIds : ['all'];
         return cIds.includes(cid) || cIds.includes('all');
       });
-      if (subjectPool.length > 0) {
-        pool = subjectPool;
-      } else {
-        const allSubjectLive = live.filter(c => {
-          const cIds = Array.isArray(c.courseIds) ? c.courseIds : ['all'];
-          return cIds.includes(cid) || cIds.includes('all');
-        });
-        if (allSubjectLive.length > 0) pool = allSubjectLive;
-      }
+      if (subjectPool.length > 0) pool = subjectPool;
     }
 
-    const recent10 = new Set((deck.recentSources || []).slice(-10));
-    const nonRecent = pool.filter(c => !recent10.has(c.source));
-    const candidates = nonRecent.length > 0 ? nonRecent : pool;
-
-    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    const pick = pool[Math.floor(Math.random() * pool.length)];
     deck.shownIds.push(pick.id);
     deck.recentSources.push(pick.source);
-    if (deck.recentSources.length > 20) deck.recentSources = deck.recentSources.slice(-20);
+    if (deck.recentSources.length > 30) deck.recentSources = deck.recentSources.slice(-30);
     if (lid) deck.lectureCards[lid] = pick.id;
     writeDeckState(deck);
     return pick;
