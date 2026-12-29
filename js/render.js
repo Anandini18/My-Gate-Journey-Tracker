@@ -524,6 +524,85 @@
     });
   }
 
+  let _sbSummitInitDone = false;
+  let _sbSummitLastPct = null;
+
+  function formatCleanDisplayName(store) {
+    const raw = (store && typeof store.getUserName === 'function') ? String(store.getUserName() || '') : '';
+    const cleaned = raw.replace(/:\)/g, '').replace(/\s+/g, ' ').trim();
+    return cleaned || 'Nandini';
+  }
+
+  function getSummitNextCampText(done, total, name) {
+    if (!total || total <= 0) return 'Add lectures to begin the climb';
+    const ratio = done / total;
+    if (ratio >= 1 || done >= total) return `Summit reached, ${name}`;
+    const camps = [25, 50, 75, 100];
+    let nextCamp = 100;
+    for (let i = 0; i < camps.length; i++) {
+      if (ratio < camps[i] / 100) { nextCamp = camps[i]; break; }
+    }
+    const needed = Math.max(1, Math.ceil((total * nextCamp) / 100) - done);
+    const unit = needed === 1 ? 'lecture' : 'lectures';
+    if (nextCamp === 100) return `${needed} ${unit} to the summit`;
+    return `${needed} ${unit} to the ${nextCamp}% camp`;
+  }
+
+  function hydrateSummitTrail(container, done, total, pct, isFirstMount, prevPct) {
+    const svg = container.querySelector('.sb-summit-trail-svg');
+    if (!svg) return;
+    const basePath = svg.querySelector('.sb-summit-path-base');
+    const progPath = svg.querySelector('.sb-summit-path-prog');
+    const markerG = svg.querySelector('.sb-summit-marker');
+    if (!basePath || !progPath || !markerG || typeof basePath.getTotalLength !== 'function') return;
+
+    const totalLen = basePath.getTotalLength();
+    if (!Number.isFinite(totalLen) || totalLen <= 0) return;
+
+    // Place 25%, 50%, 75% tent camps accurately on the trail using getPointAtLength()
+    const ratio = total > 0 ? done / total : 0;
+    const campNodes = [25, 50, 75].map((camp) => {
+      const tent = svg.querySelector(`.sb-summit-camp[data-camp="${camp}"]`);
+      if (!tent) return null;
+      const pt = basePath.getPointAtLength(totalLen * (camp / 100));
+      tent.setAttribute('transform', `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)})`);
+      tent.classList.toggle('is-reached', total > 0 && ratio >= camp / 100);
+      return { camp, tent };
+    }).filter(Boolean);
+
+    const setAtPct = (p) => {
+      const clamped = Math.max(0, Math.min(100, Number(p) || 0));
+      progPath.setAttribute('stroke-dasharray', `${clamped.toFixed(2)} 100`);
+      const pt = basePath.getPointAtLength(totalLen * (clamped / 100));
+      markerG.setAttribute('transform', `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)})`);
+      // Hide a camp's tent while the marker is within 6 points so they never overlap
+      campNodes.forEach(({ camp, tent }) => {
+        tent.classList.toggle('is-hidden', Math.abs(clamped - camp) <= 6);
+      });
+    };
+
+    const reduceMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fromPct = isFirstMount ? 0 : (typeof prevPct === 'number' ? prevPct : pct);
+    const shouldAnimate = !reduceMotion && (isFirstMount || fromPct !== pct);
+
+    if (!shouldAnimate) {
+      setAtPct(pct);
+      return;
+    }
+
+    setAtPct(fromPct);
+    const duration = isFirstMount ? 800 : 520;
+    const startTs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    const tick = (nowTs) => {
+      const elapsed = nowTs - startTs;
+      const t = Math.min(1, Math.max(0, elapsed / duration));
+      const eased = 1 - Math.pow(1 - t, 3);
+      setAtPct(fromPct + (pct - fromPct) * eased);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   /**
    * Render Sidebar (240px default / 68px collapsed)
    */
@@ -531,7 +610,18 @@
     const gradInfo = getDailyGradientInfo(store);
     applyDailyThemeVars(gradInfo, [container]);
 
-    const overall = store.overallStats();
+    const overall = (store && typeof store.overallStats === 'function' ? store.overallStats() : null) || {};
+    const totalLecs = Number(overall.totalLectures) || 0;
+    const doneLecs = Math.min(totalLecs || 0, Number(overall.completedLectures) || 0);
+    const totalCh = Number(overall.totalChapters) || 0;
+    const doneCh = Number(overall.completedChapters) || 0;
+    const safePct = totalLecs > 0
+      ? Math.max(0, Math.min(100, Number.isFinite(Number(overall.percent)) ? Math.round(Number(overall.percent)) : Math.round((doneLecs / totalLecs) * 100)))
+      : 0;
+    const journeyDay = (gradInfo && Number(gradInfo.dayN) > 0) ? Number(gradInfo.dayN) : 1;
+    const cleanName = formatCleanDisplayName(store);
+    const isFirstMount = !_sbSummitInitDone;
+    const prevPct = _sbSummitLastPct;
     const daysLeft = store.getDaysRemainingToExam();
     const consistency = store.getOverallConsistencyStats();
 
@@ -577,30 +667,86 @@
     const themeIcon = store.theme === 'dark' ? ICONS.sun : ICONS.moon;
     const themeLabel = store.theme === 'dark' ? 'Light mode' : 'Dark mode';
 
-    container.innerHTML = `
-      <div class="sidebar-brand">
-        <div class="brand-icon-wrap" aria-hidden="true">
-          <svg class="brand-icon-svg" viewBox="0 0 32 32" fill="none">
-            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></circle>
-            <path d="M16 8.5V16H23" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </div>
-        <div class="brand-text-col">
-          <span class="brand-title">GATE CSE Tracker</span>
-          <span class="brand-subtitle">Amit Khurana Full Syllabus</span>
-        </div>
-      </div>
+    const trailAria = `${safePct}% of lectures done`;
+    const isSummit = totalLecs > 0 && doneLecs >= totalLecs;
 
-      <div class="sidebar-overall">
-        <div class="overall-label-row">
-          <span class="overall-label">Overall progress</span>
-          <span class="overall-percent">${overall.percent}%</span>
+    container.innerHTML = `
+      <div class="sb-summit-top">
+        <div class="sidebar-brand sb-summit-brand">
+          <div class="brand-icon-wrap sb-summit-icon" aria-hidden="true">
+            <svg class="sb-summit-logo-svg" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 29L15.5 14.5L21 23L25.5 17L33 29Z"/>
+              <path d="M12.8 20L15.5 22L18.2 19.5" stroke-width="1.6"/>
+              <path class="sb-summit-logo-flag" d="M27 7.5L28.1 10.6L31.2 11.7L28.1 12.8L27 15.9L25.9 12.8L22.8 11.7L25.9 10.6Z" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div class="brand-text-col sb-summit-text-col">
+            <span class="sb-summit-eyebrow" id="sb-summit-eyebrow"></span>
+            <span class="sb-summit-title">GATE Journey</span>
+            <span class="sb-summit-sub">CSE 2028 · IIT Bombay</span>
+          </div>
         </div>
-        <div class="progress-track" role="progressbar" aria-valuenow="${overall.percent}" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill" style="width: ${overall.percent}%;"></div>
-        </div>
-        <div class="overall-stats-sub">
-          ${overall.completedLectures} of ${overall.totalLectures} lectures · ${overall.completedChapters} of ${overall.totalChapters} chapters
+
+        <div class="sidebar-overall sb-summit-card ${isSummit ? 'is-summit' : ''}">
+          <div class="sb-summit-card-top">
+            <span class="sb-summit-pct">${safePct}%</span>
+            <span class="sb-summit-day-pill">Day ${journeyDay}</span>
+          </div>
+
+          <div class="sb-summit-trail-wrap">
+            <svg class="sb-summit-trail-svg" viewBox="0 -6 260 86" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${trailAria}">
+              <defs>
+                <linearGradient id="sb-mtn-fade-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+                  <stop offset="68%" stop-color="#fff" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <mask id="sb-mtn-fade-mask">
+                  <rect x="0" y="-6" width="260" height="86" fill="url(#sb-mtn-fade-grad)"/>
+                </mask>
+              </defs>
+              <g mask="url(#sb-mtn-fade-mask)">
+                <path class="sb-summit-mtn-far" d="M0 70L52 34L84 54L140 18L190 52L222 36L260 58V80H0Z" fill="currentColor" opacity=".08"/>
+                <path class="sb-summit-mtn-main" d="M0 78L40 62L62 66L105 42L128 50L172 26L192 34L232 10L260 36V80H0Z" fill="currentColor" opacity=".14"/>
+              </g>
+              <path class="sb-summit-path-base" d="M10 72C30 70 42 66 58 66S90 52 106 48S134 52 150 44S178 32 194 34S220 18 232 10" fill="none" stroke-width="2" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+              <path class="sb-summit-path-prog" d="M10 72C30 70 42 66 58 66S90 52 106 48S134 52 150 44S178 32 194 34S220 18 232 10" fill="none" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${safePct} 100"/>
+              <g class="sb-summit-camp" data-camp="25" transform="translate(72 58)">
+                <path d="M-4 0L0 -7.5L4 0Z" stroke-width="1.35" stroke-linejoin="round"/>
+              </g>
+              <g class="sb-summit-camp" data-camp="50" transform="translate(128 48)">
+                <path d="M-4 0L0 -7.5L4 0Z" stroke-width="1.35" stroke-linejoin="round"/>
+              </g>
+              <g class="sb-summit-camp" data-camp="75" transform="translate(184 32)">
+                <path d="M-4 0L0 -7.5L4 0Z" stroke-width="1.35" stroke-linejoin="round"/>
+              </g>
+              <g class="sb-summit-flag ${isSummit ? 'is-reached' : ''}">
+                <title>IIT Bombay</title>
+                <path d="M232 10V-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M233 -2l11 4-11 4z" fill="currentColor"/>
+              </g>
+              <g class="sb-summit-marker" transform="translate(10 72)">
+                <circle class="sb-summit-halo" cx="0" cy="0" r="10"/>
+                <circle class="sb-summit-you" cx="0" cy="0" r="5"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sb-summit-short-bar" role="progressbar" aria-valuenow="${safePct}" aria-valuemin="0" aria-valuemax="100">
+            <div class="sb-summit-short-fill" style="width:${safePct}%;"></div>
+          </div>
+
+          <div class="sb-summit-stats">
+            <div class="sb-summit-stat-row">
+              <span class="sb-summit-stat-lbl">Lectures</span>
+              <strong class="sb-summit-stat-val">${doneLecs}<span class="sb-summit-stat-tot">/${totalLecs}</span></strong>
+            </div>
+            <div class="sb-summit-stat-row">
+              <span class="sb-summit-stat-lbl is-alt">Chapters</span>
+              <strong class="sb-summit-stat-val">${doneCh}<span class="sb-summit-stat-tot">/${totalCh}</span></strong>
+            </div>
+          </div>
+          <div class="sb-summit-next" id="sb-summit-next"></div>
         </div>
       </div>
 
@@ -692,6 +838,16 @@
         </div>
       </div>
     `;
+
+    // Populate user-supplied name safely via textContent (never innerHTML)
+    const eyebrowEl = container.querySelector('#sb-summit-eyebrow');
+    if (eyebrowEl) eyebrowEl.textContent = `${cleanName}’s`;
+    const nextEl = container.querySelector('#sb-summit-next');
+    if (nextEl) nextEl.textContent = getSummitNextCampText(doneLecs, totalLecs, cleanName);
+
+    hydrateSummitTrail(container, doneLecs, totalLecs, safePct, isFirstMount, prevPct);
+    _sbSummitInitDone = true;
+    _sbSummitLastPct = safePct;
   }
 
   /**
