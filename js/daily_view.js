@@ -302,36 +302,26 @@
 
   function getContrastingDailyTheme(baseTheme, dark) {
     const baseIdx = baseTheme && typeof baseTheme.index === 'number' ? baseTheme.index : 0;
-    const baseHue = baseTheme && typeof baseTheme.hue === 'number' ? baseTheme.hue : 0;
     const gradLib = root.GATE_GRADIENTS;
     if (gradLib && typeof gradLib.getDailyGradient === 'function') {
-      // Deterministic daily jump so alternate color changes every day and contrasts with baseTheme
-      let candidateIdx = (baseIdx * 7 + 137) % 500;
-      for (let attempt = 0; attempt < 24; attempt++) {
-        if (candidateIdx !== baseIdx) {
-          const g = gradLib.getDailyGradient(candidateIdx);
-          if (g) {
-            const h = Number(g.hue) || 0;
-            const rawDiff = Math.abs(h - baseHue) % 360;
-            const hueDist = rawDiff > 180 ? 360 - rawDiff : rawDiff;
-            if (hueDist >= 115 || attempt === 23) {
-              return {
-                index: candidateIdx,
-                hue: h,
-                accent: dark ? g.priDark : g.priLight,
-                soft: dark ? g.tintDark : g.tintLight,
-                line: dark ? g.lineDark : g.lineLight,
-                ink: dark ? g.inkDark : g.inkLight,
-                on: dark ? g.onDark : g.onLight,
-                grad: dark ? g.gradientDark : g.gradientLight
-              };
-            }
-          }
-        }
-        candidateIdx = (candidateIdx + 19) % 500;
+      // Single shared high-contrast alternate theme across ALL pages
+      const g = typeof gradLib.getAlternateGradient === 'function'
+        ? gradLib.getAlternateGradient(baseIdx)
+        : gradLib.getDailyGradient(baseIdx + 1);
+      if (g) {
+        return {
+          index: typeof g.index === 'number' ? g.index : baseIdx + 1,
+          hue: Number(g.hue) || 0,
+          accent: dark ? g.priDark : g.priLight,
+          soft: dark ? g.tintDark : g.tintLight,
+          line: dark ? g.lineDark : g.lineLight,
+          ink: dark ? g.inkDark : g.inkLight,
+          on: dark ? g.onDark : g.onLight,
+          grad: dark ? g.gradientDark : g.gradientLight
+        };
       }
     }
-    return getWeekdayTheme((baseIdx + 3) % 7, dark);
+    return getWeekdayTheme((baseIdx + 1) % 7, dark);
   }
 
   function applyThemeVarsToEl(el, vars) {

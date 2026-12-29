@@ -74,7 +74,7 @@
      ======================================================================== */
   --cal-active-ink: #16A34A;
   --cal-missed-ink: #DC2626;
-  --cal-exam-ink: #D97706;
+  --cal-exam-ink: var(--home-imp, #D97706);
 
   --cal-today-ring: var(--focus-ring);
 
@@ -280,7 +280,7 @@
   /* 4. Calendar Day States (Dark Theme) */
   --cal-active-ink: #4ADE80;
   --cal-missed-ink: #F87171;
-  --cal-exam-ink: #FBBF24;
+  --cal-exam-ink: var(--home-imp, #FBBF24);
 
   --cal-today-ring: var(--focus-ring);
 

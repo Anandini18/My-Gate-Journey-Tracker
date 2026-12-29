@@ -135,9 +135,32 @@
     return buildProceduralGradient(safeIdx);
   }
 
+  /**
+   * Get the nearest high-contrast alternate theme gradient for a given day (hue gap >= 115°)
+   * Single source of truth shared across Home, Daily Log, Habits, Study Timer, Maths & Courses.
+   * @param {number} dayIndex - Zero-based day index (e.g. dayN - 1)
+   * @param {number} [minHueGap=115] - Minimum circular hue distance in degrees
+   */
+  function getAlternateGradient(dayIndex, minHueGap) {
+    const safeIdx = Math.max(0, parseInt(dayIndex, 10) || 0);
+    const minGap = typeof minHueGap === 'number' ? minHueGap : 115;
+    const base = getDailyGradient(safeIdx);
+    const baseHue = Number(base && base.hue) || 0;
+    for (let offset = 1; offset <= 50; offset++) {
+      const candidate = getDailyGradient(safeIdx + offset);
+      if (!candidate) continue;
+      const candHue = Number(candidate.hue) || 0;
+      const rawDiff = Math.abs(candHue - baseHue) % 360;
+      const hueDist = rawDiff > 180 ? 360 - rawDiff : rawDiff;
+      if (hueDist >= minGap) return candidate;
+    }
+    return getDailyGradient(safeIdx + 1);
+  }
+
   return {
     GRADIENTS,
     list: GRADIENTS,
-    getDailyGradient
+    getDailyGradient,
+    getAlternateGradient
   };
 }));

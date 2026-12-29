@@ -97,6 +97,14 @@
   }
 
   function getAltAccent(dateStr, prepStart, themeMode) {
+    const gradLib = root.GATE_GRADIENTS;
+    if (gradLib && typeof gradLib.getAlternateGradient === 'function') {
+      const start = new Date(((prepStart || '2026-11-01') + 'T00:00:00'));
+      const day = new Date(((dateStr || root.GrowthEngine.getGrowthDate()) + 'T00:00:00'));
+      const idx = Math.max(0, Math.round((day - start) / 86400000));
+      const g = gradLib.getAlternateGradient(idx);
+      if (g) return themeMode === 'light' ? g.priLight : g.priDark;
+    }
     const nextDate = root.GrowthEngine.addDays(dateStr, 1);
     return root.GrowthEngine.getDayTheme(nextDate, prepStart, themeMode).pri;
   }

@@ -377,6 +377,10 @@
     if (!gradTheme) return null;
 
     const isDark = (store && store.theme === 'dark') || (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
+    const altTheme = (typeof gradientsLib.getAlternateGradient === 'function'
+      ? gradientsLib.getAlternateGradient(themeIdx)
+      : gradientsLib.getDailyGradient(themeIdx + 1)) || gradTheme;
+    const altPri = isDark ? altTheme.priDark : altTheme.priLight;
     return {
       theme: gradTheme,
       dayN,
@@ -386,7 +390,8 @@
       on: isDark ? gradTheme.onDark : gradTheme.onLight,
       ink: isDark ? gradTheme.inkDark : gradTheme.inkLight,
       tint: isDark ? gradTheme.tintDark : gradTheme.tintLight,
-      line: isDark ? gradTheme.lineDark : gradTheme.lineLight
+      line: isDark ? gradTheme.lineDark : gradTheme.lineLight,
+      imp: altPri
     };
   }
 
@@ -497,6 +502,8 @@
       if (paneApt) targets.push(paneApt);
       const paneDaily = document.getElementById('pane-daily');
       if (paneDaily) targets.push(paneDaily);
+      const paneGrowth = document.getElementById('pane-growth');
+      if (paneGrowth) targets.push(paneGrowth);
     }
     if (Array.isArray(extraTargets)) {
       extraTargets.forEach(el => {
@@ -510,6 +517,10 @@
       el.style.setProperty('--home-tint', gradInfo.tint);
       el.style.setProperty('--home-line', gradInfo.line);
       el.style.setProperty('--home-grad', gradInfo.gradient);
+      if (gradInfo.imp) {
+        el.style.setProperty('--home-imp', gradInfo.imp);
+        el.style.setProperty('--home-alt', gradInfo.imp);
+      }
     });
   }
 
