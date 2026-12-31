@@ -540,7 +540,7 @@
         ? `Best stretch: ${fmtHr(bestHr)}–${fmtHr((bestHr + 2) % 24)} · ${root.GrowthEngine.formatMinsDuration(dayStats24.productiveMins)} productive`
         : `${root.GrowthEngine.formatMinsDuration(dayStats24.loggedMins)} logged today`;
 
-    let totalMonthProd = 0, totalMonthSleep = 0, totalMonthWasted = 0, totalMonthDays = 0, goalMetDays = 0;
+    let totalMonthProd = 0, totalMonthSleep = 0, totalMonthWasted = 0, totalMonthImp = 0, totalMonthDays = 0, goalMetDays = 0;
     const isDemo = Boolean(root.GrowthStore.isDemoMode && root.GrowthStore.isDemoMode());
     const goalH = (data.settings && Number(data.settings.dailyGoalHours)) || 6;
     const subjTags = new Set();
@@ -553,6 +553,7 @@
         totalMonthProd += s.productiveMins;
         totalMonthSleep += s.sleepMins;
         totalMonthWasted += s.wastedMins;
+        totalMonthImp += s.importantLostMins || 0;
         if ((s.productiveMins / 60) >= goalH) goalMetDays++;
         Object.keys(s.byTag).forEach((t) => subjTags.add(t));
       }
@@ -725,6 +726,30 @@
                   <span class="gr-ds-lbl">Logged / 24h</span>
                 </div>
               </div>
+              <div class="gr-dr-split-bar" aria-hidden="true">
+                ${dayStats24.productiveMins > 0 ? `<i class="is-prod" style="width:${((dayStats24.productiveMins / 1440) * 100).toFixed(2)}%;"></i>` : ''}
+                ${dayStats24.importantLostMins > 0 ? `<i class="is-imp" style="width:${((dayStats24.importantLostMins / 1440) * 100).toFixed(2)}%;"></i>` : ''}
+                ${dayStats24.wastedMins > 0 ? `<i class="is-waste" style="width:${((dayStats24.wastedMins / 1440) * 100).toFixed(2)}%;"></i>` : ''}
+                ${dayStats24.sleepMins > 0 ? `<i class="is-sleep" style="width:${((dayStats24.sleepMins / 1440) * 100).toFixed(2)}%;"></i>` : ''}
+              </div>
+              <div class="gr-dr-breakdown" aria-label="Time breakdown">
+                <div class="gr-dr-bk-item is-prod">
+                  <span class="gr-dr-bk-val tabular">${durFmt(dayStats24.productiveMins)}</span>
+                  <span class="gr-dr-bk-lbl">Productive</span>
+                </div>
+                <div class="gr-dr-bk-item is-waste">
+                  <span class="gr-dr-bk-val tabular">${durFmt(dayStats24.wastedMins)}</span>
+                  <span class="gr-dr-bk-lbl">Wasted</span>
+                </div>
+                <div class="gr-dr-bk-item is-imp">
+                  <span class="gr-dr-bk-val tabular">${durFmt(dayStats24.importantLostMins)}</span>
+                  <span class="gr-dr-bk-lbl">Imp. lost</span>
+                </div>
+                <div class="gr-dr-bk-item is-sleep">
+                  <span class="gr-dr-bk-val tabular">${durFmt(dayStats24.sleepMins)}</span>
+                  <span class="gr-dr-bk-lbl">Sleep</span>
+                </div>
+              </div>
               <p class="gr-ds-verdict">${esc(dayVerdict)}</p>
             </div>
           </div>
@@ -763,6 +788,45 @@
                   <span class="gr-ds-lbl">Total prod</span>
                 </div>
               </div>
+              ${(() => {
+                const segs = [
+                  { cls: 'is-prod', label: 'Productive', mins: totalMonthProd, stroke: 'var(--home-pri)' },
+                  { cls: 'is-waste', label: 'Wasted', mins: totalMonthWasted, stroke: 'var(--cal-missed-ink)' },
+                  { cls: 'is-imp', label: 'Imp. lost', mins: totalMonthImp, stroke: 'var(--home-imp)' },
+                  { cls: 'is-sleep', label: 'Sleep', mins: totalMonthSleep, stroke: 'var(--text-muted)' }
+                ];
+                const mTot = segs.reduce((a, b) => a + b.mins, 0);
+                const prodShare = mTot > 0 ? Math.round((totalMonthProd / mTot) * 100) : 0;
+                const R = 16, C = 2 * Math.PI * R;
+                let off = 0;
+                const arcs = mTot > 0 ? segs.filter((s) => s.mins > 0).map((s) => {
+                  const len = (s.mins / mTot) * C;
+                  const out = `<circle cx="20" cy="20" r="${R}" fill="none" stroke="${s.stroke}" stroke-width="5" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 20 20)"/>`;
+                  off += len;
+                  return out;
+                }).join('') : '';
+                const rows = segs.map((s) => {
+                  const pct = mTot > 0 ? Math.round((s.mins / mTot) * 100) : 0;
+                  return `<div class="gr-md-row ${s.cls}">
+                    <div class="gr-md-top">
+                      <span class="gr-md-val tabular">${durFmt(s.mins)}</span>
+                      <span class="gr-md-pct tabular">${pct}%</span>
+                    </div>
+                    <span class="gr-md-name">${s.label}</span>
+                    <span class="gr-md-bar" aria-hidden="true"><i style="width:${pct}%;"></i></span>
+                  </div>`;
+                }).join('');
+                return `<div class="gr-mon-donut-strip" aria-label="Monthly time share">
+                  <div class="gr-md-ring">
+                    <svg viewBox="0 0 40 40" width="48" height="48" aria-hidden="true">
+                      <circle cx="20" cy="20" r="${R}" fill="none" stroke="color-mix(in srgb, var(--border) 60%, transparent)" stroke-width="5"/>
+                      ${arcs}
+                    </svg>
+                    <span class="gr-md-center tabular">${prodShare}%</span>
+                  </div>
+                  <div class="gr-md-list">${rows}</div>
+                </div>`;
+              })()}
               <p class="gr-ds-verdict">${esc(monthVerdict)}</p>
             </div>
           </div>
@@ -827,7 +891,26 @@
               <!-- Subtle bottom axis tick marks -->
               <path d="M86 70 v4 M128 70 v4 M170 70 v4 M212 70 v4 M254 70 v4 M296 70 v4 M338 70 v4" opacity="0.45"/>
             </svg>
-          </div>` : (() => {
+          </div>
+          <div class="gr-dr-breakdown" aria-label="Time map summary">
+            <div class="gr-dr-bk-item is-prod">
+              <span class="gr-dr-bk-val tabular">${totalMonthDays}</span>
+              <span class="gr-dr-bk-lbl">Days logged</span>
+            </div>
+            <div class="gr-dr-bk-item is-imp">
+              <span class="gr-dr-bk-val tabular">${bestHrSlot >= 0 ? fmtHr(bestHrSlot) : '—'}</span>
+              <span class="gr-dr-bk-lbl">Peak hour</span>
+            </div>
+            <div class="gr-dr-bk-item is-prod">
+              <span class="gr-dr-bk-val tabular">${bestDow >= 0 ? wdNames[bestDow] : '—'}</span>
+              <span class="gr-dr-bk-lbl">Best day</span>
+            </div>
+            <div class="gr-dr-bk-item is-sleep">
+              <span class="gr-dr-bk-val">${tmKind === 'productive' ? 'Focus' : 'Waste'}</span>
+              <span class="gr-dr-bk-lbl">View</span>
+            </div>
+          </div>
+          <p class="gr-ds-verdict">${esc(bestDow >= 0 && bestHrSlot >= 0 ? `Peak ${tmKind === 'productive' ? 'focus' : 'drift'} on ${wdNames[bestDow]} around ${fmtHr(bestHrSlot)}.` : 'Log blocks across days to reveal your peak window.')}</p>` : (() => {
             const peakWastedMsg = root.GrowthEngine.findPeakWastedWindow
               ? root.GrowthEngine.findPeakWastedWindow(data.days, monthKey)
               : '';
@@ -1443,7 +1526,8 @@
           return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>
                   <text x="${padL - 5}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--text-muted)">${v}${unit}</text>`;
         }).join('');
-        const xTicks = dayStats.filter((ds) => ds.d === 1 || ds.d % 5 === 0 || ds.d === dayStats[dayStats.length - 1].d)
+        const lastDayNum = dayStats.length ? dayStats[dayStats.length - 1].d : 31;
+    const xTicks = dayStats.filter((ds) => ds.d === 1 || (ds.d % 5 === 0 && ds.d < lastDayNum - 1) || ds.d === lastDayNum)
           .map((ds, _, arr) => {
             const idx = dayStats.indexOf(ds);
             return `<text x="${(padL + (idx + 0.5) * step).toFixed(1)}" y="${mH - 5}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${ds.d}</text>`;
