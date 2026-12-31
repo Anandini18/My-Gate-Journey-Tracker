@@ -1,0 +1,705 @@
+/**
+ * js/letters/data/month-01.js - Days 1-31 for "Letters from 2029".
+ * Each letter is written individually in warm, simple, everyday English.
+ */
+(function (root) {
+  'use strict';
+
+  const LETTERS = [
+    {
+      day: 1,
+      chapter: 'result',
+      title: 'The number on the screen',
+      scene: 'result_screen',
+      storyDate: '19 March 2027 · 05:12 PM',
+      from: 'You, Study Table, Home',
+      caption: 'My cup of chai sat right beside the laptop when I saw 92.',
+      body: [
+        'I just saw the number: 92. My hands were shaking. I missed the button the first time and had to click twice to open the scorecard. The fan was running like any other day, but for me everything had changed. Even the ticking clock on the wall suddenly sounded louder than usual while the page finished loading line by line.',
+        'My cup of chai sat untouched next to the notebooks on my desk. The desk lamp was on and the sky outside the window was already turning dark blue. I stared at the screen for a full minute because I thought I was reading someone else’s marks. A tiny skin had formed on top of the chai because I had forgotten all about drinking it.',
+        'Then I zoomed in on my name and roll number. It was really mine. I checked the date of birth, the exam paper code, and the little bar below the marks. I leaned back in the chair and looked at the ceiling for a few seconds without saying a word.',
+        'Outside my door, the house still moved like any normal evening. Someone walked past in the hallway, a cooker whistled once from the kitchen, and a motorbike zoomed down the lane. It felt funny that the whole street had no idea what was glowing on my laptop right now. Inside my room, a whole year of quiet effort had just landed on one plain page.',
+        'Do you know what I thought of first? Not the rank. Not the college name. I thought of that tired evening when your mock score dropped and you wanted to close everything and scroll on your phone for hours. I remembered the rough page where you scribbled angrily and then paused because you knew running away would make tomorrow feel worse.',
+        'You washed your face, drank some water, sat back down, and solved two more questions. Only two. You did not try to be a hero that night. You just stayed at your desk when it was hard. Right now I am looking at that old choice like a gift you handed straight to me across the calendar.',
+        'Thank you for those two questions. Every morning you woke up early, every short break you took without guilt, and every mistake you wrote down brought me to this evening. Be kind to yourself tonight, eat your dinner slowly, and keep going one honest step at a time.'
+      ],
+      memory: 'Closing a mock test after a low score, then opening your notebook anyway to redo two wrong questions.',
+      action: 'Write down one mistake from today and solve it again without looking at the answer.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 2,
+      chapter: 'result',
+      title: 'Calling home before anyone else',
+      scene: 'phone_call',
+      storyDate: '19 March 2027 · 05:26 PM',
+      from: 'You, Balcony, Home',
+      caption: 'I walked to the balcony and called home first.',
+      body: [
+        'I stepped out to the balcony before telling anyone else. I wanted to hear home first. My throat felt tight even before the phone started ringing, so I leaned my elbows on the cool concrete railing and took one slow look at the green trees across the quiet road while waiting for them to pick up.',
+        'When they picked up, I said the number right away. Nobody talked for two seconds. Then I heard a small happy laugh on the other side, and I knew they had been waiting for this day just as much as I had. My own shoulders dropped as soon as I heard them say my name with that warm, steady tone I missed all week.',
+        'Nobody asked about salary packages or big titles. Maa just asked if I had eaten anything since lunch and reminded me to drink a full glass of water right now. Papa asked if the website was loading cleanly and told me to save a copy of the page in two places. Just normal questions, said with a lot of care and zero fuss.',
+        'Standing there with the phone pressed against my ear, I could almost see our kitchen clock ticking above the sink and the chair near the window where we usually sit to talk. It hit me that they had never once made my worth depend on a rank or a sheet of marks. Even during months when my door stayed shut for long stretches, they trusted me quietly and let me work in peace.',
+        'I remembered how scared you used to be of letting them down. Some nights you worried over every single lost mark as if one weak test meant failing the whole family. You did not fix that fear by talking big or making dramatic promises. You fixed it by sitting at your desk day after day, filling your notebooks honestly, even when nobody came in to check on you.',
+        'Before hanging up, I promised to come spend a few easy days at home properly as soon as the paperwork calmed down. We talked for maybe six minutes in total, nothing fancy or long, and yet I walked back inside feeling ten times lighter than when I first slid open the balcony door. A cool breeze followed me back toward the study lamp.',
+        'Thank you for sleeping on time and eating proper food instead of skipping meals out of worry. Give someone you care about a quick two-minute call today, ask about their afternoon, and simply listen to their voice without rushing off.'
+      ],
+      memory: 'Putting your phone in another room for one study block so you could focus in peace.',
+      action: 'Drink a full glass of water and stay off every screen for five minutes.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 3,
+      chapter: 'result',
+      title: 'A stranger in the bathroom mirror',
+      scene: 'mirror_self',
+      storyDate: '19 March 2027 · 06:04 PM',
+      from: 'You, Washbasin Mirror, Home',
+      caption: 'After washing my face, I saw how tired I really was.',
+      body: [
+        'An hour after seeing the result, I went to wash my face with cold water. When I looked up in the mirror, I looked really tired, a little surprised, and happy at the same time. Cool water drops hung near my eyebrows while the bright white bulb above the basin showed every plain detail of the long year I had just finished.',
+        'For almost a year, I only looked in the mirror to check if I looked awake enough to study. Five seconds, wet hands, brush my hair back, walk straight to the laptop again. Today I stood still and really looked at myself. I was not clenching my teeth. My shoulders were finally down, and the corners of my mouth stayed up without me trying to smile.',
+        'I reached for the hand towel hanging on the hook and noticed small things I had ignored for months. A little dark shade under both eyes from reading late revision sheets under the lamp. A tiny crease between my eyebrows that always showed up when a hard question dragged on past twenty minutes. Still, the eyes looking back at me felt steady, clear, and honest.',
+        'You carried a lot of worry this year. Every new chapter felt big at the start. Every low mock test hurt for a day and made lunch taste flat. Still, you kept opening the book the next morning and doing the next lesson anyway. You did not wait until you felt fearless or energetic before picking up your pen and trying again.',
+        'Back at the study table, I poured myself a fresh glass of water and took my time drinking every sip. Right now, if your own face looks a bit worn out after a heavy week, do not scold yourself for it or panic about looking behind. Tired eyes are not a sign that you are failing. They just show that you cared enough to try properly.',
+        'I wanted to tell you that the heavy feeling does not stay forever. You do not need to feel brave every single day to do well on a big exam. You just need to keep showing up for the work directly in front of you, drink enough water during the afternoon, and go to bed at a fair hour when your brain stops taking things in.',
+        'Thank you for being nice to yourself on days when your head felt completely full. Splash some cool water on your face slowly today, dry it with a soft towel, and sit still for a minute before opening your next book.'
+      ],
+      memory: 'Finishing a long revision day and noticing you had not stepped outside since morning.',
+      action: 'Roll your shoulders back and take three slow breaths before starting your next study block.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 4,
+      chapter: 'result',
+      title: 'Checking the scorecard a fourth time',
+      scene: 'quiz_paper',
+      storyDate: '20 March 2027 · 06:50 AM',
+      from: 'You, Study Desk, Home',
+      caption: 'The next morning I opened the saved PDF four times.',
+      body: [
+        'I woke up before my alarm this morning just to check if yesterday really happened. The room was still cool and pale grey outside the curtain, and the street vendors had not even started calling out yet. I flipped open the laptop lid and clicked straight on the saved PDF again. The number was still 92. Nothing had changed overnight while I slept.',
+        'I ended up checking my name and roll number four times before drinking my morning tea. My brain kept expecting some silly mix-up because good news after a long, tiring wait feels strange at first. I even zoomed all the way into the tiny printed seal near the bottom border, just like checking a train ticket twice before stepping onto the coach with a heavy bag.',
+        'You know that small, sneaky voice that says maybe you only got lucky, and everyone else in the country is smarter than you. I heard that exact voice for a full minute while the kettle warmed up on the stove in the kitchen. It tried to tell me that one friendly shift or one lucky guess explained every single mark glowing on the screen in front of me.',
+        'So I did something simple instead of arguing with that voice inside my head. I opened your old study tracker and scrolled backward through months of ticked boxes. Little green marks on rainy Tuesday afternoons. Short revision notes squeezed in cleanly before dinner. Practice sets redone carefully on a Sunday morning even after getting frustrated and closing the book on the very first run.',
+        'Luck does not wake you up early for months when the room is cold and the blanket feels comfortable. Luck does not watch a hard lecture two times until every step makes plain sense. Luck does not sit down with a red pen to redo wrong questions on a weekend. Plain, boring daily work put that number on the page, one small tick mark at a time.',
+        'At last I clicked the little cross on the PDF viewer and smiled at the plain wallpaper behind it. Whenever that doubtful voice visits you at your desk, do not fight it with fancy speeches. Open your own rough notebook and count the honest pages you filled by hand. Clear evidence always beats nervous guessing.',
+        'Thank you for ticking off small tasks even when the exam date still looked far away on the wall calendar. Trust the steady hours you are putting in right now, because every single honest page is quietly adding up in your favor.'
+      ],
+      memory: 'Watching a confusing lecture part a second time instead of giving up on the topic.',
+      action: 'Pick one tricky idea from this week and write it down in three simple lines.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 5,
+      chapter: 'result',
+      title: 'The scribble marks on the wood',
+      scene: 'old_desk',
+      storyDate: '20 March 2027 · 10:15 AM',
+      from: 'You, Old Study Table, Home',
+      caption: 'My old study table still has the pen marks from hard nights.',
+      body: [
+        'While wiping my table this morning, my hand touched a small scratch near the right corner. I made it by accident with my blue pen months ago while stuck on a tricky graph problem that refused to make sense. I still remember tapping the wood lightly in little circles until the missing step finally clicked inside my head and I sat straight up in the chair.',
+        'There are faint pencil dots scattered near the edge of the mat and a pale brown ring from an old tea mug sitting near the base of the lamp. One strip of the plastic edge has turned smooth and shiny where my left elbow rested for hundreds of hours. Honestly, this simple wooden table remembers far more hard days than my phone gallery ever will.',
+        'I carried the damp cloth back to the sink, rinsed it well, squeezed the extra water out, and wiped the middle slowly where my thick notebooks usually sit flat. It felt strange and nice to see the entire wooden top completely empty for once, with no rough paper piles waiting to be checked and no glowing screen shining in the center under the bright morning light.',
+        'Most people only ever see a clean result screenshot at the very end. They never see a regular Tuesday afternoon when a topic looks like another language and you stay in the wooden chair anyway. They never see you rubbing your stiff neck after reading three long pages in a row or refilling your steel water bottle three times. Those boring hours are the real story.',
+        'Right now your own table probably feels like just a plain spot where you sit to do tough work every single day. Maybe one leg wobbles a tiny bit on the tile, or the wall sits too close in front of your knees. One day you will work at a brand-new desk somewhere far away and smile softly whenever you think about this little corner and how patiently it held all your big plans.',
+        'After the wood dried completely under the turning fan, I placed just one fresh notebook neatly in the center beside my favorite pen. A tidy table always makes a busy brain feel less crowded. Even on days when a whole chapter feels confusing and messy, clearing two square feet of wood gives you a calm, honest spot to start fresh.',
+        'Thank you for dusting it off and sitting back down every single morning without making excuses. Keep treating that small wooden corner as the quiet, reliable place where you keep every promise you make to yourself.'
+      ],
+      memory: 'Resting your chin on the edge of the desk while waiting for one hard idea to make sense.',
+      action: 'Clear the extra clutter off your table for two minutes before you begin studying.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 6,
+      chapter: 'result',
+      title: 'When the evening sounded softer',
+      scene: 'rain',
+      storyDate: '20 March 2027 · 06:30 PM',
+      from: 'You, Window Seat, Home',
+      caption: 'A sudden March shower, and no timer ticking on my phone.',
+      body: [
+        'A light shower rolled in this evening and cooled the whole street outside my room. I pulled my chair right up next to the open window and listened to the rain tapping softly against the metal grill. The air smelled fresh like damp soil, wet dust, and washed leaves hanging off the neighbor’s tree along the boundary wall.',
+        'For the first time in longer than I can remember, there was no countdown timer running quietly on my laptop screen. I did not have to calculate how many recorded lectures remained before dinner or how fast I needed to read the next ten pages. My phone stayed across the room on the wooden dresser, face down, silent, and completely ignored.',
+        'Below on the lane, scooters and cars slowed down carefully around the small puddles near the corner shop. A neighbor hurried out onto the balcony opposite mine to pull dry cotton shirts off the clothesline before they got soaked. Watching plain everyday life happen slowly without rushing through it felt like pushing open a tight latch inside my own head.',
+        'Do you remember when even a short ten-minute break made you feel weirdly guilty? You kept checking the wall clock while gulping down water and hurrying back to your notebook, as if pausing to catch your breath meant you did not care enough about your dream. That constant rushing left your shoulders tight and your mind foggy by eight every night.',
+        'Listening to those soft drops today, I realized how much sharper you worked whenever you actually let yourself rest properly. Exhausted minds skip small words inside exam questions and flip easy minus signs without noticing. Calm, rested minds spot the plain answer in half the time and stay balanced even when a tricky problem looks strange at first glance.',
+        'Even ten ordinary minutes of doing nothing at all gives your brain room to sort and pack away everything you studied during the afternoon. You do not have to earn a peaceful rainy evening by finishing every single line on your daily list first. Short breaks are not a reward for perfection—they are how you keep yourself steady for the long stretch.',
+        'Thank you for learning, little by little, that stopping to breathe is never laziness. Pull your chair near a window tonight, drop your stiff shoulders down, and let your tired eyes and ears rest away from every glowing screen.'
+      ],
+      memory: 'Taking a short break by the window after finishing a tough set of practice problems.',
+      action: 'When your next session ends, leave your phone on the desk and look outside for three minutes.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 7,
+      chapter: 'result',
+      title: 'One whole week of ordinary hours',
+      scene: 'result_screen',
+      storyDate: '21 March 2027 · 08:20 PM',
+      from: 'You, Quiet Room, Home',
+      caption: 'The 92 took one second to appear, and a whole year of plain days to build.',
+      body: [
+        'One full week has slipped past since the number appeared, so I sat down tonight with a fresh blue pen to write you a longer, slower letter. The saved scorecard still says 92 right near the top. Nothing about that sheet changed during the week. What changed is how clearly I can look backward now and see the long, plain road of ordinary hours that quietly carried me straight to this evening.',
+        'When I remember last year, I never picture a loud movie scene with dramatic music or heroic speeches. I picture a hundred completely normal mornings inside this exact room. Waking up before the street outside got noisy. Filling my tall steel bottle with cool kitchen water. Clicking the ceiling fan regulator to three so the loose rough sheets would not flutter across the table while I tried to solve practice questions one line at a time.',
+        'I also picture the heavier, messier days, because pretending they never happened would feel dishonest. Warm afternoons when my focus broke every five minutes and the exact same sentence made zero sense even on the fourth read. Slow Sundays when a mock score landed far below my hope and my stomach sat heavy all through lunch. Frustrating evenings when I picked up my phone just for five minutes, lost a full hour scrolling, and felt annoyed with myself afterward.',
+        'Here is the simplest truth left behind by all those months: you never reached this chair by being perfect. You got here because you kept coming back calmly after imperfect days. When you lost an hour to distraction, you tossed your phone into the other room before losing the whole evening too. When a tough chapter beat you flat on Monday, you reopened it carefully on Wednesday with a smaller goal, a clean sheet of paper, and a gentler head.',
+        'That boring little habit saved everything in the end. Plenty of people think discipline looks intense and dramatic, like locking yourself behind a door for twelve straight hours without blinking, stretching, or laughing. From where I am sitting tonight, real discipline looked much kinder and way simpler. It looked like eating lunch away from the screen, keeping your rough steps readable enough to check later, circling honest mistakes without excuses, and sitting back down at the table even when zero motivation showed up.',
+        'One specific Thursday evening still stands out sharply in my head. The math refused to click no matter how many times you rewound the lecture clip. You finally snapped the cap back onto your pen, stared straight up at the spinning fan, and almost convinced yourself that maybe exams at this level belonged only to smarter people. Then you flipped back two plain pages, copied the easiest solved example from scratch, and rebuilt your footing step by step. Nobody clapped for that small choice at the time. I am clapping for it tonight.',
+        'Think too about the small kindnesses you offered yourself along the stretch. Shutting your books at a decent hour before a test instead of panicking at two in the morning with blurry eyes. Stepping onto the balcony for ten minutes when your head throbbed. Drinking a warm cup of chai slowly without trying to memorize formulas between sips. Dropping the guilt of a slow Thursday so Friday could start clean and fresh. Not one of those choices looked impressive alone, yet stacked together they kept your mind strong enough to cross the finish line.',
+        'Whenever your week right now feels dull, flat, or painfully repetitive, please do not mistake boredom for failure. Honest progress feels plain most of the time. It feels like sitting beside the exact same confusing topic until its mystery shrinks and your fear disappears. It feels like trusting your simple daily routine weeks before any mock test scoreboard agrees with you. The exciting screenshot always arrives at the very end; the real building happens quietly in the middle.',
+        'Hold carefully onto the small plain habits that steadied you whenever the syllabus looked giant, because those exact same habits are waiting right ahead to carry us into the next chapter of life. I am deeply grateful for every dull afternoon you protected, every loud distraction you walked past, and every tiny promise you quietly kept to yourself.'
+      ],
+      memory: 'Looking back at a full week of small, ticked-off study blocks that felt unimpressive one by one.',
+      action: 'List three ordinary habits from this week that kept you moving forward, and circle the easiest one to keep tomorrow.',
+      ps: '',
+      isLong: true
+    },
+    {
+      day: 8,
+      chapter: 'result',
+      title: 'Tea that finally tasted warm',
+      scene: 'mess_meal',
+      storyDate: '21 March 2027 · 07:45 AM',
+      from: 'You, Kitchen Corner, Home',
+      caption: 'For once I drank the whole cup before it went cold.',
+      body: [
+        'I boiled a plain cup of chai this morning and carried it over to the kitchen dining table with both hands wrapped tightly around the warm ceramic cup. No open notebook waited beside the saucer. No recorded lecture sat paused at half speed on the laptop screen. Just soft morning sunlight landing on the tabletop and clean white steam rising gently into the cool air.',
+        'Halfway through the cup, I broke into a small surprised smile because the tea was still genuinely hot. All through exam preparation, I had a terrible everyday habit of setting a steaming mug right beside my rough sheets, getting pulled into one stubborn problem, and rediscovering it completely lukewarm forty minutes later after finally finding the answer.',
+        'I used to gulp down that cold leftover tea in two quick sips just to clear the mug and rush straight back into solving the next row of questions. Looking back from this morning, I feel really fond of that hurried version of you. You cared so strongly about using every spare minute well that you kept forgetting to actually taste simple good things inside your own day.',
+        'Good news from March 2027: everything turned out completely fine without turning yourself into a tired machine. You never have to sprint from sunrise until midnight with zero pauses just to prove how serious you are about your future. A slow ten-minute breakfast sitting peacefully away from the study desk never ruined a single person’s rank or score.',
+        'In fact, taking short calm breaks to eat properly helps your memory far more than staring blankly at slides while your stomach growls. Even a tall glass of room-temperature water and five quiet minutes with a plate of warm toast reset a cluttered, grumpy brain much faster than stubbornly forcing your way through hunger and rushing every step.',
+        'Next time the kettle starts whistling in the kitchen, hit pause on your timer before walking out of the room. Let your eyes take a genuine rest from bright white screens for a few minutes and actually notice the heat warming your palms and the quiet taste of the morning drink.',
+        'Thank you for feeding yourself and showing up every single day with steady, honest energy. Pour yourself a proper cup today and enjoy every single sip slowly right down to the bottom while it is still warm.'
+      ],
+      memory: 'Finding a half-finished cup of cold tea beside your rough notebook after finishing a long test.',
+      action: 'Take ten calm minutes for your next tea or meal without checking your phone once.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 9,
+      chapter: 'result',
+      title: 'Telling Maa and Papa lightly',
+      scene: 'phone_call',
+      storyDate: '21 March 2027 · 08:40 PM',
+      from: 'You, Living Room, Home',
+      caption: 'The best pride in the world is the quiet kind.',
+      body: [
+        'Tonight I sat in the living room and called home again, and this time nobody’s voice shook on either end of the line. We ended up laughing easily about ordinary household things—the noisy fridge humming at night, what got cooked for dinner, who misplaced the TV remote under a cushion—and I kept all talk about my exam score simple, plain, and wonderfully light.',
+        'I told them plainly that all the long quiet hours had paid off cleanly and we could all breathe easier now. Papa gave that familiar sideways smile he always uses when he tries to act calm even though his eyes shine and give everything away. Maa simply said she had always trusted that I would figure things out steadily in my own good time.',
+        'That gentle, soft kind of pride felt better than a hundred loud congratulations from classmates I barely speak with. It felt warm, steady, and completely real. Like walking in through the front door after a long tiring bus ride, setting down a heavy schoolbag beside the shoe rack, and finally letting your tired back straighten out cleanly.',
+        'Some evenings during prep, you probably wondered quietly what they thought while watching you disappear behind your closed bedroom door with thick notebooks for hours on end. Even when parents never give big dramatic speeches about goals, they notice way more than you think. They hear your early morning alarm chime. They see the yellow desk lamp still glowing under the door after dinner.',
+        'You never needed to turn our living room into some loud stage or announce fancy numbers to earn their affection. What mattered most to them was watching you try honestly every week, keep your manners gentle around the house, eat regular meals, and take decent care of your sleep when papers felt tough.',
+        'When your days feel tense and heavy right now, try not to hide everything behind short tired one-word answers. Share one small cheerful story from your afternoon at the dinner table or over a quick evening call. Keeping normal warmth alive makes the whole house feel noticeably softer for everyone living inside it.',
+        'Thank you for keeping your patience during the tight months instead of letting stress spill over onto the people who care most about you. Keep the conversation gentle tonight and smile a little wider when you hear their voices.'
+      ],
+      memory: 'Sharing a light joke with Maa or Papa after a stressful day instead of staying locked in your head.',
+      action: 'Tell someone at home one small, cheerful thing from your day before going to sleep.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 10,
+      chapter: 'result',
+      title: 'Walking past the quiet corner',
+      scene: 'library',
+      storyDate: '22 March 2027 · 11:10 AM',
+      from: 'You, Reading Corner, Home',
+      caption: 'Silence used to make me restless; now it feels like a friend.',
+      body: [
+        'Late this morning I walked slowly past the quiet reading corner where I spent so many long revision blocks over the past year. Bright sunlight slanted across the bare painted wall and lit up the small wooden stool tucked beside the bookshelf. Standing there for a minute, it amazed me how much a person’s mind changes after practicing calm stillness for months.',
+        'Back when exam preparation first began, complete silence felt itchy and uncomfortable. Every five minutes my fingers wanted to grab my phone, check a group chat message, or click open a random browser tab just to escape the stillness inside the room. A confusing problem felt twice as loud and intimidating when nothing else played in the background.',
+        'Then little by little, week after week, you trained yourself simply to stay in the chair. You dropped your phone on the bed inside another room before opening the notebook. You let the urge to check notifications rise up for two awkward minutes without obeying it. You gave every stubborn question fifteen honest minutes on rough paper before allowing yourself to peek at any hint.',
+        'That quiet everyday skill is worth way more than any mark sheet printed on glossy paper. Test scores eventually turn into one tiny bullet point near the top of a resume someday, yet the calm ability to sit peacefully with a confusing problem follows you into every future classroom, research lab, job interview, and real life decision waiting ahead.',
+        'You built that steady patience without even noticing how big it was at the time. It happened quietly every single afternoon you chose to re-read one more line carefully instead of switching apps the instant your brain felt slightly bored or stuck.',
+        'Whenever your study corner feels crowded inside your head today, try giving yourself a small gentle challenge. Leave the phone out of arm’s reach, switch off background audio for one short block, and let your scattered thoughts settle cleanly like dust floating down inside a still sunlit room.',
+        'Thank you for learning to feel completely comfortable when the room turns silent. Protect one clean distraction-free half hour today and notice how surprisingly sharp, grounded, and steady your thinking feels right afterward.'
+      ],
+      memory: 'Catching your hand reaching for your phone in the middle of a tough problem and putting it back down.',
+      action: 'Set a 25-minute timer, keep your phone face down, and focus on just one small topic.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 11,
+      chapter: 'result',
+      title: 'Closing forty open browser tabs',
+      scene: 'project_laptop',
+      storyDate: '22 March 2027 · 04:05 PM',
+      from: 'You, Laptop Desk, Home',
+      caption: 'Every closed tab sounded like a tiny sigh of relief.',
+      body: [
+        'My laptop fan had been whirring louder than usual all afternoon, so I finally looked closely across the top bar of my browser window. Nearly forty old tabs sat squished together into tiny unreadable icons: rank predictors, answer key threads, memory-based question lists, and endless cutoff guesses copied and pasted across three different student forums since last month.',
+        'One by one, I moved the cursor and clicked the little cross on every single extra tab. Watching them disappear cleanly off the screen felt unexpectedly satisfying, almost like sweeping dusty scraps of paper off the bedroom floor with a fresh broom. Within a minute, the laptop fan slowed down to a soft hum, the screen looked roomy again, and my own head felt much lighter.',
+        'Remember how drained and jumpy all that constant refreshing used to make you during tough weeks? Reading five websites predicting the exact same score guess never added a single honest mark to our final paper. In fact, it usually ate up the exact calm energy you actually needed for revising one real, useful chapter the very next morning.',
+        'Whenever your mind feels squeezed and crowded during prep, check two simple places right away: the top bar of your browser, and the inside of your own thoughts. Too many fancy study plans, too many loud strategy videos, and too many strangers’ opinions quickly drown out your own plain common sense and make simple work feel complicated.',
+        'Real steady progress loves very simple setups. One clean lined notebook, one reliable set of class notes, and one clear small task sitting right in front of your keyboard. Everything extra—forum gossip, side predictions, comparison charts—can wait safely outside the closed door until your honest work for the day is completely done.',
+        'Closing noise takes quiet courage too. Stepping away from endless comment threads never means you are missing some magical secret shortcut nobody else shared. It only means you are smart enough to protect your focus for the actual learning sitting right in front of your eyes.',
+        'Thank you for stepping out of the loud comparison loop right when staying focused mattered most. Trim the clutter off your screen before you begin today and enjoy how cleanly your mind moves across one single page.'
+      ],
+      memory: 'Closing a noisy discussion tab and going back to your own simple notes instead.',
+      action: 'Close every unrelated browser tab before starting your next study session.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 12,
+      chapter: 'result',
+      title: 'The pen that ran out of ink',
+      scene: 'old_desk',
+      storyDate: '23 March 2027 · 09:15 AM',
+      from: 'You, Study Drawer, Home',
+      caption: 'An empty plastic pen felt like a tiny trophy.',
+      body: [
+        'While sorting the top drawer of my study table today, I rolled an old blue plastic ball pen between my fingers and noticed the clear refill tube inside was completely dry. The plastic cap showed tiny bite marks near the clip edge, and the soft rubber grip had faded smooth from months of squeezing it tightly through long evening practice sessions.',
+        'I held it right above the plastic dustbin for a slow second, then changed my mind and laid it carefully inside the small cardboard box where I keep old keepsakes. Nearly every messy arrow and calculation across my tall stack of rough registers came directly from plain ten-rupee pens exactly like this tired little one.',
+        'Nobody ever puts an empty plastic pen inside a glass frame or uploads a proud photo of it online, yet it tells the honest truth far better than any shiny plaque ever could. It proves you did not just sit back passively watching recorded lectures like evening movies. You actually wrote things out by hand, got stuck, crossed out wrong steps, and tried the next path bravely.',
+        'Watching a teacher solve neatly on a screen only feels like real learning until you face a completely blank question alone. Your hand holding a pen finds out fast which exact lines you genuinely understand and which tiny steps only sounded easy while someone else was explaining them out loud.',
+        'Whenever you feel slow or doubtful today, remember that filling two honest rough pages with real tries beats scrolling passively through ten clean summary PDFs. Effort you physically push onto paper sticks inside your memory far longer and calms your nerves much better inside a real exam hall.',
+        'Always keep a simple backup pen resting right beside your open notebook so running dry never snaps your focus halfway through a good streak. Tiny ready habits keep a long study block smooth from the very first line right down to the last.',
+        'Thank you for keeping your fingers moving steadily even after long afternoons made your wrist ache slightly. Pick up a real pen for your next three practice questions today and let the rough paper do the real heavy lifting.'
+      ],
+      memory: 'Switching to a backup pen halfway through a practice set because the first one finally ran dry.',
+      action: 'Work out today’s next three problems completely on paper instead of just reading them.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 13,
+      chapter: 'result',
+      title: 'Those red circles saved me',
+      scene: 'quiz_paper',
+      storyDate: '23 March 2027 · 03:30 PM',
+      from: 'You, Floor Mat, Home',
+      caption: 'Every mistake I wrote down stopped repeating itself.',
+      body: [
+        'I sat cross-legged on the cool cotton floor mat this afternoon and slowly flipped through my thin mistake notebook just to see how it looked now. Almost every single page carried neat bright red circles, curved arrows, and short blunt reminders scribbled in the margins like "read the last line twice" or "check the sign before clicking submit."',
+        'Turning those crowded pages made me grin warmly at my own handwriting. It felt exactly like reading steady advice left behind by a caring older friend who knew every single sneaky trap I loved walking straight into. Honestly, that humble thin notebook easily rescued ten real marks when real exam pressure tried to rush my eyes.',
+        'Most students hate looking back at their wrong answers because bright red ink bruises their pride. They finish a mock test, peek quickly at the final percentage, slam the browser tab shut, and jump immediately into watching fresh lectures that make them feel clever again. You refused to take that comfortable hide-out.',
+        'You left your ego resting outside the bedroom door and stared straight at each plain error without making excuses. Did you accidentally skip the word "not"? Did you forget one small base case in the loop? Did you rush the last division because the clock blinked red? Naming a mistake plainly takes away half its power to trip you up again.',
+        'Please never feel ashamed when your practice sheets show plenty of red pen marks. A page full of honest corrections proves you are paying razor-sharp attention and genuinely improving week after week, instead of pretending you already know every corner of the syllabus.',
+        'Set aside ten calm minutes every weekend just to skim those short red margin warnings before clicking start on your next mock paper. That tiny boring review habit stops old mistakes from stealing your easy marks twice.',
+        'Thank you for being brave enough to inspect your weak spots honestly instead of hiding them away. Keep adding short clear notes beside every slip you catch, and enjoy watching those red circles steadily shrink.'
+      ],
+      memory: 'Highlighting a silly reading error with a red pen so you would never lose that easy mark again.',
+      action: 'Write one tiny rule at the top of today’s page about a silly mistake you want to stop repeating.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 14,
+      chapter: 'result',
+      title: 'To the version of me after a bad mock',
+      scene: 'mirror_self',
+      storyDate: '24 March 2027 · 09:05 PM',
+      from: 'You, Evening Lamp, Home',
+      caption: 'The nights that broke your mood did not break your future.',
+      body: [
+        'Two full weeks into writing these letters back to you, I want to speak straight to the version of me sitting quietly at the wooden desk right after a bad mock test. I remember that exact hollow, flat feeling inside the stomach. You hit submit, the bright analysis page glows way too sharply against your tired eyes, and the whole bedroom suddenly feels strangely heavy and silent around you.',
+        'Right away, your tired brain begins doing quick, unfair math against yourself. You decide on the spot that one weak Sunday paper proves the entire year of hard work is crumbling apart. You assume everyone else across the country is cruising smoothly through the exact same questions that just tripped you up. You feel frustrated, embarrassed, and exhausted all at once, wondering why hours of careful reading vanished right when the timer started.',
+        'Listen closely to me from March 2027, sitting calmly beside a 92 saved safely inside my folder. That ugly mock test did not ruin a single real thing about our future. In fact, it quietly protected me better than ten easy papers ever could. Every clumsy trap, forgotten edge case, and silly slip that jumped out during practice was a mistake that could never surprise me again inside the real exam hall.',
+        'One specific night still sits vivid inside my memory. The mock score landed so low that you snapped the laptop lid shut early, clicked off the warm yellow desk lamp, and lay flat across your bed staring straight up at the ceiling fan spinning quietly in the dark. Dinner was already over, the house had gone still, and you felt genuinely embarrassed even picturing yourself opening that red analysis screen the very next morning.',
+        'Yet when morning sunlight finally came through the curtain, you got up, washed your face with cold water, filled your steel bottle, and sat back down in the wooden chair anyway. You walked through the missed questions slowly, one plain row at a time. Half of them turned out to be silly rushing slips—missing a minus sign, skipping the final word of a sentence, clicking submit before finishing the rough division. The other half came from just two tiny forgotten ideas that took less than one honest hour to fix once panic faded.',
+        'Looking back from this lamp tonight, that unglamorous morning review was the real turning point of my whole year. Not the cheerful high-score mocks where lucky guesses landed cleanly and boosted my mood. The true win was walking back with clear, honest eyes after a painful evening and calmly doing the plain fixing work without throwing a tantrum, blaming the paper, or shutting down for three days.',
+        'Whenever a practice paper knocks the wind right out of you, give yourself clean permission to leave the desk for one full hour. Drink cool water slowly. Eat a proper warm meal away from your phone. Talk about normal everyday things with someone at home. Remember what a mock test truly is: only a tiny flashlight pointing gently toward one dusty corner of your preparation. It is never a final verdict stamped onto your brain, your worth, or your future.',
+        'When the next morning starts back at zero, open the analysis page like a calm detective instead of a harsh judge. Circle every careless reading error neatly in red, copy the single forgotten formula onto your mistake list, and also write down two tough questions you actually solved cleanly even while stressed. Then let the final score disappear completely. Every new morning hands you a fresh, clean sheet of rough paper waiting for better habits.',
+        'I am so thankful you never threw your notebooks into the cupboard after a discouraging Sunday, and never let one disappointing number erase six months of quiet, honest mornings. Because you forgave those bad mocks, learned their tiny lessons, and walked right back to your chair every single time, I get to sit here tonight steady, relieved, and deeply proud of us.'
+      ],
+      memory: 'Lying down silently after a disappointing mock score, then quietly opening the analysis the very next morning.',
+      action: 'After your next practice set, write down one thing you got right before listing what went wrong.',
+      ps: '',
+      isLong: true
+    },
+    {
+      day: 15,
+      chapter: 'result',
+      title: 'A message I waited months to send',
+      scene: 'phone_call',
+      storyDate: '24 March 2027 · 11:50 AM',
+      from: 'You, Porch Step, Home',
+      caption: 'Good friends never make you feel behind.',
+      body: [
+        'Late this morning I wandered out to sit on the cool cement porch step and finally sent a proper message to a friend who never once pushed me about test marks. While plenty of acquaintances kept asking what scores I was pulling every Sunday, this person just sent goofy clips, checked whether I was sleeping decently, and kept our short chats wonderfully relaxed and light.',
+        'I typed out the 92 plainly, with zero bragging or drama, and added a genuine thank you for staying quietly in my corner all year long. Before I even clicked the side button to lock my phone screen, it buzzed back with the warmest reply and three excited voice notes in a row that had me laughing right out loud alone on the porch step.',
+        'Exam preparation can quietly shrink your whole universe down to the four walls of one bedroom. Week after week of formulas, revision sheets, and mock reviews can trick you into forgetting that normal, cheerful life keeps flowing right outside your window grill. Having even one low-pressure friend reminds you warmly that you are still a whole human being, never just a roll number sitting inside a spreadsheet.',
+        'Pay close attention to how people make your chest feel after a quick five-minute conversation. Stay near the folks who calm your jumpy nerves instead of making you panic about how far behind you might look on somebody else’s timeline. One honest laugh shared over something completely silly resets a worn-out mind far faster than twelve strict motivational speeches ever could.',
+        'Never feel guilty for pausing ten minutes to send a kind, normal text right in the middle of a tough study month. Staying gently connected to good-hearted people keeps the long stretch warm and stops quiet preparation rooms from turning heavy and lonely.',
+        'Long after scores fade into old folders, the rare friends who stayed gentle during the dull, stressful building season are the exact people waiting to celebrate properly beside you. Give them a small bit of honest care along the road too.',
+        'Thank you for choosing kind company and staying decent to your friends even on weeks when stress sat high. Send a short cheerful hello today to the person who always makes a heavy afternoon feel lighter.'
+      ],
+      memory: 'Receiving a funny, low-pressure message right in the middle of a heavy revision week.',
+      action: 'Send a short, warm text to one friend who never rushes or pressures you.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 16,
+      chapter: 'result',
+      title: 'Breathing near the water',
+      scene: 'lake',
+      storyDate: '25 March 2027 · 05:45 PM',
+      from: 'You, Lakeside Walk, Evening',
+      caption: 'No earphones, no podcasts, just wind on the water.',
+      body: [
+        'I headed out for an unhurried evening walk beside the lake late this afternoon and deliberately left my earphones resting on the wooden study table at home. The sinking sun laid long pale orange strips across the small rippling waves, and a cool steady breeze kept brushing gently against my rolled-up sleeves as I moved along the paved bank.',
+        'Without songs or study podcasts constantly filling both ears, my crowded thoughts finally spread out calmly and stopped bumping into each other. It surprised me how genuinely huge the open sky looked. For months on end, my entire universe had fit neatly between a syllabus PDF, a ticking laptop timer, and squares scratched off on a wall calendar.',
+        'Halfway down the curved footpath, a small group of kids dashed past laughing while chasing a wobbling yellow kite, and two older men joked quietly beside a roadside tea stall holding tiny paper cups. Nobody near that calm water cared one bit about cutoff tables or revision schedules. Watching regular life roll along peacefully made my own future feel exciting rather than scary.',
+        'I am genuinely looking forward to the coming years now. Curious to step inside brand-new classrooms, listen to sharp teachers, meet fresh friends, and tackle subjects I have never even touched yet. That calm, joyful curiosity grew straight out of doing the unglamorous prep work honestly while you still had the time.',
+        'Whenever your bedroom starts feeling way too small and your brain buzzes like an overworked ceiling fan, slide on your slippers and step outside for ten simple minutes without plugging into audio. Let your tired eyes rest on something far away—treetops, rooftops, drifting clouds—so the strained little muscles behind them can finally loosen up.',
+        'You never crack every stubborn question by glaring harder at the same line on paper. Plenty of clean, obvious answers quietly pop straight into your head halfway through a plain walk around the neighborhood block.',
+        'Thank you for keeping your balance steady through the busiest weeks. Step out under some open sky before evening turns dark today and let the cool breeze clear the static out of your head.'
+      ],
+      memory: 'Stepping outside after sunset just to look at the open sky and clear your head.',
+      action: 'Go for a ten-minute walk today with no earphones and look at the trees or sky instead of your phone.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 17,
+      chapter: 'result',
+      title: 'Stacking the GATE books neatly',
+      scene: 'packing',
+      storyDate: '26 March 2027 · 02:20 PM',
+      from: 'You, Bedroom Floor, Home',
+      caption: 'Tying up the old papers felt like thanking an old friend.',
+      body: [
+        'Right after lunch today, I cleared every printed booklet, loose rough sheet, and past-year paper off the wall shelf and piled them together right in the center of the bedroom floor. Seeing the entire collection gathered in bright afternoon daylight genuinely surprised me—the paper tower stood way taller and heavier than I ever pictured while pulling out one thin chapter at a time.',
+        'I sorted every sheet patiently and tied the neat stacks firmly with plain brown cotton string. Each bundle seemed to hold its own small memory. One stack had soft curled corners from revising twice before mock tests. Another wore tiny bright sticky flags from an energetic Sunday when I felt extra organized. A third stayed squeezed together with a bent black binder clip because I reached for it nearly every single night.',
+        'For a quiet second I smiled down at them before sliding the heavy tied bundles gently into the dry corner near the wooden cupboard. I am not ready to lend them out or sell them to anyone just yet. Right now they feel like real physical proof that I stuck with a long, tough promise cleanly enough to cross the finish line honestly.',
+        'Right now your own study pile might look crooked, half-finished, and a little discouraging to glance at. A few crumpled rough pages may be tucked beneath your water bottle or folded loosely inside an old textbook. Please do not let a slightly messy corner drain your energy or convince you that you are falling behind.',
+        'Tidy up just one small chapter bundle at a time. Square off the corners lightly, recycle the scribbled scraps you truly never need again, and leave only the clean sheets that help you learn smoothly tomorrow morning. Neat order on the wooden desk quietly brings calmer, neater thinking inside your head too.',
+        'Months from now, tying up your own tall completed stack on the bedroom floor will feel wonderfully peaceful. Every faded crease along those paper edges will remind you of evenings when you chose to stay curious instead of quitting early.',
+        'Thank you for treating even the plainest dull printouts with steady patience. Straighten one messy corner of your shelf today and feel how pleasantly light a tidy workspace makes the whole room.'
+      ],
+      memory: 'Straightening a crooked stack of revision sheets before shutting the light off at night.',
+      action: 'Spend two minutes organizing the notebooks or PDFs you actually need for tomorrow.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 18,
+      chapter: 'result',
+      title: 'Screenshots I didn’t post',
+      scene: 'result_screen',
+      storyDate: '26 March 2027 · 09:10 PM',
+      from: 'You, Bedside Corner, Home',
+      caption: 'Some wins taste sweeter when you keep them quiet first.',
+      body: [
+        'Sitting quietly near the bedside corner tonight with the small night lamp glowing, I noticed I still have not uploaded the 92 anywhere public. No phone status update, no long reflective caption, no group broadcast for old college classmates. The saved scorecard simply rests calmly inside a tidy laptop folder right beside the backup copy I tucked away safely last week.',
+        'Keeping good news completely private for a few extra days has felt unexpectedly peaceful and grounding. Whenever you resist the urge to announce a personal milestone immediately online, the whole win stays genuinely yours and belongs strictly to the tiny circle of people who actually walked beside you through the hard, dull months.',
+        'You get to soak up the real relief without refreshing comment counters every five minutes or turning an ordinary happy evening into a stage show for acquaintances. Just think back on how quietly you actually built this score—early morning alarms nobody heard, lonely yellow desk lamps glowing after dark, zero applause whenever you ticked off one tough chapter.',
+        'It feels deeply fitting that the celebration began with that exact same calm honesty. Real steady work never begs for loud proof. Whenever a good result finally lands, it stands firmly on its own plain two feet without needing a single shiny caption or heart icon pasted underneath it.',
+        'Never feel pressured to broadcast your daily study hours, ticked streaks, or mock scores online just to prove to onlookers that you are taking life seriously. Half the energy people burn explaining their big plan to crowds works ten times better poured straight into their own quiet rough notebook.',
+        'Even tiny wins tonight—finishing one stubborn topic cleanly, leaving your phone outside the room, closing your books on time to sleep—count completely when nobody else ever sees them. Let yourself enjoy quiet honest pride right inside your own chair.',
+        'Thank you for working patiently toward a real future instead of chasing quick applause or likes. Keep one small private victory warm inside your chest tonight and smile knowing every ounce of it was truly earned.'
+      ],
+      memory: 'Keeping a good practice score to yourself and smiling quietly while putting your notes away.',
+      action: 'Celebrate one small win from today silently by writing a single line: "I kept my promise today."',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 19,
+      chapter: 'result',
+      title: 'An afternoon nap without guilt',
+      scene: 'rain',
+      storyDate: '27 March 2027 · 03:00 PM',
+      from: 'You, Cool Room, Home',
+      caption: 'Grey skies outside, and zero alarms set for thirty minutes.',
+      body: [
+        'Soft cool grey clouds drifted slowly across the neighborhood right after lunch, so I pulled the curtain halfway over the bright window glass and lay down cleanly for a short afternoon nap. For the first time in longer than I can remember, I did not set a frantic loud phone timer or jolt straight upright every five minutes to peek anxiously at the clock.',
+        'Maybe thirty calm minutes later, I opened my eyes feeling crisp and clear, stretched both arms way overhead, and watched pale afternoon sunlight slide peacefully across the opposite painted wall. My tired body had probably been asking politely for a plain guilt-free rest like that for months on end.',
+        'We often treat our brains like tireless metal machines, completely forgetting that real sleep is the exact quiet hour when your head files away everything you studied earlier in the day. Dragging yourself forward through burning, heavy eyelids out of stubborn pride rarely helps you solve tougher problems—it just turns simple formulas slippery and frustrating.',
+        'Whenever afternoon sleepiness hits hard right after a meal, stop fighting it like a sneaky enemy. One clean twenty-minute nap hands you back two crisp, alert study hours later during the evening. Take care of the tired human being actually sitting inside the wooden chair, because no exam syllabus on earth matters more than your health.',
+        'Keeping a fair, regular bedtime performs the exact same quiet magic. Heading to bed on time lets you wake up fresh and willing instead of starting the morning already annoyed at tomorrow’s checklist. Sleep is never stealing precious hours away from your dream; sleep is quietly protecting your ability to think clearly when it counts.',
+        'Next time your eyes begin blinking slowly over the same textbook paragraph twice in a row, grant yourself gentle permission to rest them briefly without lecturing yourself afterward. You will return noticeably steadier and sharper.',
+        'Thank you for pulling cleanly through the sleepy weeks while still trying your best to eat decent meals and sleep properly. Rest your head on the pillow at a kind hour tonight and let tomorrow’s list wait calmly until morning.'
+      ],
+      memory: 'Closing your eyes for twenty minutes on a heavy afternoon and waking up able to solve cleanly again.',
+      action: 'Protect your bedtime tonight by putting your phone away fifteen minutes before you lie down.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 20,
+      chapter: 'result',
+      title: 'The sticky note that curled up',
+      scene: 'old_desk',
+      storyDate: '28 March 2027 · 08:05 AM',
+      from: 'You, Wall Above Desk, Home',
+      caption: 'Three simple words stayed on the wall longer than every big quote.',
+      body: [
+        'A tiny yellow sticky note taped onto the wall right above my study desk finally peeled loose along its bottom edge this morning. The blue pen ink had faded gently from months of window daylight, and the strip of clear tape looked pale along both corners. Written plainly across the center were just three humble words: "One more topic."',
+        'I never bothered pasting huge fancy motivational posters over my study wall. Loud dramatic speeches about conquering the world always felt fake and slightly annoying on tired evenings when my head felt completely full. What actually carried me forward were three simple everyday words that asked for something small enough to finish right now.',
+        'Whenever the full syllabus stretched ahead like a giant wall far too tall to climb, I simply glanced upward at that curled little yellow square. I did not need to master the entire thick subject before dinner time. I only needed to read one more topic honestly, jot its core idea onto paper, and then allow myself a real break.',
+        'I smoothed that curling bottom edge patiently back onto the cool painted wall with my thumb instead of peeling it off toward the bin. Even with the saved scorecard sitting safely on my laptop, that plain advice still fits every brand-new chapter waiting ahead in life.',
+        'Big dreams always feel intimidating whenever you try staring at the entire mountain at once. Chopping today cleanly down into one small doable piece—one solved example, one clean page, one plain subtopic—pulls that tight anxious knot straight out of your chest.',
+        'Keep every target small enough that you can genuinely tick it off before getting up out of your chair. Finished tiny wins build real steady confidence ten times faster than giant unfinished lists floating around in your head.',
+        'Thank you for shrinking an enormous exam into friendly little pieces you could honestly carry day after day. Pick just one plain subtopic for the next hour and finish it calmly before looking any further.'
+      ],
+      memory: 'Looking up from a tiring page and deciding to finish just one small subtopic before taking a break.',
+      action: 'Write one tiny, doable target on a scrap of paper and keep it beside your keyboard until it is done.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 21,
+      chapter: 'result',
+      title: 'What silence sounds like at home',
+      scene: 'phone_call',
+      storyDate: '28 March 2027 · 07:30 PM',
+      from: 'You, Veranda, Home',
+      caption: 'They never gave big speeches, yet they carried half the weight with me.',
+      body: [
+        'Three complete weeks of writing back to you have flown by, and tonight out on the cool veranda I want to talk quietly about home. Not big festival afternoons or loud congratulations—just the gentle, everyday way a caring family carries a long exam right alongside you without ever making a show or demanding praise for it.',
+        'Whenever I replay last year inside my head, my clearest memories are all small, soft household sounds. A bedroom door pulled shut very carefully so my focus would not snap halfway through a timed mock. A small steel plate holding sliced fruit placed silently near the edge of the wooden table without turning that kindness into a lecture about how many hours I had studied since morning.',
+        'I remember Maa asking simple, practical, loving questions—whether I had finished enough water during the afternoon heat or whether the ceiling fan speed felt comfortable enough for working. I remember Papa checking steady, everyday details quietly without stacking extra pressure or panic onto my shoulders. Nobody ever stood behind my chair demanding instant miracles or comparing my mock scores with a neighbor’s child down the street.',
+        'Still, whenever exam preparation dragged through slow, tiring weeks, I quietly carried heavy guilt all by myself anyway. Part of me felt like I owed them some huge, dramatic victory just to justify all those silent months I stayed tucked behind closed curtains inside my bedroom. I used to secretly rehearse inside my head how I would announce the score calmly once March finally arrived.',
+        'Then result afternoon actually walked through the door, and I told them lightly over the phone from the balcony. No big drumroll, no trembling speech. Just one plain, honest sentence. Hearing the soft laughter and immediate relief on the other side taught me something I truly wish I had understood a whole year earlier: they were never waiting around for a miracle trophy. They only hoped I would stay healthy, keep trying honestly, and land steadily on my feet.',
+        'Watching their quiet pride settle in during this past week feels gentler and sweeter than anything I ever imagined. It hides inside tiny normal spots across the house. An extra warm smile appearing halfway through an unrelated conversation. The way nobody uses anxious "what if" sentences anymore whenever next autumn gets mentioned. The comfortable, easy lightness filling the room when everyone sits down together around the dinner table after dark.',
+        'Right now, leaning back in this plastic veranda chair while distant scooters hum softly down the lane, my chest feels completely unhurried and warm. A loving home never requires a shiny frame hanging on the living room wall to care deeply about you. They mostly just want to see you well-rested, eating proper food on time, and smiling naturally again after a long season of demanding work.',
+        'If you are carrying a tight knot of guilt today because you wish so badly to make home proud, loosen your shoulders just a little bit right now. Showing up honestly at your wooden table with a steady, decent heart is already making them proud every single day. You never have to wear yourself down into total exhaustion just to earn the love they already hand you freely.',
+        'Thank you for calling home during the tense weeks instead of shutting yourself away inside anxious silence. Keep your tone soft with them, notice the small glass of water placed quietly beside your elbow, and sleep easily tonight knowing home is cheering gently right beside us.'
+      ],
+      memory: 'Someone placing a glass of water or a small snack near your desk without disturbing your flow.',
+      action: 'Thank someone at home today for one small, ordinary thing they do for you without being asked.',
+      ps: '',
+      isLong: true
+    },
+    {
+      day: 22,
+      chapter: 'result',
+      title: 'Books I finally read for fun',
+      scene: 'library',
+      storyDate: '29 March 2027 · 04:40 PM',
+      from: 'You, Quiet Chair, Home',
+      caption: 'Reading a page without hunting for a trick question felt wonderful.',
+      body: [
+        'I picked up a plain old paperback story off the side shelf this afternoon and read ten straight pages purely for the quiet joy of reading. Halfway down the second page, my fingers actually twitched hunting for a yellow highlighter to mark a phrase out of pure stubborn habit, and I burst out laughing completely alone inside the quiet room.',
+        'It took nearly a full chapter for my tired eyes to soften and remember that not every printed line on earth hides a sneaky multiple-choice trap. Ordinary words are allowed to just tell a warm, simple story again, with zero countdown clock ticking nervously along the top edge of the page margin.',
+        'That funny little catch showed me clearly just how sharply you trained your attention over the past year. You got so skilled at scanning every sentence carefully for hidden conditions and trick words that it will take a few relaxed weeks for your hard-working brain to loosen its tight grip.',
+        'Even right in the middle of heavy exam preparation, protect one tiny pocket of your week for something with zero marks attached to it. A few easy pages of fiction before sleep, a song you love playing softly, a fresh chai recipe, or an unhurried chat with a cousin keeps the long climb feeling warm and genuinely human.',
+        'Working hard should never flatten your natural curiosity or turn every harmless hobby into a guilty waste of minutes. Taking care of the curious person who enjoys simple stories actually makes that exact same person far more willing to sit back down with tough technical chapters the next morning.',
+        'Next time your rough notebook closes cleanly for the evening, let your thoughts wander somewhere gentle for fifteen easy minutes. You are fully allowed to read simply because you enjoy where the story goes next.',
+        'Thank you for keeping your mind razor sharp without letting your heart turn stiff or dry. Stay curious, keep laughing at your own funny study habits, and never stop leaving calm room for simple joys.'
+      ],
+      memory: 'Finishing a long study block and feeling your eyes relax the moment you looked at something simple.',
+      action: 'Read five pages of something purely for fun or listen to one favorite song with your eyes closed.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 23,
+      chapter: 'result',
+      title: 'Forgiving the questions I missed',
+      scene: 'quiz_paper',
+      storyDate: '30 March 2027 · 10:00 AM',
+      from: 'You, Study Table, Home',
+      caption: 'I stopped staring at the missing 8 and smiled at the 92.',
+      body: [
+        'Even with a 92 sitting safely on record, a stubborn tiny corner of my mind tried to replay two questions I missed inside the exam hall this morning. For a full minute I almost started calculating how much higher the bar might have looked if my eyes had spotted one sneaky little minus sign before moving forward.',
+        'Then I caught myself right there and laughed softly at the ceiling. What a silly mental trap to step right into. You could spend an entire spring afternoon staring bitterly at eight missing marks and completely forget to appreciate the ninety-two real marks that carried you straight through the open door.',
+        'Total perfection was never our goal on day one. Steady, honest effort was the goal, and honest effort delivered far more than I ever dared imagine on those sleepy cold mornings when stubborn formulas kept slipping right out of my tired head.',
+        'If your thoughts keep replaying a silly question you fumbled in yesterday’s practice set, forgive yourself cleanly right now. Replaying embarrassment over and over teaches nothing new; jotting one plain crisp lesson beside the error teaches everything you actually need for next week.',
+        'Draw a small neat line under yesterday’s mistake and step forward with an uncluttered mind. Strong results are never built by people who never slip—they are built by regular people who refuse to stay stuck brooding inside yesterday’s slip for two extra wasted days.',
+        'Every single time you forgive an old error without harsh scolding, you save fresh, sharp energy for the next clean chapter sitting directly in front of your chair.',
+        'Thank you for letting go of impossible perfection enough to actually walk into that hall and finish the whole paper bravely. Smile warmly at what went right today and keep walking straight ahead cleanly.'
+      ],
+      memory: 'Choosing to move on to the next question in a mock instead of staying stuck and losing time.',
+      action: 'Write down one mistake you have been replaying lately and literally draw a neat check mark beside it: learned and done.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 24,
+      chapter: 'result',
+      title: 'Still the same hands',
+      scene: 'mirror_self',
+      storyDate: '31 March 2027 · 08:15 AM',
+      from: 'You, Morning Light, Home',
+      caption: 'The score changed the plan, not the person.',
+      body: [
+        'Warm morning sunlight stretched right across both my hands while I waited patiently near the dining table for breakfast. I turned my palms over slowly in the bright light and smiled quietly to myself. Some tiny part of me had half expected a big exam result to magically turn me into a shiny, completely different person overnight.',
+        'Instead, I am still completely the exact same human being. Still the one who misplaces house keys on busy mornings while rushing out. Still the one who loves slow breakfasts, plain goofy jokes, warm homemade meals, and quiet bedrooms cooled by a steady ceiling fan.',
+        'Honestly, discovering that feels like the very best piece of news from this whole month. It proves you never needed to magically morph into somebody else to earn this result. The completely ordinary person reading these lines right now already carries every steady quality required to walk straight here.',
+        'Far too often we hold back simple kindness from ourselves until we reach some big milestone—promising we will finally relax after the syllabus wraps up, or finally speak gently after a high rank arrives. That unfair waiting game quietly steals peace away from the entire year.',
+        'Treat the person sitting in your study chair with steady, gentle respect today, right here in the middle of the climb. Showing up honestly every plain morning is already a wonderful reason to speak softly and kindly to yourself.',
+        'Your score upgrades your plans for next autumn, never your basic worth as a human being. You remain the exact same good heart, simply steadier and more patient after months of honest daily work.',
+        'Thank you for staying grounded, humble, and true to yourself through every upswing and quiet dip. Look down at your own two hands today and trust that they are already steady enough for the work ahead.'
+      ],
+      memory: 'Realizing on a quiet Sunday morning that you felt calm simply because you had put in honest work.',
+      action: 'Sit for one minute with your hands resting calmly and remind yourself you are already enough for today’s task.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 25,
+      chapter: 'result',
+      title: 'Turning the page on result week',
+      scene: 'old_desk',
+      storyDate: '1 April 2027 · 06:55 PM',
+      from: 'You, Laptop Folder, Home',
+      caption: 'Saved a backup copy and closed the result chapter with a smile.',
+      body: [
+        'This evening I gathered the scorecard PDF, the downloaded response sheet, and one clear backup screenshot into a single neat desktop folder named Result. After pausing a second to watch the three icons line up cleanly in alphabetical order, I clicked the window shut and leaned back comfortably inside my wooden chair.',
+        'Result week felt surprisingly loud inside my own mind, even though the house itself stayed peaceful all around me. Shock, trembling fingers, calling home from the balcony, checking the exact same number four times, smiling privately, and finally letting the truth land gently. Every single feeling had its fair turn and moved smoothly along.',
+        'Now it feels right to turn the page softly without clinging backward. A brand-new season of waiting is starting—filled with application portals, preference sheets, cutoff comparisons, and steady patience. I feel genuinely prepared for it because this first chapter closed cleanly with zero chaos and zero bitter regret.',
+        'Before rushing straight into the next stretch of forms, pause for one slow breath and appreciate how cleanly you reached this doorway. Every messy rough sheet, every quiet morning restart, and every small refusal to quit stacked up peacefully right behind your chair.',
+        'Marking the tidy finish of a season matters more than people realize. Whenever you wrap up a tough subject or close a big week, organizing the files quietly signals your brain that one job is genuinely complete and a fresh clean desk is waiting tomorrow morning.',
+        'You truly earned every ounce of this calm feeling right here. Carry that exact same steady rhythm straight forward into whatever portals, forms, and choices appear on screen next week.',
+        'Thank you for finishing result week with quiet gratitude and zero unnecessary drama. Tomorrow we flip smoothly onto a fresh new page and walk ahead into the waiting season together.'
+      ],
+      memory: 'Saving all your completed notes cleanly after finishing a long subject module.',
+      action: 'Tidy up one folder on your laptop or desktop today so your workspace feels ready for the next chapter.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 26,
+      chapter: 'admission',
+      title: 'The COAP portal finally opened',
+      scene: 'project_laptop',
+      storyDate: '3 April 2027 · 10:30 AM',
+      from: 'You, Laptop Table, Home',
+      caption: 'A brand new tab, and a brand new kind of nervous excitement.',
+      body: [
+        'The COAP portal opened up this morning, and just like that, the waiting season became completely real. I sat squarely at the table, typed in every personal detail slowly, checked my email address spelling twice letter by letter, and kept a neat lined notebook open beside the laptop strictly for registration notes, passwords, and important upcoming dates.',
+        'The flutter sitting in my chest felt totally different from exam preparation. There was still a light nervous buzz, much like waiting beside the line right before a big match starts, except this time the hardest match was already played and won cleanly. Now the task simply asked for careful reading and calm, unhurried clicks.',
+        'I paused for a second and grinned warmly while choosing a fresh strong password. Only one short year ago, I could barely picture myself sitting at this wooden desk filling out counselling portals for top institutes across the country. Back then, pages like this felt quietly reserved strictly for other, luckier students far smarter than me.',
+        'You placed both of us straight onto this screen by treating every plain lecture, form, and mock test with steady care. Carry that exact same quiet patience into paperwork season too. Never rush blindly past a small instruction paragraph simply because excitement makes your fingers hurry toward the next button.',
+        'Read every sentence once plainly for meaning, then skim through it a second time to double-check exact dates, program codes, and required file formats. Calm checking prevents headaches later and lets you click forward peacefully knowing nothing important was left careless.',
+        'Reserve one clean notebook page strictly for deadlines so nothing floats anxiously inside your head while you eat lunch or walk outside. Written plans always feel ten times lighter than remembered ones.',
+        'Thank you for earning us a hopeful April morning just like this one. Take one unhurried step onto the next page today and enjoy watching your steady effort quietly open real doors.'
+      ],
+      memory: 'Double-checking every tiny detail on an important form before finally hitting submit.',
+      action: 'Keep one clean page in your notebook for important dates and deadlines so nothing stays floating in your head.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 27,
+      chapter: 'admission',
+      title: 'Reading last year’s cutoffs slowly',
+      scene: 'quiz_paper',
+      storyDate: '4 April 2027 · 04:15 PM',
+      from: 'You, Study Table, Home',
+      caption: 'Numbers on a screen are easier to read when you breathe slowly.',
+      body: [
+        'I spent most of the warm afternoon reading slowly through last year’s cutoff tables and counselling notes at an easy pace. Tall crowded rows of round numbers, categories, and offer dates stretched straight down the bright laptop screen. Just half a year ago, a dense chart like this would have made my palms sweat nervously inside ten seconds.',
+        'Today I kept my breathing even and wrote simple, tidy summary lines neatly across a sheet of paper. Round one moves, round two adjusts, and nothing gets permanently decided inside a single frantic afternoon. Looking steadily at past facts gave me calm perspective and grounding instead of sudden panic.',
+        'It struck me warmly how much steadier I feel around big intimidating numbers now. Maybe that peaceful change happens naturally once you stop hiding away from tough data and start reading it plainly, one row at a time, with a clear head and a cool glass of water sitting nearby.',
+        'Whenever a long syllabus list or a steep target score makes your stomach tighten during prep, try that exact same plain trick. Copy the fuzzy worry directly onto paper in simple ink. Once intimidating numbers sit neatly inside clean lines instead of swirling wildly inside your thoughts, they shrink back down to ordinary manageable size.',
+        'Panic thrives inside vague guesses and late-night rumors; calm thrives inside clear, checked facts. You never have to predict every single future round before Tuesday even arrives—you only need to understand the exact row sitting directly in front of your eyes right now.',
+        'Spend five quiet minutes verifying one official sheet instead of absorbing frantic chatter tossed around inside twenty noisy message groups. One calm page of real notes beats a hundred guesses every single time.',
+        'Thank you for teaching me how to stay steady even when numbers look steep at first glance. Keep your eyes slow, your pencil neat, and your breathing gentle across every column.'
+      ],
+      memory: 'Writing down a scary syllabus list neatly on paper and realizing it was actually manageable.',
+      action: 'Turn one vague worry into two plain lines on paper so you can actually look at it calmly.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 28,
+      chapter: 'admission',
+      title: 'Reading the IIT Bombay CSE brochure',
+      scene: 'library',
+      storyDate: '6 April 2027 · 08:50 PM',
+      from: 'You, Study Lamp, Home',
+      caption: 'For the first time, those campus pages did not feel out of reach.',
+      body: [
+        'Tonight I downloaded the full IIT Bombay CSE brochure and read it slowly from the very first cover page right down to the last back line. Not skimming quickly like a distant daydream, and definitely not snapping the laptop shut out of quiet fear that I did not belong inside those rooms. Just reading every calm paragraph peacefully beneath the warm yellow circle of my old desk lamp while the house settled down for the night.',
+        'I moved carefully through the course titles, the lab descriptions, the seminar outlines, and the short friendly sections describing campus hostels and quiet tree-lined walks around Powai. My chest felt wonderfully warm and strangely steady at the exact same time. For the very first time in my life, pages like these stopped feeling like glossy posters printed for some faraway planet. They looked like a real, welcoming neighborhood I might soon walk across carrying a simple backpack.',
+        'Halfway through reading the labs section, I glanced past the bright laptop screen toward my plain wooden study table behind me and nearly smiled right out loud. How funny it is that a huge campus always begins inside a small, completely ordinary bedroom. Inside a worn lined notebook filled with crossed-out attempts. Inside cool grey mornings where the ceiling fan hummed softly overhead and you simply kept your head tucked calmly inside the chapter.',
+        'Back when exam preparation first began, you felt almost shy even saying that college name out loud in front of people. You quietly worried it sounded far too ambitious, or that acquaintances might smirk lightly behind your back if the final score fell short later. So you wisely tucked the dream safely inside your plain daily routine instead of bragging about it to anyone in the room.',
+        'Reading that official PDF tonight filled me with deep, soft affection for your quiet bravery. You never allowed self-doubt to stop you from studying properly as if you genuinely deserved a seat inside the finest classroom. Even during flat, ordinary weeks when you felt completely average and slow, you kept learning every single concept cleanly, refusing to cut lazy corners just because nobody stood watching over your shoulder.',
+        'On a fresh corner of rough paper beside my mouse, I scribbled a tiny wishlist of four graduate courses that genuinely sparked my curiosity for next year. Not because I pretend to know everything already, but because I finally feel ready to sit near the front row as an eager beginner all over again. That thought did not scare me under the desk lamp tonight—it made me grin quietly to myself with genuine excitement.',
+        'When I finally clicked the browser window shut, I let my eyes wander slowly around this familiar little bedroom for a full second. The plain painted wall, the wooden chair with its gentle soft creak, the neat string-tied bundles of old revision sheets resting beside the shelf—every single ordinary piece here quietly helped build the sturdy bridge leading straight toward those Powai pages I just read.',
+        'Whenever your week right now feels painfully tiny, slow, or endlessly repetitive, borrow this exact quiet evening picture straight from me. Soon enough you will sit comfortably beneath this exact same yellow lamp reading details about a future you earned through plain, honest mornings. You will not feel magically lucky; you will feel deeply steady, calm, and grateful for every page you turned.',
+        'Thank you for daring to work patiently toward a big dream quietly instead of only talking loudly about it. Every honest chapter you read keeps shrinking the distance step by step—Powai is far closer tonight than it looks from your chair.'
+      ],
+      memory: 'Opening a website or brochure about your dream college for just one minute to quietly remind yourself why you started.',
+      action: 'Spend five minutes writing down one subject or skill you genuinely want to master after this exam.',
+      ps: '',
+      isLong: true
+    },
+    {
+      day: 29,
+      chapter: 'admission',
+      title: 'Asking a senior about counselling',
+      scene: 'phone_call',
+      storyDate: '8 April 2027 · 06:20 PM',
+      from: 'You, Terrace Walk, Home',
+      caption: 'One honest twenty-minute call cleared a whole week of doubts.',
+      body: [
+        'I climbed up to the open terrace just before dusk to call a senior about the counselling rounds. Before pressing the green dial button, a tiny wave of awkwardness popped up about asking basic beginner questions—the exact same mild hesitation anyone feels when stepping carefully into a brand-new system for the very first time.',
+        'Within two easy minutes, all that stiffness melted completely away. They laughed warmly remembering how confused and nervous they had felt two springs earlier, walked me patiently through every tiny portal detail, and treated even my simplest beginner questions with real genuine care instead of impatience.',
+        'One plain line from our twenty-minute terrace call stuck neatly inside my head: keep your preference order completely honest, read every rule box twice, and never panic during the quiet gaps between rounds. Good offers often shift silently in your favor while you simply wait calmly.',
+        'That short evening phone chat reminded me warmly how much smoother life becomes when you stop pretending to know everything all on your own. Asking one straightforward question saves hours of guessing nervously inside the dark and proves you care far more about learning cleanly than looking clever.',
+        'Real kind people have already stepped over the exact same confusing bumps right ahead of you, carrying the exact same small doubts you feel tonight. Most of them feel genuinely happy to lend a steady hand whenever someone asks politely and listens carefully.',
+        'Whenever a tricky textbook concept traps you for more than fifteen honest minutes during prep, let go of shyness and ask clearly. One plain answer from someone steady unlocks an entire stuck evening in seconds.',
+        'Thank you for picking up the phone bravely instead of spinning anxious circles inside your head all week. Never wait silently in confusion today when one respectful question can light up the whole page.'
+      ],
+      memory: 'Finally asking a simple doubt instead of pretending you understood and getting stuck later.',
+      action: 'Ask one clear question today whenever you get stuck for more than fifteen minutes on a concept.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 30,
+      chapter: 'admission',
+      title: 'Filling the choices with steady hands',
+      scene: 'offer_letter',
+      storyDate: '10 April 2027 · 09:40 PM',
+      from: 'You, Study Table, Home',
+      caption: 'Every choice saved cleanly after reading the list three times.',
+      body: [
+        'Tonight I placed a cool glass of water right beside my laptop and carefully typed out my preference order. I checked every institute name, every program code, and every numbered row three slow times before sliding my cursor down smoothly toward the next line waiting below on the glowing screen.',
+        'When the final screen asked me to save and confirm the sheet, I paused for a breath and noticed my fingers felt completely steady. Not trembling nervously like result afternoon anymore—just grounded, patient, and clear. I had done my research cleanly, listened to steady advice, and chosen honestly according to what truly fits my goals.',
+        'Right after the confirmation box popped up cleanly, I saved one tidy screenshot beside my Result folder and leaned comfortably back into the creaky wooden chair. Growing up feels remarkably like that plain moment: weighing choices thoughtfully, clicking confirm with calm eyes, and trusting the honest step you just finished.',
+        'Notice the quiet, giant difference early preparation makes. Panic usually rushes in whenever people leave important work tangled until the last frantic hour before closing. Peace shows up reliably whenever you begin calmly, double-check tiny details patiently, and shut the laptop with zero loose ends dangling awkwardly behind.',
+        'Right now in your own busy week, finishing even one small task cleanly before bedtime builds that exact same calm muscle. Jot a neat two-line note for tomorrow morning so your brain stops juggling chores overnight.',
+        'Steady hands are never magically born inside huge dramatic moments—they are practiced quietly every ordinary evening you check your own rough work carefully instead of rushing to snap the book shut.',
+        'Thank you for giving me a steady mind that holds calm right when big choices actually count. Double-check the small steps directly in front of you today, save your work cleanly, and rest well afterward.'
+      ],
+      memory: 'Checking all your answers one calm last time before finishing a practice test cleanly.',
+      action: 'Before closing your notebook tonight, write a neat two-line plan for what you will start tomorrow morning.',
+      ps: '',
+      isLong: false
+    },
+    {
+      day: 31,
+      chapter: 'admission',
+      title: 'Waiting for the rounds to speak',
+      scene: 'train',
+      storyDate: '12 April 2027 · 07:10 PM',
+      from: 'You, Quiet Room, Home',
+      caption: 'I did my part; now patience gets to do the rest.',
+      body: [
+        'The final evening of my first full month of letters is finally here, and I am sitting peacefully inside my quiet room with my laptop lid shut. The forms are submitted cleanly. The preference sheet is locked and saved. Nothing remains to refresh tonight—only upcoming rounds waiting ahead and normal spring days to live lightly in between.',
+        'Waiting teaches a quiet, gentle patience all its own. It feels remarkably like standing calmly on a breezy station platform with a neatly packed bag resting near your shoes, trusting that the evening train is already rolling toward you even before its bright headlight rounds the far bend. Leaning out nervously to stare down the tracks every single minute never pulls it into the station faster.',
+        'So for the coming weeks, I plan to live gently and well. Sleep at a fair hour, enjoy slow unhurried chats with home, read a few paperback chapters strictly for fun, and step outside every evening under the open sky. When the right offer round finally opens, I want to feel completely rested enough to walk smoothly right through it.',
+        'Looking all the way back to day one, I smile warmly at the long road covered inside this single month—from shaking hands in front of a glowing 92, to calling home from the balcony, to closing forty noisy browser tabs, to saving a whole future with calm, steady fingers.',
+        'You built every single plank of that peaceful bridge inside plain ordinary hours nobody ever watched. Never underestimate the quiet strength of shutting your study tabs smoothly once your honest share of the day is done.',
+        'Finish whatever belongs cleanly to today, leave tomorrow’s noise resting outside the closed door, and trust calmly that honest effort always finds its right platform in good time.',
+        'One steady month is written and sealed tonight, so close your own notebook warmly, switch off the bright screen, and know your train is already moving steadily down the line toward you.'
+      ],
+      memory: 'Closing your laptop cleanly after finishing everything you could honestly do for the day.',
+      action: 'Shut your study tabs smoothly when you finish today and let yourself rest without checking again.',
+      ps: '',
+      isLong: false
+    }
+  ];
+
+  if (root.LettersEngine && typeof root.LettersEngine.registerLetters === 'function') {
+    root.LettersEngine.registerLetters(LETTERS);
+  }
+  if (typeof module === 'object' && module.exports) module.exports = LETTERS;
+}(typeof self !== 'undefined' ? self : this));

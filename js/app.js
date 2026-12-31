@@ -84,7 +84,26 @@
     const aptPane = paneAptitude || document.getElementById('pane-aptitude');
     const paneDaily = document.getElementById('pane-daily');
     const paneGrowth = document.getElementById('pane-growth');
-    [paneHome, paneChapters, paneFocus, aptPane, paneDaily, paneGrowth].forEach(pane => pane && pane.classList.remove('active'));
+    const paneLetters = document.getElementById('pane-letters');
+    [paneHome, paneChapters, paneFocus, aptPane, paneDaily, paneGrowth, paneLetters].forEach(pane => pane && pane.classList.remove('active'));
+
+    if (window.LettersUI && typeof window.LettersUI.setStore === 'function') {
+      window.LettersUI.setStore(store);
+    }
+
+    if (store.activeCourseId === 'letters') {
+      if (window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {
+        window.PageCritters.destroyPageCritters();
+      }
+      if (headerContainer) headerContainer.style.display = 'none';
+      if (paneLetters) {
+        paneLetters.classList.add('active');
+        if (window.LettersUI && typeof window.LettersUI.renderPane === 'function') {
+          window.LettersUI.renderPane(store, paneLetters);
+        }
+      }
+      return;
+    }
 
     if (store.activeCourseId === 'growth') {
       if (window.PageCritters && typeof window.PageCritters.destroyPageCritters === 'function') {

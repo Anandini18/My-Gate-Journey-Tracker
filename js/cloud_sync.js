@@ -469,11 +469,15 @@
     const growth = (typeof window !== 'undefined' && window.GrowthStore && typeof window.GrowthStore.exportData === 'function')
       ? window.GrowthStore.exportData()
       : null;
+    const letters = (typeof window !== 'undefined' && window.LettersEngine && typeof window.LettersEngine.exportData === 'function')
+      ? window.LettersEngine.exportData()
+      : null;
     return {
       goal: goal || null,
       dailyGoals: readDailyGoalsPayload(),
       motivations: motivations || null,
-      growth: growth || null
+      growth: growth || null,
+      letters: letters || null
     };
   }
 
@@ -481,7 +485,7 @@
     const uid = currentUser.id;
     const email = (currentUser.email || '').trim().toLowerCase();
     const displayName = (typeof storeRef.getUserName === 'function') ? storeRef.getUserName() : '';
-    const sent = new Set(sectionsSet && sectionsSet.size ? sectionsSet : ['progress', 'focus', 'goal', 'dailyGoals', 'growth']);
+    const sent = new Set(sectionsSet && sectionsSet.size ? sectionsSet : ['progress', 'focus', 'goal', 'dailyGoals', 'growth', 'letters']);
 
     const payload = {
       user_id: uid,
@@ -490,7 +494,7 @@
     };
     if (sent.has('progress') || sent.has('all')) payload.progress_json = storeRef.exportState();
     if (sent.has('focus') || sent.has('all')) payload.focus_json = buildFocusPayload();
-    if (sent.has('goal') || sent.has('dailyGoals') || sent.has('growth') || sent.has('all')) payload.prefs_json = buildPrefsPayload(uid);
+    if (sent.has('goal') || sent.has('dailyGoals') || sent.has('growth') || sent.has('letters') || sent.has('all')) payload.prefs_json = buildPrefsPayload(uid);
     return { payload, sent: Array.from(sent) };
   }
 
@@ -599,6 +603,14 @@
         }
       }
 
+      if (typeof window !== 'undefined' && window.LettersEngine) {
+        if (typeof window.LettersEngine.reload === 'function') window.LettersEngine.reload();
+        if (typeof window.LettersEngine.applyCloudMerge === 'function') {
+          const lRes = window.LettersEngine.applyCloudMerge(cloudPrefs && cloudPrefs.letters ? cloudPrefs.letters : null);
+          if (lRes && lRes.differsFromCloud) markDirty('letters');
+        }
+      }
+
       if (root.AppFocusEngine && typeof root.AppFocusEngine.switchUser === 'function') {
         root.AppFocusEngine.switchUser(uid, cloudFocus, () => refreshUI());
       }
@@ -617,6 +629,9 @@
 
       if (!silent) setBodyAuthState('unlocked');
       refreshUI();
+      if (!silent && typeof window !== 'undefined' && window.LettersUI && typeof window.LettersUI.maybeShowDailyPopup === 'function') {
+        try { window.LettersUI.maybeShowDailyPopup(); } catch (_) {}
+      }
     } catch (err) {
       console.error('Cloud sync load failed:', err);
       cloudLoadFailed = true;

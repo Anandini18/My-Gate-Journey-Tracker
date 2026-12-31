@@ -361,14 +361,16 @@
    * Strictly for the Home page. All other pages remain unchanged.
    * Advances daily at 12:00 AM (midnight).
    */
-  function getDailyGradientInfo(store) {
+  function getDailyGradientInfo(store, dateStrOverride) {
     const gradientsLib = (typeof window !== 'undefined' && window.GATE_GRADIENTS) ? window.GATE_GRADIENTS : (root.GATE_GRADIENTS || null);
     if (!gradientsLib || !gradientsLib.getDailyGradient) {
       return null;
     }
     const prepStartStr = (store && store.state && store.state.prep_start_date) || '2026-11-01';
     const startDate = new Date(prepStartStr + 'T00:00:00');
-    const todayStr = getAppDayDateStr();
+    const todayStr = (typeof dateStrOverride === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateStrOverride))
+      ? dateStrOverride
+      : getAppDayDateStr();
     const todayDate = new Date(todayStr + 'T00:00:00');
     const dayN = Math.max(1, Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
 
@@ -796,6 +798,19 @@
           ? window.Growth.getTodayBadgeText(store)
           : '';
         return grBadge ? `<span class="course-item-right"><span class="course-pct tabular" style="white-space:nowrap;">${grBadge}</span></span>` : '';
+      })()}
+        </button>
+
+        <button class="nav-item ${store.activeCourseId === 'letters' ? 'active' : ''}" data-action="select-course" data-course-id="letters" aria-label="Letters" title="Letters">
+          <span class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>
+            <span class="course-title-text">Letters</span>
+          </span>
+          ${(() => {
+        const ltrBadge = (typeof window !== 'undefined' && window.LettersUI && typeof window.LettersUI.getUnreadBadgeText === 'function')
+          ? window.LettersUI.getUnreadBadgeText()
+          : '';
+        return ltrBadge ? `<span class="course-item-right"><span class="course-pct tabular" style="white-space:nowrap;">${ltrBadge}</span></span>` : '';
       })()}
         </button>
 

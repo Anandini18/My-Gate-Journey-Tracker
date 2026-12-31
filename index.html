@@ -14,7 +14,7 @@
   <!-- Inter Google Font (400, 500, 600) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
   <!-- Design Tokens, Base Styles & Components -->
   <link rel="stylesheet" href="css/tokens.css?v=20261229a">
@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/achievements-ui.css?v=20261204a">
   <link rel="stylesheet" href="css/motivation.css?v=20261226a">
   <link rel="stylesheet" href="css/growth.css?v=20261231f">
+  <link rel="stylesheet" href="css/letters.css?v=20261231e">
 
   <!-- Core Data Files & ExcelJS -->
   <script src="exceljs.min.js"></script>
@@ -61,7 +62,7 @@
   <script src="js/celebrations.js?v=20261209a"></script>
   <script src="js/excel.js"></script>
   <script src="js/critters.js?v=20261126k"></script>
-  <script src="js/render.js?v=20261229h"></script>
+  <script src="js/render.js?v=20261231b"></script>
   <script src="js/motivation_packs/pack_1.js?v=20261228a"></script>
 <script src="js/motivation_packs/pack_2.js?v=20261228a"></script>
 <script src="js/motivation_packs/pack_3.js?v=20261228a"></script>
@@ -77,7 +78,22 @@
   <script src="js/growth_messages.js?v=20261226c"></script>
   <script src="js/growth_store.js?v=20261227f"></script>
   <script src="js/growth_view.js?v=20261231f"></script>
-  <script src="js/cloud_sync.js?v=20261208a"></script>
+  <script src="js/letters/engine.js?v=20261231a"></script>
+  <script src="js/letters/art.js?v=20261231d"></script>
+  <script src="js/letters/data/month-01.js?v=20261231d"></script>
+  <script src="js/letters/data/month-02.js?v=20261231b"></script>
+  <script src="js/letters/data/month-03.js?v=20261231b"></script>
+  <script src="js/letters/data/month-04.js?v=20261231b"></script>
+  <script src="js/letters/data/month-05.js?v=20261231b"></script>
+  <script src="js/letters/data/month-06.js?v=20261231b"></script>
+  <script src="js/letters/data/month-07.js?v=20261231b"></script>
+  <script src="js/letters/data/month-08.js?v=20261231b"></script>
+  <script src="js/letters/data/month-09.js?v=20261231b"></script>
+  <script src="js/letters/data/month-10.js?v=20261231b"></script>
+  <script src="js/letters/data/month-11.js?v=20261231b"></script>
+  <script src="js/letters/data/month-12.js?v=20261231b"></script>
+  <script src="js/letters/ui.js?v=20261231c"></script>
+  <script src="js/cloud_sync.js?v=20261231a"></script>
 </head>
 
 <body>
@@ -113,17 +129,22 @@
       <section class="tab-pane" id="pane-daily" role="region" aria-label="Daily goals"></section>
 
       <section class="tab-pane" id="pane-growth" role="region" aria-label="Personal growth"></section>
+
+      <section class="tab-pane" id="pane-letters" role="region" aria-label="Letters from 2029"></section>
     </main>
   </div>
 
   <!-- Modal Dialog Container -->
   <div id="modal-container" aria-live="polite"></div>
 
+  <!-- Dedicated Letters Popup Container (isolated from #modal-container) -->
+  <div id="letters-modal-root" aria-live="polite"></div>
+
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Application Bootstrap -->
-  <script src="js/app.js?v=20261212a"></script>
+  <script src="js/app.js?v=20261231a"></script>
 </body>
 
 </html>
