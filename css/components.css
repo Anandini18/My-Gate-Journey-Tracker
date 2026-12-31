@@ -298,7 +298,8 @@ textarea.input-text {
   border: 1px solid color-mix(in srgb, var(--home-pri) 28%, var(--border));
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--home-pri) 11%, transparent) 0%,
+    color-mix(in srgb, var(--home-pri) 13%, transparent) 0%,
+    color-mix(in srgb, var(--home-imp, var(--home-pri)) 9%, transparent) 60%,
     color-mix(in srgb, var(--home-pri) 3%, transparent) 100%
   );
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -331,9 +332,9 @@ textarea.input-text {
   line-height: 1;
   padding: 4px 8px;
   border-radius: 999px;
-  color: var(--home-ink);
-  border: 1px solid color-mix(in srgb, var(--home-pri) 30%, transparent);
-  background: color-mix(in srgb, var(--home-pri) 10%, transparent);
+  color: var(--home-imp, var(--home-ink));
+  border: 1px solid color-mix(in srgb, var(--home-imp, var(--home-pri)) 38%, transparent);
+  background: color-mix(in srgb, var(--home-imp, var(--home-pri)) 11%, transparent);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

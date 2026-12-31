@@ -5503,7 +5503,7 @@
   border-radius: 20px;
   padding: 26px 28px;
   background-color: transparent !important;
-  background-image: linear-gradient(135deg, var(--dg-accent-soft) 0%, color-mix(in srgb, var(--surface) 72%, transparent) 100%) !important;
+  background-image: linear-gradient(135deg, var(--dg-accent-soft) 0%, color-mix(in srgb, var(--home-imp, var(--dg-accent)) 14%, transparent) 55%, color-mix(in srgb, var(--surface) 72%, transparent) 100%) !important;
   border: 1px solid var(--dg-accent-line, var(--border));
   color: var(--text);
   box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -9356,4 +9356,176 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .dg-lec-pick-actions {
   display: flex;
   justify-content: flex-end;
+}
+
+/* =========================================================================
+   Revision Planner Modal (Subject / Chapter · Questions or Pages)
+   ========================================================================= */
+.dg-rev-modal {
+  max-width: 500px;
+  width: 100%;
+}
+
+.dg-rev-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.dg-rev-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .dg-rev-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dg-rev-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dg-rev-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.dg-rev-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--home-pri) 28%, var(--border));
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.dg-rev-unit-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--home-pri) 28%, var(--border));
+  background: var(--surface-soft);
+  height: 36px;
+}
+
+.dg-rev-unit-btn {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.dg-rev-unit-btn.is-active {
+  background: var(--home-pri);
+  color: var(--home-on, #0f172a);
+}
+
+.dg-rev-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.dg-rev-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--home-pri) 42%, var(--border));
+  background: color-mix(in srgb, var(--home-pri) 6%, transparent);
+  font-size: 12px;
+}
+
+.dg-rev-prev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text);
+}
+
+.dg-rev-prev-rate {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--home-pri);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--home-pri) 35%, transparent);
+}
+
+.dg-rev-day-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dg-rev-day-chip {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--home-pri) 22%, var(--border));
+}
+
+.dg-rev-day-chip strong {
+  color: var(--home-pri);
+}
+
+.dg-rev-prev-warn {
+  color: var(--cal-missed-ink);
+  font-size: 12px;
+}
+
+.dg-rev-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.dg-hero-pill-btn {
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
+}
+
+.dg-hero-pill-btn:hover {
+  border-color: var(--home-pri);
+  background: color-mix(in srgb, var(--home-pri) 12%, transparent);
+}
+
+.dg-hero-pill-btn:active {
+  transform: scale(0.97);
+}
+
+#dg-catchup-mount.is-catchup-pulse {
+  animation: dg-catchup-pulse 900ms ease-out 1;
+}
+
+@keyframes dg-catchup-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--home-pri) 55%, transparent); border-radius: 14px; }
+  70%  { box-shadow: 0 0 0 10px transparent; border-radius: 14px; }
+  100% { box-shadow: 0 0 0 0 transparent; border-radius: 14px; }
 }

@@ -3669,9 +3669,12 @@
               <button type="button" class="dg-hero-btn dg-hero-btn-ghost" data-dg-action="empty-go-subject">
                 ${iconHtml('calendar', 15)}<span>Plan a subject</span>
               </button>
-              <span class="dg-hero-pill" aria-live="polite">
+              <button type="button" class="dg-hero-btn dg-hero-btn-ghost" data-dg-action="open-revision-plan">
+                ${iconHtml('refresh-cw', 15)}<span>Plan revision</span>
+              </button>
+              <button type="button" class="dg-hero-pill dg-hero-pill-btn" data-dg-action="open-today-progress" aria-live="polite" title="Open today's tasks &amp; progress">
                 ${iconHtml('circle', 14)}<span data-dg-hero-pct-pill>Progress: ${stats.percent}%</span>
-              </span>
+              </button>
               <span data-dg-hero-catchup-slot>
                 ${overdueCount > 0 ? `<button type="button" class="dg-hero-btn dg-hero-btn-ghost" data-dg-action="summary-catchup">${iconHtml('alert-triangle', 15)}<span>Catch up</span></button>` : ''}
               </span>
@@ -4035,6 +4038,11 @@
           } else {
             doRemovePlan();
           }
+          return;
+        }
+
+        if (action === 'open-revision-plan') {
+          openRevisionPlanModal();
           return;
         }
 
@@ -5139,13 +5147,47 @@
         return;
       }
 
+      if (act === 'open-today-progress') {
+        openDayDetail(todayStr, { returnFocusEl: el });
+        return;
+      }
+
       if (act === 'summary-catchup') {
         const catchEl = document.getElementById('dg-catchup-mount');
         if (catchEl && catchEl.children.length > 0) {
           catchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          catchEl.classList.remove('is-catchup-pulse');
+          void catchEl.offsetWidth;
+          catchEl.classList.add('is-catchup-pulse');
+          return;
+        }
+        // Fallback when overdue items are tasks (not lectures) or banner is collapsed:
+        // find earliest overdue date across items + tasks and open its Day Detail!
+        const allState = (typeof DailyGoals.getAll === 'function' ? DailyGoals.getAll() : state) || {};
+        let earliest = '';
+        (allState.items || []).forEach((it) => {
+          if (it && it.date && it.date < todayStr && !it.done && (!earliest || it.date < earliest)) {
+            earliest = it.date;
+          }
+        });
+        if (!earliest && Array.isArray(allState.tasks)) {
+          allState.tasks.forEach((t) => {
+            if (!t || !t.startDate || t.startDate >= todayStr) return;
+            const prog = t.progressByDate && t.progressByDate[t.startDate];
+            const isDone = t.target ? Number(prog || 0) >= Number(t.target) : Boolean(prog);
+            if (!isDone && (!earliest || t.startDate < earliest)) earliest = t.startDate;
+          });
+        }
+        const sid = el.getAttribute('data-dg-subject-id');
+        if (earliest) {
+          openDayDetail(earliest, { returnFocusEl: el });
+          if (typeof root.showToast === 'function') {
+            root.showToast(`Opened overdue day: ${formatReadableDate(earliest)}`, 3500);
+          }
+        } else if (sid) {
+          openPlanModal(sid);
         } else {
-          const sid = el.getAttribute('data-dg-subject-id');
-          if (sid) openPlanModal(sid);
+          openDayDetail(todayStr, { returnFocusEl: el });
         }
         return;
       }
@@ -5872,6 +5914,9 @@
               <button type="button" class="dg-btn dg-btn-primary" data-dg-action="open-add-task" data-dg-date="${todayStr}">
                 ${SVG_PLUS}<span>Add Task</span>
               </button>
+              <button type="button" class="dg-btn" data-dg-action="open-revision-plan">
+                ${iconHtml('refresh-cw', 14)}<span>Plan revision</span>
+              </button>
             </div>
 
             <div class="dg-toolbar-right">
@@ -5932,6 +5977,234 @@
     });
   }
 
+  function distributeCountAcrossDates(dates, total) {
+    const n = dates.length;
+    if (n <= 0 || total <= 0) return [];
+    const base = Math.floor(total / n);
+    let rem = total - base * n;
+    return dates.map((d) => {
+      const cnt = base + (rem > 0 ? 1 : 0);
+      if (rem > 0) rem--;
+      return { date: d, count: cnt };
+    }).filter((entry) => entry.count > 0);
+  }
+
+  function listRevisionDates(startStr, endStr, skipSundays) {
+    const s = parseLocalDate(startStr);
+    const e = parseLocalDate(endStr);
+    if (!s || !e || e < s) return [];
+    const out = [];
+    const cur = new Date(s.getFullYear(), s.getMonth(), s.getDate());
+    let guard = 0;
+    while (cur <= e && guard < 366) {
+      if (!skipSundays || cur.getDay() !== 0) {
+        out.push(formatLocalDate(cur));
+      }
+      cur.setDate(cur.getDate() + 1);
+      guard++;
+    }
+    return out;
+  }
+
+  function openRevisionPlanModal(defaultSubjectId) {
+    const courses = (root.COURSE_DATA && Array.isArray(root.COURSE_DATA.courses)) ? root.COURSE_DATA.courses : [];
+    const todayStr = getTodayISO();
+    const tDt = parseLocalDate(todayStr) || new Date();
+    const defaultEndDt = new Date(tDt.getFullYear(), tDt.getMonth(), tDt.getDate() + 4);
+    const defaultEndStr = formatLocalDate(defaultEndDt);
+
+    const mc = document.getElementById('modal-container');
+    if (!mc) return;
+
+    const initialCourseId = defaultSubjectId
+      ? String(defaultSubjectId)
+      : (courses[0] ? String(courses[0].id) : '');
+
+    const subjectOptionsHtml = courses.map((c) => {
+      const name = c.cleanName || c.displayName || String(c.name || '').split('(')[0].trim();
+      return `<option value="${escapeHtml(String(c.id))}"${String(c.id) === initialCourseId ? ' selected' : ''}>${escapeHtml(name)}</option>`;
+    }).join('');
+
+    mc.innerHTML = `
+      <div class="modal-backdrop dg-modal-backdrop" data-dg-rev-backdrop="1">
+        <div class="modal-card dg-modal-card dg-plan-modal dg-rev-modal" role="dialog" aria-modal="true" aria-label="Plan a revision">
+          <div class="modal-header dg-plan-header">
+            <span class="modal-title">Plan a revision</span>
+            <button type="button" class="modal-close-btn dg-plan-close" data-action="close-modal" data-dg-action="close-modal" aria-label="Close dialog">${SVG_CLOSE}</button>
+          </div>
+          <form id="dg-rev-form" class="dg-rev-form">
+            <div class="dg-rev-field">
+              <label for="dg-rev-label">Revision label</label>
+              <input id="dg-rev-label" class="input-text dg-rev-input" type="text" placeholder="e.g. R1, R2, PYQ Round 1" value="Revision">
+            </div>
+
+            <div class="dg-rev-row-2">
+              <div class="dg-rev-field">
+                <label for="dg-rev-subject">Subject</label>
+                <select id="dg-rev-subject" class="input-text dg-rev-input">${subjectOptionsHtml}</select>
+              </div>
+              <div class="dg-rev-field">
+                <label for="dg-rev-chapter">Chapter</label>
+                <select id="dg-rev-chapter" class="input-text dg-rev-input"></select>
+              </div>
+            </div>
+
+            <div class="dg-rev-row-2">
+              <div class="dg-rev-field">
+                <label>Type</label>
+                <div class="dg-rev-unit-seg" role="radiogroup" aria-label="Revision unit">
+                  <button type="button" class="dg-rev-unit-btn is-active" data-unit="questions">Questions / PYQs</button>
+                  <button type="button" class="dg-rev-unit-btn" data-unit="pages">Pages</button>
+                </div>
+              </div>
+              <div class="dg-rev-field">
+                <label for="dg-rev-total" id="dg-rev-total-lbl">Total questions</label>
+                <input id="dg-rev-total" class="input-text dg-rev-input tabular" type="number" min="1" max="10000" value="100" required>
+              </div>
+            </div>
+
+            <div class="dg-rev-row-2">
+              <div class="dg-rev-field">
+                <label for="dg-rev-start">From date</label>
+                <input id="dg-rev-start" class="input-text dg-rev-input tabular" type="date" value="${todayStr}" required>
+              </div>
+              <div class="dg-rev-field">
+                <label for="dg-rev-end">To date</label>
+                <input id="dg-rev-end" class="input-text dg-rev-input tabular" type="date" value="${defaultEndStr}" required>
+              </div>
+            </div>
+
+            <label class="dg-rev-check">
+              <input type="checkbox" id="dg-rev-skip-sun">
+              <span>Skip Sundays</span>
+            </label>
+
+            <div class="dg-rev-preview" id="dg-rev-preview" aria-live="polite"></div>
+
+            <div class="dg-rev-actions">
+              <button type="button" class="dg-plan-cancel-btn" data-action="close-modal" data-dg-action="close-modal">Cancel</button>
+              <button type="submit" class="dg-btn dg-btn-primary dg-rev-submit" id="dg-rev-submit">Schedule revision</button>
+            </div>
+          </form>
+        </div>
+      </div>`;
+
+    const subjEl = mc.querySelector('#dg-rev-subject');
+    const chapEl = mc.querySelector('#dg-rev-chapter');
+    const totalEl = mc.querySelector('#dg-rev-total');
+    const totalLblEl = mc.querySelector('#dg-rev-total-lbl');
+    const startEl = mc.querySelector('#dg-rev-start');
+    const endEl = mc.querySelector('#dg-rev-end');
+    const skipSunEl = mc.querySelector('#dg-rev-skip-sun');
+    const previewEl = mc.querySelector('#dg-rev-preview');
+    const submitBtn = mc.querySelector('#dg-rev-submit');
+    const unitBtns = Array.from(mc.querySelectorAll('.dg-rev-unit-btn'));
+    let unit = 'questions';
+
+    function populateChapters() {
+      const cid = String(subjEl.value || '');
+      const course = courses.find((c) => String(c.id) === cid);
+      const chaps = (course && Array.isArray(course.chapters))
+        ? course.chapters.filter((ch) => ch && !/syllabus/i.test(String(ch.name || '')))
+        : [];
+      chapEl.innerHTML = `<option value="">Whole subject</option>` + chaps.map((ch) => {
+        const cn = String(ch.name || ch.originalName || '').trim();
+        return `<option value="${escapeHtml(cn)}">${escapeHtml(cn)}</option>`;
+      }).join('');
+    }
+
+    function updatePreview() {
+      const total = Math.max(0, Math.floor(Number(totalEl.value) || 0));
+      const dates = listRevisionDates(startEl.value, endEl.value, skipSunEl.checked);
+      const unitWord = unit === 'pages' ? (total === 1 ? 'page' : 'pages') : (total === 1 ? 'question' : 'questions');
+
+      if (!dates.length) {
+        previewEl.innerHTML = `<span class="dg-rev-prev-warn">Pick a valid date range (end date must be on or after start date).</span>`;
+        submitBtn.disabled = true;
+        return;
+      }
+      if (total <= 0) {
+        previewEl.innerHTML = `<span class="dg-rev-prev-warn">Enter a total count of at least 1 ${unitWord}.</span>`;
+        submitBtn.disabled = true;
+        return;
+      }
+      const dist = distributeCountAcrossDates(dates, total);
+      submitBtn.disabled = dist.length === 0;
+      const minC = Math.min(...dist.map((d) => d.count));
+      const maxC = Math.max(...dist.map((d) => d.count));
+      const perStr = minC === maxC ? `${minC}/day` : `${minC}–${maxC}/day`;
+      const chips = dist.slice(0, 10).map((d) => `<span class="dg-rev-day-chip tabular">${escapeHtml(formatShortDayMonth(d.date))}: <strong>${d.count}</strong></span>`).join('');
+      const more = dist.length > 10 ? `<span class="dg-rev-day-chip">+${dist.length - 10} more</span>` : '';
+      previewEl.innerHTML = `
+        <div class="dg-rev-prev-head">
+          <span><strong>${total} ${unitWord}</strong> across <strong>${dist.length} ${dist.length === 1 ? 'day' : 'days'}</strong></span>
+          <span class="dg-rev-prev-rate tabular">${perStr}</span>
+        </div>
+        <div class="dg-rev-day-chips">${chips}${more}</div>`;
+    }
+
+    unitBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        unit = btn.getAttribute('data-unit') === 'pages' ? 'pages' : 'questions';
+        unitBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        totalLblEl.textContent = unit === 'pages' ? 'Total pages' : 'Total questions';
+        updatePreview();
+      });
+    });
+
+    subjEl.addEventListener('change', () => { populateChapters(); updatePreview(); });
+    [totalEl, startEl, endEl, skipSunEl].forEach((el) => el.addEventListener('input', updatePreview));
+    skipSunEl.addEventListener('change', updatePreview);
+
+    const backdrop = mc.querySelector('[data-dg-rev-backdrop]');
+    if (backdrop) {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) mc.innerHTML = '';
+      });
+    }
+
+    mc.querySelector('#dg-rev-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const total = Math.max(0, Math.floor(Number(totalEl.value) || 0));
+      const dates = listRevisionDates(startEl.value, endEl.value, skipSunEl.checked);
+      const dist = distributeCountAcrossDates(dates, total);
+      if (!dist.length) return;
+
+      const cid = String(subjEl.value || '');
+      const course = courses.find((c) => String(c.id) === cid);
+      const subjName = course ? (course.cleanName || course.displayName || String(course.name || '').split('(')[0].trim()) : '';
+      const chapName = String(chapEl.value || '').trim();
+      const roundLabel = String(mc.querySelector('#dg-rev-label').value || '').trim() || 'Revision';
+      const scopeLabel = chapName ? `${subjName} · ${chapName}` : subjName;
+      const iconName = unit === 'pages' ? 'book-open' : 'refresh-cw';
+
+      dist.forEach((entry) => {
+        const uWord = unit === 'pages'
+          ? (entry.count === 1 ? 'page' : 'pages')
+          : (entry.count === 1 ? 'Q' : 'Qs');
+        DailyGoals.addTask({
+          title: `${roundLabel}: ${scopeLabel} (${entry.count} ${uWord})`,
+          icon: iconName,
+          subjectId: cid || null,
+          startDate: entry.date,
+          endDate: entry.date,
+          repeat: 'once',
+          target: entry.count
+        });
+      });
+
+      mc.innerHTML = '';
+      if (typeof render === 'function') render();
+      const unitWord = unit === 'pages' ? (total === 1 ? 'page' : 'pages') : (total === 1 ? 'question' : 'questions');
+      if (typeof root.showToast === 'function') {
+        root.showToast(`Scheduled ${total} ${unitWord} across ${dist.length} ${dist.length === 1 ? 'day' : 'days'}!`, 4000);
+      }
+    });
+
+    populateChapters();
+    updatePreview();
+  }
+
   Object.assign(DailyGoals, {
     render,
     renderSummary,
@@ -5940,6 +6213,7 @@
     openAddTaskModal,
     openEditTaskModal,
     openPlanModal,
+    openRevisionPlanModal,
     mountSubjectButton
   });
 })(typeof window !== 'undefined' ? window : globalThis);
