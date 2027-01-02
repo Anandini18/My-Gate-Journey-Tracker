@@ -12,7 +12,7 @@
       chapter: 'money',
       title: 'Two window seats booked',
       scene: 'first_flight',
-      storyDate: '04 March 2031 · 08:40 PM',
+      storyDate: '04 March 2032 · 08:40 PM',
       from: 'You, Kitchen Table, Flat',
       caption: 'I paid extra for the window seats without blinking.',
       body: [
@@ -33,7 +33,7 @@
       chapter: 'money',
       title: 'The suitcase before dawn',
       scene: 'packing',
-      storyDate: '18 March 2031 · 04:15 AM',
+      storyDate: '18 March 2032 · 04:15 AM',
       from: 'You, Living Room, Home',
       caption: 'We double-checked the printed tickets three times even though they were on my phone.',
       body: [
@@ -57,7 +57,7 @@
       chapter: 'money',
       title: 'Above the clouds at noon',
       scene: 'first_flight',
-      storyDate: '18 March 2031 · 11:20 AM',
+      storyDate: '18 March 2032 · 11:20 AM',
       from: 'You, Seat 14B, Midair',
       caption: 'They stopped talking the second the wheels left the runway.',
       body: [
@@ -79,7 +79,7 @@
       chapter: 'money',
       title: 'The envelope I kept quiet',
       scene: 'stipend_gift',
-      storyDate: '29 April 2031 · 06:50 PM',
+      storyDate: '29 April 2032 · 06:50 PM',
       from: 'You, Corridor, Home',
       caption: 'No big announcement. Just a plain envelope left beside the tea tray.',
       body: [
@@ -101,7 +101,7 @@
       chapter: 'money',
       title: 'Talking about money without panic',
       scene: 'phone_call',
-      storyDate: '12 June 2031 · 08:15 PM',
+      storyDate: '12 June 2032 · 08:15 PM',
       from: 'You, Balcony, Flat',
       caption: 'My voice stayed flat and steady the whole call.',
       body: [
@@ -123,7 +123,7 @@
       chapter: 'money',
       title: 'Three years of small transfers',
       scene: 'office_desk',
-      storyDate: '01 September 2031 · 09:30 AM',
+      storyDate: '01 September 2032 · 09:30 AM',
       from: 'You, Work Desk, Office',
       caption: 'Same date, same automatic transfer, zero drama.',
       body: [
@@ -145,7 +145,7 @@
       chapter: 'money',
       title: 'Skipping the impulse upgrade',
       scene: 'rain',
-      storyDate: '19 November 2031 · 07:45 PM',
+      storyDate: '19 November 2032 · 07:45 PM',
       from: 'You, Window Seat, Flat',
       caption: 'Rain hit the glass while I closed the shopping cart.',
       body: [
@@ -167,7 +167,7 @@
       chapter: 'money',
       title: 'Sunday arithmetic by the water',
       scene: 'lake',
-      storyDate: '14 February 2032 · 04:55 PM',
+      storyDate: '14 February 2033 · 04:55 PM',
       from: 'You, Bench Near the Lake',
       caption: 'A small notebook, honest numbers, and ducks drifting past.',
       body: [
@@ -189,7 +189,7 @@
       chapter: 'money',
       title: 'The slow shape of a down payment',
       scene: 'office_desk',
-      storyDate: '08 May 2032 · 06:20 PM',
+      storyDate: '08 May 2033 · 06:20 PM',
       from: 'You, Quiet Desk, Office',
       caption: 'The total finally crossed the line I wrote in pencil three years ago.',
       body: [
@@ -213,7 +213,7 @@
       chapter: 'money',
       title: 'Taking the morning train to inspect',
       scene: 'train',
-      storyDate: '16 July 2032 · 08:10 AM',
+      storyDate: '16 July 2033 · 08:10 AM',
       from: 'You, Local Train, Window',
       caption: 'Two flats checked off, one more left before lunch.',
       body: [
@@ -235,7 +235,7 @@
       chapter: 'money',
       title: 'Reading the fine print slowly',
       scene: 'library',
-      storyDate: '22 September 2032 · 05:30 PM',
+      storyDate: '22 September 2033 · 05:30 PM',
       from: 'You, Public Library, Corner',
       caption: 'Highlighting every clause about prepayment and floating rates.',
       body: [
@@ -257,7 +257,7 @@
       chapter: 'money',
       title: 'Folders full of stamped paper',
       scene: 'office_desk',
-      storyDate: '11 November 2032 · 03:45 PM',
+      storyDate: '11 November 2033 · 03:45 PM',
       from: 'You, Bank Waiting Area',
       caption: 'Three plastic folders labeled neatly so nothing slips out.',
       body: [
@@ -279,7 +279,7 @@
       chapter: 'money',
       title: 'One honest yes on the line',
       scene: 'phone_call',
-      storyDate: '18 December 2032 · 01:08 PM',
+      storyDate: '18 December 2033 · 01:08 PM',
       from: 'You, Stairwell, Office',
       caption: 'The home loan is officially approved. The EMI actually lets me sleep.',
       body: [
@@ -301,7 +301,7 @@
       chapter: 'money',
       title: 'Remembering the cramped room',
       scene: 'hostel',
-      storyDate: '27 January 2033 · 09:50 PM',
+      storyDate: '27 January 2034 · 09:50 PM',
       from: 'You, Rented Room, Night',
       caption: 'Packing boxes inside the same small space that carried me for years.',
       body: [
@@ -323,7 +323,7 @@
       chapter: 'money',
       title: 'Signing beside a wet umbrella',
       scene: 'rain',
-      storyDate: '24 February 2033 · 11:40 AM',
+      storyDate: '24 February 2034 · 11:40 AM',
       from: 'You, Registrar Office',
       caption: 'A sudden shower outside, and my signature finally dry on the page.',
       body: [
@@ -345,7 +345,7 @@
       chapter: 'money',
       title: 'Three keys on a plain ring',
       scene: 'house_keys',
-      storyDate: '06 March 2033 · 10:15 AM',
+      storyDate: '06 March 2034 · 10:15 AM',
       from: 'You, Front Door, Home',
       caption: 'No ribbon, no camera crew. Just three silver keys resting in my palm.',
       body: [
@@ -369,7 +369,7 @@
       chapter: 'money',
       title: 'Standing inside empty sunlit rooms',
       scene: 'house_keys',
-      storyDate: '06 March 2033 · 02:30 PM',
+      storyDate: '06 March 2034 · 02:30 PM',
       from: 'You, Living Room Floor',
       caption: 'Afternoon sunlight painted warm rectangles right across the bare tiles.',
       body: [
@@ -390,7 +390,7 @@
       chapter: 'money',
       title: 'First tea on a borrowed stove',
       scene: 'house_keys',
-      storyDate: '07 March 2033 · 07:10 AM',
+      storyDate: '07 March 2034 · 07:10 AM',
       from: 'You, New Kitchen',
       caption: 'Two paper cups, one small pan, and ginger tea at dawn.',
       body: [
@@ -411,7 +411,7 @@
       chapter: 'money',
       title: 'Walking them through on video',
       scene: 'phone_call',
-      storyDate: '02 April 2033 · 09:20 AM',
+      storyDate: '02 April 2034 · 09:20 AM',
       from: 'You, Balcony, Home',
       caption: 'I walked slowly through every room so the camera would not blur.',
       body: [
@@ -432,7 +432,7 @@
       chapter: 'money',
       title: 'Landing back with different luggage',
       scene: 'first_flight',
-      storyDate: '14 May 2033 · 04:05 PM',
+      storyDate: '14 May 2034 · 04:05 PM',
       from: 'You, Arrivals Gate',
       caption: 'Their second flight looked effortless. They even pointed out the wing view.',
       body: [
@@ -453,7 +453,7 @@
       chapter: 'money',
       title: 'Closing the spreadsheet for good',
       scene: 'office_desk',
-      storyDate: '28 June 2033 · 07:30 PM',
+      storyDate: '28 June 2034 · 07:30 PM',
       from: 'You, Study Corner, Home',
       caption: 'Emergency fund intact, EMI automated, tabs finally quiet.',
       body: [
@@ -474,7 +474,7 @@
       chapter: 'circle',
       title: 'A message that sounded like 2026',
       scene: 'mentor_desk',
-      storyDate: '09 August 2033 · 09:15 PM',
+      storyDate: '09 August 2034 · 09:15 PM',
       from: 'You, Study Corner, Home',
       caption: 'Short sentences, polite hesitation, and the exact same fear I once carried.',
       body: [
@@ -495,7 +495,7 @@
       chapter: 'circle',
       title: 'Across the table from my younger voice',
       scene: 'mentor_desk',
-      storyDate: '12 August 2033 · 05:00 PM',
+      storyDate: '12 August 2034 · 05:00 PM',
       from: 'You, Quiet Cafe Table',
       caption: 'A worn notebook between two cups of tea and shoulders slowly dropping.',
       body: [
@@ -518,7 +518,7 @@
       chapter: 'circle',
       title: 'Advice I needed to hear myself',
       scene: 'mirror_self',
-      storyDate: '04 September 2033 · 08:40 PM',
+      storyDate: '04 September 2034 · 08:40 PM',
       from: 'You, Study Corner, Home',
       caption: 'Teaching calm to someone else quietly healed my own old rush.',
       body: [
@@ -539,7 +539,7 @@
       chapter: 'circle',
       title: 'Pulling out the chair at home',
       scene: 'old_desk',
-      storyDate: '15 October 2033 · 03:20 PM',
+      storyDate: '15 October 2034 · 03:20 PM',
       from: 'You, Old Bedroom, Home',
       caption: 'The chair still squeaks slightly when you shift your weight.',
       body: [
@@ -560,7 +560,7 @@
       chapter: 'circle',
       title: 'Blue ink and bent corners',
       scene: 'old_desk',
-      storyDate: '16 October 2033 · 10:05 AM',
+      storyDate: '16 October 2034 · 10:05 AM',
       from: 'You, Old Bedroom, Home',
       caption: 'Half-faded notes, giant arrows, and tiny stars beside things that finally clicked.',
       body: [
@@ -581,7 +581,7 @@
       chapter: 'circle',
       title: 'The screenshot I never deleted',
       scene: 'result_screen',
-      storyDate: '08 November 2033 · 08:25 PM',
+      storyDate: '08 November 2034 · 08:25 PM',
       from: 'You, Living Room, Home',
       caption: 'Scroll back far enough and the old mock graph still sits there.',
       body: [
@@ -602,7 +602,7 @@
       chapter: 'circle',
       title: 'Silence that feels different now',
       scene: 'library',
-      storyDate: '24 November 2033 · 04:10 PM',
+      storyDate: '24 November 2034 · 04:10 PM',
       from: 'You, Reading Room',
       caption: 'Pages turning softly, no countdown clock pulsing in my chest.',
       body: [
@@ -623,7 +623,7 @@
       chapter: 'circle',
       title: 'Counting the years without rushing',
       scene: 'lake',
-      storyDate: '11 December 2033 · 05:35 PM',
+      storyDate: '11 December 2034 · 05:35 PM',
       from: 'You, Walking Path, Lake',
       caption: 'Seven years stretched behind me, soft as dusk on the water.',
       body: [
@@ -644,7 +644,7 @@
       chapter: 'circle',
       title: 'From the first lecture to this room',
       scene: 'mirror_self',
-      storyDate: '30 December 2033 · 09:40 PM',
+      storyDate: '30 December 2034 · 09:40 PM',
       from: 'You, Study Corner, Home',
       caption: 'One year of letters nearly finished, and a whole climb still shining behind them.',
       body: [
@@ -667,7 +667,7 @@
       chapter: 'circle',
       title: 'Thank you for staying',
       scene: 'old_desk',
-      storyDate: '31 December 2033 · 11:30 PM',
+      storyDate: '31 December 2034 · 11:30 PM',
       from: 'You, Home, Midnight',
       caption: 'The final letter. No grand speech left — just pure, quiet gratitude.',
       body: [

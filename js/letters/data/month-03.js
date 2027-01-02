@@ -11,7 +11,7 @@
       chapter: 'powai',
       title: 'Stepping off the train in Mumbai',
       scene: 'train',
-      storyDate: '18 July 2027 · 07:45 AM',
+      storyDate: '18 July 2028 · 07:45 AM',
       from: 'You, Auto Rickshaw, Heading to Powai',
       caption: 'The air felt heavy, warm, and completely new the moment I jumped down.',
       body: [
@@ -32,7 +32,7 @@
       chapter: 'powai',
       title: 'The key on the reception desk',
       scene: 'hostel',
-      storyDate: '18 July 2027 · 10:15 AM',
+      storyDate: '18 July 2028 · 10:15 AM',
       from: 'You, Hostel Lobby, IIT Bombay, Powai',
       caption: 'A small brass key tied to a faded red tag finally sat in my palm.',
       body: [
@@ -54,7 +54,7 @@
       chapter: 'powai',
       title: 'Dust on the fan, sky outside',
       scene: 'hostel',
-      storyDate: '18 July 2027 · 02:30 PM',
+      storyDate: '18 July 2028 · 02:30 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'It was smaller than home, yet the window framed a patch of bright green.',
       body: [
@@ -76,7 +76,7 @@
       chapter: 'powai',
       title: 'Shimming the wobbling table',
       scene: 'old_desk',
-      storyDate: '19 July 2027 · 04:10 PM',
+      storyDate: '19 July 2028 · 04:10 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'One folded piece of cardboard made the whole room feel like mine.',
       body: [
@@ -100,7 +100,7 @@
       chapter: 'powai',
       title: 'Notebooks that traveled further than I did',
       scene: 'packing',
-      storyDate: '20 July 2027 · 08:20 PM',
+      storyDate: '20 July 2028 · 08:20 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'Stacking rough pages beside a brand-new shelf made my throat feel tight.',
       body: [
@@ -122,7 +122,7 @@
       chapter: 'powai',
       title: 'The sound of a hundred steel plates',
       scene: 'mess_meal',
-      storyDate: '21 July 2027 · 01:12 PM',
+      storyDate: '21 July 2028 · 01:12 PM',
       from: 'You, Hostel Mess Hall, IIT Bombay, Powai',
       caption: 'My first lunch here tasted warm, simple, and slightly like independence.',
       body: [
@@ -144,7 +144,7 @@
       chapter: 'powai',
       title: 'The umbrella that broke on the second gust',
       scene: 'rain',
-      storyDate: '22 July 2027 · 05:35 PM',
+      storyDate: '22 July 2028 · 05:35 PM',
       from: 'You, Campus Market, Powai',
       caption: 'Mumbai rain tests cheap umbrellas without showing any mercy.',
       body: [
@@ -166,7 +166,7 @@
       chapter: 'powai',
       title: 'Grey water, green hills, quiet breathing',
       scene: 'lake',
-      storyDate: '23 July 2027 · 06:05 PM',
+      storyDate: '23 July 2028 · 06:05 PM',
       from: 'You, Beside Powai Lake, Mumbai',
       caption: 'The water held the evening clouds like a huge calm mirror.',
       body: [
@@ -188,7 +188,7 @@
       chapter: 'powai',
       title: 'Saying the room is bigger than it is',
       scene: 'phone_call',
-      storyDate: '24 July 2027 · 09:10 PM',
+      storyDate: '24 July 2028 · 09:10 PM',
       from: 'You, Hostel Corridor, IIT Bombay, Powai',
       caption: 'My voice sounded bright on the phone even while my chest felt soft and homesick.',
       body: [
@@ -210,7 +210,7 @@
       chapter: 'powai',
       title: 'Wet slippers outside every door',
       scene: 'rain',
-      storyDate: '25 July 2027 · 08:00 AM',
+      storyDate: '25 July 2028 · 08:00 AM',
       from: 'You, Hostel Corridor, IIT Bombay, Powai',
       caption: 'Monsoon turns the whole wing into a line of damp towels and patient mornings.',
       body: [
@@ -232,7 +232,7 @@
       chapter: 'powai',
       title: 'Biscuits across an open doorway',
       scene: 'hostel',
-      storyDate: '26 July 2027 · 07:25 PM',
+      storyDate: '26 July 2028 · 07:25 PM',
       from: 'You, Room 214 Corridor, IIT Bombay, Powai',
       caption: 'One shared packet of glucose biscuits turned a silent hallway into a home.',
       body: [
@@ -256,7 +256,7 @@
       chapter: 'powai',
       title: 'Sitting in the third row of the CS hall',
       scene: 'mentor_desk',
-      storyDate: '27 July 2027 · 09:40 AM',
+      storyDate: '27 July 2028 · 09:40 AM',
       from: 'You, CS Department, IIT Bombay, Powai',
       caption: 'My legs felt jittery under the desk, and my pen sat ready on a blank page.',
       body: [
@@ -278,7 +278,7 @@
       chapter: 'powai',
       title: 'Glow of monitors behind glass',
       scene: 'lab',
-      storyDate: '28 July 2027 · 03:15 PM',
+      storyDate: '28 July 2028 · 03:15 PM',
       from: 'You, CS Corridor, IIT Bombay, Powai',
       caption: 'Walking past quiet rooms where real questions were slowly being solved.',
       body: [
@@ -300,7 +300,7 @@
       chapter: 'powai',
       title: 'Smell of old paper and cold air',
       scene: 'library',
-      storyDate: '29 July 2027 · 11:05 AM',
+      storyDate: '29 July 2028 · 11:05 AM',
       from: 'You, Central Library, IIT Bombay, Powai',
       caption: 'The quiet inside felt soft enough to rest my tired shoulders on.',
       body: [
@@ -322,7 +322,7 @@
       chapter: 'powai',
       title: 'Learning the campus hills on two wheels',
       scene: 'hostel',
-      storyDate: '30 July 2027 · 06:50 AM',
+      storyDate: '30 July 2028 · 06:50 AM',
       from: 'You, Hostel Parking Stand, Powai',
       caption: 'My chain squeaked loudly, and the first slope left me panting happily.',
       body: [
@@ -344,7 +344,7 @@
       chapter: 'powai',
       title: 'Asking a senior where to begin',
       scene: 'mentor_desk',
-      storyDate: '31 July 2027 · 04:40 PM',
+      storyDate: '31 July 2028 · 04:40 PM',
       from: 'You, Tea Stall Near Hostel, Powai',
       caption: 'I swallowed my shyness and asked three simple questions over ginger tea.',
       body: [
@@ -366,7 +366,7 @@
       chapter: 'powai',
       title: 'When the ceiling fan felt too loud',
       scene: 'mirror_self',
-      storyDate: '1 August 2027 · 08:45 PM',
+      storyDate: '1 August 2028 · 08:45 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'Homesickness arrived softly, without warning, right after a normal day.',
       body: [
@@ -388,7 +388,7 @@
       chapter: 'powai',
       title: 'The third bench past the bend',
       scene: 'lake',
-      storyDate: '2 August 2027 · 05:55 PM',
+      storyDate: '2 August 2028 · 05:55 PM',
       from: 'You, Powai Lake Path, Mumbai',
       caption: 'I found the exact stone bench where my thoughts finally untangle.',
       body: [
@@ -412,7 +412,7 @@
       chapter: 'powai',
       title: 'Shoes full of rain, grinning anyway',
       scene: 'rain',
-      storyDate: '3 August 2027 · 07:15 PM',
+      storyDate: '3 August 2028 · 07:15 PM',
       from: 'You, Outside Hostel Gate, Powai',
       caption: 'Somewhere on the soaked walk back from dinner, I stopped worrying about puddles.',
       body: [
@@ -434,7 +434,7 @@
       chapter: 'powai',
       title: 'Telling Maa about the hostel cats',
       scene: 'phone_call',
-      storyDate: '4 August 2027 · 08:50 PM',
+      storyDate: '4 August 2028 · 08:50 PM',
       from: 'You, Hostel Stairwell, IIT Bombay, Powai',
       caption: 'We stopped talking about deadlines and spent ten minutes laughing about a lazy cat.',
       body: [
@@ -456,7 +456,7 @@
       chapter: 'powai',
       title: 'Hot tea in a noisy morning',
       scene: 'mess_meal',
-      storyDate: '5 August 2027 · 07:40 AM',
+      storyDate: '5 August 2028 · 07:40 AM',
       from: 'You, Mess Window Table, Powai',
       caption: 'Steam rising from a small cup before the campus rush kicked off.',
       body: [
@@ -478,7 +478,7 @@
       chapter: 'powai',
       title: 'Reading the course list twice',
       scene: 'quiz_paper',
-      storyDate: '6 August 2027 · 10:30 AM',
+      storyDate: '6 August 2028 · 10:30 AM',
       from: 'You, Hostel Desk, IIT Bombay, Powai',
       caption: 'Half the topics looked unfamiliar, which felt strangely familiar.',
       body: [
@@ -500,7 +500,7 @@
       chapter: 'powai',
       title: 'Two hours of silence side by side',
       scene: 'library',
-      storyDate: '7 August 2027 · 03:00 PM',
+      storyDate: '7 August 2028 · 03:00 PM',
       from: 'You, Central Library, IIT Bombay, Powai',
       caption: 'We barely spoke five words, yet studying beside a quiet friend felt effortless.',
       body: [
@@ -522,7 +522,7 @@
       chapter: 'powai',
       title: 'Taking the wrong turn under the banyan',
       scene: 'lab',
-      storyDate: '8 August 2027 · 04:20 PM',
+      storyDate: '8 August 2028 · 04:20 PM',
       from: 'You, Campus Side Lane, Powai',
       caption: 'Getting lost between buildings showed me the prettiest lane on campus.',
       body: [
@@ -544,7 +544,7 @@
       chapter: 'powai',
       title: 'One month of Powai mud on my shoes',
       scene: 'thesis_desk',
-      storyDate: '9 August 2027 · 09:30 PM',
+      storyDate: '9 August 2028 · 09:30 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'Almost four weeks in, the room finally sounds like my own life.',
       body: [
@@ -568,7 +568,7 @@
       chapter: 'powai',
       title: 'Learning to wring a shirt properly',
       scene: 'hostel',
-      storyDate: '10 August 2027 · 06:15 PM',
+      storyDate: '10 August 2028 · 06:15 PM',
       from: 'You, Hostel Wash Area, Powai',
       caption: 'Small chores that used to happen silently at home now belong to my own two hands.',
       body: [
@@ -590,7 +590,7 @@
       chapter: 'powai',
       title: 'A crooked timetable taped to the wall',
       scene: 'old_desk',
-      storyDate: '11 August 2027 · 08:10 PM',
+      storyDate: '11 August 2028 · 08:10 PM',
       from: 'You, Hostel Desk, IIT Bombay, Powai',
       caption: 'Slightly tilted masking tape, realistic hours, and room left for rest.',
       body: [
@@ -612,7 +612,7 @@
       chapter: 'powai',
       title: 'Silver water after the heavy clouds',
       scene: 'lake',
-      storyDate: '12 August 2027 · 06:25 PM',
+      storyDate: '12 August 2028 · 06:25 PM',
       from: 'You, Third Bench by Powai Lake, Mumbai',
       caption: 'Ten minutes before sunset, the grey sky split open and turned the whole lake silver.',
       body: [
@@ -634,7 +634,7 @@
       chapter: 'powai',
       title: 'Wet grass and the flag at dawn',
       scene: 'hostel',
-      storyDate: '15 August 2027 · 07:35 AM',
+      storyDate: '15 August 2028 · 07:35 AM',
       from: 'You, Hostel Lawn, IIT Bombay, Powai',
       caption: 'Cool morning breeze, damp ground, and a quiet gratitude for being alive here.',
       body: [
@@ -656,7 +656,7 @@
       chapter: 'powai',
       title: 'Pointing someone toward the mess',
       scene: 'mess_meal',
-      storyDate: '16 August 2027 · 12:50 PM',
+      storyDate: '16 August 2028 · 12:50 PM',
       from: 'You, Hostel Junction, IIT Bombay, Powai',
       caption: 'I realized I already knew enough about this place to help someone newer.',
       body: [
@@ -678,7 +678,7 @@
       chapter: 'powai',
       title: 'Opening the laptop without rushing',
       scene: 'project_laptop',
-      storyDate: '17 August 2027 · 05:10 PM',
+      storyDate: '17 August 2028 · 05:10 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'Rain outside, steady desk underneath, and a calm mind ready for what comes next.',
       body: [

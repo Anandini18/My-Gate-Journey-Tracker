@@ -11,7 +11,7 @@
       chapter: 'powai',
       title: 'My first quiet Sunday morning here',
       scene: 'hostel',
-      storyDate: '29 August 2027 · 08:15 AM',
+      storyDate: '29 August 2028 · 08:15 AM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'The fan spun slow and for once nothing felt urgent.',
       body: [
@@ -34,7 +34,7 @@
       chapter: 'powai',
       title: 'Walking by the lake with dry shoes',
       scene: 'lake',
-      storyDate: '30 August 2027 · 05:45 PM',
+      storyDate: '30 August 2028 · 05:45 PM',
       from: 'You, Lake Road, Powai',
       caption: 'For the first time in weeks, the clouds actually broke open.',
       body: [
@@ -56,7 +56,7 @@
       chapter: 'powai',
       title: 'Finding my corner near the window',
       scene: 'library',
-      storyDate: '31 August 2027 · 04:10 PM',
+      storyDate: '31 August 2028 · 04:10 PM',
       from: 'You, Central Library, IIT Bombay',
       caption: 'One chair where the light falls straight onto the notebook.',
       body: [
@@ -78,7 +78,7 @@
       chapter: 'powai',
       title: 'When the suitcase went under the bed',
       scene: 'packing',
-      storyDate: '1 September 2027 · 09:20 PM',
+      storyDate: '1 September 2028 · 09:20 PM',
       from: 'You, Hostel Room, IIT Bombay',
       caption: 'Empty zippers, folded clothes, and a calendar taped to the wall.',
       body: [
@@ -100,7 +100,7 @@
       chapter: 'powai',
       title: 'Dal rice with two new faces',
       scene: 'mess_meal',
-      storyDate: '2 September 2027 · 08:05 PM',
+      storyDate: '2 September 2028 · 08:05 PM',
       from: 'You, Hostel Mess, Powai',
       caption: 'Warm plates, bad jokes, and a hall that felt smaller suddenly.',
       body: [
@@ -122,7 +122,7 @@
       chapter: 'sem1',
       title: 'When the board filled up in ten minutes',
       scene: 'ta_board',
-      storyDate: '3 September 2027 · 10:50 AM',
+      storyDate: '3 September 2028 · 10:50 AM',
       from: 'You, Lecture Hall, IIT Bombay',
       caption: 'Three chalkboards full of symbols before my pen caught up.',
       body: [
@@ -144,7 +144,7 @@
       chapter: 'sem1',
       title: 'Three pages of notes and half a question mark',
       scene: 'old_desk',
-      storyDate: '5 September 2027 · 07:30 PM',
+      storyDate: '5 September 2028 · 07:30 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'Slow handwriting always finds the mistake fast writing hides.',
       body: [
@@ -166,7 +166,7 @@
       chapter: 'sem1',
       title: 'Staring at the ceiling after my first tough assignment',
       scene: 'project_laptop',
-      storyDate: '7 September 2027 · 11:15 PM',
+      storyDate: '7 September 2028 · 11:15 PM',
       from: 'You, Hostel Room, IIT Bombay',
       caption: 'Six passing tests and two red ones that kept staring back.',
       body: [
@@ -190,7 +190,7 @@
       chapter: 'sem1',
       title: 'The morning the quiz paper came back',
       scene: 'quiz_paper',
-      storyDate: '9 September 2027 · 09:40 AM',
+      storyDate: '9 September 2028 · 09:40 AM',
       from: 'You, Outside Lecture Hall, Powai',
       caption: 'A low red number folded neatly inside my notebook.',
       body: [
@@ -212,7 +212,7 @@
       chapter: 'sem1',
       title: 'Calling home without hiding the bad day',
       scene: 'phone_call',
-      storyDate: '10 September 2027 · 08:55 PM',
+      storyDate: '10 September 2028 · 08:55 PM',
       from: 'You, Hostel Balcony, Powai',
       caption: 'Saying "this week was hard" out loud made it half as heavy.',
       body: [
@@ -233,7 +233,7 @@
       chapter: 'sem1',
       title: 'Sitting in the corridor before office hours',
       scene: 'mentor_desk',
-      storyDate: '12 September 2027 · 03:25 PM',
+      storyDate: '12 September 2028 · 03:25 PM',
       from: 'You, Department Corridor, IIT Bombay',
       caption: 'Four minutes of courage saved me four hours of guessing.',
       body: [
@@ -254,7 +254,7 @@
       chapter: 'sem1',
       title: 'Fluorescent lights in the lab at eleven',
       scene: 'lab',
-      storyDate: '14 September 2027 · 11:08 PM',
+      storyDate: '14 September 2028 · 11:08 PM',
       from: 'You, Systems Lab, IIT Bombay',
       caption: 'Quiet keyboards, cool air, and one stubborn script finally running.',
       body: [
@@ -276,7 +276,7 @@
       chapter: 'sem1',
       title: 'The proof that refused to stay in my head',
       scene: 'library',
-      storyDate: '16 September 2027 · 06:15 PM',
+      storyDate: '16 September 2028 · 06:15 PM',
       from: 'You, Second Floor Reading Room, Powai',
       caption: 'One missing sentence finally locked the whole page together.',
       body: [
@@ -298,7 +298,7 @@
       chapter: 'sem1',
       title: 'Two chairs pulled up next to mine',
       scene: 'project_laptop',
-      storyDate: '18 September 2027 · 04:40 PM',
+      storyDate: '18 September 2028 · 04:40 PM',
       from: 'You, Study Table, Hostel Common Room',
       caption: 'Getting stuck together somehow hurts half as much.',
       body: [
@@ -319,7 +319,7 @@
       chapter: 'sem1',
       title: 'Looking in the mirror at midnight',
       scene: 'mirror_self',
-      storyDate: '21 September 2027 · 12:05 AM',
+      storyDate: '21 September 2028 · 12:05 AM',
       from: 'You, Hostel Washroom, Powai',
       caption: 'Cold water, tired eyes, and the truth behind the quiet fear.',
       body: [
@@ -344,7 +344,7 @@
       chapter: 'sem1',
       title: 'Choosing rice over another hour of code',
       scene: 'mess_meal',
-      storyDate: '23 September 2027 · 09:10 PM',
+      storyDate: '23 September 2028 · 09:10 PM',
       from: 'You, Hostel Mess, Powai',
       caption: 'A hungry brain always makes simple problems look twice as big.',
       body: [
@@ -365,7 +365,7 @@
       chapter: 'sem1',
       title: 'Rain tapping while the terminal ran',
       scene: 'rain',
-      storyDate: '25 September 2027 · 07:45 PM',
+      storyDate: '25 September 2028 · 07:45 PM',
       from: 'You, Lab Window, IIT Bombay',
       caption: 'A sudden September shower and one calm test suite turning green.',
       body: [
@@ -386,7 +386,7 @@
       chapter: 'sem1',
       title: 'When the smartest guy in class asked for my notes',
       scene: 'hostel',
-      storyDate: '27 September 2027 · 10:20 PM',
+      storyDate: '27 September 2028 · 10:20 PM',
       from: 'You, Hostel Corridor, Powai',
       caption: 'Nobody here understands everything on the first listen.',
       body: [
@@ -408,7 +408,7 @@
       chapter: 'sem1',
       title: 'Turning off the alarm on a Friday night',
       scene: 'hostel',
-      storyDate: '29 September 2027 · 10:40 PM',
+      storyDate: '29 September 2028 · 10:40 PM',
       from: 'You, Hostel Room, Powai',
       caption: 'Seven full hours of sleep even with Monday hanging ahead.',
       body: [
@@ -430,7 +430,7 @@
       chapter: 'sem1',
       title: 'One stubborn bug and a cup of chai',
       scene: 'lab',
-      storyDate: '2 October 2027 · 04:15 PM',
+      storyDate: '2 October 2028 · 04:15 PM',
       from: 'You, Tea Stall near Department, Powai',
       caption: 'Two minutes away from the screen fixed what two hours could not.',
       body: [
@@ -452,7 +452,7 @@
       chapter: 'sem1',
       title: 'Explaining a lemma on a dusty chalkboard',
       scene: 'ta_board',
-      storyDate: '5 October 2027 · 05:30 PM',
+      storyDate: '5 October 2028 · 05:30 PM',
       from: 'You, Empty Classroom, IIT Bombay',
       caption: 'Hearing my own voice make sense surprised me most.',
       body: [
@@ -473,7 +473,7 @@
       chapter: 'sem1',
       title: 'Halfway through the first storm',
       scene: 'thesis_desk',
-      storyDate: '8 October 2027 · 08:50 PM',
+      storyDate: '8 October 2028 · 08:50 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'Tired shoulders, full notebook, and far less fear than August.',
       body: [
@@ -497,7 +497,7 @@
       chapter: 'sem1',
       title: 'The red pen felt less loud the second time',
       scene: 'quiz_paper',
-      storyDate: '11 October 2027 · 11:30 AM',
+      storyDate: '11 October 2028 · 11:30 AM',
       from: 'You, Lecture Hall, Powai',
       caption: 'Not the top mark in the room, just clearly better than September.',
       body: [
@@ -518,7 +518,7 @@
       chapter: 'sem1',
       title: 'Walking back under the streetlights with friends',
       scene: 'lake',
-      storyDate: '14 October 2027 · 09:35 PM',
+      storyDate: '14 October 2028 · 09:35 PM',
       from: 'You, Campus Road, Powai',
       caption: 'Three tired students laughing about hard homework under warm lamps.',
       body: [
@@ -539,7 +539,7 @@
       chapter: 'sem1',
       title: 'Asking the professor right after class',
       scene: 'mentor_desk',
-      storyDate: '17 October 2027 · 12:15 PM',
+      storyDate: '17 October 2028 · 12:15 PM',
       from: 'You, Front Desk, Lecture Hall',
       caption: 'Two quick chalk lines cleared up a whole week of fog.',
       body: [
@@ -560,7 +560,7 @@
       chapter: 'sem1',
       title: 'My first tiny notebook for mistakes only',
       scene: 'old_desk',
-      storyDate: '20 October 2027 · 07:10 PM',
+      storyDate: '20 October 2028 · 07:10 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'The exact same habit from home, dressed in a new blue cover.',
       body: [
@@ -581,7 +581,7 @@
       chapter: 'sem1',
       title: 'Late evening chalk across the empty room',
       scene: 'ta_board',
-      storyDate: '22 October 2027 · 06:50 PM',
+      storyDate: '22 October 2028 · 06:50 PM',
       from: 'You, Classroom 103, IIT Bombay',
       caption: 'Three of us drawing state machines until the dinner bell rang.',
       body: [
@@ -602,7 +602,7 @@
       chapter: 'sem1',
       title: 'Washing clothes instead of refreshing the page',
       scene: 'hostel',
-      storyDate: '24 October 2027 · 06:00 PM',
+      storyDate: '24 October 2028 · 06:00 PM',
       from: 'You, Hostel Terrace, Powai',
       caption: 'Clean shirts drying in the breeze while the grade sheet stayed closed.',
       body: [
@@ -623,7 +623,7 @@
       chapter: 'sem1',
       title: 'What nobody says out loud in the library',
       scene: 'library',
-      storyDate: '27 October 2027 · 09:45 PM',
+      storyDate: '27 October 2028 · 09:45 PM',
       from: 'You, Central Library, IIT Bombay',
       caption: 'Row after row of quiet effort behind closed notebooks.',
       body: [
@@ -647,7 +647,7 @@
       chapter: 'sem1',
       title: 'Closing October with both feet on the ground',
       scene: 'mirror_self',
-      storyDate: '30 October 2027 · 08:30 PM',
+      storyDate: '30 October 2028 · 08:30 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'No longer waiting to be sent home—just ready for November.',
       body: [

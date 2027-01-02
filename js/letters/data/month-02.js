@@ -12,7 +12,7 @@
       chapter: 'admission',
       title: 'COAP login page again',
       scene: 'result_screen',
-      storyDate: '15 May 2027 · 10:02 AM',
+      storyDate: '15 May 2028 · 10:02 AM',
       from: 'You, Study Table, Home',
       caption: 'The portal opened right on time, and my heart forgot how to stay slow.',
       body: [
@@ -33,7 +33,7 @@
       chapter: 'admission',
       title: 'Holding my nerve in Round 1',
       scene: 'old_desk',
-      storyDate: '16 May 2027 · 08:45 PM',
+      storyDate: '16 May 2028 · 08:45 PM',
       from: 'You, Study Table, Home',
       caption: 'Waiting takes a quieter kind of courage than studying ever did.',
       body: [
@@ -54,7 +54,7 @@
       chapter: 'admission',
       title: 'Reading the same FAQ thrice',
       scene: 'quiz_paper',
-      storyDate: '18 May 2027 · 02:15 PM',
+      storyDate: '18 May 2028 · 02:15 PM',
       from: 'You, Bedroom Desk, Home',
       caption: 'Half my afternoon went into reading rules I already understood.',
       body: [
@@ -76,7 +76,7 @@
       chapter: 'admission',
       title: 'A quiet afternoon between rounds',
       scene: 'mirror_self',
-      storyDate: '21 May 2027 · 04:30 PM',
+      storyDate: '21 May 2028 · 04:30 PM',
       from: 'You, Home Balcony',
       caption: 'Nothing dramatic happened today, and that itself felt like a small gift.',
       body: [
@@ -100,7 +100,7 @@
       chapter: 'admission',
       title: 'The mock interview notebook',
       scene: 'interview_door',
-      storyDate: '24 May 2027 · 11:10 AM',
+      storyDate: '24 May 2028 · 11:10 AM',
       from: 'You, Study Table, Home',
       caption: 'Talking out loud to an empty chair feels silly until it starts working.',
       body: [
@@ -122,7 +122,7 @@
       chapter: 'admission',
       title: 'When the portal froze at ten',
       scene: 'result_screen',
-      storyDate: '27 May 2027 · 10:08 AM',
+      storyDate: '27 May 2028 · 10:08 AM',
       from: 'You, Study Table, Home',
       caption: 'The little loading circle spun for eight endless minutes.',
       body: [
@@ -144,7 +144,7 @@
       chapter: 'admission',
       title: 'Another offer, another decision',
       scene: 'offer_letter',
-      storyDate: '28 May 2027 · 03:40 PM',
+      storyDate: '28 May 2028 · 03:40 PM',
       from: 'You, Bedroom, Home',
       caption: 'Seeing a good offer on the screen made me proud and nervous at the same time.',
       body: [
@@ -166,7 +166,7 @@
       chapter: 'admission',
       title: 'Tea with Papa on the terrace',
       scene: 'phone_call',
-      storyDate: '31 May 2027 · 06:55 PM',
+      storyDate: '31 May 2028 · 06:55 PM',
       from: 'You, Terrace, Home',
       caption: 'Two cups of tea and very few words said everything I needed to hear.',
       body: [
@@ -188,7 +188,7 @@
       chapter: 'admission',
       title: 'Saying no to the panic group',
       scene: 'mirror_self',
-      storyDate: '03 June 2027 · 09:20 PM',
+      storyDate: '03 June 2028 · 09:20 PM',
       from: 'You, Bedroom, Home',
       caption: 'Muting one noisy chat made my entire room feel twice as peaceful.',
       body: [
@@ -210,7 +210,7 @@
       chapter: 'admission',
       title: 'Revising basics just to stay steady',
       scene: 'old_desk',
-      storyDate: '06 June 2027 · 07:30 AM',
+      storyDate: '06 June 2028 · 07:30 AM',
       from: 'You, Study Table, Home',
       caption: 'Opening my old DSA notebook when nobody asked felt strangely comforting.',
       body: [
@@ -232,7 +232,7 @@
       chapter: 'admission',
       title: 'Waiting when everyone else moved on',
       scene: 'rain',
-      storyDate: '10 June 2027 · 05:15 PM',
+      storyDate: '10 June 2028 · 05:15 PM',
       from: 'You, Window Seat, Home',
       caption: 'The first June rain cooled the street while I learned to run my own race.',
       body: [
@@ -256,7 +256,7 @@
       chapter: 'admission',
       title: 'The mock panel that rattled me',
       scene: 'interview_door',
-      storyDate: '14 June 2027 · 11:45 AM',
+      storyDate: '14 June 2028 · 11:45 AM',
       from: 'You, Study Table, Home',
       caption: 'A kind senior asked one sharp question and showed me where to grow.',
       body: [
@@ -278,7 +278,7 @@
       chapter: 'admission',
       title: 'A small blank page on the portal',
       scene: 'result_screen',
-      storyDate: '18 June 2027 · 09:58 AM',
+      storyDate: '18 June 2028 · 09:58 AM',
       from: 'You, Study Table, Home',
       caption: 'Two minutes before the next round, my hands turned cold again.',
       body: [
@@ -300,7 +300,7 @@
       chapter: 'admission',
       title: 'The line that changed everything',
       scene: 'offer_letter',
-      storyDate: '18 June 2027 · 10:14 AM',
+      storyDate: '18 June 2028 · 10:14 AM',
       from: 'You, Study Table, Home',
       caption: 'Three short words on a white screen made the whole year go quiet.',
       body: [
@@ -322,7 +322,7 @@
       chapter: 'admission',
       title: 'Hearing Mum say it out loud',
       scene: 'phone_call',
-      storyDate: '18 June 2027 · 10:29 AM',
+      storyDate: '18 June 2028 · 10:29 AM',
       from: 'You, Kitchen Door, Home',
       caption: 'She wiped her hands on a towel before asking if I was really sure.',
       body: [
@@ -344,7 +344,7 @@
       chapter: 'admission',
       title: 'Clicking accept and freeze',
       scene: 'result_screen',
-      storyDate: '18 June 2027 · 11:05 AM',
+      storyDate: '18 June 2028 · 11:05 AM',
       from: 'You, Study Table, Home',
       caption: 'I saved the confirmation PDF in four different folders just in case.',
       body: [
@@ -366,7 +366,7 @@
       chapter: 'admission',
       title: 'The fee receipt on the table',
       scene: 'stipend_gift',
-      storyDate: '21 June 2027 · 04:10 PM',
+      storyDate: '21 June 2028 · 04:10 PM',
       from: 'You, Study Table, Home',
       caption: 'A single printed receipt felt heavier and brighter than any textbook.',
       body: [
@@ -388,7 +388,7 @@
       chapter: 'admission',
       title: 'The week after the yes',
       scene: 'old_desk',
-      storyDate: '25 June 2027 · 08:20 PM',
+      storyDate: '25 June 2028 · 08:20 PM',
       from: 'You, Study Table, Home',
       caption: 'Once the celebration noise faded, the old wooden desk felt sacred.',
       body: [
@@ -412,7 +412,7 @@
       chapter: 'admission',
       title: 'Folding clothes I have outgrown',
       scene: 'packing',
-      storyDate: '02 July 2027 · 07:45 PM',
+      storyDate: '02 July 2028 · 07:45 PM',
       from: 'You, Bedroom Floor, Home',
       caption: 'My suitcase is half full of neat stacks and one serious umbrella.',
       body: [
@@ -433,7 +433,7 @@
       chapter: 'admission',
       title: 'Which notebooks deserve the bag',
       scene: 'packing',
-      storyDate: '06 July 2027 · 09:10 PM',
+      storyDate: '06 July 2028 · 09:10 PM',
       from: 'You, Bedroom, Home',
       caption: 'The neatest notebook stayed home, and the messiest one went in first.',
       body: [
@@ -455,7 +455,7 @@
       chapter: 'admission',
       title: 'The train ticket is finally booked',
       scene: 'train',
-      storyDate: '10 July 2027 · 08:05 AM',
+      storyDate: '10 July 2028 · 08:05 AM',
       from: 'You, Study Table, Home',
       caption: 'Seeing Mumbai on a real ticket made my stomach flip with joy.',
       body: [
@@ -476,7 +476,7 @@
       chapter: 'admission',
       title: 'Wiping the dust off the old desk',
       scene: 'old_desk',
-      storyDate: '16 July 2027 · 06:30 PM',
+      storyDate: '16 July 2028 · 06:30 PM',
       from: 'You, Study Table, Home',
       caption: 'Empty drawers always look bigger and sadder than you expect.',
       body: [
@@ -497,7 +497,7 @@
       chapter: 'admission',
       title: 'One last dinner before the bag closes',
       scene: 'mess_meal',
-      storyDate: '20 July 2027 · 08:40 PM',
+      storyDate: '20 July 2028 · 08:40 PM',
       from: 'You, Dining Table, Home',
       caption: 'Simple home food always tastes twice as warm when you know you are leaving.',
       body: [
@@ -518,7 +518,7 @@
       chapter: 'admission',
       title: 'Zipping the suitcase shut',
       scene: 'packing',
-      storyDate: '22 July 2027 · 10:15 PM',
+      storyDate: '22 July 2028 · 10:15 PM',
       from: 'You, Bedroom Door, Home',
       caption: 'One last tug on the zipper, and my whole room felt ready to let me go.',
       body: [
@@ -539,7 +539,7 @@
       chapter: 'powai',
       title: 'The platform whistle and leaving home',
       scene: 'train',
-      storyDate: '23 July 2027 · 06:40 PM',
+      storyDate: '23 July 2028 · 06:40 PM',
       from: 'You, Sleeper Coach Window',
       caption: 'I watched the platform shrink until only the waving hands remained.',
       body: [
@@ -563,7 +563,7 @@
       chapter: 'powai',
       title: 'Waking up in the Western Ghats',
       scene: 'train',
-      storyDate: '24 July 2027 · 06:22 AM',
+      storyDate: '24 July 2028 · 06:22 AM',
       from: 'You, Lower Berth, Train to Mumbai',
       caption: 'Green hills, white mist, and hot chai in a tiny paper cup.',
       body: [
@@ -584,7 +584,7 @@
       chapter: 'powai',
       title: 'Stepping out toward Powai',
       scene: 'rain',
-      storyDate: '24 July 2027 · 01:45 PM',
+      storyDate: '24 July 2028 · 01:45 PM',
       from: 'You, Auto Rickshaw, Mumbai',
       caption: 'Warm rain, honking yellow-and-black autos, and a heart beating fast.',
       body: [
@@ -605,7 +605,7 @@
       chapter: 'powai',
       title: 'The main gate for the first time',
       scene: 'hostel',
-      storyDate: '24 July 2027 · 02:35 PM',
+      storyDate: '24 July 2028 · 02:35 PM',
       from: 'You, Main Gate, IIT Bombay, Powai',
       caption: 'I stood under the umbrella for ten quiet seconds just reading the sign.',
       body: [

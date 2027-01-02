@@ -12,7 +12,7 @@
       chapter: 'lastsem',
       title: 'Saving the final thesis draft',
       scene: 'thesis_desk',
-      storyDate: '12 April 2029 · 10:42 PM',
+      storyDate: '12 April 2030 · 10:42 PM',
       from: 'You, Study Table, Hostel Room, Powai',
       caption: 'I renamed the file one last time and did not touch the keyboard after that.',
       body: [
@@ -34,7 +34,7 @@
       chapter: 'lastsem',
       title: 'Fighting margins and citations',
       scene: 'project_laptop',
-      storyDate: '17 April 2029 · 02:15 PM',
+      storyDate: '17 April 2030 · 02:15 PM',
       from: 'You, Department Lab, Powai',
       caption: 'One stray figure pushed half a chapter onto the next page.',
       body: [
@@ -56,7 +56,7 @@
       chapter: 'lastsem',
       title: 'Rehearsing slides to an empty room',
       scene: 'lab',
-      storyDate: '25 April 2029 · 07:30 PM',
+      storyDate: '25 April 2030 · 07:30 PM',
       from: 'You, Empty Seminar Room, Powai',
       caption: 'The projector hummed louder than my own voice at first.',
       body: [
@@ -78,7 +78,7 @@
       chapter: 'lastsem',
       title: 'Waiting outside the defence door',
       scene: 'interview_door',
-      storyDate: '04 May 2029 · 10:18 AM',
+      storyDate: '04 May 2030 · 10:18 AM',
       from: 'You, Corridor Bench, Department Building',
       caption: 'Cold palms, printed copies on my lap, and a slow breath in.',
       body: [
@@ -99,7 +99,7 @@
       chapter: 'lastsem',
       title: 'The moment they said you passed',
       scene: 'phone_call',
-      storyDate: '04 May 2029 · 12:10 PM',
+      storyDate: '04 May 2030 · 12:10 PM',
       from: 'You, Outside the Department, Powai',
       caption: 'I walked into the sunlight and called home before my hands stopped shaking.',
       body: [
@@ -121,7 +121,7 @@
       chapter: 'lastsem',
       title: 'One ordinary hostel evening left',
       scene: 'hostel',
-      storyDate: '19 May 2029 · 09:05 PM',
+      storyDate: '19 May 2030 · 09:05 PM',
       from: 'You, Hostel Corridor, IIT Bombay',
       caption: 'Nobody was packing yet, and somehow that made it sadder.',
       body: [
@@ -143,7 +143,7 @@
       chapter: 'lastsem',
       title: 'Wearing the gown with parents watching',
       scene: 'convocation',
-      storyDate: '11 August 2029 · 04:40 PM',
+      storyDate: '11 August 2030 · 04:40 PM',
       from: 'You, Convocation Hall, IIT Bombay, Powai',
       caption: 'My eyes searched the rows until I found them smiling back.',
       body: [
@@ -167,7 +167,7 @@
       chapter: 'lastsem',
       title: 'Zipping the last Powai suitcase',
       scene: 'packing',
-      storyDate: '12 August 2029 · 08:15 PM',
+      storyDate: '12 August 2030 · 08:15 PM',
       from: 'You, Empty Hostel Room, Powai',
       caption: 'The room echoed once the bedsheet came off.',
       body: [
@@ -188,7 +188,7 @@
       chapter: 'lastsem',
       title: 'Slow evening walk by Powai lake',
       scene: 'lake',
-      storyDate: '13 August 2029 · 05:55 PM',
+      storyDate: '13 August 2030 · 05:55 PM',
       from: 'You, Powai Lakefront',
       caption: 'The water held the grey clouds without hurrying anywhere.',
       body: [
@@ -209,7 +209,7 @@
       chapter: 'lastsem',
       title: 'Monsoon rain on the goodbye morning',
       scene: 'rain',
-      storyDate: '14 August 2029 · 07:10 AM',
+      storyDate: '14 August 2030 · 07:10 AM',
       from: 'You, Hostel Balcony, Powai',
       caption: 'Mumbai gave me the exact same weather it greeted me with.',
       body: [
@@ -230,7 +230,7 @@
       chapter: 'lastsem',
       title: 'A quiet look in the mirror before leaving',
       scene: 'mirror_self',
-      storyDate: '14 August 2029 · 09:40 AM',
+      storyDate: '14 August 2030 · 09:40 AM',
       from: 'You, Hostel Washroom Mirror, Powai',
       caption: 'I returned the keys and noticed I looked steadier than before.',
       body: [
@@ -251,7 +251,7 @@
       chapter: 'lastsem',
       title: 'Watching the city slip past the train',
       scene: 'train',
-      storyDate: '14 August 2029 · 06:20 PM',
+      storyDate: '14 August 2030 · 06:20 PM',
       from: 'You, Window Seat, Evening Train',
       caption: 'Station lights blurred into soft warm lines outside the glass.',
       body: [
@@ -272,7 +272,7 @@
       chapter: 'firstjob',
       title: 'Opening the joining folder again',
       scene: 'offer_letter',
-      storyDate: '18 August 2029 · 08:50 PM',
+      storyDate: '18 August 2030 · 08:50 PM',
       from: 'You, New Room Desk',
       caption: 'The printed joining letter sat neatly beside tomorrow’s clothes.',
       body: [
@@ -293,7 +293,7 @@
       chapter: 'firstjob',
       title: 'Day one at the new office',
       scene: 'office_desk',
-      storyDate: '19 August 2029 · 07:15 PM',
+      storyDate: '19 August 2030 · 07:15 PM',
       from: 'You, Work Desk, First Evening',
       caption: 'My lanyard felt new and slightly stiff against my collar all day.',
       body: [
@@ -317,7 +317,7 @@
       chapter: 'firstjob',
       title: 'Laughing at my own badge photo',
       scene: 'mirror_self',
-      storyDate: '20 August 2029 · 08:25 AM',
+      storyDate: '20 August 2030 · 08:25 AM',
       from: 'You, Mirror Near the Door',
       caption: 'Slightly crooked smile, brand-new lanyard, ready anyway.',
       body: [
@@ -336,7 +336,7 @@
       chapter: 'firstjob',
       title: 'Setting up the work laptop',
       scene: 'project_laptop',
-      storyDate: '21 August 2029 · 04:05 PM',
+      storyDate: '21 August 2030 · 04:05 PM',
       from: 'You, Bay Desk, Office',
       caption: 'Green checkmarks after three hours of broken environment paths.',
       body: [
@@ -355,7 +355,7 @@
       chapter: 'firstjob',
       title: 'Learning the names around my bay',
       scene: 'office_desk',
-      storyDate: '22 August 2029 · 05:30 PM',
+      storyDate: '22 August 2030 · 05:30 PM',
       from: 'You, Office Floor',
       caption: 'A small sketched desk map saved me from awkward moments.',
       body: [
@@ -374,7 +374,7 @@
       chapter: 'firstjob',
       title: 'My first completely confusing meeting',
       scene: 'interview_door',
-      storyDate: '23 August 2029 · 11:45 AM',
+      storyDate: '23 August 2030 · 11:45 AM',
       from: 'You, Glass Meeting Room',
       caption: 'I wrote down eleven acronyms I had never heard before.',
       body: [
@@ -393,7 +393,7 @@
       chapter: 'firstjob',
       title: 'The afternoon imposter voice showed up',
       scene: 'rain',
-      storyDate: '24 August 2029 · 06:05 PM',
+      storyDate: '24 August 2030 · 06:05 PM',
       from: 'You, Office Window, Evening Rain',
       caption: 'Watching rain blur the streetlights made the noise feel smaller.',
       body: [
@@ -412,7 +412,7 @@
       chapter: 'firstjob',
       title: 'Reading code older than my degree',
       scene: 'project_laptop',
-      storyDate: '25 August 2029 · 03:20 PM',
+      storyDate: '25 August 2030 · 03:20 PM',
       from: 'You, Work Desk',
       caption: 'One file led to four others, and somehow I traced the whole flow.',
       body: [
@@ -431,7 +431,7 @@
       chapter: 'firstjob',
       title: 'Asking a senior engineer for help',
       scene: 'office_desk',
-      storyDate: '26 August 2029 · 04:50 PM',
+      storyDate: '26 August 2030 · 04:50 PM',
       from: 'You, Pair-Debugging Chair, Office',
       caption: 'What scared me for two hours took ten calm minutes together.',
       body: [
@@ -453,7 +453,7 @@
       chapter: 'firstjob',
       title: 'Shipping my first tiny bug fix',
       scene: 'project_laptop',
-      storyDate: '27 August 2029 · 05:10 PM',
+      storyDate: '27 August 2030 · 05:10 PM',
       from: 'You, Work Desk',
       caption: 'Only four lines changed, and it still felt like lighting a lantern.',
       body: [
@@ -472,7 +472,7 @@
       chapter: 'firstjob',
       title: 'Reading my first code review',
       scene: 'lab',
-      storyDate: '28 August 2029 · 02:40 PM',
+      storyDate: '28 August 2030 · 02:40 PM',
       from: 'You, Review Tab, Office',
       caption: 'Six comments looked scary until I read them as coaching.',
       body: [
@@ -491,7 +491,7 @@
       chapter: 'firstjob',
       title: 'Calling home after week two',
       scene: 'phone_call',
-      storyDate: '29 August 2029 · 08:35 PM',
+      storyDate: '29 August 2030 · 08:35 PM',
       from: 'You, Balcony, Evening Air',
       caption: 'They wanted to hear about lunch more than tech stacks.',
       body: [
@@ -510,7 +510,7 @@
       chapter: 'firstjob',
       title: 'Heading home on a crowded rainy ride',
       scene: 'train',
-      storyDate: '30 August 2029 · 06:50 PM',
+      storyDate: '30 August 2030 · 06:50 PM',
       from: 'You, Commuter Seat',
       caption: 'Wet umbrellas leaning near the door, tired faces glowing softly.',
       body: [
@@ -529,7 +529,7 @@
       chapter: 'firstjob',
       title: 'Finding a quiet morning desk rhythm',
       scene: 'office_desk',
-      storyDate: '31 August 2029 · 09:20 AM',
+      storyDate: '31 August 2030 · 09:20 AM',
       from: 'You, Work Desk, Morning Light',
       caption: 'Water bottle filled, top two tasks written on paper.',
       body: [
@@ -548,7 +548,7 @@
       chapter: 'firstjob',
       title: 'Speaking up in the daily standup',
       scene: 'mirror_self',
-      storyDate: '01 September 2029 · 10:15 AM',
+      storyDate: '01 September 2030 · 10:15 AM',
       from: 'You, Corner Desk, After Standup',
       caption: 'Three clear sentences, zero rambling, steady voice.',
       body: [
@@ -567,7 +567,7 @@
       chapter: 'firstjob',
       title: 'The first real salary message arrived',
       scene: 'stipend_gift',
-      storyDate: '01 September 2029 · 01:08 PM',
+      storyDate: '01 September 2030 · 01:08 PM',
       from: 'You, Office Cafeteria Table',
       caption: 'I stared at the SMS twice, smiled quietly, and took a grounded breath.',
       body: [
@@ -589,7 +589,7 @@
       chapter: 'firstjob',
       title: 'Buying something simple with first pay',
       scene: 'stipend_gift',
-      storyDate: '02 September 2029 · 06:40 PM',
+      storyDate: '02 September 2030 · 06:40 PM',
       from: 'You, Quiet Market Street',
       caption: 'Nothing extravagant, just something useful I picked thoughtfully.',
       body: [
@@ -608,7 +608,7 @@
       chapter: 'firstjob',
       title: 'Remembering the old thesis desk',
       scene: 'thesis_desk',
-      storyDate: '03 September 2029 · 08:00 PM',
+      storyDate: '03 September 2030 · 08:00 PM',
       from: 'You, New Room Desk',
       caption: 'Different table, same steady lamp, calmer shoulders.',
       body: [
@@ -627,7 +627,7 @@
       chapter: 'firstjob',
       title: 'Closing the laptop cleanly on Friday',
       scene: 'office_desk',
-      storyDate: '04 September 2029 · 06:02 PM',
+      storyDate: '04 September 2030 · 06:02 PM',
       from: 'You, Work Desk, Evening Light',
       caption: 'Monday’s notes are waiting neatly, and tonight belongs to me.',
       body: [

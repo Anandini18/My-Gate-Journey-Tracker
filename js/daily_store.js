@@ -212,6 +212,20 @@
       createdAt: typeof t.createdAt === 'string' && t.createdAt ? t.createdAt : formatLocalDateTime(new Date())
     };
     if (skippedDates.length > 0) out.skippedDates = skippedDates;
+    if (t.revGroup && typeof t.revGroup === 'object' && t.revGroup.id) {
+      out.revGroup = {
+        id: String(t.revGroup.id),
+        label: String(t.revGroup.label || 'Revision'),
+        subjectId: t.revGroup.subjectId ? String(t.revGroup.subjectId) : '',
+        chapter: String(t.revGroup.chapter || ''),
+        unit: t.revGroup.unit === 'pages' ? 'pages' : 'questions',
+        total: Math.max(1, Number(t.revGroup.total) || 1),
+        startDate: String(t.revGroup.startDate || startDate),
+        endDate: String(t.revGroup.endDate || endDate),
+        skipSundays: Boolean(t.revGroup.skipSundays),
+        skipMarkedDays: t.revGroup.skipMarkedDays !== false
+      };
+    }
     if (t.overrides && typeof t.overrides === 'object' && !Array.isArray(t.overrides)) {
       const ov = {};
       Object.keys(t.overrides).forEach(k => {
@@ -507,6 +521,7 @@
       target: input.target !== undefined ? input.target : null,
       progressByDate: input.progressByDate || {},
       skippedDates: input.skippedDates,
+      revGroup: input.revGroup,
       createdAt: formatLocalDateTime(new Date())
     });
 

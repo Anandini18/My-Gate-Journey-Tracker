@@ -12,7 +12,7 @@
       chapter: 'sem1',
       title: 'White chalk on my fingertips',
       scene: 'ta_board',
-      storyDate: '01 November 2027 · 08:45 AM',
+      storyDate: '01 November 2028 · 08:45 AM',
       from: 'You, Tutorial Room 204, Powai',
       caption: 'Five minutes before the undergrads walked in, I rehearsed my first hello.',
       body: [
@@ -33,7 +33,7 @@
       chapter: 'sem1',
       title: 'Keeping my hands off the keyboard',
       scene: 'lab',
-      storyDate: '02 November 2027 · 03:20 PM',
+      storyDate: '02 November 2028 · 03:20 PM',
       from: 'You, Software Lab, IIT Bombay',
       caption: 'Helping a student find a bug is much harder than fixing it yourself.',
       body: [
@@ -55,7 +55,7 @@
       chapter: 'sem1',
       title: 'The empty chair at office hour',
       scene: 'ta_board',
-      storyDate: '03 November 2027 · 05:10 PM',
+      storyDate: '03 November 2028 · 05:10 PM',
       from: 'You, TA Corner, Department Building',
       caption: 'Forty quiet minutes, and then one honest conversation.',
       body: [
@@ -76,7 +76,7 @@
       chapter: 'sem1',
       title: 'A stack of forty quiz papers',
       scene: 'quiz_paper',
-      storyDate: '05 November 2027 · 08:30 PM',
+      storyDate: '05 November 2028 · 08:30 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'Grading papers taught me to be kinder to my own rough work.',
       body: [
@@ -98,7 +98,7 @@
       chapter: 'sem1',
       title: 'Drawing recursion on a scrap sheet',
       scene: 'library',
-      storyDate: '06 November 2027 · 06:05 PM',
+      storyDate: '06 November 2028 · 06:05 PM',
       from: 'You, Central Library, IIT Bombay',
       caption: 'Sometimes you only truly understand a tree after drawing it for a friend.',
       body: [
@@ -120,7 +120,7 @@
       chapter: 'sem1',
       title: 'The week I stopped feeling like a fake',
       scene: 'ta_board',
-      storyDate: '08 November 2027 · 09:40 PM',
+      storyDate: '08 November 2028 · 09:40 PM',
       from: 'You, Hostel Room, Powai',
       caption: 'One full week of TA duty, and my voice finally feels like mine.',
       body: [
@@ -144,7 +144,7 @@
       chapter: 'sem1',
       title: 'Opening the midsem paper again',
       scene: 'quiz_paper',
-      storyDate: '09 November 2027 · 07:30 PM',
+      storyDate: '09 November 2028 · 07:30 PM',
       from: 'You, Study Desk, Hostel',
       caption: 'The red marks stopped stinging once I started reading them as clues.',
       body: [
@@ -166,7 +166,7 @@
       chapter: 'sem1',
       title: 'Dal rice after a rough quiz',
       scene: 'mess_meal',
-      storyDate: '11 November 2027 · 08:15 PM',
+      storyDate: '11 November 2028 · 08:15 PM',
       from: 'You, Hostel Mess, Powai',
       caption: 'A warm plate on a steel tray can fix half of a bad day.',
       body: [
@@ -188,7 +188,7 @@
       chapter: 'sem1',
       title: 'One clean page for the weak subject',
       scene: 'old_desk',
-      storyDate: '13 November 2027 · 09:20 AM',
+      storyDate: '13 November 2028 · 09:20 AM',
       from: 'You, Corner Desk, Hostel Room',
       caption: 'Slow recovery beats dramatic promises every single time.',
       body: [
@@ -210,7 +210,7 @@
       chapter: 'sem1',
       title: 'A calmer voice on the phone',
       scene: 'hostel',
-      storyDate: '14 November 2027 · 07:45 PM',
+      storyDate: '14 November 2028 · 07:45 PM',
       from: 'You, Hostel Corridor, Powai',
       caption: 'I did not have big news to share, only a quieter mind.',
       body: [
@@ -232,7 +232,7 @@
       chapter: 'sem1',
       title: 'Third floor silence after dusk',
       scene: 'library',
-      storyDate: '16 November 2027 · 06:40 PM',
+      storyDate: '16 November 2028 · 06:40 PM',
       from: 'You, Reading Room, Third Floor',
       caption: 'Just the soft hum of the ceiling fan and pages turning.',
       body: [
@@ -254,7 +254,7 @@
       chapter: 'sem1',
       title: 'Ten minutes by the water',
       scene: 'lake',
-      storyDate: '18 November 2027 · 05:55 PM',
+      storyDate: '18 November 2028 · 05:55 PM',
       from: 'You, Powai Lake Edge, IIT Bombay',
       caption: 'Leaving the notebook in my bag for once felt like breathing fresh air.',
       body: [
@@ -276,7 +276,7 @@
       chapter: 'sem1',
       title: 'How I learned to stop panicking in November',
       scene: 'library',
-      storyDate: '20 November 2027 · 10:15 PM',
+      storyDate: '20 November 2028 · 10:15 PM',
       from: 'You, Central Library, Powai',
       caption: 'The heaviest week of semester one, met with a surprisingly steady heart.',
       body: [
@@ -300,7 +300,7 @@
       chapter: 'sem1',
       title: 'Five quiet minutes before the bell',
       scene: 'quiz_paper',
-      storyDate: '25 November 2027 · 09:25 AM',
+      storyDate: '25 November 2028 · 09:25 AM',
       from: 'You, Exam Hall, Lecture Hall Complex',
       caption: 'The question paper lay upside down, and my hands stayed steady.',
       body: [
@@ -322,7 +322,7 @@
       chapter: 'sem1',
       title: 'Closing the lamp at eleven',
       scene: 'hostel',
-      storyDate: '27 November 2027 · 11:02 PM',
+      storyDate: '27 November 2028 · 11:02 PM',
       from: 'You, Hostel Room, Powai',
       caption: 'There were still two theorems left, and I turned the light off anyway.',
       body: [
@@ -344,7 +344,7 @@
       chapter: 'sem1',
       title: 'Hot tea after the hardest exam',
       scene: 'mess_meal',
-      storyDate: '29 November 2027 · 01:10 PM',
+      storyDate: '29 November 2028 · 01:10 PM',
       from: 'You, Tea Stall near Gulmohar',
       caption: 'It was over, and I could finally laugh about that silly question.',
       body: [
@@ -366,7 +366,7 @@
       chapter: 'sem1',
       title: 'Watching the last test case pass',
       scene: 'lab',
-      storyDate: '01 December 2027 · 04:30 PM',
+      storyDate: '01 December 2028 · 04:30 PM',
       from: 'You, Systems Lab, Powai',
       caption: 'All five green checks appeared on the screen during the live demo.',
       body: [
@@ -388,7 +388,7 @@
       chapter: 'sem1',
       title: 'Zipping the suitcase a little lighter',
       scene: 'packing',
-      storyDate: '03 December 2027 · 08:50 PM',
+      storyDate: '03 December 2028 · 08:50 PM',
       from: 'You, Hostel Room, Powai',
       caption: 'Packing to go home, with fewer doubts stuffed between the clothes.',
       body: [
@@ -410,7 +410,7 @@
       chapter: 'sem1',
       title: 'Trees sliding past the train window',
       scene: 'train',
-      storyDate: '04 December 2027 · 07:15 AM',
+      storyDate: '04 December 2028 · 07:15 AM',
       from: 'You, Window Seat, Homebound Train',
       caption: 'No notes on my lap, just a cup of chai and the morning sky.',
       body: [
@@ -432,7 +432,7 @@
       chapter: 'sem1',
       title: 'Sitting at my old desk feeling changed',
       scene: 'mirror_self',
-      storyDate: '06 December 2027 · 09:30 PM',
+      storyDate: '06 December 2028 · 09:30 PM',
       from: 'You, Bedroom Study Table, Home',
       caption: 'Same chair, same wall, slightly braver person sitting here.',
       body: [
@@ -456,7 +456,7 @@
       chapter: 'growing',
       title: 'Reading the list of real project topics',
       scene: 'project_laptop',
-      storyDate: '04 January 2028 · 10:15 AM',
+      storyDate: '04 January 2029 · 10:15 AM',
       from: 'You, Hostel Room, Powai',
       caption: 'For the first time, there was no single right answer at the back of the book.',
       body: [
@@ -478,7 +478,7 @@
       chapter: 'growing',
       title: 'Ten honest minutes at the professor’s door',
       scene: 'mentor_desk',
-      storyDate: '06 January 2028 · 03:40 PM',
+      storyDate: '06 January 2029 · 03:40 PM',
       from: 'You, Faculty Office Corridor, Powai',
       caption: 'I knocked twice and kept my introduction simple.',
       body: [
@@ -500,7 +500,7 @@
       chapter: 'growing',
       title: 'My first full research paper',
       scene: 'library',
-      storyDate: '08 January 2028 · 05:25 PM',
+      storyDate: '08 January 2029 · 05:25 PM',
       from: 'You, Reading Room, Powai',
       caption: 'I understood maybe half of it, and I stayed until the last page.',
       body: [
@@ -522,7 +522,7 @@
       chapter: 'growing',
       title: 'Forty quiet minutes before lunch',
       scene: 'office_desk',
-      storyDate: '10 January 2028 · 11:20 AM',
+      storyDate: '10 January 2029 · 11:20 AM',
       from: 'You, Lab Corner Desk, Powai',
       caption: 'Building a small reading habit before the day gets noisy.',
       body: [
@@ -544,7 +544,7 @@
       chapter: 'growing',
       title: 'Three hours with one broken script',
       scene: 'project_laptop',
-      storyDate: '13 January 2028 · 04:50 PM',
+      storyDate: '13 January 2029 · 04:50 PM',
       from: 'You, Software Desk, Hostel',
       caption: 'I stayed calm even when the output made zero sense.',
       body: [
@@ -566,7 +566,7 @@
       chapter: 'growing',
       title: 'Laughing at a single wrong index',
       scene: 'lab',
-      storyDate: '14 January 2028 · 10:40 AM',
+      storyDate: '14 January 2029 · 10:40 AM',
       from: 'You, Research Lab, Powai',
       caption: 'All those hours of hunting came down to one tiny i instead of j.',
       body: [
@@ -588,7 +588,7 @@
       chapter: 'growing',
       title: 'Turning a rough idea into a real plan',
       scene: 'mentor_desk',
-      storyDate: '17 January 2028 · 02:30 PM',
+      storyDate: '17 January 2029 · 02:30 PM',
       from: 'You, Advisor’s Office, Powai',
       caption: 'Walking out of the meeting with a clear two-month path in my notebook.',
       body: [
@@ -612,7 +612,7 @@
       chapter: 'growing',
       title: 'A quiet gift from the stipend',
       scene: 'stipend_gift',
-      storyDate: '21 January 2028 · 06:10 PM',
+      storyDate: '21 January 2029 · 06:10 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'Ordering something small for home felt better than anything for myself.',
       body: [
@@ -634,7 +634,7 @@
       chapter: 'growing',
       title: 'Writing down what failed first',
       scene: 'thesis_desk',
-      storyDate: '24 January 2028 · 04:05 PM',
+      storyDate: '24 January 2029 · 04:05 PM',
       from: 'You, Lab Notebook Desk, Powai',
       caption: 'A plain blue notebook holding the messy truth of every run.',
       body: [
@@ -656,7 +656,7 @@
       chapter: 'growing',
       title: 'The first clean plot on the screen',
       scene: 'lab',
-      storyDate: '28 January 2028 · 05:15 PM',
+      storyDate: '28 January 2029 · 05:15 PM',
       from: 'You, Research Lab, IIT Bombay',
       caption: 'Two thin lines curving gently in the exact shape the math promised.',
       body: [
@@ -678,7 +678,7 @@
       chapter: 'growing',
       title: 'Not finished, just growing',
       scene: 'lake',
-      storyDate: '01 February 2028 · 06:00 PM',
+      storyDate: '01 February 2029 · 06:00 PM',
       from: 'You, Powai Lake Path, IIT Bombay',
       caption: 'Stepping into February with quiet feet and an open notebook.',
       body: [

@@ -801,7 +801,7 @@
       })()}
         </button>
 
-        <button class="nav-item ${store.activeCourseId === 'letters' ? 'active' : ''}" data-action="select-course" data-course-id="letters" aria-label="Letters" title="Letters">
+        <button class="nav-item ltr-nav-letters ${store.activeCourseId === 'letters' ? 'active' : ''}" data-action="select-course" data-course-id="letters" aria-label="Letters" title="Letters">
           <span class="nav-item-left">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>
             <span class="course-title-text">Letters</span>

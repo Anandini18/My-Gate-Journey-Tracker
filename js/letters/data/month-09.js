@@ -11,7 +11,7 @@
       chapter: 'placements',
       title: 'The suit on the wooden hanger',
       scene: 'mirror_self',
-      storyDate: '30 November 2028 · 08:15 PM',
+      storyDate: '30 November 2029 · 08:15 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'The blazer looked slightly too serious for someone who still eats noodles at midnight.',
       body: [
@@ -33,7 +33,7 @@
       chapter: 'placements',
       title: 'Six in the morning before Day 1',
       scene: 'interview_door',
-      storyDate: '01 December 2028 · 05:50 AM',
+      storyDate: '01 December 2029 · 05:50 AM',
       from: 'You, Placement Complex Corridor, IIT Bombay',
       caption: 'Cold tea in a paper cup while the campus slowly woke up.',
       body: [
@@ -57,7 +57,7 @@
       chapter: 'placements',
       title: 'The plastic chair outside Room 204',
       scene: 'interview_door',
-      storyDate: '01 December 2028 · 09:40 AM',
+      storyDate: '01 December 2029 · 09:40 AM',
       from: 'You, Second Floor Hallway, Placement Building',
       caption: 'Waiting for your name takes more energy than answering the questions.',
       body: [
@@ -79,7 +79,7 @@
       chapter: 'placements',
       title: 'Drawing boxes on a whiteboard',
       scene: 'project_laptop',
-      storyDate: '01 December 2028 · 02:15 PM',
+      storyDate: '01 December 2029 · 02:15 PM',
       from: 'You, Interview Room 112, IIT Bombay',
       caption: 'A dried marker, three simple boxes, and one honest conversation.',
       body: [
@@ -101,7 +101,7 @@
       chapter: 'placements',
       title: 'Rice and dal between two rounds',
       scene: 'mess_meal',
-      storyDate: '02 December 2028 · 01:20 PM',
+      storyDate: '02 December 2029 · 01:20 PM',
       from: 'You, Hostel Mess Hall, Powai',
       caption: 'Eating quickly in a formal shirt without spilling dal is its own skill.',
       body: [
@@ -123,7 +123,7 @@
       chapter: 'placements',
       title: 'One rejection without drama',
       scene: 'hostel',
-      storyDate: '02 December 2028 · 10:30 PM',
+      storyDate: '02 December 2029 · 10:30 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'Washing my face, hanging up the shirt, and starting again tomorrow.',
       body: [
@@ -145,7 +145,7 @@
       chapter: 'placements',
       title: 'The calm HR conversation',
       scene: 'interview_door',
-      storyDate: '03 December 2028 · 11:05 AM',
+      storyDate: '03 December 2029 · 11:05 AM',
       from: 'You, Conference Room B, Placement Complex',
       caption: 'For once, I did not feel like I was reciting a rehearsed script.',
       body: [
@@ -167,7 +167,7 @@
       chapter: 'placements',
       title: 'Waiting for the final phone buzz',
       scene: 'phone_call',
-      storyDate: '03 December 2028 · 06:45 PM',
+      storyDate: '03 December 2029 · 06:45 PM',
       from: 'You, Hostel Steps, IIT Bombay, Powai',
       caption: 'Every notification buzz sounded ten times louder than usual.',
       body: [
@@ -189,7 +189,7 @@
       chapter: 'placements',
       title: 'The PDF that said one crore',
       scene: 'offer_letter',
-      storyDate: '04 December 2028 · 09:20 AM',
+      storyDate: '04 December 2029 · 09:20 AM',
       from: 'You, Hostel Desk, IIT Bombay, Powai',
       caption: 'I read the compensation line three times, then grabbed a pen to do the real math.',
       body: [
@@ -213,7 +213,7 @@
       chapter: 'placements',
       title: 'Telling home what CTC really means',
       scene: 'phone_call',
-      storyDate: '04 December 2028 · 11:40 AM',
+      storyDate: '04 December 2029 · 11:40 AM',
       from: 'You, Quiet Balcony, Hostel Wing',
       caption: 'Sharing the happy news without letting hype run ahead of the truth.',
       body: [
@@ -235,7 +235,7 @@
       chapter: 'placements',
       title: 'Taking off the blazer for good',
       scene: 'hostel',
-      storyDate: '04 December 2028 · 08:10 PM',
+      storyDate: '04 December 2029 · 08:10 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'Old cotton t-shirt, messy hair, and not a single alarm set for five AM.',
       body: [
@@ -257,7 +257,7 @@
       chapter: 'placements',
       title: 'Dinner with no hurry left',
       scene: 'mess_meal',
-      storyDate: '05 December 2028 · 08:30 PM',
+      storyDate: '05 December 2029 · 08:30 PM',
       from: 'You, Hostel Mess Hall, Powai',
       caption: 'For the first time all month, nobody checked their email between bites.',
       body: [
@@ -279,7 +279,7 @@
       chapter: 'placements',
       title: 'Powai lake after placement week',
       scene: 'lake',
-      storyDate: '06 December 2028 · 05:35 PM',
+      storyDate: '06 December 2029 · 05:35 PM',
       from: 'You, Lakeside Footpath, IIT Bombay',
       caption: 'Just water, cool wind, and the slow fade of afternoon light.',
       body: [
@@ -301,7 +301,7 @@
       chapter: 'placements',
       title: 'Checking the person, not the headline',
       scene: 'mirror_self',
-      storyDate: '08 December 2028 · 09:15 AM',
+      storyDate: '08 December 2029 · 09:15 AM',
       from: 'You, Hostel Washroom Mirror, Powai',
       caption: 'Same face, same messy sleep hair, just slightly quieter eyes.',
       body: [
@@ -323,7 +323,7 @@
       chapter: 'placements',
       title: 'Reading the fine print calmly',
       scene: 'office_desk',
-      storyDate: '10 December 2028 · 04:00 PM',
+      storyDate: '10 December 2029 · 04:00 PM',
       from: 'You, Study Desk, Hostel Room, Powai',
       caption: 'A simple notebook beats shiny headlines every time.',
       body: [
@@ -345,7 +345,7 @@
       chapter: 'placements',
       title: 'Quiet relief in a dark room',
       scene: 'hostel',
-      storyDate: '12 December 2028 · 11:10 PM',
+      storyDate: '12 December 2029 · 11:10 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'All the noise stopped, and gratitude filled the silence.',
       body: [
@@ -369,7 +369,7 @@
       chapter: 'placements',
       title: 'Packing notes away before winter break',
       scene: 'rain',
-      storyDate: '15 December 2028 · 05:10 PM',
+      storyDate: '15 December 2029 · 05:10 PM',
       from: 'You, Hostel Window Desk, Powai',
       caption: 'A rare December drizzle tapped softly against the glass.',
       body: [
@@ -390,7 +390,7 @@
       chapter: 'lastsem',
       title: 'A blank document for the thesis',
       scene: 'thesis_desk',
-      storyDate: '06 January 2029 · 09:05 AM',
+      storyDate: '06 January 2030 · 09:05 AM',
       from: 'You, Department Desk, IIT Bombay',
       caption: 'Chapter One is completely empty, and for once that feels exciting.',
       body: [
@@ -411,7 +411,7 @@
       chapter: 'lastsem',
       title: 'Dusty aisles and quiet tables',
       scene: 'library',
-      storyDate: '12 January 2029 · 02:30 PM',
+      storyDate: '12 January 2030 · 02:30 PM',
       from: 'You, Central Library, IIT Bombay',
       caption: 'Highlighting printed papers slowly without checking a timer.',
       body: [
@@ -432,7 +432,7 @@
       chapter: 'lastsem',
       title: 'Running the same experiment three times',
       scene: 'lab',
-      storyDate: '19 January 2029 · 04:45 PM',
+      storyDate: '19 January 2030 · 04:45 PM',
       from: 'You, Research Lab, IIT Bombay',
       caption: 'The script finally behaved right after I fixed a one-line mistake.',
       body: [
@@ -453,7 +453,7 @@
       chapter: 'lastsem',
       title: 'Explaining basics at the chalkboard',
       scene: 'ta_board',
-      storyDate: '25 January 2029 · 11:30 AM',
+      storyDate: '25 January 2030 · 11:30 AM',
       from: 'You, Tutorial Room, IIT Bombay',
       caption: 'White chalk dust on my sleeves and a room full of curious eyes.',
       body: [
@@ -474,7 +474,7 @@
       chapter: 'lastsem',
       title: 'Red pen notes from the advisor',
       scene: 'office_desk',
-      storyDate: '01 February 2029 · 03:15 PM',
+      storyDate: '01 February 2030 · 03:15 PM',
       from: 'You, Advisor Office, IIT Bombay',
       caption: 'A draft full of honest edits is a gift in disguise.',
       body: [
@@ -495,7 +495,7 @@
       chapter: 'lastsem',
       title: 'Tired eyes during literature review',
       scene: 'thesis_desk',
-      storyDate: '08 February 2029 · 10:20 PM',
+      storyDate: '08 February 2030 · 10:20 PM',
       from: 'You, Thesis Desk, Hostel Room, Powai',
       caption: 'Dry eyes, forty open PDFs, and the quiet pride of finishing something real.',
       body: [
@@ -519,7 +519,7 @@
       chapter: 'lastsem',
       title: 'A sunset without a timer',
       scene: 'lake',
-      storyDate: '15 February 2029 · 06:05 PM',
+      storyDate: '15 February 2030 · 06:05 PM',
       from: 'You, Powai Lake Shore, IIT Bombay',
       caption: 'Orange water, soft hills, and nowhere else I needed to be.',
       body: [
@@ -540,7 +540,7 @@
       chapter: 'lastsem',
       title: 'When the graph finally makes sense',
       scene: 'lab',
-      storyDate: '22 February 2029 · 06:20 PM',
+      storyDate: '22 February 2030 · 06:20 PM',
       from: 'You, Research Lab, IIT Bombay',
       caption: 'One clean curve after weeks of messy noisy plots.',
       body: [
@@ -561,7 +561,7 @@
       chapter: 'lastsem',
       title: 'The corner chair on the third floor',
       scene: 'library',
-      storyDate: '01 March 2029 · 03:50 PM',
+      storyDate: '01 March 2030 · 03:50 PM',
       from: 'You, Third Floor Reading Area, Central Library',
       caption: 'Returning borrowed books feels like saying goodbye to good friends.',
       body: [
@@ -582,7 +582,7 @@
       chapter: 'lastsem',
       title: 'Slow morning breakfast with no rush',
       scene: 'mess_meal',
-      storyDate: '08 March 2029 · 08:40 AM',
+      storyDate: '08 March 2030 · 08:40 AM',
       from: 'You, Hostel Mess Hall, Powai',
       caption: 'Warm idli, filter coffee, and an unhurried March morning.',
       body: [
@@ -603,7 +603,7 @@
       chapter: 'lastsem',
       title: 'Cleaning up the thesis appendix',
       scene: 'project_laptop',
-      storyDate: '14 March 2029 · 05:15 PM',
+      storyDate: '14 March 2030 · 05:15 PM',
       from: 'You, Study Table, Hostel Room, Powai',
       caption: 'Fixing broken citations and crooked margins feels oddly satisfying.',
       body: [
@@ -624,7 +624,7 @@
       chapter: 'lastsem',
       title: 'Seeing the white kurta folded early',
       scene: 'convocation',
-      storyDate: '20 March 2029 · 07:30 PM',
+      storyDate: '20 March 2030 · 07:30 PM',
       from: 'You, Hostel Room, IIT Bombay, Powai',
       caption: 'Graduation suddenly stopped sounding like a distant word.',
       body: [
@@ -645,7 +645,7 @@
       chapter: 'lastsem',
       title: 'Before the last chapter turns',
       scene: 'lake',
-      storyDate: '26 March 2029 · 06:15 PM',
+      storyDate: '26 March 2030 · 06:15 PM',
       from: 'You, Lakeside Bench, IIT Bombay, Powai',
       caption: 'One calm breath across nine months of memories, gratitude, and growth.',
       body: [

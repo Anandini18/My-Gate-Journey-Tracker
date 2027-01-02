@@ -12,7 +12,7 @@
       chapter: 'firstjob',
       title: 'The first ticket with my name',
       scene: 'office_desk',
-      storyDate: '29 October 2029 · 10:14 AM',
+      storyDate: '29 October 2030 · 10:14 AM',
       from: 'You, Desk 4B, First Office',
       caption: 'One small yellow card moved from Backlog to In Progress.',
       body: [
@@ -33,7 +33,7 @@
       chapter: 'firstjob',
       title: 'Asking a basic question out loud',
       scene: 'project_laptop',
-      storyDate: '04 November 2029 · 11:08 AM',
+      storyDate: '04 November 2030 · 11:08 AM',
       from: 'You, Meeting Corner, Office',
       caption: 'I stopped nodding along and asked what the acronym meant.',
       body: [
@@ -54,7 +54,7 @@
       chapter: 'firstjob',
       title: 'Staging went red at four',
       scene: 'rain',
-      storyDate: '12 November 2029 · 04:22 PM',
+      storyDate: '12 November 2030 · 04:22 PM',
       from: 'You, Window Seat, Office Floor',
       caption: 'Rain tapped the glass while the alert banner flashed bright red.',
       body: [
@@ -75,7 +75,7 @@
       chapter: 'firstjob',
       title: 'The bug that taught me calm',
       scene: 'mirror_self',
-      storyDate: '15 November 2029 · 08:40 PM',
+      storyDate: '15 November 2030 · 08:40 PM',
       from: 'You, Quiet Room, Rented Flat',
       caption: 'Writing a post-mortem without hiding my own name.',
       body: [
@@ -98,7 +98,7 @@
       chapter: 'firstjob',
       title: 'Writing down the messy steps',
       scene: 'library',
-      storyDate: '24 November 2029 · 03:15 PM',
+      storyDate: '24 November 2030 · 03:15 PM',
       from: 'You, Quiet Booth, Office',
       caption: 'Turning five scattered sticky notes into one clear page.',
       body: [
@@ -119,7 +119,7 @@
       chapter: 'firstjob',
       title: 'Closing the lid at six thirty',
       scene: 'office_desk',
-      storyDate: '05 December 2029 · 06:32 PM',
+      storyDate: '05 December 2030 · 06:32 PM',
       from: 'You, Desk 4B, Office',
       caption: 'The screen went dark while the sky still had a strip of light.',
       body: [
@@ -140,7 +140,7 @@
       chapter: 'firstjob',
       title: 'The walk after dinner',
       scene: 'lake',
-      storyDate: '16 December 2029 · 08:05 PM',
+      storyDate: '16 December 2030 · 08:05 PM',
       from: 'You, Walking Path Near the Flat',
       caption: 'Cool air on my face after nine hours under tube lights.',
       body: [
@@ -161,7 +161,7 @@
       chapter: 'firstjob',
       title: 'A quiet note from my manager',
       scene: 'phone_call',
-      storyDate: '27 December 2029 · 04:48 PM',
+      storyDate: '27 December 2030 · 04:48 PM',
       from: 'You, Phone Booth, Office',
       caption: 'Sitting still for a minute after the one-on-one ended.',
       body: [
@@ -182,7 +182,7 @@
       chapter: 'firstjob',
       title: 'When the code review had twelve comments',
       scene: 'project_laptop',
-      storyDate: '08 January 2030 · 02:10 PM',
+      storyDate: '08 January 2031 · 02:10 PM',
       from: 'You, Desk 4B, Office',
       caption: 'Twelve yellow markers on a feature I thought was ready.',
       body: [
@@ -203,7 +203,7 @@
       chapter: 'firstjob',
       title: 'The evening commute without guilt',
       scene: 'train',
-      storyDate: '19 January 2030 · 07:12 PM',
+      storyDate: '19 January 2031 · 07:12 PM',
       from: 'You, Window Seat, Evening Train',
       caption: 'Watching city lights blur without opening a single course app.',
       body: [
@@ -224,7 +224,7 @@
       chapter: 'firstjob',
       title: 'The afternoon I helped a new intern',
       scene: 'mentor_desk',
-      storyDate: '28 January 2030 · 04:05 PM',
+      storyDate: '28 January 2031 · 04:05 PM',
       from: 'You, Two Chairs at Desk 4B',
       caption: 'Sliding my notebook over so we could trace it together.',
       body: [
@@ -247,7 +247,7 @@
       chapter: 'firstjob',
       title: 'Shipping the feature nobody clapped for',
       scene: 'office_desk',
-      storyDate: '09 February 2030 · 05:30 PM',
+      storyDate: '09 February 2031 · 05:30 PM',
       from: 'You, Desk 4B, Office',
       caption: 'A quiet latency graph sloping gently downward.',
       body: [
@@ -268,7 +268,7 @@
       chapter: 'firstjob',
       title: 'Testing the edge case twice',
       scene: 'lab',
-      storyDate: '18 February 2030 · 03:42 PM',
+      storyDate: '18 February 2031 · 03:42 PM',
       from: 'You, Test Environment, Office',
       caption: 'Catching an empty-list crash before it left my laptop.',
       body: [
@@ -289,7 +289,7 @@
       chapter: 'firstjob',
       title: 'Six months without burning out',
       scene: 'mirror_self',
-      storyDate: '27 February 2030 · 09:18 PM',
+      storyDate: '27 February 2031 · 09:18 PM',
       from: 'You, Bedroom, Rented Flat',
       caption: 'Sunday night felt calm instead of tight in the chest.',
       body: [
@@ -309,7 +309,7 @@
       chapter: 'firstjob',
       title: 'Saying no to a Friday rush',
       scene: 'phone_call',
-      storyDate: '08 March 2030 · 03:55 PM',
+      storyDate: '08 March 2031 · 03:55 PM',
       from: 'You, Corridor, Office',
       caption: 'Choosing an honest Monday estimate over a sloppy Friday push.',
       body: [
@@ -329,7 +329,7 @@
       chapter: 'firstjob',
       title: 'Reading someone else’s brilliant design',
       scene: 'library',
-      storyDate: '19 March 2030 · 11:30 AM',
+      storyDate: '19 March 2031 · 11:30 AM',
       from: 'You, Quiet Desk, Office',
       caption: 'Admiring clean architecture without shrinking myself.',
       body: [
@@ -349,7 +349,7 @@
       chapter: 'firstjob',
       title: 'A short team trip and a window seat',
       scene: 'first_flight',
-      storyDate: '29 March 2030 · 06:55 AM',
+      storyDate: '29 March 2031 · 06:55 AM',
       from: 'You, Seat 18A, Morning Flight',
       caption: 'Soft clouds outside the oval window before an office sync.',
       body: [
@@ -369,7 +369,7 @@
       chapter: 'firstjob',
       title: 'Learning what pace actually means',
       scene: 'lake',
-      storyDate: '09 April 2030 · 06:20 PM',
+      storyDate: '09 April 2031 · 06:20 PM',
       from: 'You, Bench by the Water',
       caption: 'Watching joggers pass slowly while the breeze cooled down.',
       body: [
@@ -392,7 +392,7 @@
       chapter: 'firstjob',
       title: 'Deleting code felt strangely good',
       scene: 'project_laptop',
-      storyDate: '22 April 2030 · 04:15 PM',
+      storyDate: '22 April 2031 · 04:15 PM',
       from: 'You, Desk 4B, Office',
       caption: 'Two hundred tangled lines replaced by forty plain ones.',
       body: [
@@ -412,7 +412,7 @@
       chapter: 'firstjob',
       title: 'My first yearly review paper',
       scene: 'offer_letter',
-      storyDate: '14 May 2030 · 05:10 PM',
+      storyDate: '14 May 2031 · 05:10 PM',
       from: 'You, Kitchen Table, Rented Flat',
       caption: 'A two-page summary with honest strengths and one clear next goal.',
       body: [
@@ -432,7 +432,7 @@
       chapter: 'firstjob',
       title: 'Tidying the desk before summer',
       scene: 'office_desk',
-      storyDate: '02 June 2030 · 06:10 PM',
+      storyDate: '02 June 2031 · 06:10 PM',
       from: 'You, Desk 4B, Office',
       caption: 'One old notebook full, a fresh one waiting beside the mug.',
       body: [
@@ -452,7 +452,7 @@
       chapter: 'money',
       title: 'What CTC never tells you',
       scene: 'offer_letter',
-      storyDate: '05 July 2030 · 08:30 PM',
+      storyDate: '05 July 2031 · 08:30 PM',
       from: 'You, Kitchen Table, Rented Flat',
       caption: 'A simple spreadsheet showing what actually lands in the bank.',
       body: [
@@ -472,7 +472,7 @@
       chapter: 'money',
       title: 'The electricity bill paid in ten seconds',
       scene: 'stipend_gift',
-      storyDate: '03 August 2030 · 09:12 AM',
+      storyDate: '03 August 2031 · 09:12 AM',
       from: 'You, Balcony, Rented Flat',
       caption: 'One quiet receipt saved to the folder without saying a word.',
       body: [
@@ -492,7 +492,7 @@
       chapter: 'money',
       title: 'The quiet shelf for groceries',
       scene: 'house_keys',
-      storyDate: '14 September 2030 · 07:40 PM',
+      storyDate: '14 September 2031 · 07:40 PM',
       from: 'You, Kitchen, Rented Flat',
       caption: 'Fruit, dal, milk, and good tea sitting neatly on the counter.',
       body: [
@@ -512,7 +512,7 @@
       chapter: 'money',
       title: 'Six months of rent sitting safely',
       scene: 'phone_call',
-      storyDate: '18 October 2030 · 09:05 PM',
+      storyDate: '18 October 2031 · 09:05 PM',
       from: 'You, Desk by the Window, Flat',
       caption: 'A quiet boring savings balance that buys real peace of mind.',
       body: [
@@ -535,7 +535,7 @@
       chapter: 'money',
       title: 'Handling a pharmacy bill without fear',
       scene: 'stipend_gift',
-      storyDate: '22 November 2030 · 06:25 PM',
+      storyDate: '22 November 2031 · 06:25 PM',
       from: 'You, Outside the Pharmacy',
       caption: 'A neat paper bag of medicines and zero knot in my stomach.',
       body: [
@@ -554,7 +554,7 @@
       chapter: 'money',
       title: 'Walking past a shiny phone',
       scene: 'mirror_self',
-      storyDate: '12 December 2030 · 05:45 PM',
+      storyDate: '12 December 2031 · 05:45 PM',
       from: 'You, Evening Street, City',
       caption: 'My two-year-old phone still holds a charge just fine.',
       body: [
@@ -573,7 +573,7 @@
       chapter: 'money',
       title: 'Planning a small surprise for home',
       scene: 'house_keys',
-      storyDate: '09 January 2031 · 08:15 PM',
+      storyDate: '09 January 2032 · 08:15 PM',
       from: 'You, Study Table, Flat',
       caption: 'Three months of quiet saving tucked into one envelope.',
       body: [
@@ -592,7 +592,7 @@
       chapter: 'money',
       title: 'Understanding the vesting calendar',
       scene: 'train',
-      storyDate: '04 February 2031 · 07:35 PM',
+      storyDate: '04 February 2032 · 07:35 PM',
       from: 'You, Evening Train, Window Seat',
       caption: 'Treating future stock grants as a quiet maybe, never today’s cash.',
       body: [
@@ -611,7 +611,7 @@
       chapter: 'money',
       title: 'Enough feels quieter than rich',
       scene: 'lake',
-      storyDate: '01 March 2031 · 06:05 PM',
+      storyDate: '01 March 2032 · 06:05 PM',
       from: 'You, Bench by the Water',
       caption: 'Orange light on the ripples, bills paid, mind unhurried.',
       body: [

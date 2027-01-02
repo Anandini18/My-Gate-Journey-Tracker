@@ -12,7 +12,7 @@
       chapter: 'internship',
       title: 'The last demo slide',
       scene: 'office_desk',
-      storyDate: '25 July 2028 · 04:15 PM',
+      storyDate: '25 July 2029 · 04:15 PM',
       from: 'You, Office Floor, Summer Internship',
       caption: 'My voice steadied right after the first question.',
       body: [
@@ -33,7 +33,7 @@
       chapter: 'internship',
       title: 'Returning the lanyard after lunch',
       scene: 'mess_meal',
-      storyDate: '26 July 2028 · 01:40 PM',
+      storyDate: '26 July 2029 · 01:40 PM',
       from: 'You, Office Cafeteria',
       caption: 'The goodbye lunch lasted longer than anyone planned.',
       body: [
@@ -55,7 +55,7 @@
       chapter: 'internship',
       title: 'Back toward Powai on the evening train',
       scene: 'train',
-      storyDate: '28 July 2028 · 08:25 PM',
+      storyDate: '28 July 2029 · 08:25 PM',
       from: 'You, Window Seat, Heading Back to Mumbai',
       caption: 'Same bag, slightly steadier shoulders.',
       body: [
@@ -77,7 +77,7 @@
       chapter: 'placements',
       title: 'One honest page of resume',
       scene: 'project_laptop',
-      storyDate: '02 August 2028 · 09:10 PM',
+      storyDate: '02 August 2029 · 09:10 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'Cutting fancy words until only the truth remained.',
       body: [
@@ -99,7 +99,7 @@
       chapter: 'placements',
       title: 'A quiet talk before the season begins',
       scene: 'mirror_self',
-      storyDate: '05 August 2028 · 10:30 PM',
+      storyDate: '05 August 2029 · 10:30 PM',
       from: 'You, Hostel Room, Powai',
       caption: 'I looked at myself in the mirror and chose calm over panic.',
       body: [
@@ -122,7 +122,7 @@
       chapter: 'placements',
       title: 'Old OS notes feeling like home',
       scene: 'library',
-      storyDate: '08 August 2028 · 07:45 AM',
+      storyDate: '08 August 2029 · 07:45 AM',
       from: 'You, Central Library, Powai',
       caption: 'My faded pencil margins saved me half a morning.',
       body: [
@@ -144,7 +144,7 @@
       chapter: 'placements',
       title: 'Why normalization suddenly makes sense',
       scene: 'lab',
-      storyDate: '12 August 2028 · 03:20 PM',
+      storyDate: '12 August 2029 · 03:20 PM',
       from: 'You, Computing Lab, Powai',
       caption: 'Turns out databases feel kinder after a real project.',
       body: [
@@ -166,7 +166,7 @@
       chapter: 'placements',
       title: 'Packets on an empty whiteboard',
       scene: 'ta_board',
-      storyDate: '16 August 2028 · 05:50 PM',
+      storyDate: '16 August 2029 · 05:50 PM',
       from: 'You, Empty Tutorial Room, Powai',
       caption: 'Drawing TCP handshakes for an audience of quiet chairs.',
       body: [
@@ -188,7 +188,7 @@
       chapter: 'placements',
       title: 'Watching the timer on the first coding test',
       scene: 'project_laptop',
-      storyDate: '20 August 2028 · 11:05 PM',
+      storyDate: '20 August 2029 · 11:05 PM',
       from: 'You, Study Desk, Hostel',
       caption: 'Sample tests passed green. Then came the hidden cases.',
       body: [
@@ -210,7 +210,7 @@
       chapter: 'placements',
       title: 'Walking off a heavy test in the drizzle',
       scene: 'rain',
-      storyDate: '24 August 2028 · 06:30 PM',
+      storyDate: '24 August 2029 · 06:30 PM',
       from: 'You, Campus Road, Powai',
       caption: 'Wet shoes, cool breeze, lighter chest.',
       body: [
@@ -232,7 +232,7 @@
       chapter: 'placements',
       title: 'Clapping for friends while my chest felt tight',
       scene: 'hostel',
-      storyDate: '29 August 2028 · 10:15 PM',
+      storyDate: '29 August 2029 · 10:15 PM',
       from: 'You, Hostel Corridor, Powai',
       caption: 'Two feelings can live in the same heart at once.',
       body: [
@@ -254,7 +254,7 @@
       chapter: 'placements',
       title: 'By the lake, letting go of someone else’s clock',
       scene: 'lake',
-      storyDate: '03 September 2028 · 06:00 PM',
+      storyDate: '03 September 2029 · 06:00 PM',
       from: 'You, Powai Lake, Evening',
       caption: 'The water moved slowly, and nobody rushed it.',
       body: [
@@ -278,7 +278,7 @@
       chapter: 'placements',
       title: 'Filing the red-light email away',
       scene: 'quiz_paper',
-      storyDate: '07 September 2028 · 02:40 PM',
+      storyDate: '07 September 2029 · 02:40 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'Read once, archived cleanly, kept moving.',
       body: [
@@ -300,7 +300,7 @@
       chapter: 'placements',
       title: 'A light call home in a heavy week',
       scene: 'phone_call',
-      storyDate: '11 September 2028 · 08:50 PM',
+      storyDate: '11 September 2029 · 08:50 PM',
       from: 'You, Hostel Balcony, Powai',
       caption: 'Home reminded me I am more than an applicant.',
       body: [
@@ -321,7 +321,7 @@
       chapter: 'placements',
       title: 'Forty minutes of honest mock practice',
       scene: 'ta_board',
-      storyDate: '15 September 2028 · 04:30 PM',
+      storyDate: '15 September 2029 · 04:30 PM',
       from: 'You, Study Room, Powai',
       caption: 'Awkward for five minutes, priceless after ten.',
       body: [
@@ -343,7 +343,7 @@
       chapter: 'placements',
       title: 'Three AM and a stubborn ceiling',
       scene: 'hostel',
-      storyDate: '19 September 2028 · 02:15 AM',
+      storyDate: '19 September 2029 · 02:15 AM',
       from: 'You, Top Bunk, Powai',
       caption: 'Learning that panic never helps the clock slow down.',
       body: [
@@ -364,7 +364,7 @@
       chapter: 'placements',
       title: 'An unplanned afternoon off',
       scene: 'mess_meal',
-      storyDate: '23 September 2028 · 01:10 PM',
+      storyDate: '23 September 2029 · 01:10 PM',
       from: 'You, Hostel Mess, Powai',
       caption: 'Slow lunch, loud laughter, zero guilt.',
       body: [
@@ -386,7 +386,7 @@
       chapter: 'placements',
       title: 'When DP finally stopped looking like magic',
       scene: 'library',
-      storyDate: '27 September 2028 · 09:25 AM',
+      storyDate: '27 September 2029 · 09:25 AM',
       from: 'You, Reading Hall, Powai',
       caption: 'Small subproblems, drawn patiently on grid paper.',
       body: [
@@ -408,7 +408,7 @@
       chapter: 'placements',
       title: 'After a round goes wrong',
       scene: 'mirror_self',
-      storyDate: '02 October 2028 · 09:45 PM',
+      storyDate: '02 October 2029 · 09:45 PM',
       from: 'You, Hostel Room, Powai',
       caption: 'A clumsy forty-five minutes is not a life sentence.',
       body: [
@@ -432,7 +432,7 @@
       chapter: 'placements',
       title: 'Seeing my name on the shortlist',
       scene: 'interview_door',
-      storyDate: '08 October 2028 · 08:35 AM',
+      storyDate: '08 October 2029 · 08:35 AM',
       from: 'You, Notice Board, Placement Office',
       caption: 'A quiet exhale right before getting back to work.',
       body: [
@@ -454,7 +454,7 @@
       chapter: 'placements',
       title: 'Reading my own old code like a reviewer',
       scene: 'project_laptop',
-      storyDate: '13 October 2028 · 06:20 PM',
+      storyDate: '13 October 2029 · 06:20 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'Remembering every trade-off I actually chose.',
       body: [
@@ -476,7 +476,7 @@
       chapter: 'placements',
       title: 'A ten-minute chat with a senior',
       scene: 'phone_call',
-      storyDate: '19 October 2028 · 07:10 PM',
+      storyDate: '19 October 2029 · 07:10 PM',
       from: 'You, Campus Walkway, Powai',
       caption: 'Hearing that setbacks shrink quickly with time.',
       body: [
@@ -498,7 +498,7 @@
       chapter: 'placements',
       title: 'The little gift on the shelf',
       scene: 'stipend_gift',
-      storyDate: '25 October 2028 · 05:00 PM',
+      storyDate: '25 October 2029 · 05:00 PM',
       from: 'You, Study Shelf, Powai',
       caption: 'Proof that my effort already took care of me once.',
       body: [
@@ -520,7 +520,7 @@
       chapter: 'placements',
       title: 'Thinking like a teammate, not a textbook',
       scene: 'lab',
-      storyDate: '31 October 2028 · 11:30 AM',
+      storyDate: '31 October 2029 · 11:30 AM',
       from: 'You, Lab Corner, Powai',
       caption: 'Trade-offs sound calmer than memorized definitions.',
       body: [
@@ -543,7 +543,7 @@
       chapter: 'placements',
       title: 'Cool air on a tired November afternoon',
       scene: 'rain',
-      storyDate: '05 November 2028 · 04:45 PM',
+      storyDate: '05 November 2029 · 04:45 PM',
       from: 'You, Outside Hostel Gate, Powai',
       caption: 'Letting the dust settle before evening revision.',
       body: [
@@ -566,7 +566,7 @@
       chapter: 'placements',
       title: 'Holding steady during the quiet wait',
       scene: 'hostel',
-      storyDate: '12 November 2028 · 10:00 PM',
+      storyDate: '12 November 2029 · 10:00 PM',
       from: 'You, Hostel Room, Powai',
       caption: 'When nothing is signed yet, stay loyal to your rhythm.',
       body: [
@@ -590,7 +590,7 @@
       chapter: 'placements',
       title: 'Dropping rehearsed lines for real stories',
       scene: 'office_desk',
-      storyDate: '18 November 2028 · 03:15 PM',
+      storyDate: '18 November 2029 · 03:15 PM',
       from: 'You, Quiet Desk, Powai',
       caption: 'Honest stories sound warmer than polished slogans.',
       body: [
@@ -613,7 +613,7 @@
       chapter: 'placements',
       title: 'Ironing the shirt the night before',
       scene: 'quiz_paper',
-      storyDate: '24 November 2028 · 09:05 PM',
+      storyDate: '24 November 2029 · 09:05 PM',
       from: 'You, Hostel Room, Powai',
       caption: 'Small calm rituals turn loud nerves down a notch.',
       body: [
@@ -636,7 +636,7 @@
       chapter: 'placements',
       title: 'Three slow breaths outside the door',
       scene: 'interview_door',
-      storyDate: '30 November 2028 · 08:10 AM',
+      storyDate: '30 November 2029 · 08:10 AM',
       from: 'You, Corridor Outside Interview Room',
       caption: 'Heart loud, shoulders soft, ready to knock.',
       body: [
@@ -659,7 +659,7 @@
       chapter: 'placements',
       title: 'Quiet water after the final round',
       scene: 'lake',
-      storyDate: '03 December 2028 · 06:20 PM',
+      storyDate: '03 December 2029 · 06:20 PM',
       from: 'You, Powai Lake, Sunset',
       caption: 'Before any email landed, I already felt proud.',
       body: [
@@ -682,7 +682,7 @@
       chapter: 'placements',
       title: 'When the inbox finally chimed',
       scene: 'offer_letter',
-      storyDate: '06 December 2028 · 07:35 PM',
+      storyDate: '06 December 2029 · 07:35 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'The real win happened long before this PDF arrived.',
       body: [

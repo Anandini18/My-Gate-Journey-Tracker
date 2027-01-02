@@ -307,17 +307,32 @@
           const e = root.GrowthEngine.getEffectiveHabitLog(h, dStr, data.logs, lectureDatesMap, aptLogsMap);
           if (e.status === 'done' || e.status === 'tiny') doneCnt++;
           let cls = '';
+          let extraAttr = '';
+          let dotContent = '';
+          const isCountHabit = h.type === 'count';
+          const countVal = isCountHabit ? Math.max(0, Number(e.value) || 0) : 0;
+          const countTarget = isCountHabit ? Math.max(1, Number(h.target) || 10) : 1;
+          const countUnit = isCountHabit ? (h.tinyTarget ? ` ${h.tinyTarget}` : '') : '';
+          const pct = isCountHabit ? Math.min(100, Math.round((countVal / countTarget) * 100)) : 0;
           if (isFuture) cls = 'is-future';
           else if (e.status === 'done') cls = 'is-done';
           else if (e.status === 'tiny') cls = 'is-tiny';
           else if (sched && dStr < todayStr) cls = 'is-missed';
+          if (isCountHabit && !isFuture) {
+            cls += ' is-counter';
+            extraAttr = ` style="--gr-cnt-pct:${pct}%;"`;
+            dotContent = countVal > 0 ? `<span class="gr-dot-num">${countVal > 99 ? '99+' : countVal}</span>` : '';
+          }
+          const tipLabel = isCountHabit
+            ? `${h.title} · ${dStr}: ${countVal}/${countTarget}${countUnit}`
+            : `${h.title} · ${dStr}: ${e.status}`;
 
           return `<td class="${weekSep} ${isToday ? 'gr-is-today-col' : ''}">
-            <button type="button" class="gr-dot-btn ${cls}"
+            <button type="button" class="gr-dot-btn ${cls}"${extraAttr}
               data-gr-action="${(isFuture || h.autoType) ? 'noop' : 'cycle-cell'}"
               data-date="${dStr}" data-habit-id="${esc(h.id)}"
-              title="${esc(h.title)} · ${dStr}: ${esc(e.status)}"
-              aria-label="${esc(h.title)} ${dStr}" ${isFuture ? 'disabled' : ''}></button>
+              title="${esc(tipLabel)}"
+              aria-label="${esc(tipLabel)}" ${isFuture ? 'disabled' : ''}>${dotContent}</button>
           </td>`;
         }).join('');
 
@@ -1734,7 +1749,18 @@
         <div class="gr-field">Icon<div class="gr-icon-picker">${PICKER_ICONS.map((ic) => `<button type="button" class="gr-icon-opt ${h.icon === ic ? 'is-selected' : ''}" data-pick-icon="${ic}">${svgIcon(ic, 14)}</button>`).join('')}</div><input type="hidden" name="icon" value="${esc(h.icon || 'spark')}"></div>
         <label class="gr-field">Weekdays<div style="display:flex;gap:6px;flex-wrap:wrap;">${dayLabels.map((lbl, idx) => `<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;"><input type="checkbox" name="day_${idx}" ${selectedDays.has(idx) ? 'checked' : ''}>${lbl}</label>`).join('')}</div></label>
         <label class="gr-field">Tiny version<input class="gr-input" name="tiny" required value="${esc(h.tiny)}" placeholder="e.g. 2 minutes only"></label>
-        <label class="gr-field">Optional target time<input class="gr-input" type="time" name="target" value="${esc(h.type === 'time' ? (h.target || '') : '')}"></label>
+        <label class="gr-field">Habit tracking type
+          <select class="gr-select" name="habitType" id="gr-habit-type-sel">
+            <option value="tick" ${(h.type || 'tick') === 'tick' ? 'selected' : ''}>Tick (done / tiny)</option>
+            <option value="count" ${h.type === 'count' ? 'selected' : ''}>Counter (e.g. squats, reps, pages)</option>
+            <option value="time" ${h.type === 'time' ? 'selected' : ''}>Time target</option>
+          </select>
+        </label>
+        <div id="gr-count-fields" style="display:${h.type === 'count' ? 'grid' : 'none'};grid-template-columns:1fr 1fr;gap:8px;">
+          <label class="gr-field">Daily target count<input class="gr-input" type="number" min="1" max="10000" name="countTarget" value="${esc(h.type === 'count' ? (h.target || 10) : 10)}" placeholder="e.g. 20"></label>
+          <label class="gr-field">Unit (optional)<input class="gr-input" name="countUnit" value="${esc(h.type === 'count' ? (h.tinyTarget || '') : '')}" placeholder="e.g. squats"></label>
+        </div>
+        <label class="gr-field" id="gr-time-field" style="display:${h.type === 'time' ? 'flex' : 'none'};">Target time<input class="gr-input" type="time" name="target" value="${esc(h.type === 'time' ? (h.target || '') : '')}"></label>
         <div style="display:flex;justify-content:flex-end;"><button type="submit" class="gr-btn gr-btn-pri">${existing ? 'Save' : 'Add'}</button></div>
       </form>`);
     modal.querySelector('#gr-m-close').onclick = closeModal;
@@ -1743,6 +1769,17 @@
     const titleInp = modal.querySelector('input[name="title"]');
     const tinyInp = modal.querySelector('input[name="tiny"]');
     const targetInp = modal.querySelector('input[name="target"]');
+    const typeSel = modal.querySelector('#gr-habit-type-sel');
+    const countFields = modal.querySelector('#gr-count-fields');
+    const timeField = modal.querySelector('#gr-time-field');
+    const countTargetInp = modal.querySelector('input[name="countTarget"]');
+    const countUnitInp = modal.querySelector('input[name="countUnit"]');
+    const syncTypeVisibility = () => {
+      const t = typeSel ? typeSel.value : 'tick';
+      if (countFields) countFields.style.display = t === 'count' ? 'grid' : 'none';
+      if (timeField) timeField.style.display = t === 'time' ? 'flex' : 'none';
+    };
+    if (typeSel) typeSel.onchange = syncTypeVisibility;
     const iconInp = modal.querySelector('input[name="icon"]');
     const setIcon = (ic) => {
       iconInp.value = ic || 'spark';
@@ -1751,7 +1788,7 @@
     if (prevSel) {
       prevSel.onchange = () => {
         const val = prevSel.value || '';
-        if (!val) { titleInp.value = ''; tinyInp.value = ''; targetInp.value = ''; setIcon('spark'); return; }
+        if (!val) { titleInp.value = ''; tinyInp.value = ''; targetInp.value = ''; if (typeSel) typeSel.value = 'tick'; syncTypeVisibility(); setIcon('spark'); return; }
         const [mode, refId] = val.split(':');
         const src = mode === 'lib'
           ? (root.GrowthStore.QUEST_LIBRARY || []).find((x) => x.id === refId)
@@ -1759,7 +1796,11 @@
         if (!src) return;
         titleInp.value = src.title || '';
         tinyInp.value = src.tiny || '';
+        if (typeSel) typeSel.value = src.type || 'tick';
         targetInp.value = src.type === 'time' ? (src.target || '') : '';
+        if (countTargetInp) countTargetInp.value = src.type === 'count' ? (src.target || 10) : 10;
+        if (countUnitInp) countUnitInp.value = src.type === 'count' ? (src.tinyTarget || '') : '';
+        syncTypeVisibility();
         setIcon(src.icon || 'spark');
         const srcDays = new Set(Array.isArray(src.days) && src.days.length ? src.days : [0, 1, 2, 3, 4, 5, 6]);
         for (let i = 0; i < 7; i++) {
@@ -1783,10 +1824,81 @@
       const fd = new FormData(e.target);
       const days = [];
       for (let i = 0; i < 7; i++) if (fd.get(`day_${i}`)) days.push(i);
-      const targetTime = String(fd.get('target') || '').trim();
-      const payload = { title: fd.get('title'), icon: fd.get('icon'), type: targetTime ? 'time' : 'tick', target: targetTime || null, tinyTarget: targetTime ? root.GrowthEngine.computeDefaultGraceTime(targetTime) : null, days: days.length ? days : [0, 1, 2, 3, 4, 5, 6], tiny: fd.get('tiny') };
+      const hType = String(fd.get('habitType') || 'tick');
+      let payload;
+      if (hType === 'count') {
+        const cntTarget = Math.max(1, Math.floor(Number(fd.get('countTarget')) || 10));
+        const cntUnit = String(fd.get('countUnit') || '').trim();
+        payload = { title: fd.get('title'), icon: fd.get('icon'), type: 'count', target: cntTarget, tinyTarget: cntUnit || null, days: days.length ? days : [0, 1, 2, 3, 4, 5, 6], tiny: fd.get('tiny') };
+      } else if (hType === 'time') {
+        const targetTime = String(fd.get('target') || '').trim();
+        payload = { title: fd.get('title'), icon: fd.get('icon'), type: targetTime ? 'time' : 'tick', target: targetTime || null, tinyTarget: targetTime ? root.GrowthEngine.computeDefaultGraceTime(targetTime) : null, days: days.length ? days : [0, 1, 2, 3, 4, 5, 6], tiny: fd.get('tiny') };
+      } else {
+        payload = { title: fd.get('title'), icon: fd.get('icon'), type: 'tick', target: null, tinyTarget: null, days: days.length ? days : [0, 1, 2, 3, 4, 5, 6], tiny: fd.get('tiny') };
+      }
       closeModal();
       commit(() => { if (existing) root.GrowthStore.updateHabit(existing.id, payload); else root.GrowthStore.addHabit(payload); });
+    };
+  }
+
+  function openCounterLogModal(habit, dateStr, todayStr, theme) {
+    const data = root.GrowthStore.loadData();
+    const cur = (data.logs[dateStr] && data.logs[dateStr][habit.id]) || {};
+    const curVal = Math.max(0, Number(cur.value) || 0);
+    const target = Math.max(1, Number(habit.target) || 10);
+    const unit = habit.tinyTarget ? ` ${habit.tinyTarget}` : '';
+
+    const modal = openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:15px;">${esc(habit.title)}</h3>
+        <button type="button" class="gr-btn" id="gr-cnt-close">Close</button>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">${esc(dateStr)} · Target: ${target}${esc(unit)}</div>
+      <div class="gr-cnt-ring-preview" id="gr-cnt-preview" style="--gr-cnt-pct:${Math.min(100, Math.round((curVal / target) * 100))}%;">
+        <span id="gr-cnt-preview-num">${curVal}</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0;">
+        <button type="button" class="gr-btn" data-cnt-delta="-1">−1</button>
+        <button type="button" class="gr-btn" data-cnt-delta="1">+1</button>
+        <button type="button" class="gr-btn" data-cnt-delta="5">+5</button>
+        <button type="button" class="gr-btn" data-cnt-delta="10">+10</button>
+      </div>
+      <label class="gr-field">Count for the day${unit ? ` (${esc(habit.tinyTarget)})` : ''}
+        <input class="gr-input tabular" type="number" min="0" max="10000" id="gr-cnt-input" value="${curVal}">
+      </label>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+        <button type="button" class="gr-btn" id="gr-cnt-clear">Clear</button>
+        <button type="button" class="gr-btn gr-btn-pri" id="gr-cnt-save">Save</button>
+      </div>`);
+
+    const inp = modal.querySelector('#gr-cnt-input');
+    const prev = modal.querySelector('#gr-cnt-preview');
+    const prevNum = modal.querySelector('#gr-cnt-preview-num');
+    const syncPrev = (v) => {
+      const n = Math.max(0, Math.floor(Number(v) || 0));
+      inp.value = String(n);
+      if (prevNum) prevNum.textContent = String(n);
+      if (prev) prev.style.setProperty('--gr-cnt-pct', `${Math.min(100, Math.round((n / target) * 100))}%`);
+    };
+    modal.querySelectorAll('[data-cnt-delta]').forEach((b) => {
+      b.onclick = () => syncPrev((Number(inp.value) || 0) + Number(b.getAttribute('data-cnt-delta')));
+    });
+    inp.oninput = () => syncPrev(inp.value);
+    modal.querySelector('#gr-cnt-close').onclick = closeModal;
+    modal.querySelector('#gr-cnt-clear').onclick = () => {
+      closeModal();
+      commit(() => root.GrowthStore.undoHabit(dateStr, habit.id));
+    };
+    modal.querySelector('#gr-cnt-save').onclick = () => {
+      const n = Math.max(0, Math.floor(Number(inp.value) || 0));
+      closeModal();
+      if (n <= 0) {
+        commit(() => root.GrowthStore.undoHabit(dateStr, habit.id));
+      } else {
+        const nextSt = n >= target ? 'done' : 'tiny';
+        commit(() => root.GrowthStore.tickHabit(dateStr, habit.id, nextSt, n), dateStr === todayStr ? { stampedId: habit.id } : {});
+        showGrowthToast(`${habit.title}: ${n}/${target}${unit}`, theme);
+      }
     };
   }
 
@@ -2591,6 +2703,10 @@
           const dStr = btn.getAttribute('data-date');
           const hid = btn.getAttribute('data-habit-id');
           const h = (data.habits || []).find((x) => x.id === hid);
+          if (h && h.type === 'count') {
+            openCounterLogModal(h, dStr, todayStr, theme);
+            return;
+          }
           if (dStr === todayStr && h && root.GrowthEngine.isTimeHabitLocked(h, new Date())) { showGrowthToast(`${h.title} opens at 7 PM.`, theme); return; }
           const cur = (data.logs[dStr] && data.logs[dStr][hid]) || {};
           const nextSt = (!cur.status || cur.status === 'none') ? 'done' : (cur.status === 'done' ? 'tiny' : 'none');

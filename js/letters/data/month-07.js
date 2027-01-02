@@ -11,7 +11,7 @@
       chapter: 'internship',
       title: 'Starting over in the quiet library',
       scene: 'library',
-      storyDate: '2 May 2028 · 08:40 AM',
+      storyDate: '2 May 2029 · 08:40 AM',
       from: 'You, Central Library, IIT Bombay',
       caption: 'A clean notebook feels hopeful and slightly scary at the same time.',
       body: [
@@ -35,7 +35,7 @@
       chapter: 'internship',
       title: 'Three wrong submissions in a row',
       scene: 'quiz_paper',
-      storyDate: '4 May 2028 · 04:15 PM',
+      storyDate: '4 May 2029 · 04:15 PM',
       from: 'You, Study Table, Hostel Room',
       caption: 'Red text on a white screen always stings a little louder in the afternoon.',
       body: [
@@ -56,7 +56,7 @@
       chapter: 'internship',
       title: 'Listening to everyone else at lunch',
       scene: 'mess_meal',
-      storyDate: '6 May 2028 · 01:10 PM',
+      storyDate: '6 May 2029 · 01:10 PM',
       from: 'You, Hostel Mess, IIT Bombay',
       caption: 'Dal, rice, and way too many loud updates from the next table.',
       body: [
@@ -78,7 +78,7 @@
       chapter: 'internship',
       title: 'The polite rejection email',
       scene: 'hostel',
-      storyDate: '9 May 2028 · 10:22 PM',
+      storyDate: '9 May 2029 · 10:22 PM',
       from: 'You, Bed Desk, Hostel Room',
       caption: 'The fan spun loudly while I read the same two polite lines twice.',
       body: [
@@ -100,7 +100,7 @@
       chapter: 'internship',
       title: 'Mock interview with a senior',
       scene: 'lab',
-      storyDate: '11 May 2028 · 05:35 PM',
+      storyDate: '11 May 2029 · 05:35 PM',
       from: 'You, Computer Lab, IIT Bombay',
       caption: 'Talking while coding feels ten times harder than coding alone.',
       body: [
@@ -122,7 +122,7 @@
       chapter: 'internship',
       title: 'Five minutes outside the room',
       scene: 'interview_door',
-      storyDate: '14 May 2028 · 10:55 AM',
+      storyDate: '14 May 2029 · 10:55 AM',
       from: 'You, Waiting Bench, Placement Corridor',
       caption: 'My knees bounced slightly while the door stayed shut.',
       body: [
@@ -144,7 +144,7 @@
       chapter: 'internship',
       title: 'Walking by the lake after round two',
       scene: 'lake',
-      storyDate: '16 May 2028 · 06:08 PM',
+      storyDate: '16 May 2029 · 06:08 PM',
       from: 'You, Powai Lake Shore',
       caption: 'Evening breeze cooling down a mind that would not stop replaying.',
       body: [
@@ -166,7 +166,7 @@
       chapter: 'internship',
       title: 'When the silence stretches too long',
       scene: 'mirror_self',
-      storyDate: '19 May 2028 · 09:12 PM',
+      storyDate: '19 May 2029 · 09:12 PM',
       from: 'You, Washroom Mirror, Hostel Wing',
       caption: 'Waiting for an answer wears you down more quietly than hard work.',
       body: [
@@ -190,7 +190,7 @@
       chapter: 'internship',
       title: 'The subject line that stopped my scroll',
       scene: 'offer_letter',
-      storyDate: '22 May 2028 · 11:18 AM',
+      storyDate: '22 May 2029 · 11:18 AM',
       from: 'You, Desk Corner, Hostel Room',
       caption: 'Read the word Offer three times before trusting my own eyes.',
       body: [
@@ -212,7 +212,7 @@
       chapter: 'internship',
       title: 'Telling home about the summer',
       scene: 'phone_call',
-      storyDate: '22 May 2028 · 11:42 AM',
+      storyDate: '22 May 2029 · 11:42 AM',
       from: 'You, Corridor Window, Hostel',
       caption: 'Simple good news sounds twice as warm out loud.',
       body: [
@@ -234,7 +234,7 @@
       chapter: 'internship',
       title: 'A window seat into the city',
       scene: 'train',
-      storyDate: '26 May 2028 · 08:14 AM',
+      storyDate: '26 May 2029 · 08:14 AM',
       from: 'You, Local Train, Mumbai',
       caption: 'Watching apartment blocks blur past on my first real commute.',
       body: [
@@ -256,7 +256,7 @@
       chapter: 'internship',
       title: 'The plastic badge on my shirt',
       scene: 'office_desk',
-      storyDate: '29 May 2028 · 09:50 AM',
+      storyDate: '29 May 2029 · 09:50 AM',
       from: 'You, Intern Bay, Office Floor',
       caption: 'Still adjusting the chair height so I look like I belong here.',
       body: [
@@ -278,7 +278,7 @@
       chapter: 'internship',
       title: 'Three hundred folders on one screen',
       scene: 'project_laptop',
-      storyDate: '31 May 2028 · 03:20 PM',
+      storyDate: '31 May 2029 · 03:20 PM',
       from: 'You, Intern Laptop, Office Floor',
       caption: 'Scrolling past more files than I have ever seen in one place.',
       body: [
@@ -300,7 +300,7 @@
       chapter: 'internship',
       title: 'Early monsoon on the office glass',
       scene: 'rain',
-      storyDate: '2 June 2028 · 04:45 PM',
+      storyDate: '2 June 2029 · 04:45 PM',
       from: 'You, Window Desk, Office Floor',
       caption: 'Heavy clouds turned the whole street silver while I read docs.',
       body: [
@@ -322,7 +322,7 @@
       chapter: 'internship',
       title: 'Why feeling slow is not failing',
       scene: 'lab',
-      storyDate: '6 June 2028 · 06:30 PM',
+      storyDate: '6 June 2029 · 06:30 PM',
       from: 'You, Quiet Corner, Office Floor',
       caption: 'Halfway into the first month, and my head is finally settling down.',
       body: [
@@ -346,7 +346,7 @@
       chapter: 'internship',
       title: 'Deleting my own proud code',
       scene: 'office_desk',
-      storyDate: '9 June 2028 · 02:55 PM',
+      storyDate: '9 June 2029 · 02:55 PM',
       from: 'You, Intern Bay, Office Floor',
       caption: 'Forty lines deleted because a two-line helper already existed.',
       body: [
@@ -368,7 +368,7 @@
       chapter: 'internship',
       title: 'Staring at twelve review comments',
       scene: 'project_laptop',
-      storyDate: '12 June 2028 · 05:10 PM',
+      storyDate: '12 June 2029 · 05:10 PM',
       from: 'You, Intern Laptop, Office Floor',
       caption: 'Yellow comment markers everywhere, and a heart beating slightly too fast.',
       body: [
@@ -390,7 +390,7 @@
       chapter: 'internship',
       title: 'Eating alone in the cafeteria',
       scene: 'mess_meal',
-      storyDate: '15 June 2028 · 01:35 PM',
+      storyDate: '15 June 2029 · 01:35 PM',
       from: 'You, Office Cafeteria',
       caption: 'A quiet tray near the corner pillar felt surprisingly peaceful.',
       body: [
@@ -412,7 +412,7 @@
       chapter: 'internship',
       title: 'Clicking merge on my first pull request',
       scene: 'project_laptop',
-      storyDate: '18 June 2028 · 04:02 PM',
+      storyDate: '18 June 2029 · 04:02 PM',
       from: 'You, Intern Bay, Office Floor',
       caption: 'All checks green, and one small piece of my work is actually live.',
       body: [
@@ -434,7 +434,7 @@
       chapter: 'internship',
       title: 'Coming back to the room soaked',
       scene: 'hostel',
-      storyDate: '21 June 2028 · 08:25 PM',
+      storyDate: '21 June 2029 · 08:25 PM',
       from: 'You, Hostel Room, IIT Bombay',
       caption: 'Wet shoes lined by the door and zero energy left for late-night grinding.',
       body: [
@@ -456,7 +456,7 @@
       chapter: 'internship',
       title: 'Saying I am stuck out loud',
       scene: 'phone_call',
-      storyDate: '24 June 2028 · 11:30 AM',
+      storyDate: '24 June 2029 · 11:30 AM',
       from: 'You, Phone Booth, Office Floor',
       caption: 'Five minutes of honesty saved me an entire wasted afternoon.',
       body: [
@@ -478,7 +478,7 @@
       chapter: 'internship',
       title: 'The message from the bank',
       scene: 'stipend_gift',
-      storyDate: '28 June 2028 · 06:12 PM',
+      storyDate: '28 June 2029 · 06:12 PM',
       from: 'You, Desk Corner, Hostel Room',
       caption: 'First stipend credited, and the room suddenly felt very still.',
       body: [
@@ -502,7 +502,7 @@
       chapter: 'internship',
       title: 'Choosing something quiet for home',
       scene: 'stipend_gift',
-      storyDate: '1 July 2028 · 05:20 PM',
+      storyDate: '1 July 2029 · 05:20 PM',
       from: 'You, Market Street, Powai',
       caption: 'Picking a thoughtful gift felt warmer than buying anything for myself.',
       body: [
@@ -524,7 +524,7 @@
       chapter: 'internship',
       title: 'The parcel tucked inside my bag',
       scene: 'train',
-      storyDate: '5 July 2028 · 07:45 PM',
+      storyDate: '5 July 2029 · 07:45 PM',
       from: 'You, Evening Local Train, Mumbai',
       caption: 'Protecting one small cardboard box through a crowded evening ride.',
       body: [
@@ -546,7 +546,7 @@
       chapter: 'internship',
       title: 'Gray water after a good demo',
       scene: 'lake',
-      storyDate: '8 July 2028 · 05:50 PM',
+      storyDate: '8 July 2029 · 05:50 PM',
       from: 'You, Powai Lake Shore',
       caption: 'My voice shook on slide one, and the demo still landed cleanly.',
       body: [
@@ -568,7 +568,7 @@
       chapter: 'internship',
       title: 'An old mock note inside my backpack',
       scene: 'quiz_paper',
-      storyDate: '12 July 2028 · 08:10 PM',
+      storyDate: '12 July 2029 · 08:10 PM',
       from: 'You, Study Table, Hostel Room',
       caption: 'Found a folded rough sheet from months ago and could barely stop smiling.',
       body: [
@@ -590,7 +590,7 @@
       chapter: 'internship',
       title: 'Writing things down for the next intern',
       scene: 'library',
-      storyDate: '16 July 2028 · 03:05 PM',
+      storyDate: '16 July 2029 · 03:05 PM',
       from: 'You, Quiet Desk, Library',
       caption: 'Cleaning up a messy setup guide so nobody gets stuck where I did.',
       body: [
@@ -612,7 +612,7 @@
       chapter: 'internship',
       title: 'Seeing a new student wait outside',
       scene: 'interview_door',
-      storyDate: '20 July 2028 · 11:05 AM',
+      storyDate: '20 July 2029 · 11:05 AM',
       from: 'You, Hallway, Office Floor',
       caption: 'Caught sight of my own May posture on a bench outside Conference B.',
       body: [
@@ -634,7 +634,7 @@
       chapter: 'internship',
       title: 'The person in the washroom mirror',
       scene: 'mirror_self',
-      storyDate: '24 July 2028 · 09:40 PM',
+      storyDate: '24 July 2029 · 09:40 PM',
       from: 'You, Washroom Mirror, Hostel Wing',
       caption: 'Same face from May, much quieter eyes.',
       body: [
@@ -658,7 +658,7 @@
       chapter: 'internship',
       title: 'Handing back the laptop charger',
       scene: 'rain',
-      storyDate: '27 July 2028 · 06:00 PM',
+      storyDate: '27 July 2029 · 06:00 PM',
       from: 'You, Reception Lobby, Office',
       caption: 'One soft good-bye in the rain, holding my own dry umbrella.',
       body: [
@@ -680,7 +680,7 @@
       chapter: 'internship',
       title: 'Unpacking the summer at Powai',
       scene: 'hostel',
-      storyDate: '30 July 2028 · 08:50 PM',
+      storyDate: '30 July 2029 · 08:50 PM',
       from: 'You, Hostel Desk, IIT Bombay',
       caption: 'Same wobbling table, brand new trust in my own hands.',
       body: [

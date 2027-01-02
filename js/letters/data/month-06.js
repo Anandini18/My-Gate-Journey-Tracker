@@ -12,7 +12,7 @@
       chapter: 'growing',
       title: 'The green light on a real project',
       scene: 'project_laptop',
-      storyDate: '10 February 2028 · 08:42 PM',
+      storyDate: '10 February 2029 · 08:42 PM',
       from: 'You, Hostel Desk, IIT Bombay',
       caption: 'For the first time, something I built answered back properly.',
       body: [
@@ -34,7 +34,7 @@
       chapter: 'growing',
       title: 'Finding the tiny mistake calmly',
       scene: 'lab',
-      storyDate: '12 February 2028 · 03:15 PM',
+      storyDate: '12 February 2029 · 03:15 PM',
       from: 'You, Systems Lab, Powai',
       caption: 'One flipped sign hid for two whole afternoons.',
       body: [
@@ -56,7 +56,7 @@
       chapter: 'growing',
       title: 'The afternoon my guide smiled',
       scene: 'mentor_desk',
-      storyDate: '15 February 2028 · 04:30 PM',
+      storyDate: '15 February 2029 · 04:30 PM',
       from: 'You, Faculty Corridor, Powai',
       caption: 'He set his pen down and looked genuinely pleased.',
       body: [
@@ -80,7 +80,7 @@
       chapter: 'growing',
       title: 'Late library hours without guilt',
       scene: 'library',
-      storyDate: '17 February 2028 · 10:12 PM',
+      storyDate: '17 February 2029 · 10:12 PM',
       from: 'You, Central Library, Powai',
       caption: 'Quiet aisles, warm yellow lamps, and a peaceful chest.',
       body: [
@@ -102,7 +102,7 @@
       chapter: 'growing',
       title: 'A walk by the water when stuck',
       scene: 'lake',
-      storyDate: '20 February 2028 · 05:54 PM',
+      storyDate: '20 February 2029 · 05:54 PM',
       from: 'You, Powai Lake Shore',
       caption: 'The answer showed up halfway past the third lamp post.',
       body: [
@@ -124,7 +124,7 @@
       chapter: 'growing',
       title: 'Eating dinner without rushing',
       scene: 'mess_meal',
-      storyDate: '23 February 2028 · 08:25 PM',
+      storyDate: '23 February 2029 · 08:25 PM',
       from: 'You, Hostel Mess, IIT Bombay',
       caption: 'Warm dal, bad jokes, and nowhere else I needed to be.',
       body: [
@@ -146,7 +146,7 @@
       chapter: 'growing',
       title: 'The junior who looked like me',
       scene: 'ta_board',
-      storyDate: '26 February 2028 · 05:10 PM',
+      storyDate: '26 February 2029 · 05:10 PM',
       from: 'You, Tutorial Room 204, Powai',
       caption: 'He kept erasing his own right answer before I stopped him.',
       body: [
@@ -168,7 +168,7 @@
       chapter: 'growing',
       title: 'A quiet leap day check-in',
       scene: 'hostel',
-      storyDate: '29 February 2028 · 09:35 PM',
+      storyDate: '29 February 2029 · 09:35 PM',
       from: 'You, Hostel Room, Powai',
       caption: 'An extra day in the calendar just to notice how far I came.',
       body: [
@@ -190,7 +190,7 @@
       chapter: 'growing',
       title: 'An old rough page from last year',
       scene: 'old_desk',
-      storyDate: '3 March 2028 · 07:45 PM',
+      storyDate: '3 March 2029 · 07:45 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'Crossed-out trees, ink smudges, and a brave little note.',
       body: [
@@ -212,7 +212,7 @@
       chapter: 'growing',
       title: 'The day my demo ran without a hitch',
       scene: 'project_laptop',
-      storyDate: '6 March 2028 · 03:50 PM',
+      storyDate: '6 March 2029 · 03:50 PM',
       from: 'You, Seminar Hall, IIT Bombay',
       caption: 'Twenty pairs of eyes watched, and my code stood its ground.',
       body: [
@@ -236,7 +236,7 @@
       chapter: 'growing',
       title: 'Confidence without any noise',
       scene: 'mirror_self',
-      storyDate: '9 March 2028 · 07:10 AM',
+      storyDate: '9 March 2029 · 07:10 AM',
       from: 'You, Hostel Mirror, Powai',
       caption: 'I realised I no longer needed to prove anything before breakfast.',
       body: [
@@ -258,7 +258,7 @@
       chapter: 'growing',
       title: 'Red ink with kindness',
       scene: 'quiz_paper',
-      storyDate: '12 March 2028 · 04:05 PM',
+      storyDate: '12 March 2029 · 04:05 PM',
       from: 'You, Department Lounge, Powai',
       caption: 'Grading answer sheets taught me how to forgive my own slips.',
       body: [
@@ -280,7 +280,7 @@
       chapter: 'growing',
       title: 'Calling home with ordinary news',
       scene: 'phone_call',
-      storyDate: '15 March 2028 · 08:50 PM',
+      storyDate: '15 March 2029 · 08:50 PM',
       from: 'You, Hostel Balcony, Powai',
       caption: 'No big announcement tonight—just a calm, happy voice.',
       body: [
@@ -302,7 +302,7 @@
       chapter: 'growing',
       title: 'Writing down what failed too',
       scene: 'thesis_desk',
-      storyDate: '18 March 2028 · 06:20 PM',
+      storyDate: '18 March 2029 · 06:20 PM',
       from: 'You, Research Desk, Powai',
       caption: 'My lab notebook finally looks honest from front to back.',
       body: [
@@ -324,7 +324,7 @@
       chapter: 'growing',
       title: 'Leaving the laptop behind',
       scene: 'lake',
-      storyDate: '21 March 2028 · 06:15 PM',
+      storyDate: '21 March 2029 · 06:15 PM',
       from: 'You, Powai Lake Path',
       caption: 'No bag, no earbuds, just the sky turning soft pink.',
       body: [
@@ -346,7 +346,7 @@
       chapter: 'growing',
       title: 'Reading the hard section all the way',
       scene: 'library',
-      storyDate: '24 March 2028 · 02:40 PM',
+      storyDate: '24 March 2029 · 02:40 PM',
       from: 'You, Reading Room, Central Library',
       caption: 'Usually I skim the equations—today I stayed with them.',
       body: [
@@ -368,7 +368,7 @@
       chapter: 'growing',
       title: 'Teaching recursion without fear',
       scene: 'ta_board',
-      storyDate: '27 March 2028 · 06:00 PM',
+      storyDate: '27 March 2029 · 06:00 PM',
       from: 'You, Teaching Lab, Powai',
       caption: 'A quiet office hour that healed my own old fear.',
       body: [
@@ -392,7 +392,7 @@
       chapter: 'growing',
       title: 'Running the test a third time',
       scene: 'lab',
-      storyDate: '30 March 2028 · 04:45 PM',
+      storyDate: '30 March 2029 · 04:45 PM',
       from: 'You, Systems Lab, Powai',
       caption: 'Honest numbers beat lucky numbers every single time.',
       body: [
@@ -414,7 +414,7 @@
       chapter: 'growing',
       title: 'An early April shower',
       scene: 'rain',
-      storyDate: '2 April 2028 · 05:22 PM',
+      storyDate: '2 April 2029 · 05:22 PM',
       from: 'You, Academic Corridor, Powai',
       caption: 'Five unplanned minutes watching the courtyard turn silver.',
       body: [
@@ -436,7 +436,7 @@
       chapter: 'growing',
       title: 'Taking feedback without shrinking',
       scene: 'mentor_desk',
-      storyDate: '5 April 2028 · 11:30 AM',
+      storyDate: '5 April 2029 · 11:30 AM',
       from: 'You, Meeting Room, Powai',
       caption: 'He crossed out half a paragraph and my chest stayed calm.',
       body: [
@@ -458,7 +458,7 @@
       chapter: 'growing',
       title: 'A Saturday without panic',
       scene: 'hostel',
-      storyDate: '8 April 2028 · 09:05 AM',
+      storyDate: '8 April 2029 · 09:05 AM',
       from: 'You, Hostel Room, Powai',
       caption: 'Sunlight across the desk and no tight knot in my stomach.',
       body: [
@@ -480,7 +480,7 @@
       chapter: 'growing',
       title: 'Writing a clean note for future me',
       scene: 'project_laptop',
-      storyDate: '11 April 2028 · 07:40 PM',
+      storyDate: '11 April 2029 · 07:40 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'A tidy README is just a kindness sent forward in time.',
       body: [
@@ -502,7 +502,7 @@
       chapter: 'growing',
       title: 'Evening tea and an old bug',
       scene: 'mess_meal',
-      storyDate: '14 April 2028 · 05:40 PM',
+      storyDate: '14 April 2029 · 05:40 PM',
       from: 'You, Canteen Bench, Powai',
       caption: 'Today’s nightmare almost always becomes next month’s joke.',
       body: [
@@ -524,7 +524,7 @@
       chapter: 'growing',
       title: 'When fear finally stepped back',
       scene: 'library',
-      storyDate: '17 April 2028 · 09:48 PM',
+      storyDate: '17 April 2029 · 09:48 PM',
       from: 'You, Second Floor, Central Library',
       caption: 'I realised I was studying to understand, not just to survive.',
       body: [
@@ -547,7 +547,7 @@
       chapter: 'growing',
       title: 'The full loop around the lake',
       scene: 'lake',
-      storyDate: '20 April 2028 · 06:05 PM',
+      storyDate: '20 April 2029 · 06:05 PM',
       from: 'You, Powai Lake Trail',
       caption: 'Walking out a stubborn bug until the breeze cooled my head.',
       body: [
@@ -569,7 +569,7 @@
       chapter: 'growing',
       title: 'Every axis honest on the final plot',
       scene: 'thesis_desk',
-      storyDate: '22 April 2028 · 08:15 PM',
+      storyDate: '22 April 2029 · 08:15 PM',
       from: 'You, Research Desk, Powai',
       caption: 'A clean graph that tells the whole true story.',
       body: [
@@ -591,7 +591,7 @@
       chapter: 'growing',
       title: 'Someone I genuinely trust',
       scene: 'mirror_self',
-      storyDate: '25 April 2028 · 04:20 PM',
+      storyDate: '25 April 2029 · 04:20 PM',
       from: 'You, Corridor Mirror, Powai',
       caption: 'Not a genius—just someone who keeps small promises.',
       body: [
@@ -613,7 +613,7 @@
       chapter: 'growing',
       title: 'Two notebooks side by side',
       scene: 'old_desk',
-      storyDate: '27 April 2028 · 09:10 PM',
+      storyDate: '27 April 2029 · 09:10 PM',
       from: 'You, Hostel Desk, Powai',
       caption: 'Last year’s frantic ink beside this year’s calm lines.',
       body: [
@@ -635,7 +635,7 @@
       chapter: 'growing',
       title: 'Closing the lab at semester’s end',
       scene: 'lab',
-      storyDate: '29 April 2028 · 07:55 PM',
+      storyDate: '29 April 2029 · 07:55 PM',
       from: 'You, Systems Lab, IIT Bombay',
       caption: 'Turning off the monitor after a truly honest term.',
       body: [
@@ -656,7 +656,7 @@
       chapter: 'internship',
       title: 'The first honest line on my resume',
       scene: 'office_desk',
-      storyDate: '30 April 2028 · 04:10 PM',
+      storyDate: '30 April 2029 · 04:10 PM',
       from: 'You, Hostel Desk, IIT Bombay',
       caption: 'Opening the internship tracker without flinching.',
       body: [

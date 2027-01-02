@@ -3,15 +3,18 @@
    Reuses design tokens from tokens.css and mirrors Home translucent cards.
    ========================================================================== */
 
-.nav-item.dg-nav-daily .icon-svg {
+.nav-item.dg-nav-daily .icon-svg,
+.nav-item.ltr-nav-letters .icon-svg {
   color: var(--home-pri, var(--accent));
 }
 
-.nav-item.dg-nav-daily:hover {
+.nav-item.dg-nav-daily:hover,
+.nav-item.ltr-nav-letters:hover {
   background-color: var(--home-tint, var(--surface-soft));
 }
 
-.nav-item.dg-nav-daily.active {
+.nav-item.dg-nav-daily.active,
+.nav-item.ltr-nav-letters.active {
   background-color: var(--home-tint, var(--surface-soft));
   color: var(--home-ink, var(--text));
   border-left-color: var(--home-pri, var(--accent));
@@ -9528,4 +9531,94 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--home-pri) 55%, transparent); border-radius: 14px; }
   70%  { box-shadow: 0 0 0 10px transparent; border-radius: 14px; }
   100% { box-shadow: 0 0 0 0 transparent; border-radius: 14px; }
+}
+
+.dg-rev-checks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.dg-rev-existing {
+  padding: 0 20px 18px;
+}
+
+.dg-rev-existing-head {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 4px 0 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.dg-rev-existing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.dg-rev-existing-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft, rgba(255, 255, 255, 0.03));
+}
+
+.dg-rev-ex-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.dg-rev-ex-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dg-rev-ex-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dg-rev-ex-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dg-rev-mini-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dg-rev-mini-btn:hover {
+  border-color: var(--home-pri, var(--accent));
+  color: var(--home-pri, var(--accent));
+}
+
+.dg-rev-mini-btn.is-del:hover {
+  border-color: #ef4444;
+  color: #ef4444;
 }

@@ -508,16 +508,25 @@
         </div>`
       : '';
 
+    const mailIconOpen = `<svg class="ltr-tile-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></svg>`;
+    const mailIconUnread = `<svg class="ltr-tile-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/><circle cx="19" cy="6" r="2.8" fill="currentColor" stroke="none"/></svg>`;
+    const mailIconSealed = `<svg class="ltr-tile-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/><rect x="9.5" y="10.5" width="5" height="4.2" rx="1" fill="currentColor" opacity="0.85" stroke="none"/></svg>`;
+
     const tiles = [];
     if (info.status === 'before' && _modeFilter !== 'fav' && !_searchQuery) {
       const dTheme = getLetterTheme(store, info.dateStr);
       const dStyle = `--ltr-pri:${dTheme.pri};--ltr-imp:${dTheme.imp};--ltr-tint:${dTheme.tint};--ltr-line:${dTheme.line};`;
       const demoLetter = engine.getLetter(1);
       if (demoLetter) {
-        tiles.push(`<button type="button" class="ltr-env-tile" style="${dStyle}" id="ltr-demo-tile">
-          <div class="ltr-env-tile-top"><span>31 Dec</span><span class="ltr-env-badge">Demo</span></div>
+        tiles.push(`<button type="button" class="ltr-env-tile" id="ltr-demo-tile">
+          <div class="ltr-env-tile-top">
+            <span class="ltr-tile-day-wrap">${mailIconUnread}<span>Demo · 31 Dec</span></span>
+            <span class="ltr-env-badge">Preview</span>
+          </div>
           <div class="ltr-env-tile-title">${esc(demoLetter.title)}</div>
-          <div class="ltr-env-tile-meta">Preview · uses today’s theme</div>
+          <div class="ltr-env-tile-ctx">${esc(demoLetter.caption || 'Preview letter in today’s theme')}</div>
+          <div class="ltr-env-tile-foot"><span>Unsealed preview</span><span>Today’s theme</span></div>
+          <span class="ltr-tile-bar" aria-hidden="true"></span>
         </button>`);
       }
     }
@@ -543,29 +552,64 @@
       const styleStr = `--ltr-pri:${theme.pri};--ltr-imp:${theme.imp};--ltr-tint:${theme.tint};--ltr-line:${theme.line};`;
 
       if (!unlocked) {
-        tiles.push(`<button type="button" class="ltr-env-tile is-locked" style="${styleStr}" disabled aria-label="Sealed letter for ${esc(engine.formatPrettyDate(unlockDate))}">
-          <div class="ltr-env-tile-top"><span>Day ${d}</span><span>Sealed</span></div>
+        tiles.push(`<button type="button" class="ltr-env-tile is-locked" disabled aria-label="Sealed letter for ${esc(engine.formatPrettyDate(unlockDate))}">
+          <div class="ltr-env-tile-top">
+            <span class="ltr-tile-day-wrap">${mailIconSealed}<span>Day ${d}</span></span>
+            <span class="ltr-env-badge is-sealed">Sealed</span>
+          </div>
           <div class="ltr-env-tile-title">Opens ${esc(engine.formatPrettyDate(unlockDate))}</div>
-          <div class="ltr-env-tile-meta">${esc(ch.label)}</div>
+          <div class="ltr-env-tile-ctx">Chapter: ${esc(ch.label)}</div>
+          <div class="ltr-env-tile-foot"><span>Locked until unlock date</span><span>#${d}</span></div>
+          <span class="ltr-tile-bar" aria-hidden="true"></span>
         </button>`);
       } else if (letter) {
-        const badge = !entry.opened ? '<span class="ltr-env-badge">Unread</span>' : (entry.fav ? '<span>★</span>' : '<span>Opened</span>');
-        tiles.push(`<button type="button" class="ltr-env-tile" style="${styleStr}" data-ltr-open-day="${d}">
-          <div class="ltr-env-tile-top"><span>Day ${d}</span>${badge}</div>
+        const isUnread = !entry.opened;
+        const badge = isUnread
+          ? '<span class="ltr-env-badge">Unread</span>'
+          : (entry.fav ? '<span class="ltr-env-badge is-fav">★ Saved</span>' : '<span class="ltr-env-badge is-opened">Opened</span>');
+        const ctxSnippet = String(letter.caption || ch.label).slice(0, 74) + (String(letter.caption || '').length > 74 ? '…' : '');
+        tiles.push(`<button type="button" class="ltr-env-tile ${isUnread ? 'is-unread' : 'is-opened'}" data-ltr-open-day="${d}">
+          <div class="ltr-env-tile-top">
+            <span class="ltr-tile-day-wrap">${isUnread ? mailIconUnread : mailIconOpen}<span>Day ${d}</span></span>
+            ${badge}
+          </div>
           <div class="ltr-env-tile-title">${esc(letter.title)}</div>
-          <div class="ltr-env-tile-meta">${esc(engine.formatPrettyDate(unlockDate))} · ${esc(ch.label)}</div>
+          <div class="ltr-env-tile-ctx">${esc(ctxSnippet)}</div>
+          <div class="ltr-env-tile-foot"><span>${esc(ch.label)}</span><span>${esc(engine.formatPrettyDate(unlockDate))}</span></div>
+          <span class="ltr-tile-bar" aria-hidden="true"></span>
         </button>`);
       }
     }
 
+    const heroMailArt = `
+      <div class="ltr-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 180 96" width="180" height="96" fill="none">
+          <path class="ltr-flight-arc" d="M12 72 Q68 8 158 26" stroke="var(--home-pri)" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.55"/>
+          <g class="ltr-float-plane">
+            <path d="M142 18 L168 25 L147 36 L149 27 Z" fill="var(--home-pri)" opacity="0.9"/>
+            <path d="M142 18 L149 27 L168 25 Z" fill="var(--home-ink, var(--text))" opacity="0.2"/>
+          </g>
+          <g class="ltr-float-env">
+            <rect x="34" y="34" width="76" height="48" rx="6" fill="var(--home-tint)" stroke="var(--home-pri)" stroke-width="1.8"/>
+            <path d="M36 37 L72 62 L108 37" stroke="var(--home-pri)" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="72" cy="59" r="6" fill="var(--home-pri)"/>
+            <circle cx="72" cy="59" r="2.2" fill="var(--surface, #1e2026)"/>
+          </g>
+          <circle class="ltr-hero-spark s1" cx="22" cy="40" r="2.2" fill="var(--home-pri)"/>
+          <circle class="ltr-hero-spark s2" cx="128" cy="60" r="1.8" fill="var(--home-imp, var(--home-pri))"/>
+          <circle class="ltr-hero-spark s3" cx="98" cy="20" r="2" fill="var(--home-imp, var(--home-pri))"/>
+        </svg>
+      </div>`;
+
     pane.innerHTML = `
       <div class="ltr-pane-hero">
-        <div>
+        <div class="ltr-pane-hero-copy">
           <div class="ltr-pane-eyebrow">Letters from 2029</div>
           <h1 class="ltr-pane-title">${openedCount} of ${engine.TOTAL_DAYS} letters opened</h1>
           <p class="ltr-pane-sub">One quiet letter a day from the future you who stayed consistent and made it.</p>
+          ${info.isOverride ? `<span class="ltr-filter-btn is-active" style="margin-top:8px;display:inline-flex;align-items:center;">Test date: ${esc(info.dateStr)}</span>` : ''}
         </div>
-        ${info.isOverride ? `<span class="ltr-filter-btn is-active">Test date: ${esc(info.dateStr)}</span>` : ''}
+        ${heroMailArt}
       </div>
 
       ${countdownHtml}
