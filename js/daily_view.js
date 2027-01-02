@@ -4481,15 +4481,32 @@
           }
 
           const taskTitle = targetTask ? targetTask.title : 'this task';
-          const isRepeating = Boolean(targetTask && ((targetTask.repeat || 'once') !== 'once' || isMulti));
+          const revGroupMatch = targetTask ? listExistingRevisionGroups().find(g => g.taskIds.indexOf(taskId) !== -1) : null;
+          const isMultiRev = Boolean(revGroupMatch && revGroupMatch.taskIds.length > 1);
+          const isRepeating = Boolean(targetTask && ((targetTask.repeat || 'once') !== 'once' || isMulti || isMultiRev));
 
           const applyDeleteRange = (fromDateVal, toDateVal, deleteAll) => {
             uiState.suppressChangedRender = true;
-            const removed = deleteAll
-              ? DailyGoals.removeTask(taskId)
-              : (typeof DailyGoals.removeTaskForDateRange === 'function'
-                ? DailyGoals.removeTaskForDateRange(taskId, fromDateVal, toDateVal)
-                : DailyGoals.removeTask(taskId));
+            let removed = false;
+            if (isMultiRev) {
+              const stNow = DailyGoals.getAll();
+              const lo = fromDateVal <= toDateVal ? fromDateVal : toDateVal;
+              const hi = fromDateVal <= toDateVal ? toDateVal : fromDateVal;
+              const idsToDelete = deleteAll
+                ? revGroupMatch.taskIds.slice()
+                : (stNow.tasks || []).filter(t => t && revGroupMatch.taskIds.indexOf(t.id) !== -1 && t.startDate >= lo && t.startDate <= hi).map(t => t.id);
+              let delCount = 0;
+              idsToDelete.forEach(id => {
+                if (DailyGoals.removeTask(id)) delCount++;
+              });
+              removed = delCount > 0;
+            } else {
+              removed = deleteAll
+                ? DailyGoals.removeTask(taskId)
+                : (typeof DailyGoals.removeTaskForDateRange === 'function'
+                  ? DailyGoals.removeTaskForDateRange(taskId, fromDateVal, toDateVal)
+                  : DailyGoals.removeTask(taskId));
+            }
             uiState.suppressChangedRender = false;
             if (removed) {
               if (uiState.editingTaskId === taskId) {
@@ -4503,7 +4520,7 @@
               const body = document.getElementById('dg-dialog-body');
               if (body) body.innerHTML = buildDialogBodyHtml(dateStr, DailyGoals.getDayView(dateStr, nextState), nextState, null);
               patchDialogHeaderInPlace(dateStr);
-              showToastMessage(deleteAll ? 'Task deleted for all days.' : `Deleted "${taskTitle}" for selected dates.`);
+              showToastMessage(deleteAll ? (isMultiRev ? `Deleted "${revGroupMatch.label}" for all days.` : 'Task deleted for all days.') : `Deleted "${taskTitle}" for selected dates.`);
             }
           };
 
@@ -5993,7 +6010,7 @@
     const skipDateSet = new Set();
     const skipWeekdaySet = new Set();
     try {
-      const st = DailyGoals.getState ? DailyGoals.getState() : null;
+      const st = (typeof DailyGoals.getAll === 'function') ? DailyGoals.getAll() : null;
       const plans = (st && Array.isArray(st.plans)) ? st.plans : [];
       plans.forEach((p) => {
         if (!p) return;
@@ -6034,7 +6051,7 @@
   }
 
   function listExistingRevisionGroups() {
-    const st = DailyGoals.getState ? DailyGoals.getState() : null;
+    const st = (typeof DailyGoals.getAll === 'function') ? DailyGoals.getAll() : null;
     const tasks = (st && Array.isArray(st.tasks)) ? st.tasks : [];
     const map = new Map();
     const rx = /^(.+?):\s+(.+?)\s+\((\d+)\s+(Q|Qs|page|pages)\)$/i;
