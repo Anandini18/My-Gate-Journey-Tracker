@@ -801,19 +801,6 @@
       })()}
         </button>
 
-        <button class="nav-item ltr-nav-letters ${store.activeCourseId === 'letters' ? 'active' : ''}" data-action="select-course" data-course-id="letters" aria-label="Letters" title="Letters">
-          <span class="nav-item-left">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>
-            <span class="course-title-text">Letters</span>
-          </span>
-          ${(() => {
-        const ltrBadge = (typeof window !== 'undefined' && window.LettersUI && typeof window.LettersUI.getUnreadBadgeText === 'function')
-          ? window.LettersUI.getUnreadBadgeText()
-          : '';
-        return ltrBadge ? `<span class="course-item-right"><span class="course-pct tabular" style="white-space:nowrap;">${ltrBadge}</span></span>` : '';
-      })()}
-        </button>
-
         <span class="nav-section-title">Courses</span>
         ${coursesHtml}
       </nav>
@@ -828,6 +815,16 @@
           <button class="btn btn-sm btn-sidebar-stacked" data-action="toggle-critters" title="Toggle cute subject critters" aria-label="Toggle cute critters">
             <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/><path d="M9 9 L7 5 L10.5 7.5 M15 9 L17 5 L13.5 7.5"/></svg>
             <span class="btn-text-hide-collapse">Cute critters: ${(typeof window !== 'undefined' && window.PageCritters && !window.PageCritters.isEnabled()) ? 'Off' : 'On'}</span>
+          </button>
+          <button class="btn btn-sm btn-sidebar-stacked ltr-nav-letters ${store.activeCourseId === 'letters' ? 'active' : ''}" data-action="select-course" data-course-id="letters" title="Letters" aria-label="Letters">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>
+            <span class="btn-text-hide-collapse">Letters</span>
+            ${(() => {
+        const ltrBadge = (typeof window !== 'undefined' && window.LettersUI && typeof window.LettersUI.getUnreadBadgeText === 'function')
+          ? window.LettersUI.getUnreadBadgeText()
+          : '';
+        return ltrBadge ? `<span class="sidebar-badge-new" title="${ltrBadge} unread letters">${ltrBadge}</span>` : '';
+      })()}
           </button>
           <button class="btn btn-sm btn-sidebar-stacked" data-action="open-motivations-drawer" title="Open unlocked Motivation Cards" aria-label="Milestones">
             <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M12 3l2.1 4.9L19 10l-4.9 2.1L12 17l-2.1-4.9L5 10l4.9-2.1L12 3z"></path></svg>
@@ -2932,21 +2929,36 @@
         </div>
 
         <!-- Section 5: Journey Map (Overall Syllabus Trajectory) -->
+        ${(() => {
+          const jmMetric = getJourneyMetric();
+          const compH = Number(overall.completedHours || 0);
+          const totH = Number(overall.totalHours || 0);
+          const hrsPct = totH > 0 ? Math.round((compH / totH) * 100) : 0;
+          const subTxt = jmMetric === 'hours'
+            ? `${compH.toFixed(1)} of ${totH.toFixed(1)} hrs watched`
+            : `${overall.completedLectures} of ${overall.totalLectures} lectures watched`;
+          const pctTxt = jmMetric === 'hours' ? `${hrsPct}%` : `${overall.percent}%`;
+          return `
         <section class="jm-card anim-fade-up anim-stagger-4" id="jm-root" aria-label="Journey Map">
           <div class="jm-header">
             <div class="jm-title-wrap">
               <span class="home-hdr-with-anim">${homeHeadingAnim('trajectory')}<span class="section-heading">Journey Map</span></span>
-              <span class="text-sm text-muted tabular">${overall.completedLectures} of ${overall.totalLectures} lectures watched</span>
+              <span class="text-sm text-muted tabular" id="jm-header-sub">${subTxt}</span>
             </div>
             <div class="jm-header-right">
-              <span class="jm-hero-pct tabular">${overall.percent}%</span>
+              <div class="jm-seg-ctrl" role="tablist" aria-label="Journey Map metric">
+                <button type="button" role="tab" aria-selected="${jmMetric === 'lectures'}" class="jm-seg-btn${jmMetric === 'lectures' ? ' is-active' : ''}" data-action="jm-metric-mode" data-metric="lectures">Lectures</button>
+                <button type="button" role="tab" aria-selected="${jmMetric === 'hours'}" class="jm-seg-btn${jmMetric === 'hours' ? ' is-active' : ''}" data-action="jm-metric-mode" data-metric="hours">Hours</button>
+              </div>
+              <span class="jm-hero-pct tabular" id="jm-hero-pct">${pctTxt}</span>
               <span class="jm-status-chip ${jmForecast.onTrack ? 'is-ahead' : 'is-behind'}">${jmForecast.onTrack ? 'On track' : 'Behind pace'}</span>
             </div>
           </div>
           <div id="jm-bar"></div>
           <div id="jm-subjects"></div>
           <div id="jm-forecast"></div>
-        </section>
+        </section>`;
+        })()}
 
         <!-- Section 7: Your Subjects (2x2 Grid) -->
         <div style="display: flex; flex-direction: column; gap: var(--space-12);" class="anim-fade-up anim-stagger-5">
@@ -4834,47 +4846,81 @@
     container.appendChild(list);
   }
 
-  function renderJourneyBar(store, container) {
+  function getJourneyMetric() {
+    try {
+      const m = localStorage.getItem('gate_journeyMetric');
+      return m === 'hours' ? 'hours' : 'lectures';
+    } catch (_) {
+      return 'lectures';
+    }
+  }
+
+  function getMetricValues(s, metric) {
+    if (metric === 'hours') {
+      const done = Number(s.completedHours || 0);
+      const total = Number(s.totalHours || 0);
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const doneLbl = `${done.toFixed(1)}h`;
+      const totalLbl = `${total.toFixed(1)}h`;
+      return { done, total, pct, doneLbl, totalLbl, unit: 'hrs' };
+    }
+    const done = s.completedLectures || 0;
+    const total = s.totalLectures || 0;
+    const pct = s.percent || 0;
+    return { done, total, pct, doneLbl: String(done), totalLbl: String(total), unit: 'lectures' };
+  }
+
+  function renderJourneyBar(store, container, metricOverride) {
     if (!container) return;
     container.innerHTML = '';
+    const metric = metricOverride || getJourneyMetric();
     const subjects = getSubjectStats(store);
     const forecast = projectFinishDate(store);
-    const totalLecs = Math.max(1, forecast.totalLectures);
+    const overall = store.overallStats();
+    const doneAll = metric === 'hours' ? Number(overall.completedHours || 0) : forecast.completedLectures;
+    const totalAll = metric === 'hours' ? Number(overall.totalHours || 0) : forecast.totalLectures;
+    const denom = Math.max(1, totalAll);
+    const overallPct = Math.min(100, Math.max(0, (doneAll / denom) * 100));
+    const overallPctInt = metric === 'hours' ? Math.round(overallPct) : forecast.percent;
 
     const wrap = document.createElement('div');
     wrap.className = 'jm-bar-wrap';
 
     const pinRow = document.createElement('div');
     pinRow.className = 'jm-pin-row';
-    const overallPct = Math.min(100, Math.max(0, (forecast.completedLectures / totalLecs) * 100));
     const pin = document.createElement('div');
     pin.className = 'jm-you-pin tabular';
     pin.style.left = `${overallPct.toFixed(2)}%`;
-    pin.textContent = `${forecast.completedLectures} / ${forecast.totalLectures}`;
+    pin.textContent = metric === 'hours'
+      ? `${doneAll.toFixed(1)} / ${totalAll.toFixed(1)}h`
+      : `${forecast.completedLectures} / ${forecast.totalLectures}`;
     pinRow.appendChild(pin);
     wrap.appendChild(pinRow);
 
     const track = document.createElement('div');
     track.className = 'jm-seg-track';
     track.setAttribute('role', 'progressbar');
-    track.setAttribute('aria-valuenow', String(forecast.percent));
+    track.setAttribute('aria-valuenow', String(overallPctInt));
     track.setAttribute('aria-valuemin', '0');
     track.setAttribute('aria-valuemax', '100');
-    track.setAttribute('aria-label', `Overall syllabus progress ${forecast.percent}% (${forecast.completedLectures} of ${forecast.totalLectures} lectures)`);
+    track.setAttribute('aria-label', `Overall syllabus progress ${overallPctInt}% (${metric === 'hours' ? `${doneAll.toFixed(1)} of ${totalAll.toFixed(1)} hours` : `${forecast.completedLectures} of ${forecast.totalLectures} lectures`})`);
 
+    const totalAllNum = Math.max(1, totalAll);
     subjects.forEach(s => {
+      const mv = getMetricValues(s, metric);
+      const wtPct = ((mv.total / totalAllNum) * 100).toFixed(1);
       const seg = document.createElement('div');
-      seg.className = `jm-seg${s.percent > 0 && s.percent < 100 ? ' is-active' : ''}`;
+      seg.className = `jm-seg${mv.pct > 0 && mv.pct < 100 ? ' is-active' : ''}`;
       seg.setAttribute('data-subject', s.id);
       seg.setAttribute('tabindex', '0');
-      seg.style.flexGrow = String(Math.max(1, s.totalLectures));
+      seg.style.flexGrow = String(Math.max(1, mv.total));
       seg.style.setProperty('--c', 'var(--sub-pri)');
       seg.style.setProperty('--c-soft', 'color-mix(in srgb, var(--sub-pri) 15%, transparent)');
-      seg.setAttribute('data-tip', `<strong>${escapeHtml(s.name)} (${escapeHtml(s.abbr)})</strong><br>${s.completedLectures}/${s.totalLectures} lectures · ${s.completedHours}/${s.totalHours} hrs<br><span>${s.percent}% complete</span>`);
+      seg.setAttribute('data-tip', `<strong>${escapeHtml(s.name)} (${escapeHtml(s.abbr)})</strong><br>${wtPct}% of overall syllabus (${metric})<br>${s.completedLectures}/${s.totalLectures} lectures · ${s.completedHours.toFixed(1)}/${s.totalHours.toFixed(1)} hrs<br><span>${mv.pct}% completed</span>`);
 
       const fill = document.createElement('div');
       fill.className = 'jm-seg-fill';
-      fill.style.width = `${s.percent}%`;
+      fill.style.width = `${mv.pct}%`;
       seg.appendChild(fill);
       track.appendChild(seg);
     });
@@ -4924,23 +4970,45 @@
     return [...layoutTreemap(left, x, y, w, lh), ...layoutTreemap(right, x, y + lh, w, h - lh)];
   }
 
-  function renderSubjectView(store, container, modeOverride) {
+  function renderSubjectView(store, container, modeOverride, metricOverride) {
     if (!container) return;
     container.innerHTML = '';
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
     let mode = modeOverride || localStorage.getItem('gate_trajectoryView') || 'treemap';
     if (isMobile && mode === 'radar') mode = 'cards';
+    const metric = metricOverride || getJourneyMetric();
 
-    const subjects = getSubjectStats(store);
+    const rawSubjects = getSubjectStats(store);
+    const grandTotal = Math.max(1, rawSubjects.reduce((acc, s) => acc + getMetricValues(s, metric).total, 0));
+    const subjects = rawSubjects.map(s => {
+      const mv = getMetricValues(s, metric);
+      const weightPct = (mv.total / grandTotal) * 100;
+      return Object.assign({}, s, {
+        mDone: mv.done,
+        mTotal: mv.total,
+        mPct: mv.pct,
+        mWeightPct: weightPct,
+        mWeightStr: `${weightPct.toFixed(1)}%`,
+        mDoneLbl: mv.doneLbl,
+        mTotalLbl: mv.totalLbl,
+        mUnit: mv.unit
+      });
+    });
 
     const hdr = document.createElement('div');
     hdr.className = 'jm-sub-hdr';
     hdr.innerHTML = `
       <span class="jm-sub-title">Subject breakdown</span>
-      <div class="jm-seg-ctrl" role="tablist" aria-label="Subject breakdown view">
-        <button type="button" role="tab" aria-selected="${mode === 'treemap'}" class="jm-seg-btn${mode === 'treemap' ? ' is-active' : ''}" data-action="jm-view-mode" data-mode="treemap">Treemap</button>
-        <button type="button" role="tab" aria-selected="${mode === 'radar'}" class="jm-seg-btn jm-radar-opt${mode === 'radar' ? ' is-active' : ''}" data-action="jm-view-mode" data-mode="radar">Radar</button>
-        <button type="button" role="tab" aria-selected="${mode === 'cards'}" class="jm-seg-btn${mode === 'cards' ? ' is-active' : ''}" data-action="jm-view-mode" data-mode="cards">Cards</button>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="jm-seg-ctrl" role="tablist" aria-label="Subject breakdown metric">
+          <button type="button" role="tab" aria-selected="${metric === 'lectures'}" class="jm-seg-btn${metric === 'lectures' ? ' is-active' : ''}" data-action="jm-metric-mode" data-metric="lectures">Lectures</button>
+          <button type="button" role="tab" aria-selected="${metric === 'hours'}" class="jm-seg-btn${metric === 'hours' ? ' is-active' : ''}" data-action="jm-metric-mode" data-metric="hours">Hours</button>
+        </div>
+        <div class="jm-seg-ctrl" role="tablist" aria-label="Subject breakdown view">
+          <button type="button" role="tab" aria-selected="${mode === 'treemap'}" class="jm-seg-btn${mode === 'treemap' ? ' is-active' : ''}" data-action="jm-view-mode" data-mode="treemap">Treemap</button>
+          <button type="button" role="tab" aria-selected="${mode === 'radar'}" class="jm-seg-btn jm-radar-opt${mode === 'radar' ? ' is-active' : ''}" data-action="jm-view-mode" data-mode="radar">Radar</button>
+          <button type="button" role="tab" aria-selected="${mode === 'cards'}" class="jm-seg-btn${mode === 'cards' ? ' is-active' : ''}" data-action="jm-view-mode" data-mode="cards">Cards</button>
+        </div>
       </div>
     `;
     container.appendChild(hdr);
@@ -4948,7 +5016,7 @@
     if (mode === 'treemap') {
       const box = document.createElement('div');
       box.className = 'jm-treemap';
-      const sorted = [...subjects].sort((a, b) => b.totalLectures - a.totalLectures).map(s => ({ ...s, val: Math.max(1, s.totalLectures) }));
+      const sorted = [...subjects].sort((a, b) => b.mTotal - a.mTotal).map(s => ({ ...s, val: Math.max(1, s.mTotal) }));
       const rects = layoutTreemap(sorted, 0, 0, 100, 100);
       rects.forEach(({ item, x, y, w, h }) => {
         const cell = document.createElement('button');
@@ -4962,14 +5030,16 @@
         cell.style.width = `${w.toFixed(2)}%`;
         cell.style.height = `${h.toFixed(2)}%`;
         cell.style.setProperty('--c', 'var(--sub-pri)');
-        cell.style.setProperty('--fill-op', (0.55 + (item.percent / 100) * 0.40).toFixed(2));
-        cell.setAttribute('data-tip', `<strong>${escapeHtml(item.name)}</strong><br>${item.completedLectures}/${item.totalLectures} lectures · ${item.percent}%`);
+        cell.style.setProperty('--fill-op', (0.55 + (item.mPct / 100) * 0.40).toFixed(2));
+        cell.setAttribute('data-tip', `<strong>${escapeHtml(item.name)}</strong><br>${item.mWeightStr} of overall syllabus<br>${item.completedLectures}/${item.totalLectures} lectures · ${item.completedHours.toFixed(1)}/${item.totalHours.toFixed(1)} hrs<br>${item.mPct}% completed`);
+        const showWeight = w >= 12 && h >= 18;
         cell.innerHTML = `
           <span class="jm-tm-bg"></span>
           <span class="jm-tm-content">
             <strong class="jm-tm-abbr">${escapeHtml(item.abbr)}</strong>
-            <span class="jm-tm-pct tabular">${item.percent}%</span>
-            <span class="jm-tm-cnt tabular">(${item.completedLectures}/${item.totalLectures})</span>
+            <span class="jm-tm-pct tabular">${item.mPct}% done</span>
+            <span class="jm-tm-cnt tabular">(${item.mDoneLbl}/${item.mTotalLbl})</span>
+            ${showWeight ? `<span class="jm-tm-wt tabular">${item.mWeightStr} of syllabus</span>` : ''}
           </span>
         `;
         box.appendChild(cell);
@@ -5006,17 +5076,17 @@
         svg.appendChild(txt);
       });
 
-      const dataPts = subjects.map((s, i) => pt(i, Math.max(0.06, s.percent / 100)).map(v => v.toFixed(1)).join(',')).join(' ');
+      const dataPts = subjects.map((s, i) => pt(i, Math.max(0.06, s.mPct / 100)).map(v => v.toFixed(1)).join(',')).join(' ');
       svg.appendChild(svgEl('polygon', { class: 'jm-radar-poly', points: dataPts, fill: 'url(#jmRadarFill)', stroke: 'var(--home-pri, #5eead4)', 'stroke-width': 2 }));
 
       subjects.forEach((s, i) => {
-        const [vx, vy] = pt(i, Math.max(0.06, s.percent / 100));
+        const [vx, vy] = pt(i, Math.max(0.06, s.mPct / 100));
         const dot = svgEl('circle', {
           class: 'jm-radar-dot',
           cx: vx.toFixed(1), cy: vy.toFixed(1), r: 5,
           fill: 'var(--sub-pri)', stroke: '#0f172a', 'stroke-width': 1.5,
           'data-subject': s.id,
-          'data-tip': `<strong>${escapeHtml(s.name)}</strong><br>${s.completedLectures}/${s.totalLectures} lectures · ${s.percent}%`
+          'data-tip': `<strong>${escapeHtml(s.name)}</strong><br>${s.mWeightStr} of overall syllabus<br>${s.completedLectures}/${s.totalLectures} lectures · ${s.completedHours.toFixed(1)}/${s.totalHours.toFixed(1)} hrs · ${s.mPct}% done`
         });
         svg.appendChild(dot);
       });
@@ -5026,7 +5096,7 @@
     } else {
       const grid = document.createElement('div');
       grid.className = 'jm-cards-grid';
-      const sorted = [...subjects].sort((a, b) => a.percent - b.percent);
+      const sorted = [...subjects].sort((a, b) => a.mPct - b.mPct);
       sorted.forEach((s, idx) => {
         const card = document.createElement('button');
         card.type = 'button';
@@ -5038,7 +5108,7 @@
         card.style.setProperty('--c-soft', 'color-mix(in srgb, var(--sub-pri) 14%, transparent)');
 
         const circ = 2 * Math.PI * 16;
-        const off = circ * (1 - s.percent / 100);
+        const off = circ * (1 - s.mPct / 100);
         card.innerHTML = `
           <div class="jm-mc-top">
             <svg class="jm-mc-donut" viewBox="0 0 40 40" aria-hidden="true">
@@ -5047,12 +5117,12 @@
                 stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 20 20)" />
             </svg>
             <div class="jm-mc-info">
-              <div class="jm-mc-name">${escapeHtml(s.abbr)}</div>
-              <div class="jm-mc-sub tabular">${s.completedLectures}/${s.totalLectures}</div>
+              <div class="jm-mc-name">${escapeHtml(s.abbr)} <span class="jm-mc-wt tabular">${s.mWeightStr} wt</span></div>
+              <div class="jm-mc-sub tabular">${s.mDoneLbl}/${s.mTotalLbl} · ${s.mWeightStr} of syllabus</div>
             </div>
-            <span class="jm-mc-pct tabular">${s.percent}%</span>
+            <span class="jm-mc-pct tabular">${s.mPct}%</span>
           </div>
-          ${idx < 3 && s.percent < 100 ? '<span class="jm-attn-badge">Needs attention</span>' : ''}
+          ${idx < 3 && s.mPct < 100 ? '<span class="jm-attn-badge">Needs attention</span>' : ''}
         `;
         grid.appendChild(card);
       });
@@ -5203,6 +5273,32 @@
         } else {
           doResetPass();
         }
+        return;
+      }
+
+      const metricBtn = e.target.closest('[data-action="jm-metric-mode"]');
+      if (metricBtn) {
+        const metric = metricBtn.getAttribute('data-metric') === 'hours' ? 'hours' : 'lectures';
+        try { localStorage.setItem('gate_journeyMetric', metric); } catch (_) { }
+        const overall = store.overallStats();
+        const subEl = document.getElementById('jm-header-sub');
+        const pctEl = document.getElementById('jm-hero-pct');
+        const compH = Number(overall.completedHours || 0);
+        const totH = Number(overall.totalHours || 0);
+        const hrsPct = totH > 0 ? Math.round((compH / totH) * 100) : 0;
+        if (subEl) {
+          subEl.textContent = metric === 'hours'
+            ? `${compH.toFixed(1)} of ${totH.toFixed(1)} hrs watched`
+            : `${overall.completedLectures} of ${overall.totalLectures} lectures watched`;
+        }
+        if (pctEl) pctEl.textContent = metric === 'hours' ? `${hrsPct}%` : `${overall.percent}%`;
+        document.querySelectorAll('[data-action="jm-metric-mode"]').forEach(b => {
+          const active = b.getAttribute('data-metric') === metric;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderJourneyBar(store, document.getElementById('jm-bar'), metric);
+        renderSubjectView(store, document.getElementById('jm-subjects'), null, metric);
         return;
       }
 

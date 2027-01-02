@@ -303,7 +303,7 @@ const expectedBadges = {
   '67': 50,
   '86': 45,
   '118': 60,
-  '141': 53
+  '141': 56
 };
 
 // Rule 2: Mandatory Double-Check Verification Audit

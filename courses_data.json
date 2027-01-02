@@ -1,5 +1,5 @@
 {
-  "crawled_at": "2026-12-28T06:20:29.159Z",
+  "crawled_at": "2027-01-02T10:19:25.275Z",
   "courses": [
     {
       "id": "5",
@@ -16,23 +16,6 @@
           "earliest_ts": 1700108400,
           "video_ids": [
             "336"
-          ]
-        },
-        {
-          "name": "Logic",
-          "total_videos": 9,
-          "total_duration_secs": 52551,
-          "earliest_ts": 1700054820,
-          "video_ids": [
-            "241",
-            "242",
-            "243",
-            "244",
-            "245",
-            "246",
-            "247",
-            "248",
-            "249"
           ]
         },
         {
@@ -56,6 +39,24 @@
           ]
         },
         {
+          "name": "Group & Lattice Theory",
+          "total_videos": 10,
+          "total_duration_secs": 73494,
+          "earliest_ts": 1700031720,
+          "video_ids": [
+            "296",
+            "297",
+            "298",
+            "299",
+            "300",
+            "301",
+            "302",
+            "303",
+            "304",
+            "325"
+          ]
+        },
+        {
           "name": "Set Theory",
           "total_videos": 11,
           "total_duration_secs": 74617,
@@ -75,21 +76,20 @@
           ]
         },
         {
-          "name": "Group & Lattice Theory",
-          "total_videos": 10,
-          "total_duration_secs": 73494,
-          "earliest_ts": 1700031720,
+          "name": "Logic",
+          "total_videos": 9,
+          "total_duration_secs": 52551,
+          "earliest_ts": 1700054820,
           "video_ids": [
-            "296",
-            "297",
-            "298",
-            "299",
-            "300",
-            "301",
-            "302",
-            "303",
-            "304",
-            "325"
+            "241",
+            "242",
+            "243",
+            "244",
+            "245",
+            "246",
+            "247",
+            "248",
+            "249"
           ]
         },
         {
@@ -8906,39 +8906,6 @@
           ]
         },
         {
-          "name": "Finite Automata & Regular Languages",
-          "total_videos": 25,
-          "total_duration_secs": 176373,
-          "earliest_ts": 1739706360,
-          "video_ids": [
-            "1762",
-            "1763",
-            "1764",
-            "1765",
-            "1766",
-            "1767",
-            "1768",
-            "1769",
-            "1770",
-            "1771",
-            "1772",
-            "1773",
-            "1774",
-            "1784",
-            "1785",
-            "1786",
-            "1775",
-            "1776",
-            "1777",
-            "1778",
-            "1779",
-            "1780",
-            "1781",
-            "1782",
-            "1783"
-          ]
-        },
-        {
           "name": "Context-Free Languages & Pushdown Automata",
           "total_videos": 8,
           "total_duration_secs": 59518,
@@ -8969,6 +8936,39 @@
             "1140",
             "1141",
             "1142"
+          ]
+        },
+        {
+          "name": "Finite Automata & Regular Languages",
+          "total_videos": 25,
+          "total_duration_secs": 176373,
+          "earliest_ts": 1739706360,
+          "video_ids": [
+            "1762",
+            "1763",
+            "1764",
+            "1765",
+            "1766",
+            "1767",
+            "1768",
+            "1769",
+            "1770",
+            "1771",
+            "1772",
+            "1773",
+            "1774",
+            "1775",
+            "1776",
+            "1777",
+            "1778",
+            "1779",
+            "1780",
+            "1781",
+            "1782",
+            "1783",
+            "1784",
+            "1785",
+            "1786"
           ]
         }
       ],
@@ -28228,9 +28228,9 @@
       "id": "141",
       "name": "EM for GATE 2028",
       "cleanName": "Engineering Mathematics",
-      "total_videos": 53,
-      "total_duration_secs": 242435,
-      "total_duration_formatted": "67h 20m 35s (242,435s)",
+      "total_videos": 56,
+      "total_duration_secs": 258521,
+      "total_duration_formatted": "71h 48m 41s (258,521s)",
       "chapters": [
         {
           "name": "Syllabus",
@@ -28301,8 +28301,8 @@
         },
         {
           "name": "Probability",
-          "total_videos": 10,
-          "total_duration_secs": 46635,
+          "total_videos": 13,
+          "total_duration_secs": 62721,
           "earliest_ts": 1797085380,
           "video_ids": [
             "3646",
@@ -28314,7 +28314,10 @@
             "3659",
             "3661",
             "3663",
-            "3667"
+            "3667",
+            "3669",
+            "3671",
+            "3674"
           ]
         }
       ],
@@ -29136,6 +29139,51 @@
                   ],
                   "folder_path_str": "Probability",
                   "chapter": "Probability"
+                },
+                {
+                  "id": "3669",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Introduction to Random Variable",
+                  "duration": "1 hrs 10 mins 17 secs",
+                  "duration_in_secs": 4217,
+                  "strtotime": 1798470060,
+                  "date_and_time": "28-12-2026 at 08:31 pm",
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
+                },
+                {
+                  "id": "3671",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Binomial Distribution",
+                  "duration": "1 hrs 45 mins 35 secs",
+                  "duration_in_secs": 6335,
+                  "strtotime": 1798556940,
+                  "date_and_time": "29-12-2026 at 08:39 pm",
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
+                },
+                {
+                  "id": "3674",
+                  "course_id": "141",
+                  "course_name": "EM for GATE 2028",
+                  "title": "Poisson distribution",
+                  "duration": "1 hrs 32 mins 14 secs",
+                  "duration_in_secs": 5534,
+                  "strtotime": 1798643760,
+                  "date_and_time": "30-12-2026 at 08:46 pm",
+                  "folder_path": [
+                    "Probability"
+                  ],
+                  "folder_path_str": "Probability",
+                  "chapter": "Probability"
                 }
               ]
             }
@@ -29933,6 +29981,51 @@
               ],
               "folder_path_str": "Probability",
               "chapter": "Probability"
+            },
+            {
+              "id": "3669",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Introduction to Random Variable",
+              "duration": "1 hrs 10 mins 17 secs",
+              "duration_in_secs": 4217,
+              "strtotime": 1798470060,
+              "date_and_time": "28-12-2026 at 08:31 pm",
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
+            },
+            {
+              "id": "3671",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Binomial Distribution",
+              "duration": "1 hrs 45 mins 35 secs",
+              "duration_in_secs": 6335,
+              "strtotime": 1798556940,
+              "date_and_time": "29-12-2026 at 08:39 pm",
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
+            },
+            {
+              "id": "3674",
+              "course_id": "141",
+              "course_name": "EM for GATE 2028",
+              "title": "Poisson distribution",
+              "duration": "1 hrs 32 mins 14 secs",
+              "duration_in_secs": 5534,
+              "strtotime": 1798643760,
+              "date_and_time": "30-12-2026 at 08:46 pm",
+              "folder_path": [
+                "Probability"
+              ],
+              "folder_path_str": "Probability",
+              "chapter": "Probability"
             }
           ]
         }
@@ -30725,6 +30818,51 @@
           "duration_in_secs": 6064,
           "strtotime": 1798296240,
           "date_and_time": "26-12-2026 at 08:14 pm",
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3669",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Introduction to Random Variable",
+          "duration": "1 hrs 10 mins 17 secs",
+          "duration_in_secs": 4217,
+          "strtotime": 1798470060,
+          "date_and_time": "28-12-2026 at 08:31 pm",
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3671",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Binomial Distribution",
+          "duration": "1 hrs 45 mins 35 secs",
+          "duration_in_secs": 6335,
+          "strtotime": 1798556940,
+          "date_and_time": "29-12-2026 at 08:39 pm",
+          "folder_path": [
+            "Probability"
+          ],
+          "folder_path_str": "Probability",
+          "chapter": "Probability"
+        },
+        {
+          "id": "3674",
+          "course_id": "141",
+          "course_name": "EM for GATE 2028",
+          "title": "Poisson distribution",
+          "duration": "1 hrs 32 mins 14 secs",
+          "duration_in_secs": 5534,
+          "strtotime": 1798643760,
+          "date_and_time": "30-12-2026 at 08:46 pm",
           "folder_path": [
             "Probability"
           ],
