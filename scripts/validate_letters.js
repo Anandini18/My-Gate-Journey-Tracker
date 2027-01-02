@@ -63,6 +63,9 @@ const bodyGrams = [];
 
 const REQUIRED = ['day', 'chapter', 'title', 'scene', 'storyDate', 'from', 'caption', 'body', 'memory', 'action'];
 
+const MILESTONE_DAYS = new Set([1, 26, 56, 181, 252, 280, 301, 350, 365]);
+const seenSentences = new Map();
+
 allLetters.forEach((l, idx) => {
   const tag = l && l.day ? `Day ${l.day}` : `Index ${idx}`;
   if (!l || typeof l !== 'object') { errors.push(`${tag}: not an object`); return; }
@@ -101,12 +104,23 @@ allLetters.forEach((l, idx) => {
     errors.push(`${tag}: duplicate closing line (same as Day ${seenClosings.get(closing)})`);
   } else if (closing) seenClosings.set(closing, l.day);
 
+  sentences.forEach((s) => {
+    const key = s.toLowerCase().replace(/[^a-z0-9\s']/g, ' ').replace(/\s+/g, ' ').trim();
+    const wcSent = key.split(' ').filter(Boolean).length;
+    if (wcSent < 6) return; // skip very short greetings/replies like "Only two."
+    if (seenSentences.has(key) && seenSentences.get(key) !== l.day) {
+      warnings.push(`${tag}: repeated sentence (also Day ${seenSentences.get(key)}): "${s.slice(0, 60)}"`);
+    } else {
+      seenSentences.set(key, l.day);
+    }
+  });
+
   const wc = wordsOf(fullBody).length;
-  const expectLong = Boolean(l.isLong) || l.day % 7 === 0;
+  const expectLong = Boolean(l.isLong) || l.day % 7 === 0 || MILESTONE_DAYS.has(l.day);
   if (expectLong) {
-    if (wc < 560 || wc > 840) warnings.push(`${tag} (long): ${wc} words (target 600-780)`);
+    if (wc < 900 || wc > 1100) warnings.push(`${tag} (long): ${wc} words (target 900-1100)`);
   } else {
-    if (wc < 340 || wc > 520) warnings.push(`${tag} (normal): ${wc} words (target 360-480)`);
+    if (wc < 550 || wc > 700) warnings.push(`${tag} (normal): ${wc} words (target 550-700)`);
   }
 
   bodyGrams.push({ day: l.day, g: ngrams3(wordsOf(fullBody)) });

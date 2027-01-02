@@ -226,6 +226,7 @@
       fav: Boolean(e.fav),
       actionDone: Boolean(e.actionDone),
       draft: typeof e.draft === 'string' ? e.draft : '',
+      promise: typeof e.promise === 'string' ? e.promise : '',
       replies,
       updatedAt: String(e.updatedAt || '')
     };
@@ -472,6 +473,27 @@
     return unread;
   }
 
+  function savePromise(dayNum, text) {
+    const st = loadState();
+    const k = String(dayNum);
+    const cur = st.entries[k] ? normalizeEntry(st.entries[k]) : normalizeEntry({});
+    cur.promise = String(text || '').slice(0, 240);
+    cur.updatedAt = nowISO();
+    st.entries[k] = cur;
+    writeLocalAndSync(st);
+    return cur;
+  }
+
+  function getDaysToExam(explicitDateStr) {
+    const info = getEffectiveDateInfo(explicitDateStr);
+    const dt = parseLocalYYYYMMDD(info.dateStr);
+    if (!dt) return null;
+    const examDt = new Date(2027, 1, 6); // 6 Feb 2027
+    const cur = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    if (cur >= examDt) return null;
+    return Math.round((examDt - cur) / 86400000);
+  }
+
   function getOpenedCount(explicitDateStr) {
     const info = getEffectiveDateInfo(explicitDateStr);
     const st = loadState();
@@ -504,7 +526,9 @@
     toggleFav,
     toggleAction,
     saveDraft,
+    savePromise,
     submitReply,
+    getDaysToExam,
     setLastPopupDate,
     setRealResult,
     mergeStates,
